@@ -41,9 +41,7 @@ body{background-image:url('./assets/logo-watermark.png');background-position:cen
 <div class="kpis"><div class="kpi"><small>المزارعون</small><strong id="kFarm">0</strong></div><div class="kpi"><small>المنتسبون للجمعية</small><strong id="kMember">0</strong></div><div class="kpi"><small>المساحات (هكتار)</small><strong id="kArea">0</strong></div><div class="kpi"><small>الإنتاج (كجم)</small><strong id="kYield">0</strong></div><div class="kpi"><small>صافي المديونية</small><strong id="kDebt">0</strong></div></div>
 <div class="kpis"><div class="kpi"><small>عقود الزراعة التعاقدية</small><strong id="kContracts">0</strong></div><div class="kpi"><small>رصيد القروض القائمة</small><strong id="kLoans">0</strong></div><div class="kpi"><small>الثروة الحيوانية والنحل</small><strong id="kLivestock">0</strong></div><div class="kpi"><small>المتابعات قيد التنفيذ</small><strong id="kFollowUp">0</strong></div><div class="kpi"><small>حوافز الهيئة والوحدات</small><strong id="kIncentives">0</strong></div></div>
 <div class="kpis"><div class="kpi"><small>صرف الخدمات الزراعية</small><strong id="kAgSvc">0</strong></div><div class="kpi"><small>صافي الحليب المستلم (لتر)</small><strong id="kMilkNet">0</strong></div><div class="kpi"><small>صافي هامش الألبان</small><strong id="kMilkMargin">0</strong></div><div class="kpi"><small>حالات العيادة البيطرية</small><strong id="kVetCases">0</strong></div><div class="kpi"><small>الاستشارات والإرشاد</small><strong id="kConsults">0</strong></div><div class="kpi"><small>هامش الدواجن والمسلخ</small><strong id="kPoultryMargin">0</strong></div></div>
-<nav class="tabs noprint" id="tabs">
-<button class="tab active" data-tab="farmers">المزارعون</button><button class="tab" data-tab="crops">المحاصيل والتقارير</button><button class="tab" data-tab="contracts">الزراعة التعاقدية</button><button class="tab" data-tab="loans">القروض والتمويل</button><button class="tab" data-tab="livestock">الثروة الحيوانية والنحل</button><button class="tab" data-tab="followup">قسم المتابعة</button><button class="tab" data-tab="adminUnits">الهيئة الإدارية والوحدات</button><button class="tab" data-tab="agServices">مركز الخدمات الزراعية</button><button class="tab" data-tab="milkDept">تجميع وتسويق الألبان</button><button class="tab" data-tab="vetClinic">العيادة البيطرية</button><button class="tab" data-tab="poultryDept">الدواجن ومسلخ الدواجن</button><button class="tab" data-tab="communityProjects">مشاريع المبادرات المجتمعية</button><button class="tab" data-tab="dashboard">لوحة المؤشرات والملخص</button><button class="tab" data-tab="alerts">التنبيهات والمتأخرات</button><button class="tab" data-tab="inventory">المخزون</button><button class="tab" data-tab="finance">حسابات المزارعين والسندات</button><button class="tab" data-tab="cash">الصندوق والإيرادات والمصروفات</button><button class="tab" data-tab="journal">اليومية والأستاذ العام</button><button class="tab" data-tab="reports">التقارير الشهرية والسنوية</button><button class="tab" data-tab="settings">إعدادات الحساب</button><button class="tab" data-tab="users" data-role="admin">المستخدمون والصلاحيات</button><button class="tab" data-tab="imports" data-role="admin">استيراد الملفات</button><button class="tab" data-tab="auditLog" data-role="admin">سجل الرقابة والعمليات</button>
-</nav>
+<nav class="tabs noprint" id="tabs"><button class="tab active" data-tab="farmers">المزارعون</button><button class="tab" data-tab="crops">المحاصيل والتقارير</button><button class="tab" data-tab="contracts">الزراعة التعاقدية</button><button class="tab" data-tab="loans">القروض والتمويل</button><button class="tab" data-tab="agServices">مركز الخدمات الزراعية</button><button class="tab" data-tab="followup">قسم المتابعة</button><button class="tab" data-tab="communityProjects">مشاريع المبادرات المجتمعية</button><button class="tab" data-tab="livestock">الثروة الحيوانية والنحل</button><button class="tab" data-tab="vetClinic">العيادة البيطرية</button><button class="tab" data-tab="milkDept">تجميع وتسويق الألبان</button><button class="tab" data-tab="poultryDept">الدواجن ومسلخ الدواجن</button><button class="tab" data-tab="adminUnits">الهيئة الإدارية والوحدات</button><button class="tab" data-tab="inventory">المخزون</button><button class="tab" data-tab="finance">حسابات المزارعين والسندات</button><button class="tab" data-tab="cash">الصندوق والإيرادات والمصروفات</button><button class="tab" data-tab="journal">اليومية والأستاذ العام</button><button class="tab" data-tab="dashboard">لوحة المؤشرات والملخص</button><button class="tab" data-tab="alerts">التنبيهات والمتأخرات</button><button class="tab" data-tab="reports">التقارير الشهرية والسنوية</button><button class="tab" data-tab="auditLog" data-role="admin">سجل الرقابة والعمليات</button><button class="tab" data-tab="imports" data-role="admin">استيراد الملفات</button><button class="tab" data-tab="users" data-role="admin">المستخدمون والصلاحيات</button><button class="tab" data-tab="settings">إعدادات الحساب</button></nav>
 <section id="farmers" class="panel active"><h2>إدارة المزارعين</h2><div class="formbox"><form id="farmerForm"><input type="hidden" name="oldId"><div class="grid">
 <div class="field"><label>رقم العضوية *</label><input name="id" required></div><div class="field"><label>اسم المزارع *</label><input name="name" required></div><div class="field"><label>نوع البطاقة</label><select name="cardType"><option value="">بدون بطاقة</option><option>بطاقة شخصية</option><option>بطاقة عائلية</option><option>بطاقة انتخابية</option><option>جواز سفر</option><option>بطاقة أخرى</option></select></div><div class="field"><label>رقم البطاقة</label><input name="cardNumber" autocomplete="off" placeholder="أدخل رقم البطاقة"></div><div class="field"><label>القرية</label><input name="village"></div><div class="field"><label>العزلة</label><input name="isolation"></div><div class="field"><label>المديرية</label><input name="district" value="باجل"></div><div class="field"><label>المحافظة</label><input name="governorate" value="الحديدة"></div><div class="field"><label>الانتساب للجمعية</label><select name="membership"><option>منتسب للجمعية</option><option>غير منتسب للجمعية</option></select></div><div class="field"><label>رقم الهاتف</label><input name="phone" inputmode="tel"></div><div class="field"><label>ملاحظات</label><input name="notes"></div></div><div class="buttons"><button>حفظ المزارع</button><button type="button" class="light" onclick="resetForm('farmerForm')">تفريغ الحقول</button></div></form></div><input class="search" placeholder="بحث بالاسم أو العضوية أو البطاقة أو القرية أو العزلة أو الهاتف" oninput="renderFarmers(this.value)"><div class="tablewrap"><table><thead><tr><th>العضوية</th><th>اسم المزارع</th><th>نوع البطاقة</th><th>رقم البطاقة</th><th>القرية</th><th>العزلة</th><th>المديرية</th><th>المحافظة</th><th>الانتساب</th><th>رقم الهاتف</th><th>الملاحظات</th><th>الإجراءات</th></tr></thead><tbody id="farmerRows"></tbody></table></div></section>
 <section id="crops" class="panel"><h2>تسجيل المحاصيل الزراعية</h2><div class="formbox"><form id="cropForm"><input type="hidden" name="key"><div class="grid"><div class="field"><label>المزارع *</label><select name="farmerId" class="farmerOpts" required></select></div><div class="field"><label>نوع المحصول *</label><select name="type" required><option value="">اختر</option><option>الذرة الشامية</option><option>السمسم الأبيض</option><option>الذرة الرفيعة</option><option>محصول آخر</option></select></div><div class="field"><label>اسم المحصول الآخر (إن وجد)</label><input name="otherType"></div><div class="field"><label>المساحة (هكتار)</label><input name="area" type="number" min="0" step=".01" value="0"></div><div class="field"><label>كمية البذور (كجم)</label><input name="seed" type="number" min="0" step=".01" value="0"></div><div class="field"><label>الإنتاج (كجم)</label><input name="yield" type="number" min="0" step=".01" value="0"></div><div class="field"><label>الموسم الزراعي</label><input name="season" placeholder="مثال: 2026"></div><div class="field"><label>تاريخ التسجيل</label><input name="date" type="date" required></div></div><div class="buttons"><button>حفظ بيانات المحصول</button><button type="button" class="light" onclick="resetForm('cropForm')">تفريغ الحقول</button></div></form></div><div class="formbox"><b>تقرير إنتاج المحاصيل</b><div class="grid" style="margin-top:8px"><div class="field"><label>المحصول</label><select id="reportCrop"><option value="">كل المحاصيل</option><option>الذرة الشامية</option><option>السمسم الأبيض</option></select></div><div class="field"><label>الموسم</label><input id="reportSeason" placeholder="اتركه فارغاً للكل"></div></div><button onclick="cropReport()">عرض التقرير</button><button class="light" onclick="exportCropReport()">تصدير التقرير Excel</button><div id="cropReportOut"></div></div><input class="search" placeholder="بحث..." oninput="renderCrops(this.value)"><div class="tablewrap"><table><thead><tr><th>العضوية</th><th>المزارع</th><th>المحصول</th><th>المساحة</th><th>البذور</th><th>الإنتاج كجم</th><th>الموسم</th><th>التاريخ</th><th>إجراءات</th></tr></thead><tbody id="cropRows"></tbody></table></div></section>
@@ -1454,6 +1452,71 @@ function renderAlerts(){
  $('alertsOut').innerHTML=shown.length
   ?`<div class="tablewrap"><table><thead><tr><th>القسم</th><th>الأولوية</th><th>التنبيه</th><th>التفاصيل</th></tr></thead><tbody>${shown.map(a=>`<tr><td><span class="badge">${esc(a.type)}</span></td><td><b>${esc(a.level)}</b></td><td>${esc(a.title)}</td><td>${esc(a.detail)}</td></tr>`).join('')}</tbody></table></div>`
   :'<div class="notice">لا توجد تنبيهات أو متأخرات مطابقة للفلتر الحالي. الوضع التشغيلي مستقر.</div>';
+}
+
+
+/* bajil-data-quality-audit-v1: non-destructive integrity checks */
+const _renderAlertsBeforeDataQuality = renderAlerts;
+renderAlerts = function(){
+ _renderAlertsBeforeDataQuality();
+ renderDataQualityReport();
+};
+function renderDataQualityReport(){
+ const box=$('alertsOut');
+ if(!box||!db)return;
+ const issues=[];
+ const add=(section,kind,detail)=>issues.push({section,kind,detail});
+ const list=(key)=>Array.isArray(db[key])?db[key]:[];
+ const farmers=list('farmers');
+ const farmerIds=new Set();
+ const seenFarmers=new Set();
+ farmers.forEach((f,i)=>{
+  const id=String(f.id??'').trim();
+  if(!id||!String(f.name??'').trim())add('المزارعون','بيانات أساسية ناقصة','السجل رقم '+(i+1)+' يحتاج رقم عضوية واسم مزارع');
+  if(id&&seenFarmers.has(id))add('المزارعون','رقم عضوية مكرر','رقم العضوية '+id+' مكرر؛ راجع السجلات قبل الدمج أو الحذف');
+  if(id){seenFarmers.add(id);farmerIds.add(id);}
+ });
+ const checkUnique=(key,field,label)=>{
+  const seen=new Set();
+  list(key).forEach((x,i)=>{
+   const v=String(x[field]??'').trim();
+   if(v&&seen.has(v))add(label,'رمز مكرر',field+': '+v+' (سجل '+(i+1)+')');
+   if(v)seen.add(v);
+  });
+ };
+ checkUnique('inventory','code','المخزون');
+ const checkFarmerLinks=(key,label)=>{
+  list(key).forEach((x,i)=>{
+   const id=String(x.farmerId??'').trim();
+   if(id&&!farmerIds.has(id))add(label,'ارتباط بمزارع غير موجود','رقم المزارع '+id+' في السجل '+(i+1));
+  });
+ };
+ [
+  ['crops','المحاصيل'],['contracts','الزراعة التعاقدية'],['loans','القروض'],
+  ['livestock','الثروة الحيوانية'],['followup','المتابعة'],['finance','حسابات المزارعين'],
+  ['agServices','الخدمات الزراعية'],['agConsultations','الاستشارات الزراعية'],
+  ['vetRecords','العيادة البيطرية'],['milkDeliveries','تجميع الألبان']
+ ].forEach(x=>checkFarmerLinks(x[0],x[1]));
+ list('crops').forEach((x,i)=>{
+  ['area','seed','yield'].forEach(k=>{
+   if(x[k]!==''&&x[k]!=null&&Number.isFinite(Number(x[k]))&&Number(x[k])<0)add('المحاصيل','قيمة سالبة غير متوقعة',k+' في سجل المحصول '+(i+1));
+  });
+ });
+ list('inventory').forEach((x,i)=>{
+  if(x.qty!==''&&x.qty!=null&&Number.isFinite(Number(x.qty))&&Number(x.qty)<0)add('المخزون','رصيد سالب','الصنف '+(x.name||x.code||i+1)+' رصيده '+x.qty);
+ });
+ list('communityProjects').forEach((p,i)=>{
+  const progress=Number(p.progress);
+  if(p.progress!==''&&p.progress!=null&&Number.isFinite(progress)&&(progress<0||progress>100))add('المبادرات المجتمعية','نسبة إنجاز خارج النطاق','المبادرة '+(p.projectNo||i+1));
+  (Array.isArray(p.contributions)?p.contributions:[]).forEach((c,j)=>{
+   if(Number(c.cashAmount)<0||Number(c.inKindValue)<0)add('المبادرات المجتمعية','مساهمة سالبة غير متوقعة','المبادرة '+(p.projectNo||i+1)+'، سجل المساهمة '+(j+1));
+  });
+ });
+ const visible=issues.slice(0,80);
+ const html=issues.length
+  ?'<div class="formbox" id="dataQualityReport"><h3>فحص جودة البيانات والروابط</h3><div class="notice">تم رصد '+issues.length+' ملاحظة تحتاج مراجعة. هذا الفحص لا يغيّر البيانات ولا يحذفها تلقائياً حفاظاً على السجلات.</div><div class="tablewrap"><table><thead><tr><th>القسم</th><th>نوع الملاحظة</th><th>التفاصيل</th></tr></thead><tbody>'+visible.map(x=>'<tr><td>'+esc(x.section)+'</td><td><b>'+esc(x.kind)+'</b></td><td>'+esc(x.detail)+'</td></tr>').join('')+'</tbody></table></div>'+(issues.length>visible.length?'<p class="muted">تم عرض أول '+visible.length+' ملاحظة من أصل '+issues.length+'.</p>':'')+'</div>'
+  :'<div class="formbox" id="dataQualityReport"><h3>فحص جودة البيانات والروابط</h3><div class="notice">لم يتم العثور على مشكلات في الفحوصات الأساسية للمعرّفات والروابط والقيم الرقمية التي يغطيها هذا الفحص.</div></div>';
+ box.insertAdjacentHTML('beforeend',html);
 }
 
 // 11) سجل العمليات والرقابة
