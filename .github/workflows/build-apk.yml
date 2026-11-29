@@ -59,6 +59,28 @@ jobs:
 
       - name: Extract Android project
         run: unzip -q source-project.zip
+      - name: Install integrated version 7 interface and preserve version 6 data
+        shell: bash
+        run: |
+          set -e
+          test -s app-source/index.html
+          cp app-source/index.html bajil_android_project/app/src/main/assets/index.html
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p=Path("bajil_android_project/app/src/main/assets/index.html")
+          s=p.read_text(encoding="utf-8")
+          required=["agServices","milkDept","vetClinic","poultryDept"]
+          found=re.findall(r'<section id="([^"]+)"',s)
+          missing=[x for x in required if x not in found]
+          if missing:
+              raise SystemExit("Missing new sections: "+", ".join(missing))
+          if "localStorage.getItem(LEGACYKEY)" not in s or "bajil_khalfiyah_v6" not in s:
+              raise SystemExit("Version 6 local database migration is missing")
+          if "_origRenderAllIntegrated" not in s:
+              raise SystemExit("Integrated section refresh handler is missing")
+          print(f"Integrated interface installed: {len(found)} sections; v6 migration and section refresh verified.")
+          PY
 
       - name: Set association logo as Android launcher icon
         shell: bash
