@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>منظومة جمعية الخلفية الزراعية – الإصدار السادس الشامل</title>
+<title>منظومة جمعية الخلفية الزراعية – الإصدار السابع المتكامل</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
@@ -12,7 +12,7 @@ header{background:linear-gradient(120deg,var(--gd),var(--g));color:#fff;padding:
 .wrap{max-width:1500px;margin:18px auto;padding:0 13px}.top,.actions,.tabs,.buttons{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.top{justify-content:space-between;margin-bottom:12px}
 button,.filebtn{border:0;border-radius:7px;padding:9px 12px;background:var(--g);color:#fff;font-weight:bold;cursor:pointer;font-size:13px}button:hover,.filebtn:hover{filter:brightness(1.08)}.gold{background:var(--gold)}.danger{background:var(--red)}.light{background:white;color:var(--gd);border:1px solid var(--line)}.small{padding:5px 8px;font-size:11px}
 input,select,textarea{width:100%;padding:9px;border:1px solid #cbd5ce;border-radius:7px;background:#fff;font:inherit;font-size:13px}label{font-size:12px;font-weight:bold;display:block;margin-bottom:4px}.field{min-width:0}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:11px}
-.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:13px 0}.kpi{background:white;padding:12px;border:1px solid var(--line);border-right:4px solid var(--g);border-radius:9px}.kpi small{color:#65756b}.kpi strong{display:block;font-size:21px;color:var(--gd)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:9px;margin:13px 0}.kpi{background:white;padding:12px;border:1px solid var(--line);border-right:4px solid var(--g);border-radius:9px}.kpi small{color:#65756b}.kpi strong{display:block;font-size:21px;color:var(--gd)}
 .tabs{border-bottom:3px solid var(--gold);padding-bottom:9px;margin:16px 0}.tab.active{background:var(--gd)}.panel{display:none;background:white;border:1px solid var(--line);border-radius:10px;padding:15px;margin-bottom:17px}.panel.active{display:block}.panel h2{font-size:17px;color:var(--gd);margin:0 0 12px}
 .formbox{background:#f8faf9;border:1px solid var(--line);border-right:4px solid var(--gold);padding:13px;border-radius:8px;margin-bottom:14px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:8px;margin:10px 0}table{width:100%;border-collapse:collapse;min-width:700px;font-size:12px}th{background:var(--gd);color:white;text-align:right;padding:9px;white-space:nowrap}td{padding:8px;border-bottom:1px solid #e5ebe7}tr:nth-child(even){background:#f8faf9}.search{max-width:360px;margin:4px 0}.muted{color:#65756b;font-size:11px}.notice{padding:10px;background:#fff7e6;border:1px solid #f2d18d;border-radius:7px;margin:9px 0;font-size:12px}
 #login{position:fixed;inset:0;background:linear-gradient(135deg,#072213,#14532d);display:flex;align-items:center;justify-content:center;padding:15px;z-index:10}.loginbox{background:#fff;padding:25px;border-radius:13px;width:390px;max-width:100%;border-top:5px solid var(--gold);text-align:center}.loginbox h2{font-size:17px;color:var(--gd)}.loginbox .field{text-align:right;margin:11px 0}
@@ -34,14 +34,15 @@ body{background-image:url('./assets/logo-watermark.png');background-position:cen
 </style>
 
 </head><body>
-<div id="login"><form class="loginbox" onsubmit="login(event)"><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية – الإصدار السادس <span id="networkStatus" style="font-weight:bold;margin-right:8px">● جارٍ فحص الاتصال</span></p><div class="field"><label>اسم المستخدم</label><input id="loginUser" value="الخلفية" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="1234" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button style="width:100%">تسجيل الدخول</button><p class="muted">الدخول الافتراضي: الخلفية / 1234</p></form></div>
+<div id="login"><form class="loginbox" onsubmit="login(event)"><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية – الإصدار السابع <span id="networkStatus" style="font-weight:bold;margin-right:8px">● جارٍ فحص الاتصال</span></p><div class="field"><label>اسم المستخدم</label><input id="loginUser" value="الخلفية" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="1234" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button style="width:100%">تسجيل الدخول</button><p class="muted">الدخول الافتراضي: الخلفية / 1234</p></form></div>
 <header><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="./assets/logo.png" alt="شعار الجمعية" style="width:86px;height:58px;object-fit:contain;background:#fff;border-radius:6px;padding:2px"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض – فرع عزلة الخلفية</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
 <main class="wrap" id="app" style="display:none">
 <div class="top"><div><b id="welcome"></b><div class="muted">حفظ تلقائي محلي على هذا المتصفح والجهاز</div></div><div class="actions noprint"><button class="gold" onclick="backup()">نسخة احتياطية كاملة</button><label class="filebtn light">استعادة نسخة<input type="file" accept=".json,application/json" onchange="restore(event)" hidden></label><button class="light" onclick="document.getElementById('importFile').click()">استيراد Excel / CSV</button><input id="importFile" type="file" accept=".xlsx,.xls,.csv,.json" hidden onchange="startImport(event)"><button class="light" onclick="exportExcel()">تصدير Excel / CSV</button><button class="light" onclick="window.print()">طباعة</button><button class="danger" onclick="logout()">خروج</button></div></div>
 <div class="kpis"><div class="kpi"><small>المزارعون</small><strong id="kFarm">0</strong></div><div class="kpi"><small>المنتسبون للجمعية</small><strong id="kMember">0</strong></div><div class="kpi"><small>المساحات (هكتار)</small><strong id="kArea">0</strong></div><div class="kpi"><small>الإنتاج (كجم)</small><strong id="kYield">0</strong></div><div class="kpi"><small>صافي المديونية</small><strong id="kDebt">0</strong></div></div>
 <div class="kpis"><div class="kpi"><small>عقود الزراعة التعاقدية</small><strong id="kContracts">0</strong></div><div class="kpi"><small>رصيد القروض القائمة</small><strong id="kLoans">0</strong></div><div class="kpi"><small>الثروة الحيوانية والنحل</small><strong id="kLivestock">0</strong></div><div class="kpi"><small>المتابعات قيد التنفيذ</small><strong id="kFollowUp">0</strong></div><div class="kpi"><small>حوافز الهيئة والوحدات</small><strong id="kIncentives">0</strong></div></div>
+<div class="kpis"><div class="kpi"><small>صرف الخدمات الزراعية</small><strong id="kAgSvc">0</strong></div><div class="kpi"><small>صافي الحليب المستلم (لتر)</small><strong id="kMilkNet">0</strong></div><div class="kpi"><small>صافي هامش الألبان</small><strong id="kMilkMargin">0</strong></div><div class="kpi"><small>حالات العيادة البيطرية</small><strong id="kVetCases">0</strong></div><div class="kpi"><small>الاستشارات والإرشاد</small><strong id="kConsults">0</strong></div><div class="kpi"><small>هامش الدواجن والمسلخ</small><strong id="kPoultryMargin">0</strong></div></div>
 <nav class="tabs noprint" id="tabs">
-<button class="tab active" data-tab="farmers">المزارعون</button><button class="tab" data-tab="crops">المحاصيل والتقارير</button><button class="tab" data-tab="contracts">الزراعة التعاقدية</button><button class="tab" data-tab="loans">القروض والتمويل</button><button class="tab" data-tab="livestock">الثروة الحيوانية والنحل</button><button class="tab" data-tab="followup">قسم المتابعة</button><button class="tab" data-tab="adminUnits">الهيئة الإدارية والوحدات</button><button class="tab" data-tab="dashboard">لوحة المؤشرات والملخص</button><button class="tab" data-tab="alerts">التنبيهات والمتأخرات</button><button class="tab" data-tab="inventory">المخزون</button><button class="tab" data-tab="finance">حسابات المزارعين والسندات</button><button class="tab" data-tab="cash">الصندوق والإيرادات والمصروفات</button><button class="tab" data-tab="journal">اليومية والأستاذ العام</button><button class="tab" data-tab="reports">التقارير الشهرية والسنوية</button><button class="tab" data-tab="settings">إعدادات الحساب</button><button class="tab" data-tab="users" data-role="admin">المستخدمون والصلاحيات</button><button class="tab" data-tab="imports" data-role="admin">استيراد الملفات</button><button class="tab" data-tab="auditLog" data-role="admin">سجل الرقابة والعمليات</button>
+<button class="tab active" data-tab="farmers">المزارعون</button><button class="tab" data-tab="crops">المحاصيل والتقارير</button><button class="tab" data-tab="contracts">الزراعة التعاقدية</button><button class="tab" data-tab="loans">القروض والتمويل</button><button class="tab" data-tab="livestock">الثروة الحيوانية والنحل</button><button class="tab" data-tab="followup">قسم المتابعة</button><button class="tab" data-tab="adminUnits">الهيئة الإدارية والوحدات</button><button class="tab" data-tab="agServices">مركز الخدمات الزراعية</button><button class="tab" data-tab="milkDept">تجميع وتسويق الألبان</button><button class="tab" data-tab="vetClinic">العيادة البيطرية</button><button class="tab" data-tab="poultryDept">الدواجن ومسلخ الدواجن</button><button class="tab" data-tab="dashboard">لوحة المؤشرات والملخص</button><button class="tab" data-tab="alerts">التنبيهات والمتأخرات</button><button class="tab" data-tab="inventory">المخزون</button><button class="tab" data-tab="finance">حسابات المزارعين والسندات</button><button class="tab" data-tab="cash">الصندوق والإيرادات والمصروفات</button><button class="tab" data-tab="journal">اليومية والأستاذ العام</button><button class="tab" data-tab="reports">التقارير الشهرية والسنوية</button><button class="tab" data-tab="settings">إعدادات الحساب</button><button class="tab" data-tab="users" data-role="admin">المستخدمون والصلاحيات</button><button class="tab" data-tab="imports" data-role="admin">استيراد الملفات</button><button class="tab" data-tab="auditLog" data-role="admin">سجل الرقابة والعمليات</button>
 </nav>
 <section id="farmers" class="panel active"><h2>إدارة المزارعين</h2><div class="formbox"><form id="farmerForm"><input type="hidden" name="oldId"><div class="grid">
 <div class="field"><label>رقم العضوية *</label><input name="id" required></div><div class="field"><label>اسم المزارع *</label><input name="name" required></div><div class="field"><label>نوع البطاقة</label><select name="cardType"><option value="">بدون بطاقة</option><option>بطاقة شخصية</option><option>بطاقة عائلية</option><option>بطاقة انتخابية</option><option>جواز سفر</option><option>بطاقة أخرى</option></select></div><div class="field"><label>رقم البطاقة</label><input name="cardNumber" autocomplete="off" placeholder="أدخل رقم البطاقة"></div><div class="field"><label>القرية</label><input name="village"></div><div class="field"><label>العزلة</label><input name="isolation"></div><div class="field"><label>المديرية</label><input name="district" value="باجل"></div><div class="field"><label>المحافظة</label><input name="governorate" value="الحديدة"></div><div class="field"><label>الانتساب للجمعية</label><select name="membership"><option>منتسب للجمعية</option><option>غير منتسب للجمعية</option></select></div><div class="field"><label>رقم الهاتف</label><input name="phone" inputmode="tel"></div><div class="field"><label>ملاحظات</label><input name="notes"></div></div><div class="buttons"><button>حفظ المزارع</button><button type="button" class="light" onclick="resetForm('farmerForm')">تفريغ الحقول</button></div></form></div><input class="search" placeholder="بحث بالاسم أو العضوية أو البطاقة أو القرية أو العزلة أو الهاتف" oninput="renderFarmers(this.value)"><div class="tablewrap"><table><thead><tr><th>العضوية</th><th>اسم المزارع</th><th>نوع البطاقة</th><th>رقم البطاقة</th><th>القرية</th><th>العزلة</th><th>المديرية</th><th>المحافظة</th><th>الانتساب</th><th>رقم الهاتف</th><th>الملاحظات</th><th>الإجراءات</th></tr></thead><tbody id="farmerRows"></tbody></table></div></section>
@@ -77,12 +78,12 @@ body{background-image:url('./assets/logo-watermark.png');background-position:cen
 <div class="tablewrap"><table><thead><tr><th>رقم العقد</th><th>المزارع</th><th>المحصول</th><th>المساحة</th><th>المورد (كجم)</th><th>سعر الوحدة</th><th>قيمة التوريد</th><th>المدفوع</th><th>المتبقي</th><th>الحالة</th><th>الإجراءات</th></tr></thead><tbody id="contractRows"></tbody></table></div>
 </section>
 <section id="loans" class="panel">
-<h2>إدارة القروض والتمويل والسداد</h2>
+<h2>إدارة القروض والتمويل والسداد (بما فيها القروض البيضاء بدون فوائد)</h2>
 <div class="notice">تسجيل القروض وصرفها ومتابعة السداد والأقساط مع الترحيل الآلي لحساب المزارع والصندوق النقدي ودفتر اليومية.</div>
 <div class="formbox"><form id="loanForm"><input type="hidden" name="key"><div class="grid">
 <div class="field"><label>رقم القرض *</label><input name="loanNo" required placeholder="مثال: ق-2026-01"></div>
 <div class="field"><label>المزارع المستفيد *</label><select name="farmerId" class="farmerOpts" required></select></div>
-<div class="field"><label>نوع القرض / التمويل</label><select name="loanType"><option>قرض نقدي</option><option>تمويل زراعي / بذور وأسمدة</option><option>تمويل ثروة حيوانية ونحل</option><option>تمويل طارئ / تشغيلي</option></select></div>
+<div class="field"><label>نوع القرض / التمويل</label><select name="loanType"><option>قرض أبيض (بدون فوائد)</option><option>قرض نقدي</option><option>تمويل زراعي / بذور وأسمدة</option><option>تمويل ثروة حيوانية ونحل</option><option>تمويل طارئ / تشغيلي</option></select></div>
 <div class="field"><label>مبلغ القرض *</label><input name="principal" type="number" min=".01" step=".01" required></div>
 <div class="field"><label>المسدد حتى الآن</label><input name="paid" type="number" min="0" step=".01" value="0"></div>
 <div class="field"><label>تاريخ الصرف *</label><input name="date" type="date" required></div>
@@ -115,10 +116,10 @@ body{background-image:url('./assets/logo-watermark.png');background-position:cen
 <div class="tablewrap"><table><thead><tr><th>رقم القرض</th><th>المزارع</th><th>النوع</th><th>مبلغ القرض</th><th>المسدد</th><th>المتبقي</th><th>تاريخ الصرف</th><th>الاستحقاق</th><th>الحالة</th><th>الإجراءات</th></tr></thead><tbody id="loanRows"></tbody></table></div>
 </section>
 <section id="livestock" class="panel">
-<h2>الثروة الحيوانية والنحل (الأبقار – الماعز – الأغنام – النحل)</h2>
-<div class="notice">إدارة ومتابعة الأبقار والماعز والأغنام وخلايا النحل مع تتبع العدد والإنتاج والحالة الصحية والموقع.</div>
+<h2>الثروة الحيوانية والنحل (الأبقار – الماعز – الأغنام – النحل – الجمال)</h2>
+<div class="notice">إدارة ومتابعة الأبقار والماعز والأغنام وخلايا النحل والجمال مع تتبع العدد والإنتاج والحالة الصحية والموقع.</div>
 <div class="formbox"><form id="livestockForm"><input type="hidden" name="key"><div class="grid">
-<div class="field"><label>الفئة *</label><select name="category" required><option value="أبقار">أبقار</option><option value="ماعز">ماعز</option><option value="أغنام">أغنام</option><option value="نحل">نحل</option></select></div>
+<div class="field"><label>الفئة *</label><select name="category" required><option value="أبقار">أبقار</option><option value="ماعز">ماعز</option><option value="أغنام">أغنام</option><option value="نحل">نحل</option><option value="جمال">جمال</option></select></div>
 <div class="field"><label>المزارع / المربي *</label><select name="farmerId" class="farmerOpts" required></select></div>
 <div class="field"><label>السلالة / النوع التفصيلي</label><input name="breed" placeholder="مثال: تهامي، بلدي، خلايا تقليدية/حديثة..."></div>
 <div class="field"><label>العدد (رؤوس / خلايا) *</label><input name="count" type="number" min="0" step="1" value="1" required></div>
@@ -138,10 +139,10 @@ body{background-image:url('./assets/logo-watermark.png');background-position:cen
 <div class="kpi"><small>الماعز (رأس)</small><strong id="lsGoat">0</strong></div>
 <div class="kpi"><small>الأغنام (رأس)</small><strong id="lsSheep">0</strong></div>
 <div class="kpi"><small>النحل (خلية)</small><strong id="lsBee">0</strong></div>
-<div class="kpi"><small>إجمالي السجلات</small><strong id="lsRecords">0</strong></div>
+<div class="kpi"><small>الجمال وإجمالي السجلات</small><strong id="lsCamelRec">0 / 0</strong></div>
 </div>
 <div class="grid" style="margin-bottom:8px">
-<div class="field"><label>تصفية حسب الفئة</label><select id="livestockFilterCat" onchange="renderLivestock()"><option value="">كل الفئات</option><option value="أبقار">أبقار</option><option value="ماعز">ماعز</option><option value="أغنام">أغنام</option><option value="نحل">نحل</option></select></div>
+<div class="field"><label>تصفية حسب الفئة</label><select id="livestockFilterCat" onchange="renderLivestock()"><option value="">كل الفئات</option><option value="أبقار">أبقار</option><option value="ماعز">ماعز</option><option value="أغنام">أغنام</option><option value="نحل">نحل</option><option value="جمال">جمال</option></select></div>
 <div class="field"><label>بحث</label><input id="livestockSearch" placeholder="بحث بالمربي أو السلالة أو الموقع..." oninput="renderLivestock()"></div>
 </div>
 <div class="tablewrap"><table><thead><tr><th>الفئة</th><th>المزارع / المربي</th><th>السلالة / النوع</th><th>العدد</th><th>المنتج</th><th>الحالة الصحية</th><th>الموقع</th><th>التاريخ</th><th>الإجراءات</th></tr></thead><tbody id="livestockRows"></tbody></table></div>
@@ -151,7 +152,7 @@ body{background-image:url('./assets/logo-watermark.png');background-position:cen
 <div class="notice">متابعة تنفيذ الخطط والزيارات الميدانية والأنشطة في أقسام الجمعية والعزلة.</div>
 <div class="formbox"><form id="followupForm"><input type="hidden" name="key"><div class="grid">
 <div class="field"><label>رقم / كود المتابعة</label><input name="code" placeholder="تلقائي عند تركه فارغاً"></div>
-<div class="field"><label>القسم المرتبط *</label><select name="department" required><option>المزارعون</option><option>المحاصيل</option><option>الزراعة التعاقدية</option><option>القروض والتمويل</option><option>الثروة الحيوانية والنحل</option><option>الهيئة الإدارية والوحدات</option><option>المخزون والمالية</option></select></div>
+<div class="field"><label>القسم المرتبط *</label><select name="department" required><option>المزارعون</option><option>المحاصيل</option><option>الزراعة التعاقدية</option><option>القروض والتمويل</option><option>الثروة الحيوانية والنحل</option><option>مركز الخدمات الزراعية</option><option>تجميع وتسويق الألبان</option><option>العيادة البيطرية</option><option>الهيئة الإدارية والوحدات</option><option>المخزون والمالية</option></select></div>
 <div class="field"><label>موضوع المتابعة / النشاط *</label><input name="subject" required placeholder="زيارة ميدانية، متابعة توريد، تحصيل أقساط..."></div>
 <div class="field"><label>المسؤول عن المتابعة *</label><input name="assignee" required placeholder="اسم العضو أو المسؤول"></div>
 <div class="field"><label>الموقع / العزلة / القرية</label><input name="site" placeholder="مثال: عزلة الخلفية"></div>
@@ -182,7 +183,7 @@ body{background-image:url('./assets/logo-watermark.png');background-position:cen
 <div class="formbox"><form id="adminMemberForm"><input type="hidden" name="key"><b>إضافة / تعديل عضو هيئة إدارية أو وحدة</b><div class="grid" style="margin-top:8px">
 <div class="field"><label>الاسم الكامل *</label><input name="name" required></div>
 <div class="field"><label>الصفة / المنصب *</label><input name="roleTitle" required placeholder="رئيس، أمين عام، مسؤول وحدة، عضو..."></div>
-<div class="field"><label>الوحدة / اللجنة *</label><select name="unitName" required><option>الهيئة الإدارية</option><option>وحدة الإرشاد والزراعة التعاقدية</option><option>وحدة القروض والتمويل</option><option>وحدة الثروة الحيوانية والنحل</option><option>وحدة المتابعة والتقييم</option><option>الوحدة المالية والمحاسبية</option><option>وحدة المخزون والإمداد</option></select></div>
+<div class="field"><label>الوحدة / اللجنة *</label><select name="unitName" required><option>الهيئة الإدارية</option><option>وحدة الإرشاد والزراعة التعاقدية</option><option>وحدة القروض والتمويل</option><option>وحدة الثروة الحيوانية والنحل</option><option>مركز الخدمات الزراعية</option><option>قسم تجميع وتسويق الألبان</option><option>العيادة البيطرية</option><option>وحدة المتابعة والتقييم</option><option>الوحدة المالية والمحاسبية</option><option>وحدة المخزون والإمداد</option></select></div>
 <div class="field"><label>الحافز الشهري المقرر (اختياري)</label><input name="monthlyAllowance" type="number" min="0" step=".01" value="0"></div>
 <div class="field"><label>رقم الهاتف</label><input name="phone" inputmode="tel"></div>
 <div class="field"><label>تاريخ المباشرة</label><input name="joinDate" type="date"></div>
@@ -223,9 +224,204 @@ body{background-image:url('./assets/logo-watermark.png');background-position:cen
 </div>
 <div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>النوع</th><th>العضو</th><th>الوحدة</th><th>الفترة</th><th>البيان</th><th>المبلغ</th><th>طريقة الصرف</th><th>إجراء</th></tr></thead><tbody id="incentiveRows"></tbody></table></div>
 </section>
+<section id="agServices" class="panel">
+<h2>مركز الخدمات الزراعية (المستلزمات – القروض البيضاء – الإرشاد والاستشارات)</h2>
+<div class="notice">صرف المبيدات والأسمدة والبذور المحسنة ومستلزمات الري الحديث بنظام (قرض أبيض بدون فوائد / نقداً / آجل)، مع خصم المخزون تلقائياً، وترحيل القرض الأبيض إلى قسم القروض وحساب المزارع، وإصدار إشعار/فاتورة رسمية قابلة للطباعة.</div>
+
+<div class="formbox"><form id="agServiceForm"><input type="hidden" name="key"><b>صرف مستلزمات زراعية وري حديث</b><div class="grid" style="margin-top:8px">
+<div class="field"><label>المزارع *</label><select name="farmerId" class="farmerOpts" required></select></div>
+<div class="field"><label>نوع الخدمة / المستلزم *</label><select name="serviceCategory" required><option>مبيدات زراعية</option><option>أسمدة</option><option>بذور محسنة</option><option>مستلزمات ري حديث</option><option>خدمة حراثة / تشغيل</option></select></div>
+<div class="field"><label>الصنف من المخزون (اختياري للخصم الآلي)</label><select name="stockCode" class="stockOpts"><option value="">بدون ربط بصنف مخزني محدد</option></select></div>
+<div class="field"><label>اسم الصنف / المستلزم *</label><input name="itemName" required placeholder="مثال: سماد مركب، بذور ذرة محسنة، أنابيب تنقيط..."></div>
+<div class="field"><label>الكمية *</label><input name="qty" type="number" min=".01" step=".01" value="1" required></div>
+<div class="field"><label>سعر الوحدة *</label><input name="unitPrice" type="number" min="0" step=".01" value="0" required></div>
+<div class="field"><label>نظام الدفع / التمويل *</label><select name="paymentMode" required><option value="قرض أبيض (بدون فوائد)">قرض أبيض (بدون فوائد)</option><option value="نقداً">نقداً</option><option value="آجل">آجل</option></select></div>
+<div class="field"><label>تاريخ الاستحقاق (للقرض الأبيض / الآجل)</label><input name="dueDate" type="date"></div>
+<div class="field"><label>تاريخ الصرف *</label><input name="date" type="date" required></div>
+<div class="field"><label>ملاحظات / ضمانات</label><input name="notes"></div>
+</div><div class="buttons">
+<button>اعتماد الصرف وترحيل النظام</button>
+<button type="button" class="light" onclick="resetForm('agServiceForm')">تفريغ الحقول</button>
+</div></form></div>
+
+<div class="kpis">
+<div class="kpi"><small>إجمالي عمليات الصرف</small><strong id="agSvcCount">0</strong></div>
+<div class="kpi"><small>إجمالي قيمة الصرف</small><strong id="agSvcTotalAmt">0</strong></div>
+<div class="kpi"><small>القروض البيضاء (بدون فوائد)</small><strong id="agWhiteLoanAmt">0</strong></div>
+<div class="kpi"><small>الصرف النقدي والآجل</small><strong id="agCashCreditAmt">0</strong></div>
+<div class="kpi"><small>سجلات الاستشارات والإرشاد</small><strong id="agConsultCount">0</strong></div>
+</div>
+
+<h3>سجل عمليات صرف المستلزمات والري الحديث</h3>
+<input class="search" placeholder="بحث برقم الإشعار أو المزارع أو الصنف أو نظام الدفع..." oninput="renderAgServices(this.value)">
+<div class="tablewrap"><table><thead><tr><th>رقم الإشعار</th><th>التاريخ</th><th>المزارع</th><th>التصنيف</th><th>الصنف</th><th>الكمية</th><th>الإجمالي</th><th>نظام الصرف</th><th>إجراءات</th></tr></thead><tbody id="agServiceRows"></tbody></table></div>
+
+<h3>سجل الاستشارات الزراعية والإرشاد الفني ومواعيد المتابعة</h3>
+<div class="formbox"><form id="agConsultForm"><input type="hidden" name="key"><div class="grid">
+<div class="field"><label>المزارع / المنطقة *</label><select name="farmerId" class="farmerOpts" required></select></div>
+<div class="field"><label>المرشد / المستشار الزراعي *</label><input name="advisor" required placeholder="اسم المهندس أو المرشد الزراعي"></div>
+<div class="field"><label>مجال الاستشارة / الإرشاد *</label><select name="topic" required><option>مكافحة آفات وأمراض</option><option>تسميد وتغذية محاصيل</option><option>ري حديث وتقنين مياه</option><option>اختيار بذور ومواعيد زراعة</option><option>إرشاد عام</option></select></div>
+<div class="field"><label>تفاصيل الاستشارة والتوصية *</label><input name="advice" required placeholder="ملخص الحالة والتوصية الفنية..."></div>
+<div class="field"><label>تاريخ الاستشارة *</label><input name="date" type="date" required></div>
+<div class="field"><label>موعد المتابعة القادمة</label><input name="followUpDate" type="date"></div>
+<div class="field"><label>حالة المتابعة</label><select name="status"><option>مجدولة</option><option>تمت المتابعة</option><option>عاجلة</option></select></div>
+</div><div class="buttons">
+<button>حفظ الاستشارة والموعد</button>
+<button type="button" class="light" onclick="resetForm('agConsultForm')">تفريغ الحقول</button>
+</div></form></div>
+<div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>المزارع</th><th>المرشد</th><th>المجال</th><th>الاستشارة والتوصية</th><th>موعد المتابعة</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="agConsultRows"></tbody></table></div>
+</section>
+<section id="milkDept" class="panel">
+<h2>قسم تجميع وتسويق الألبان</h2>
+<div class="notice">استلام الحليب باللتر من مربي الأبقار مع فرز الكمية التالفة/المرفوضة وسبب التلف لاحتساب الصافي السليم بدقة، وصرف المستحقات فردياً أو دفعة واحدة (نقداً أو مقاصة)، وإدارة تسويق الألبان واحتساب صافي الهامش.</div>
+
+<div class="formbox"><form id="milkDeliveryForm"><input type="hidden" name="key"><b>تسجيل توريد / استلام حليب من مربي</b><div class="grid" style="margin-top:8px">
+<div class="field"><label>المربي *</label><select name="farmerId" class="farmerOpts" required></select></div>
+<div class="field"><label>الكمية المستلمة إجمالاً (لتر) *</label><input name="grossLiters" type="number" min="0" step=".01" value="0" required></div>
+<div class="field"><label>الكمية التالفة / المرفوضة (لتر)</label><input name="spoiledLiters" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>سبب التلف / الرفض (إن وجد)</label><input name="spoilReason" placeholder="حموضة، حرارة، تلوث، غش..."></div>
+<div class="field"><label>سعر اللتر السليم *</label><input name="pricePerLiter" type="number" min="0" step=".01" value="0" required></div>
+<div class="field"><label>تاريخ التوريد *</label><input name="date" type="date" required></div>
+<div class="field"><label>الفترة / الوردية</label><select name="shift"><option>صباحي</option><option>مسائي</option><option>يومي كامل</option></select></div>
+<div class="field"><label>ملاحظات</label><input name="notes"></div>
+</div><div class="buttons">
+<button>حفظ توريد الحليب</button>
+<button type="button" class="light" onclick="resetForm('milkDeliveryForm')">تفريغ الحقول</button>
+</div></form></div>
+
+<div class="formbox"><form id="milkBatchPayForm"><b>صرف مستحقات المربين (فردي أو دفعة واحدة – نقداً أو مقاصة)</b><div class="grid" style="margin-top:8px">
+<div class="field"><label>نطاق الصرف</label><select name="scope" id="milkPayScope" onchange="toggleMilkFarmerSelect()"><option value="batch">دفعة واحدة لجميع المربين أصحاب المستحقات</option><option value="single">مربي محدد (فردي)</option></select></div>
+<div class="field" id="milkSingleFarmerWrap" style="display:none"><label>اختر المربي</label><select name="farmerId" id="milkPayFarmer" class="farmerOpts"></select></div>
+<div class="field"><label>طريقة الصرف *</label><select name="payMethod" required><option value="نقداً">نقداً من الصندوق</option><option value="مقاصة">مقاصة مع حساب المربي / القروض</option></select></div>
+<div class="field"><label>تاريخ الصرف *</label><input name="date" type="date" required></div>
+<div class="field"><label>ملاحظة الصرف</label><input name="note" placeholder="تسوية مستحقات توريد الألبان..."></div>
+</div><button class="gold">اعتماد وصرف المستحقات</button></form></div>
+
+<div class="kpis">
+<div class="kpi"><small>إجمالي المستلم (لتر)</small><strong id="mkGrossLiters">0</strong></div>
+<div class="kpi"><small>التالف / المرفوض (لتر)</small><strong id="mkSpoiledLiters">0</strong></div>
+<div class="kpi"><small>الصافي السليم (لتر)</small><strong id="mkNetLiters">0</strong></div>
+<div class="kpi"><small>مستحقات المربين المتبقية</small><strong id="mkUnpaidDue">0</strong></div>
+<div class="kpi"><small>صافي هامش تسويق الألبان</small><strong id="mkNetMargin">0</strong></div>
+</div>
+
+<div class="actions noprint" style="margin-bottom:10px">
+<button type="button" class="light" onclick="printMilkStatement()">طباعة كشف توريد ومستحقات الألبان</button>
+</div>
+
+<h3>سجل توريد واستلام الحليب</h3>
+<input class="search" placeholder="بحث باسم المربي أو سبب التلف أو التاريخ..." oninput="renderMilkDeliveries(this.value)">
+<div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>المربي</th><th>الإجمالي (لتر)</th><th>التالف (لتر)</th><th>سبب التلف</th><th>الصافي (لتر)</th><th>السعر</th><th>المستحق</th><th>المدفوع</th><th>المتبقي</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="milkDeliveryRows"></tbody></table></div>
+
+<h3>سجل تسويق الألبان واحتساب صافي الهامش</h3>
+<div class="formbox"><form id="milkSaleForm"><input type="hidden" name="key"><div class="grid">
+<div class="field"><label>الجهة المشترية / السوق *</label><input name="buyer" required placeholder="معمل ألبان، سوق محلي، موزع..."></div>
+<div class="field"><label>الكمية المباعة / المسوقة (لتر) *</label><input name="soldLiters" type="number" min=".01" step=".01" required></div>
+<div class="field"><label>سعر البيع للتر *</label><input name="sellPrice" type="number" min="0" step=".01" required></div>
+<div class="field"><label>تكلفة شراء/تجميع اللتر *</label><input name="unitCost" type="number" min="0" step=".01" required></div>
+<div class="field"><label>مصاريف نقل / تبريد / تسويق إضافية</label><input name="extraExpense" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>تاريخ البيع *</label><input name="date" type="date" required></div>
+<div class="field"><label>طريقة القبض</label><select name="method"><option>نقداً</option><option>تحويل</option><option>آجل</option></select></div>
+<div class="field"><label>ملاحظات</label><input name="notes"></div>
+</div><div class="buttons">
+<button>حفظ عملية التسويق وترحيلها</button>
+<button type="button" class="light" onclick="resetForm('milkSaleForm')">تفريغ الحقول</button>
+</div></form></div>
+<div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>المشتري / السوق</th><th>الكمية (لتر)</th><th>إجمالي البيع</th><th>تكلفة التوريد والمصاريف</th><th>صافي الهامش</th><th>الطريقة</th><th>إجراء</th></tr></thead><tbody id="milkSaleRows"></tbody></table></div>
+</section>
+<section id="vetClinic" class="panel">
+<h2>قسم العيادة البيطرية وصرف الأدوية واللقاحات</h2>
+<div class="notice">صرف الأدوية العلاجية واللقاحات للجمال والأبقار والأغنام والماعز مع تسجيل الجرعة وفترة التحريم، وخصم الأصناف من المخزون وترحيل التكلفة إلى الحسابات والصندوق واليومية.</div>
+
+<div class="formbox"><form id="vetForm"><input type="hidden" name="key"><div class="grid">
+<div class="field"><label>المربي / صاحب الحيوان *</label><select name="farmerId" class="farmerOpts" required></select></div>
+<div class="field"><label>نوع الحيوان *</label><select name="animalType" required><option value="جمال">جمال</option><option value="أبقار">أبقار</option><option value="أغنام">أغنام</option><option value="ماعز">ماعز</option></select></div>
+<div class="field"><label>عدد الحيوانات المعالجة/المحصّنة *</label><input name="animalCount" type="number" min="1" step="1" value="1" required></div>
+<div class="field"><label>نوع الإجراء *</label><select name="procedureType" required><option>علاج دوائي</option><option>تحصين / لقاح</option><option>فحص وعلاج مشترك</option></select></div>
+<div class="field"><label>الصنف من المخزون (اختياري للخصم)</label><select name="stockCode" class="stockOpts"><option value="">بدون ربط بصنف مخزني محدد</option></select></div>
+<div class="field"><label>اسم الدواء أو اللقاح *</label><input name="medicineName" required placeholder="مثال: لقاح جدري، مضاد حيوي، جرعة طفيليات..."></div>
+<div class="field"><label>الكمية المصروفة *</label><input name="qty" type="number" min=".01" step=".01" value="1" required></div>
+<div class="field"><label>الجرعة وطريقة الإعطاء *</label><input name="dosage" required placeholder="مثال: 2 مل عضلي لكل رأس، مرة واحدة..."></div>
+<div class="field"><label>فترة التحريم (أيام – للحليب/اللحم) *</label><input name="withdrawalDays" type="number" min="0" step="1" value="0" required></div>
+<div class="field"><label>الرسوم / التكلفة *</label><input name="fee" type="number" min="0" step=".01" value="0" required></div>
+<div class="field"><label>طريقة التسوية</label><select name="settlement"><option value="نقداً">نقداً</option><option value="قرض أبيض (بدون فوائد)">قرض أبيض (بدون فوائد)</option><option value="آجل">آجل</option><option value="مجاني / دعم">مجاني / دعم</option></select></div>
+<div class="field"><label>الطبيب / المسعف البيطري *</label><input name="vetName" required placeholder="اسم الطبيب أو الفني البيطري"></div>
+<div class="field"><label>تاريخ الزيارة / الصرف *</label><input name="date" type="date" required></div>
+<div class="field"><label>التشخيص وملاحظات فترة التحريم</label><input name="notes"></div>
+</div><div class="buttons">
+<button>حفظ السجل البيطري وترحيله</button>
+<button type="button" class="light" onclick="resetForm('vetForm')">تفريغ الحقول</button>
+</div></form></div>
+
+<div class="kpis">
+<div class="kpi"><small>إجمالي الحالات البيطرية</small><strong id="vetTotalCases">0</strong></div>
+<div class="kpi"><small>إجمالي الحيوانات المشمولة</small><strong id="vetTotalAnimals">0</strong></div>
+<div class="kpi"><small>حالات ذات فترة تحريم</small><strong id="vetWithdrawalCount">0</strong></div>
+<div class="kpi"><small>إجمالي رسوم / تكاليف العيادة</small><strong id="vetTotalFees">0</strong></div>
+<div class="kpi"><small>قروض بيطرية بيضاء</small><strong id="vetWhiteLoans">0</strong></div>
+</div>
+
+<input class="search" placeholder="بحث بنوع الحيوان أو المربي أو الدواء/اللقاح أو الطبيب..." oninput="renderVetRecords(this.value)">
+<div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>المربي</th><th>الحيوان</th><th>العدد</th><th>الدواء / اللقاح</th><th>الكمية</th><th>الجرعة</th><th>فترة التحريم</th><th>التكلفة / التسوية</th><th>الطبيب</th><th>إجراء</th></tr></thead><tbody id="vetRows"></tbody></table></div>
+</section>
+<section id="poultryDept" class="panel">
+<h2>قسم الدواجن ومسلخ الدواجن (شراء – ذبح وتجهيز – تسويق)</h2>
+<div class="notice">إدارة شراء الدواجن الحية من المربين/الموردين، تسجيل عمليات الذبح والتجهيز في المسلخ (النافق/المرفوض، الوزن الصافي، مصاريف المسلخ)، وتسويق الدواجن والمنتجات مع احتساب صافي الهامش والربط بالصندوق ودفتر اليومية والمخزون دون المساس ببقية أقسام الجمعية.</div>
+
+<div class="formbox"><form id="poultryBuyForm"><input type="hidden" name="key"><b>1) شراء دواجن حية وتجهيز في المسلخ</b><div class="grid" style="margin-top:8px">
+<div class="field"><label>المورد / المربي *</label><select name="farmerId" class="farmerOpts"><option value="">مورد خارجي / اختر مزارعاً</option></select></div>
+<div class="field"><label>اسم المورد (إن لم يكن في قائمة المزارعين)</label><input name="supplierName" placeholder="مثال: مزرعة دواجن، مورد محلي..."></div>
+<div class="field"><label>نوع الدواجن *</label><select name="birdType" required><option value="دجاج لاحم (أبيض)">دجاج لاحم (أبيض)</option><option value="دجاج بلدي">دجاج بلدي</option><option value="دجاج بياض / أمهات">دجاج بياض / أمهات</option><option value="بط / رومي / أخرى">بط / رومي / أخرى</option></select></div>
+<div class="field"><label>العدد المشتراة (طير) *</label><input name="boughtCount" type="number" min="1" step="1" value="1" required></div>
+<div class="field"><label>العدد النافق / المرفوض بالمسلخ</label><input name="rejectedCount" type="number" min="0" step="1" value="0"></div>
+<div class="field"><label>الوزن الإجمالي القائم (كجم)</label><input name="liveWeightKg" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>الوزن الصافي المذبوح/المجهز (كجم) *</label><input name="processedWeightKg" type="number" min="0" step=".01" value="0" required></div>
+<div class="field"><label>إجمالي تكلفة الشراء *</label><input name="purchaseCost" type="number" min="0" step=".01" value="0" required></div>
+<div class="field"><label>مصاريف الذبح والتجهيز والتبريد</label><input name="slaughterCost" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>طريقة الدفع *</label><select name="payMethod" required><option value="نقداً">نقداً من الصندوق</option><option value="آجل">آجل / ذمم</option><option value="قرض أبيض (بدون فوائد)">قرض أبيض (بدون فوائد)</option></select></div>
+<div class="field"><label>تاريخ الشراء والذبح *</label><input name="date" type="date" required></div>
+<div class="field"><label>ملاحظات المسلخ / الفحص</label><input name="notes"></div>
+</div><div class="buttons">
+<button>حفظ عملية الشراء والتجهيز</button>
+<button type="button" class="light" onclick="resetForm('poultryBuyForm')">تفريغ الحقول</button>
+</div></form></div>
+
+<div class="kpis">
+<div class="kpi"><small>إجمالي الطيور المشتراة</small><strong id="plBoughtCount">0</strong></div>
+<div class="kpi"><small>النافق / المرفوض بالمسلخ</small><strong id="plRejectedCount">0</strong></div>
+<div class="kpi"><small>الوزن الصافي المجهز (كجم)</small><strong id="plProcessedKg">0</strong></div>
+<div class="kpi"><small>إجمالي تكاليف الشراء والمسلخ</small><strong id="plTotalCost">0</strong></div>
+<div class="kpi"><small>صافي هامش الدواجن والمسلخ</small><strong id="plNetMargin">0</strong></div>
+</div>
+
+<div class="actions noprint" style="margin-bottom:10px">
+<button type="button" class="light" onclick="printPoultryReport()">طباعة تقرير الدواجن والمسلخ</button>
+</div>
+
+<h3>سجل شراء الدواجن وعمليات المسلخ</h3>
+<input class="search" placeholder="بحث بالمورد أو نوع الدواجن أو التاريخ أو الملاحظات..." oninput="renderPoultryPurchases(this.value)">
+<div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>المورد</th><th>النوع</th><th>المشتراة</th><th>النافق</th><th>الصافي (كجم)</th><th>تكلفة الشراء</th><th>مصاريف المسلخ</th><th>إجمالي التكلفة</th><th>الدفع</th><th>إجراء</th></tr></thead><tbody id="poultryBuyRows"></tbody></table></div>
+
+<div class="formbox"><form id="poultrySaleForm"><input type="hidden" name="key"><b>2) تسويق وبيع منتجات الدواجن والمسلخ</b><div class="grid" style="margin-top:8px">
+<div class="field"><label>الجهة المشترية / السوق *</label><input name="buyer" required placeholder="محل دواجن، مطعم، سوق مركزي، عميل..."></div>
+<div class="field"><label>الصنف المسوّق *</label><select name="productType" required><option value="دجاج مذبوح طازج">دجاج مذبوح طازج</option><option value="دجاج مبرد / مجمد">دجاج مبرد / مجمد</option><option value="تقطيع / أجزاء دواجن">تقطيع / أجزاء دواجن</option><option value="بيض مائدة / منتجات">بيض مائدة / منتجات</option><option value="مخلفات مسلخ / ريش">مخلفات مسلخ / ريش</option></select></div>
+<div class="field"><label>الكمية المباعة (كجم أو طبق/وحدة) *</label><input name="soldQty" type="number" min=".01" step=".01" required></div>
+<div class="field"><label>سعر البيع للوحدة *</label><input name="sellPrice" type="number" min="0" step=".01" required></div>
+<div class="field"><label>تكلفة البضاعة والمصاريف التسويقية</label><input name="saleExpense" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>طريقة التحصيل *</label><select name="collectMethod" required><option value="نقداً">نقداً إلى الصندوق</option><option value="تحويل">تحويل</option><option value="آجل">آجل</option></select></div>
+<div class="field"><label>تاريخ البيع *</label><input name="date" type="date" required></div>
+<div class="field"><label>ملاحظات التسويق</label><input name="notes"></div>
+</div><div class="buttons">
+<button class="gold">حفظ عملية التسويق وترحيلها</button>
+<button type="button" class="light" onclick="resetForm('poultrySaleForm')">تفريغ الحقول</button>
+</div></form></div>
+
+<h3>سجل تسويق وبيع الدواجن</h3>
+<div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>المشتري</th><th>الصنف</th><th>الكمية</th><th>سعر البيع</th><th>إجمالي البيع</th><th>المصاريف</th><th>صافي الهامش</th><th>التحصيل</th><th>إجراء</th></tr></thead><tbody id="poultrySaleRows"></tbody></table></div>
+</section>
 <section id="dashboard" class="panel">
 <h2>لوحة المؤشرات والملخص التنفيذي الشامل</h2>
-<div class="notice">ملخص شامل لجميع أقسام المنظومة (المزارعون، المحاصيل، الزراعة التعاقدية، القروض، الثروة الحيوانية والنحل، المتابعة، الهيئة الإدارية والحوافز، المخزون، والصندوق).</div>
+<div class="notice">ملخص شامل لجميع أقسام المنظومة (المزارعون، المحاصيل، الزراعة التعاقدية، القروض، الثروة الحيوانية والنحل، المتابعة، الهيئة الإدارية والحوافز، مركز الخدمات الزراعية، تجميع وتسويق الألبان، العيادة البيطرية، المخزون، والصندوق).</div>
 <div class="actions noprint" style="margin-bottom:12px">
 <button type="button" onclick="renderExecutiveDashboard()">تحديث الملخص</button>
 <button type="button" class="light" onclick="window.print()">طباعة الملخص</button>
@@ -234,23 +430,23 @@ body{background-image:url('./assets/logo-watermark.png');background-position:cen
 </section>
 <section id="alerts" class="panel">
 <h2>مركز التنبيهات الذكية والمتأخرات والمخاطر</h2>
-<div class="notice">رصد تلقائي للقروض والعقود المتأخرة، انخفاض أو نفاد أرصدة المخزون، مهام المتابعة المتأخرة، وحالات الثروة الحيوانية التي تحتاج متابعة بيطرية.</div>
+<div class="notice">رصد تلقائي للقروض والعقود المتأخرة، انخفاض أو نفاد أرصدة المخزون، مهام المتابعة والاستشارات المتأخرة، الحالات البيطرية وفترات التحريم، وحالات الثروة الحيوانية.</div>
 <div class="formbox"><div class="grid">
 <div class="field"><label>حد التنبيه لانخفاض رصيد المخزون</label><input id="lowStockThreshold" type="number" min="0" step="1" value="10" onchange="renderAlerts()"></div>
-<div class="field"><label>تصفية حسب النوع</label><select id="alertFilterType" onchange="renderAlerts()"><option value="">كل التنبيهات</option><option value="قروض">القروض والتمويل</option><option value="عقود">الزراعة التعاقدية</option><option value="مخزون">المخزون</option><option value="متابعة">المتابعة</option><option value="ثروة">الثروة الحيوانية والنحل</option></select></div>
+<div class="field"><label>تصفية التنبيهات حسب النوع</label><select id="alertFilterType" onchange="renderAlerts()"><option value="">كل التنبيهات</option><option value="قروض">القروض والتمويل</option><option value="عقود">الزراعة التعاقدية</option><option value="مخزون">المخزون</option><option value="متابعة">المتابعة والاستشارات</option><option value="ثروة">الثروة الحيوانية والنحل</option><option value="بيطري">العيادة البيطرية والتحريم</option></select></div>
 </div></div>
 <div id="alertsOut"></div>
 </section>
 <section id="auditLog" class="panel">
 <h2>سجل العمليات والرقابة الإدارية</h2>
-<div class="notice">توثيق العمليات الحساسة محلياً (دخول النظام، صرف القروض، صرف الحوافز اليومية والشهرية، وغيرها) مع اسم المستخدم والوقت.</div>
+<div class="notice">توثيق العمليات الحساسة محلياً (دخول النظام، صرف القروض والقروض البيضاء، صرف الحوافز اليومية والشهرية، صرف مستحقات الألبان، والعيادة البيطرية) مع اسم المستخدم والوقت.</div>
 <div class="actions noprint" style="margin-bottom:10px">
 <button type="button" class="danger small" onclick="clearAuditLog()">مسح سجل الرقابة</button>
 </div>
 <input class="search" placeholder="بحث في سجل العمليات..." oninput="renderAuditLog(this.value)">
 <div class="tablewrap"><table><thead><tr><th>التاريخ والوقت</th><th>المستخدم</th><th>الصلاحية</th><th>نوع العملية</th><th>التفاصيل</th></tr></thead><tbody id="auditRows"></tbody></table></div>
 </section>
-<section id="inventory" class="panel"><h2>المخزون</h2><div class="formbox"><form id="stockForm"><input type="hidden" name="oldCode"><div class="grid"><div class="field"><label>كود الصنف *</label><input name="code" required></div><div class="field"><label>اسم الصنف *</label><input name="name" required></div><div class="field"><label>الكمية الافتتاحية</label><input name="qty" type="number" min="0" step=".01" value="0"></div><div class="field"><label>الوحدة</label><select name="unit"><option>كيس</option><option>كيلوجرام</option><option>طن</option><option>لتر</option><option>عبوة</option><option>حبة</option></select></div></div><button>حفظ الصنف</button></form></div><div class="formbox"><form id="moveForm"><b>حركة إضافة أو صرف</b><div class="grid" style="margin-top:8px"><div class="field"><label>الصنف</label><select name="code" id="stockSelect" required></select></div><div class="field"><label>نوع الحركة</label><select name="kind"><option value="in">إضافة</option><option value="out">صرف</option></select></div><div class="field"><label>الكمية</label><input name="qty" type="number" min=".01" step=".01" required></div><div class="field"><label>التاريخ</label><input name="date" type="date" required></div><div class="field"><label>البيان</label><input name="desc"></div></div><button>تسجيل الحركة</button></form></div><div class="tablewrap"><table><thead><tr><th>الكود</th><th>الصنف</th><th>الرصيد</th><th>الوحدة</th><th>إجراءات</th></tr></thead><tbody id="stockRows"></tbody></table></div><h3>سجل الحركات</h3><div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>الصنف</th><th>الحركة</th><th>الكمية</th><th>البيان</th></tr></thead><tbody id="moveRows"></tbody></table></div></section>
+<section id="inventory" class="panel"><h2>المخزون</h2><div class="formbox"><form id="stockForm"><input type="hidden" name="oldCode"><div class="grid"><div class="field"><label>كود الصنف *</label><input name="code" required></div><div class="field"><label>اسم الصنف *</label><input name="name" required></div><div class="field"><label>الكمية الافتتاحية</label><input name="qty" type="number" min="0" step=".01" value="0"></div><div class="field"><label>الوحدة</label><select name="unit"><option>كيس</option><option>كيلوجرام</option><option>طن</option><option>لتر</option><option>عبوة</option><option>حبة</option></select></div></div><button>حفظ الصنف</button></form></div><div class="formbox"><form id="moveForm"><b>حركة إضافة أو صرف</b><div class="grid" style="margin-top:8px"><div class="field"><label>الصنف</label><select name="code" id="stockSelect" class="stockOpts" required></select></div><div class="field"><label>نوع الحركة</label><select name="kind"><option value="in">إضافة</option><option value="out">صرف</option></select></div><div class="field"><label>الكمية</label><input name="qty" type="number" min=".01" step=".01" required></div><div class="field"><label>التاريخ</label><input name="date" type="date" required></div><div class="field"><label>البيان</label><input name="desc"></div></div><button>تسجيل الحركة</button></form></div><div class="tablewrap"><table><thead><tr><th>الكود</th><th>الصنف</th><th>الرصيد</th><th>الوحدة</th><th>إجراءات</th></tr></thead><tbody id="stockRows"></tbody></table></div><h3>سجل الحركات</h3><div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>الصنف</th><th>الحركة</th><th>الكمية</th><th>البيان</th></tr></thead><tbody id="moveRows"></tbody></table></div></section>
 <section id="finance" class="panel"><h2>الحسابات وسندات القبض والصرف</h2><div class="formbox"><form id="financeForm"><div class="grid"><div class="field"><label>المزارع *</label><select name="farmerId" class="farmerOpts" required></select></div><div class="field"><label>نوع السند</label><select name="kind"><option value="receipt">سند قبض (سداد/توريد)</option><option value="payment">سند صرف (قرض/مستحق)</option></select></div><div class="field"><label>المبلغ *</label><input name="amount" type="number" min=".01" step=".01" required></div><div class="field"><label>التاريخ</label><input name="date" type="date" required></div><div class="field"><label>البيان *</label><input name="desc" required></div><div class="field"><label>طريقة الدفع</label><select name="method"><option>نقداً</option><option>تحويل</option><option>أخرى</option></select></div><div class="field"><label>صورة المستند / الفاتورة (اختياري)</label><input name="attachment" type="file" accept="image/*"></div></div><button>إصدار السند وتسجيل الحركة</button></form></div><div class="notice">سند القبض يُسجل دائنًا ويخفض المديونية، وسند الصرف يُسجل مدينًا ويزيد المستحقات. أرقام السندات تتولد تلقائياً ومتسلسلة.</div><input class="search" placeholder="بحث..." oninput="renderFinance(this.value)"><div class="tablewrap"><table><thead><tr><th>رقم السند</th><th>التاريخ</th><th>المزارع</th><th>النوع</th><th>البيان</th><th>مدين</th><th>دائن</th><th>الرصيد</th><th>إجراء</th></tr></thead><tbody id="financeRows"></tbody></table></div><div class="formbox"><b>كشف حساب تفصيلي</b><div class="grid" style="margin-top:8px"><div class="field"><label>اختر المزارع</label><select id="statementFarmer" class="farmerOpts"></select></div><div class="field"><label>من تاريخ</label><input id="fromDate" type="date"></div><div class="field"><label>إلى تاريخ</label><input id="toDate" type="date"></div></div><button onclick="showStatement()">عرض كشف الحساب</button><button class="light" onclick="printStatement()">طباعة الكشف</button><div id="statementOut"></div></div></section>
 <section id="cash" class="panel"><h2>الصندوق النقدي والإيرادات والمصروفات</h2>
 <div class="kpis"><div class="kpi"><small>رصيد الصندوق</small><strong id="cashBalance">0</strong></div><div class="kpi"><small>إجمالي الإيرادات</small><strong id="cashIncome">0</strong></div><div class="kpi"><small>إجمالي المصروفات</small><strong id="cashExpense">0</strong></div></div>
@@ -288,10 +484,10 @@ body{background-image:url('./assets/logo-watermark.png');background-position:cen
 </main>
 <div id="modal"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">تفاصيل</h2><button class="danger" onclick="closeModal()">إغلاق</button></div><div id="modalBody"></div></div></div>
 <script>
-const DBKEY='bajil_khalfiyah_v6';const OLDKEY='bajil_khalfiyah_v3';const OLDERKEY='bajil_khalfiyah_v2';let db={farmers:[],crops:[],inventory:[],finance:[],movements:[],users:[],counters:{receipt:0,payment:0,followup:0,incentive:0},journal:[],cashOps:[],contracts:[],loans:[],livestock:[],followup:[],adminMembers:[],incentives:[],auditLog:[]};let currentUser=null,pendingImport=null,lastStatement='';
+const DBKEY='bajil_khalfiyah_v8';const OLDKEY='bajil_khalfiyah_v7';const LEGACYKEY='bajil_khalfiyah_v6';const OLDERKEY='bajil_khalfiyah_v3';const OLDESTKEY='bajil_khalfiyah_v2';let db={farmers:[],crops:[],inventory:[],finance:[],movements:[],users:[],counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,poultry:0},journal:[],cashOps:[],contracts:[],loans:[],livestock:[],followup:[],adminMembers:[],incentives:[],auditLog:[],agServices:[],agConsultations:[],milkDeliveries:[],milkSales:[],vetRecords:[],poultryPurchases:[],poultrySales:[]};let currentUser=null,pendingImport=null,lastStatement='';
 const $=x=>document.getElementById(x),today=()=>new Date().toISOString().slice(0,10),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function load(){try{let raw=localStorage.getItem(DBKEY)||localStorage.getItem(OLDKEY)||localStorage.getItem(OLDERKEY);let d=raw?JSON.parse(raw):null;if(d)db={...db,...d,counters:{receipt:0,payment:0,followup:0,incentive:0,...(d.counters||{})},journal:d.journal||[],cashOps:d.cashOps||[],contracts:d.contracts||[],loans:d.loans||[],livestock:d.livestock||[],followup:d.followup||[],adminMembers:d.adminMembers||[],incentives:d.incentives||[],auditLog:d.auditLog||[]};}catch(e){alert('تعذرت قراءة قاعدة البيانات المحلية')};db.farmers=db.farmers.map(f=>({...f,cardType:f.cardType||'',cardNumber:f.cardNumber||''}));if(!db.users.length)db.users=[{username:'الخلفية',password:'1234',role:'admin',active:true}]}
+function load(){try{let raw=localStorage.getItem(DBKEY)||localStorage.getItem(OLDKEY)||localStorage.getItem(LEGACYKEY)||localStorage.getItem(OLDERKEY)||localStorage.getItem(OLDESTKEY);let d=raw?JSON.parse(raw):null;if(d)db={...db,...d,counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,poultry:0,...(d.counters||{})},journal:d.journal||[],cashOps:d.cashOps||[],contracts:d.contracts||[],loans:d.loans||[],livestock:d.livestock||[],followup:d.followup||[],adminMembers:d.adminMembers||[],incentives:d.incentives||[],auditLog:d.auditLog||[],agServices:d.agServices||[],agConsultations:d.agConsultations||[],milkDeliveries:d.milkDeliveries||[],milkSales:d.milkSales||[],vetRecords:d.vetRecords||[],poultryPurchases:d.poultryPurchases||[],poultrySales:d.poultrySales||[]};}catch(e){alert('تعذرت قراءة قاعدة البيانات المحلية')};db.farmers=db.farmers.map(f=>({...f,cardType:f.cardType||'',cardNumber:f.cardNumber||''}));if(!db.users.length)db.users=[{username:'الخلفية',password:'1234',role:'admin',active:true}]}
 function save(){try{localStorage.setItem(DBKEY,JSON.stringify(db));renderAll()}catch(e){alert('مساحة التخزين غير كافية. نزّل نسخة احتياطية واحذف الملفات/البيانات غير اللازمة.')}} 
 function login(e){e.preventDefault();load();let u=$('loginUser').value.trim(),p=$('loginPass').value,user=db.users.find(x=>x.username===u&&x.password===p&&x.active);if(!user){$('loginError').style.display='block';return}currentUser=user;$('login').style.display='none';$('app').style.display='block';$('welcome').textContent='المستخدم: '+u+' – '+roleName(user.role);applyPermissions();renderAll()}
 function logout(){$('app').style.display='none';$('login').style.display='flex';$('loginPass').value='';currentUser=null}
@@ -300,10 +496,10 @@ function applyPermissions(){document.querySelectorAll('[data-role=admin]').forEa
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{if(b.dataset.role==='admin'&&currentUser.role!=='admin')return;document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')});
 function resetForm(id){$(id).reset();$(id).querySelectorAll('input[type=hidden]').forEach(x=>x.value='');if($(id).elements.date)$(id).elements.date.value=today()}
 function nameOf(id){return db.farmers.find(x=>x.id===id)?.name||'—'}
-function refreshSelects(){document.querySelectorAll('.farmerOpts').forEach(s=>{let v=s.value;s.innerHTML='<option value="">اختر المزارع</option>'+db.farmers.map(f=>`<option value="${esc(f.id)}">${esc(f.id)} - ${esc(f.name)}</option>`).join('');s.value=v});$('stockSelect').innerHTML=db.inventory.map(x=>`<option value="${esc(x.code)}">${esc(x.code)} - ${esc(x.name)}</option>`).join('')}
+function refreshSelects(){document.querySelectorAll('.farmerOpts').forEach(s=>{let v=s.value;s.innerHTML='<option value="">اختر المزارع</option>'+db.farmers.map(f=>`<option value="${esc(f.id)}">${esc(f.id)} - ${esc(f.name)}</option>`).join('');s.value=v});document.querySelectorAll('.stockOpts').forEach(s=>{let v=s.value;s.innerHTML='<option value="">اختر الصنف من المخزون</option>'+db.inventory.map(x=>`<option value="${esc(x.code)}">${esc(x.code)} - ${esc(x.name)} (رصيد: ${x.qty} ${esc(x.unit||'')})</option>`).join('');s.value=v})}
 function renderAll(){refreshSelects();renderFarmers();renderCrops();renderStock();renderFinance();renderUsers();renderCash();renderJournal();$('cashBalance').textContent=cashBalance().toLocaleString('en-US');$('cashIncome').textContent=cashTotals().income.toLocaleString('en-US');$('cashExpense').textContent=cashTotals().expense.toLocaleString('en-US');$('kFarm').textContent=db.farmers.length;$('kMember').textContent=db.farmers.filter(x=>x.membership==='منتسب للجمعية').length;$('kArea').textContent=db.crops.reduce((s,x)=>s+(+x.area||0),0).toFixed(2);$('kYield').textContent=db.crops.reduce((s,x)=>s+(+x.yield||0),0).toLocaleString('en-US');$('kDebt').textContent=db.finance.reduce((s,x)=>s+(+x.debit||0)-(+x.credit||0),0).toLocaleString('en-US')}
-function renderFarmers(q=''){$('farmerRows').innerHTML=db.farmers.filter(x=>(x.id+' '+x.name+' '+x.village+' '+x.isolation+' '+x.district+' '+x.governorate+' '+x.phone+' '+(x.cardType||'')+' '+(x.cardNumber||'')+' '+(x.notes||'')).includes(q)).map(x=>`<tr><td>${esc(x.id)}</td><td>${esc(x.name)}</td><td>${esc(x.cardType||'')}</td><td>${esc(x.cardNumber||'')}</td><td>${esc(x.village||'')}</td><td>${esc(x.isolation||'')}</td><td>${esc(x.district||'')}</td><td>${esc(x.governorate||'')}</td><td>${esc(x.membership||'')}</td><td>${esc(x.phone||'')}</td><td>${esc(x.notes||'')}</td><td><button class="small" onclick="editFarmer('${esc(x.id)}')">تعديل</button> <button class="small light" onclick="farmerStatement('${esc(x.id)}')">كشف</button> <button class="small danger" onclick="del('farmers','${esc(x.id)}','id')">حذف</button></td></tr>`).join('')}
-function renderCrops(q=''){$('cropRows').innerHTML=db.crops.filter(x=>(x.farmerId+' '+nameOf(x.farmerId)+' '+x.type).includes(q)).map(x=>`<tr><td>${esc(x.farmerId)}</td><td>${esc(nameOf(x.farmerId))}</td><td>${esc(x.type==='محصول آخر'?x.otherType||x.type:x.type)}</td><td>${x.area}</td><td>${x.seed}</td><td>${x.yield}</td><td>${esc(x.season)}</td><td>${esc(x.date)}</td><td><button class="small gold" onclick="editCrop('${x.key}')">تعديل</button> <button class="small danger" onclick="del('crops','${x.key}','key')">حذف</button></td></tr>`).join('')}
+function renderFarmers(q=''){$('farmerRows').innerHTML=db.farmers.filter(x=>{let s=(q||'').trim().toLowerCase();return !s||((x.id||'')+' '+(x.name||'')+' '+(x.village||'')+' '+(x.isolation||'')+' '+(x.district||'')+' '+(x.governorate||'')+' '+(x.phone||'')+' '+(x.cardType||'')+' '+(x.cardNumber||'')+' '+(x.notes||'')).toLowerCase().includes(s)}).map(x=>`<tr><td>${esc(x.id)}</td><td>${esc(x.name)}</td><td>${esc(x.cardType||'')}</td><td>${esc(x.cardNumber||'')}</td><td>${esc(x.village||'')}</td><td>${esc(x.isolation||'')}</td><td>${esc(x.district||'')}</td><td>${esc(x.governorate||'')}</td><td>${esc(x.membership||'')}</td><td>${esc(x.phone||'')}</td><td>${esc(x.notes||'')}</td><td><button class="small" onclick="editFarmer('${esc(x.id)}')">تعديل</button> <button class="small light" onclick="farmerStatement('${esc(x.id)}')">كشف</button> <button class="small danger" onclick="del('farmers','${esc(x.id)}','id')">حذف</button></td></tr>`).join('')}
+function renderCrops(q=''){$('cropRows').innerHTML=db.crops.filter(x=>{let s=(q||'').trim().toLowerCase();return !s||((x.farmerId||'')+' '+nameOf(x.farmerId)+' '+(x.type||'')+' '+(x.otherType||'')+' '+(x.season||'')+' '+(x.date||'')).toLowerCase().includes(s)}).map(x=>`<tr><td>${esc(x.farmerId)}</td><td>${esc(nameOf(x.farmerId))}</td><td>${esc(x.type==='محصول آخر'?x.otherType||x.type:x.type)}</td><td>${x.area}</td><td>${x.seed}</td><td>${x.yield}</td><td>${esc(x.season)}</td><td>${esc(x.date)}</td><td><button class="small gold" onclick="editCrop('${x.key}')">تعديل</button> <button class="small danger" onclick="del('crops','${x.key}','key')">حذف</button></td></tr>`).join('')}
 function renderStock(){$('stockRows').innerHTML=db.inventory.map(x=>`<tr><td>${esc(x.code)}</td><td>${esc(x.name)}</td><td>${x.qty}</td><td>${esc(x.unit)}</td><td><button class="small gold" onclick="editStock('${esc(x.code)}')">تعديل</button> <button class="small danger" onclick="del('inventory','${esc(x.code)}','code')">حذف</button></td></tr>`).join('');$('moveRows').innerHTML=db.movements.slice().reverse().map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.name)}</td><td>${x.kind==='in'?'إضافة':'صرف'}</td><td>${x.qty}</td><td>${esc(x.desc)}</td></tr>`).join('')}
 function renderFinance(q=''){$('financeRows').innerHTML=db.finance.filter(x=>(x.farmerId+' '+nameOf(x.farmerId)+' '+x.desc+' '+x.voucher).includes(q)).slice().sort((a,b)=>a.date.localeCompare(b.date)).map(x=>`<tr><td>${esc(x.voucher)}</td><td>${esc(x.date)}</td><td>${esc(nameOf(x.farmerId))}</td><td>${x.kind==='receipt'?'قبض':'صرف'}</td><td>${esc(x.desc)}</td><td>${x.debit}</td><td>${x.credit}</td><td>${x.debit-x.credit}</td><td><button class="small light" onclick="printVoucher('${x.key}')">طباعة</button> <button class="small danger" onclick="del('finance','${x.key}','key')">حذف</button></td></tr>`).join('')}
 $('farmerForm').onsubmit=e=>{e.preventDefault();if(currentUser.role==='viewer')return;let x=Object.fromEntries(new FormData(e.target)),old=x.oldId;if(db.farmers.some(f=>f.id===x.id&&f.id!==old))return alert('رقم العضوية مستخدم');if(old){let f=db.farmers.find(f=>f.id===old);Object.assign(f,x);if(old!==x.id){db.crops.forEach(c=>{if(c.farmerId===old)c.farmerId=x.id});db.finance.forEach(c=>{if(c.farmerId===old)c.farmerId=x.id})}}else db.farmers.push(x);resetForm('farmerForm');save()};
@@ -325,8 +521,8 @@ async function fileToData(file){if(!file||!file.name)return '';if(!file.type.sta
 function cashTotals(){return db.cashOps.reduce((o,x)=>{o[x.kind==='income'?'income':'expense']+=+x.amount||0;return o},{income:0,expense:0})}
 function cashBalance(){let t=cashTotals();return t.income-t.expense}
 function renderCash(){if(!$('cashRows'))return;$('cashRows').innerHTML=db.cashOps.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<tr><td>${esc(x.date)}</td><td>${x.kind==='income'?'إيراد':'مصروف'}</td><td>${esc(x.category)}</td><td>${esc(x.desc)}</td><td>${(+x.amount).toLocaleString('en-US')}</td><td>${esc(x.ref)}</td><td>${x.attachment?'<button class="small light" onclick="viewAttachment(\''+x.key+'\',\'cash\')">عرض</button>':'—'}</td><td><button class="small danger" onclick="deleteCash(\''+x.key+'\')">حذف</button></td></tr>`).join('')}
-$('cashForm').elements.date.value=today();$('cashForm').onsubmit=async e=>{e.preventDefault();let fd=new FormData(e.target),x=Object.fromEntries(fd);try{x.attachment=await fileToData(fd.get('attachment'))}catch(err){return alert(err.message)}x.amount=+x.amount;x.key=uid();db.cashOps.push(x);db.journal.push({key:uid(),number:'صندوق-'+String(db.cashOps.length).padStart(5,'0'),date:x.date,debitAccount:x.kind==='expense'?x.category:'الصندوق',creditAccount:x.kind==='income'?x.category:'الصندوق',amount:x.amount,desc:x.desc,source:x.ref||'حركة صندوق',attachment:x.attachment});e.target.reset();e.target.elements.date.value=today();save()};
-function deleteCash(k){if(currentUser.role==='viewer')return;if(!confirm('حذف حركة الصندوق؟'))return;let x=db.cashOps.find(z=>z.key===k);db.cashOps=db.cashOps.filter(z=>z.key!==k);if(x?.source!=='farmer')db.journal=db.journal.filter(z=>z.source!==(x.ref||'حركة صندوق'));save()}
+$('cashForm').elements.date.value=today();$('cashForm').onsubmit=async e=>{e.preventDefault();let fd=new FormData(e.target),x=Object.fromEntries(fd);try{x.attachment=await fileToData(fd.get('attachment'))}catch(err){return alert(err.message)}x.amount=+x.amount;x.key=uid();const cashTag='صندوق-'+x.key;x.cashTag=cashTag;db.cashOps.push(x);db.journal.push({key:uid(),number:'صندوق-'+String(db.cashOps.length).padStart(5,'0'),date:x.date,debitAccount:x.kind==='expense'?x.category:'الصندوق',creditAccount:x.kind==='income'?x.category:'الصندوق',amount:x.amount,desc:x.desc,source:cashTag,attachment:x.attachment});e.target.reset();e.target.elements.date.value=today();save()};
+function deleteCash(k){if(currentUser.role==='viewer')return;if(!confirm('حذف حركة الصندوق؟'))return;let x=db.cashOps.find(z=>z.key===k);db.cashOps=db.cashOps.filter(z=>z.key!==k);if(x?.source!=='farmer'&&x?.source!=='system'&&x?.source!=='incentive'){const tag=x?.cashTag||(x?.ref||'حركة صندوق');db.journal=db.journal.filter(z=>z.source!==tag)}save()}
 function viewAttachment(k,t){let x=db[t==='cash'?'cashOps':t==='journal'?'journal':'finance'].find(z=>z.key===k);if(!x?.attachment)return;let w=window.open();if(w)w.document.write('<img src="'+x.attachment+'" style="max-width:100%;height:auto">');else alert('اسمح بالنوافذ المنبثقة لعرض الصورة')}
 function renderJournal(){if(!$('journalRows'))return;$('journalRows').innerHTML=db.journal.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(x=>`<tr><td>${esc(x.number)}</td><td>${esc(x.date)}</td><td>${esc(x.debitAccount)}</td><td>${esc(x.creditAccount)}</td><td>${esc(x.desc)}</td><td>${(+x.amount).toLocaleString('en-US')}</td><td>${(+x.amount).toLocaleString('en-US')}</td><td>${x.attachment?'<button class="small light" onclick="viewAttachment(\''+x.key+'\',\'journal\')">عرض</button>':'—'}</td></tr>`).join('')}
 $('journalForm').elements.date.value=today();$('journalForm').onsubmit=async e=>{e.preventDefault();let fd=new FormData(e.target),x=Object.fromEntries(fd);try{x.attachment=await fileToData(fd.get('attachment'))}catch(err){return alert(err.message)}x.amount=+x.amount;if(x.debitAccount.trim()===x.creditAccount.trim())return alert('يجب أن يكون الحساب المدين مختلفاً عن الحساب الدائن');x.key=uid();x.number=x.number||'قيد-'+String(db.journal.length+1).padStart(5,'0');db.journal.push(x);e.target.reset();e.target.elements.date.value=today();save()};
@@ -349,9 +545,9 @@ function downloadCSV(rows,name){
 }
 function exportCropReport(){cropReport();const rows=window.reportRows||[];if(window.XLSX)exportRowsXLSX(rows,'تقرير المحاصيل');else downloadCSV(rows,'تقرير المحاصيل')}
 function backup(){let a=document.createElement('a'),blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='نسخة_جمعية_الخلفية_'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
-function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.farmers)||!Array.isArray(x.finance))throw 0;if(!confirm('سيتم استبدال بيانات البرنامج الحالية. هل تريد المتابعة؟'))return;db={...db,...x};save();alert('تمت الاستعادة')}catch(_){alert('ملف النسخة الاحتياطية غير صالح')}e.target.value=''};r.readAsText(f)}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.farmers)||!Array.isArray(x.finance))throw 0;if(!confirm('سيتم استبدال بيانات البرنامج الحالية. هل تريد المتابعة؟'))return;db={...db,...x,counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,...(x.counters||{})},journal:x.journal||[],cashOps:x.cashOps||[],contracts:x.contracts||[],loans:x.loans||[],livestock:x.livestock||[],followup:x.followup||[],adminMembers:x.adminMembers||[],incentives:x.incentives||[],auditLog:x.auditLog||[],agServices:x.agServices||[],agConsultations:x.agConsultations||[],milkDeliveries:x.milkDeliveries||[],milkSales:x.milkSales||[],vetRecords:x.vetRecords||[]};save();alert('تمت الاستعادة')}catch(_){alert('ملف النسخة الاحتياطية غير صالح')}e.target.value=''};r.readAsText(f)}
 function exportRowsXLSX(rows,name){if(!window.XLSX)return alert('مكتبة Excel غير متاحة. تحقق من الاتصال بالإنترنت');let ws=XLSX.utils.json_to_sheet(rows),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,name.slice(0,31));XLSX.writeFile(wb,name+'_'+today()+'.xlsx')}
-function exportExcel(){if(!window.XLSX){downloadCSV(db.farmers,'بيانات_المزارعين');alert('تم تصدير بيانات المزارعين بصيغة CSV. للحصول على جميع الأقسام دفعة واحدة استخدم النسخة الاحتياطية JSON.');return}let wb=XLSX.utils.book_new();[['المزارعون',db.farmers],['المحاصيل',db.crops],['الزراعة التعاقدية',db.contracts],['القروض والتمويل',db.loans],['الثروة الحيوانية والنحل',db.livestock],['المتابعة',db.followup],['الهيئة والوحدات',db.adminMembers],['الحوافز',db.incentives],['المخزون',db.inventory],['الحسابات',db.finance],['حركات المخزون',db.movements],['دفتر اليومية',db.journal.map(({attachment,...x})=>x)],['الصندوق',db.cashOps.map(({attachment,...x})=>x)],['سجل الرقابة',db.auditLog||[]],['المستخدمون',db.users.map(({password,...x})=>x)]].forEach(([n,a])=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(a),n));XLSX.writeFile(wb,'بيانات_جمعية_الخلفية_'+today()+'.xlsx')}
+function exportExcel(){if(!window.XLSX){downloadCSV(db.farmers,'بيانات_المزارعين');alert('تم تصدير بيانات المزارعين بصيغة CSV. للحصول على جميع الأقسام دفعة واحدة استخدم النسخة الاحتياطية JSON.');return}let wb=XLSX.utils.book_new();[['المزارعون',db.farmers],['المحاصيل',db.crops],['الزراعة التعاقدية',db.contracts],['القروض والتمويل',db.loans],['الثروة الحيوانية والنحل',db.livestock],['المتابعة',db.followup],['الهيئة والوحدات',db.adminMembers],['الحوافز',db.incentives],['الخدمات الزراعية',db.agServices],['الاستشارات الزراعية',db.agConsultations],['توريد الألبان',db.milkDeliveries],['تسويق الألبان',db.milkSales],['العيادة البيطرية',db.vetRecords],['شراء ومسلخ الدواجن',db.poultryPurchases],['تسويق الدواجن',db.poultrySales],['المخزون',db.inventory],['الحسابات',db.finance],['حركات المخزون',db.movements],['دفتر اليومية',db.journal.map(({attachment,...x})=>x)],['الصندوق',db.cashOps.map(({attachment,...x})=>x)],['سجل الرقابة',db.auditLog||[]],['المستخدمون',db.users.map(({password,...x})=>x)]].forEach(([n,a])=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(a),n));XLSX.writeFile(wb,'بيانات_جمعية_الخلفية_'+today()+'.xlsx')}
 const aliases={id:['رقم العضوية','العضوية','كود المزارع','farmerid','id','member id'],name:['اسم المزارع','المزارع','الاسم','name','farmer name'],village:['القرية','المحل','village'],isolation:['العزلة','isolation'],district:['المديرية','district'],governorate:['المحافظة','governorate'],phone:['الهاتف','رقم الهاتف','الجوال','phone'],cardType:['نوع البطاقة','نوع الوثيقة','card type','cardtype'],cardNumber:['رقم البطاقة','رقم الوثيقة','رقم الهوية','card number','cardnumber','national id'],membership:['الانتساب','الحالة','عضوية الجمعية','membership'],farmerId:['رقم العضوية','العضوية','كود المزارع','farmerid','id'],type:['المحصول','نوع المحصول','crop','crop type'],otherType:['محصول آخر','اسم المحصول'],area:['المساحة','المساحة هكتار','area'],seed:['البذور','كمية البذور','seed'],yield:['الإنتاج','الانتاج','الإنتاج كجم','yield'],season:['الموسم','الموسم الزراعي','season'],date:['التاريخ','تاريخ التسجيل','date'],code:['الكود','كود الصنف','code'],qty:['الكمية','الرصيد','qty','quantity'],unit:['الوحدة','unit'],desc:['البيان','الوصف','التفاصيل','description'],debit:['مدين','مديونية','قرض','debit'],credit:['دائن','سداد','credit'],amount:['المبلغ','amount'],status:['الحالة','status']};
 function norm(s){return String(s??'').trim().toLowerCase().replace(/[ًٌٍَُِّْـ]/g,'').replace(/[\s_\-\/]/g,'')}
 function guessTarget(headers){let h=headers.map(norm);if(h.some(x=>aliases.type.some(a=>norm(a)===x))&&h.some(x=>aliases.area.some(a=>norm(a)===x)))return'crops';if(h.some(x=>aliases.code.some(a=>norm(a)===x))&&h.some(x=>aliases.qty.some(a=>norm(a)===x)))return'inventory';if(h.some(x=>aliases.id.some(a=>norm(a)===x))&&h.some(x=>aliases.name.some(a=>norm(a)===x)))return'farmers';if(h.some(x=>aliases.debit.some(a=>norm(a)===x))||h.some(x=>aliases.credit.some(a=>norm(a)===x)))return'finance';return''}
@@ -369,7 +565,7 @@ function targetLabel(t){return{farmers:'المزارعون',crops:'المحاص�
 function parseCSV(t){let lines=t.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean);let parse=s=>{let a=[],v='',q=false;for(let i=0;i<s.length;i++){if(s[i]==='"'&&s[i+1]==='"'&&q){v+='"';i++}else if(s[i]==='"')q=!q;else if(s[i]===','&&!q){a.push(v);v=''}else v+=s[i]}a.push(v);return a};let h=parse(lines.shift());return lines.map(l=>Object.fromEntries(parse(l).map((v,i)=>[h[i],v])))}
 function commitImport(){if(!pendingImport)return;let {target,rows}=pendingImport;if($('importMode').value==='replace'&&!confirm('سيتم استبدال بيانات قسم '+targetLabel(target)+'. متابعة؟'))return;if($('importMode').value==='replace')db[target]=[];let added=0;rows.forEach(x=>{if(target==='farmers'){if(!db.farmers.some(z=>z.id===x.id)){db.farmers.push(x);added++}}else if(target==='inventory'){if(!db.inventory.some(z=>z.code===x.code)){db.inventory.push(x);added++}}else if(target==='crops'){if(db.farmers.some(z=>z.id===x.farmerId)){db.crops.push(x);added++}}else{if(db.farmers.some(z=>z.id===x.farmerId)){if(!x.voucher)x.voucher='مستورد-'+uid().slice(-5);db.finance.push(x);added++}}});save();pendingImport=null;$('importPreview').innerHTML='';alert('اكتمل الاستيراد. السجلات المضافة: '+added)}
 
-// === الأقسام المتكاملة وإضافات الخبير (الإصدار السادس الشامل) ===
+// === المنظومة المتكاملة وإصلاحات الخبير (الإصدار السابع) ===
 const fmt=n=>(+n||0).toLocaleString('en-US',{maximumFractionDigits:2});
 function nextVoucher(prefix,counterKey){
  db.counters[counterKey]=(db.counters[counterKey]||0)+1;
@@ -385,7 +581,7 @@ function logAudit(actionType, details){
   role:currentUser?.role?roleName(currentUser.role):'نظام',
   actionType,details:String(details||'')
  });
- if(db.auditLog.length>1500)db.auditLog=db.auditLog.slice(0,1500);
+ if(db.auditLog.length>2000)db.auditLog=db.auditLog.slice(0,2000);
 }
 function postToFinanceAndJournal({farmerId,kind,amount,date,desc,method='نقداً',category='حركة نظام',ref='',debitAcc,creditAcc}){
  amount=+amount||0;
@@ -407,6 +603,24 @@ function postToFinanceAndJournal({farmerId,kind,amount,date,desc,method='نقد�
   debitAccount:debitAcc,creditAccount:creditAcc,
   amount,desc,source:ref||v,attachment:''
  });
+}
+function purgeByRefTag(tag){
+ if(!tag)return;
+ db.cashOps=db.cashOps.filter(z=>z.ref!==tag);
+ db.journal=db.journal.filter(z=>z.source!==tag);
+ db.finance=db.finance.filter(z=>z.refTag!==tag);
+}
+function deductStockIfLinked(stockCode, qty, date, desc){
+ const code=(stockCode||'').trim();
+ const q=+qty||0;
+ if(!code||q<=0)return;
+ const item=db.inventory.find(z=>z.code===code);
+ if(!item)return;
+ const actualDeduct=Math.min(+item.qty||0,q);
+ if(actualDeduct>0){
+  item.qty=+(+item.qty-actualDeduct).toFixed(2);
+  db.movements.push({date:date||today(),code:item.code,name:item.name,kind:'out',qty:actualDeduct,desc:desc||'صرف آلي من النظام'});
+ }
 }
 
 // 1) الزراعة التعاقدية
@@ -443,15 +657,13 @@ function editContract(k){
 function deleteContract(k){
  if(currentUser?.role==='viewer')return;if(!confirm('حذف عقد الزراعة التعاقدية؟'))return;
  const c=db.contracts.find(z=>z.key===k);
- db.cashOps=db.cashOps.filter(z=>z.ref!==('عقد-'+k));
- db.journal=db.journal.filter(z=>z.source!==('عقد-'+k));
- db.finance=db.finance.filter(z=>z.refTag!==('عقد-'+k));
+ purgeByRefTag('عقد-'+k);
  db.contracts=db.contracts.filter(z=>z.key!==k);
  logAudit('حذف عقد زراعي','رقم العقد '+(c?.contractNo||k));save();
 }
 function renderContracts(q=''){
  const s=(q||'').trim().toLowerCase();
- const list=db.contracts.filter(c=>(c.contractNo+' '+c.farmerId+' '+nameOf(c.farmerId)+' '+c.cropType+' '+c.status+' '+(c.notes||'')).toLowerCase().includes(s));
+ const list=db.contracts.filter(c=>!s||(c.contractNo+' '+c.farmerId+' '+nameOf(c.farmerId)+' '+c.cropType+' '+c.status+' '+(c.notes||'')).toLowerCase().includes(s));
  $('contractRows').innerHTML=list.map(c=>{
   const tv=+(c.totalValue??((+c.deliveredQty||0)*(+c.unitPrice||0)));
   const paid=+c.paidAmount||0;const rem=Math.max(0,tv-paid);
@@ -525,9 +737,7 @@ function editLoan(k){
 function deleteLoan(k){
  if(currentUser?.role==='viewer')return;if(!confirm('حذف سجل القرض والقيود المرتبطة به؟'))return;
  const l=db.loans.find(z=>z.key===k);
- db.cashOps=db.cashOps.filter(z=>z.ref!==('قرض-'+k));
- db.journal=db.journal.filter(z=>z.source!==('قرض-'+k));
- db.finance=db.finance.filter(z=>z.refTag!==('قرض-'+k));
+ purgeByRefTag('قرض-'+k);
  db.loans=db.loans.filter(z=>z.key!==k);
  logAudit('حذف قرض','رقم القرض '+(l?.loanNo||k));save();
 }
@@ -544,7 +754,7 @@ function refreshLoanSelect(){
 function renderLoans(q=''){
  refreshLoanSelect();
  const s=(q||'').trim().toLowerCase();
- const list=db.loans.filter(l=>(l.loanNo+' '+nameOf(l.farmerId)+' '+l.loanType+' '+l.status+' '+(l.notes||'')).toLowerCase().includes(s));
+ const list=db.loans.filter(l=>!s||(l.loanNo+' '+nameOf(l.farmerId)+' '+l.loanType+' '+l.status+' '+(l.notes||'')).toLowerCase().includes(s));
  $('loanRows').innerHTML=list.map(l=>{
   const prin=+l.principal||0,paid=+l.paid||0,rem=Math.max(0,prin-paid);
   return `<tr><td>${esc(l.loanNo)}</td><td>${esc(nameOf(l.farmerId))}</td><td>${esc(l.loanType)}</td><td>${fmt(prin)}</td><td>${fmt(paid)}</td><td>${fmt(rem)}</td><td>${esc(l.date)}</td><td>${esc(l.dueDate||'—')}</td><td><span class="badge">${esc(l.status)}</span></td><td><button class="small gold" onclick="editLoan('${l.key}')">تعديل</button> <button class="small danger" onclick="deleteLoan('${l.key}')">حذف</button></td></tr>`;
@@ -559,7 +769,7 @@ function renderLoans(q=''){
  $('kLoans').textContent=fmt(bTot);
 }
 
-// 3) الثروة الحيوانية والنحل
+// 3) الثروة الحيوانية والنحل والجمال
 $('livestockForm').elements.date.value=today();
 $('livestockForm').onsubmit=e=>{
  e.preventDefault();if(currentUser?.role==='viewer')return;
@@ -593,10 +803,11 @@ function renderLivestock(){
  const goat=db.livestock.filter(x=>x.category==='ماعز').reduce((s,x)=>s+(+x.count||0),0);
  const sheep=db.livestock.filter(x=>x.category==='أغنام').reduce((s,x)=>s+(+x.count||0),0);
  const bee=db.livestock.filter(x=>x.category==='نحل').reduce((s,x)=>s+(+x.count||0),0);
+ const camel=db.livestock.filter(x=>x.category==='جمال').reduce((s,x)=>s+(+x.count||0),0);
  $('lsCow').textContent=fmt(cow);$('lsGoat').textContent=fmt(goat);
  $('lsSheep').textContent=fmt(sheep);$('lsBee').textContent=fmt(bee);
- $('lsRecords').textContent=db.livestock.length;
- $('kLivestock').textContent=fmt(cow+goat+sheep+bee);
+ if($('lsCamelRec'))$('lsCamelRec').textContent=fmt(camel)+' / '+db.livestock.length;
+ $('kLivestock').textContent=fmt(cow+goat+sheep+bee+camel);
 }
 
 // 4) قسم المتابعة
@@ -626,7 +837,7 @@ function deleteFollowup(k){
 }
 function renderFollowup(q=''){
  const s=(q||'').trim().toLowerCase();
- const list=db.followup.filter(x=>(x.code+' '+x.department+' '+x.subject+' '+x.assignee+' '+(x.site||'')+' '+x.status).toLowerCase().includes(s));
+ const list=db.followup.filter(x=>!s||(x.code+' '+x.department+' '+x.subject+' '+x.assignee+' '+(x.site||'')+' '+x.status).toLowerCase().includes(s));
  $('followupRows').innerHTML=list.map(x=>`<tr><td>${esc(x.code)}</td><td>${esc(x.department)}</td><td>${esc(x.subject)}</td><td>${esc(x.assignee)}</td><td>${esc(x.site||'—')}</td><td>${x.progress}%</td><td><span class="badge">${esc(x.status)}</span></td><td>${esc(x.date)}</td><td><button class="small gold" onclick="editFollowup('${x.key}')">تعديل</button> <button class="small danger" onclick="deleteFollowup('${x.key}')">حذف</button></td></tr>`).join('');
  const active=db.followup.filter(x=>x.status==='قيد المتابعة').length;
  const done=db.followup.filter(x=>x.status==='منجز').length;
@@ -709,7 +920,7 @@ function deleteIncentive(k){
 function renderAdminMembers(q=''){
  refreshIncentiveMembers();
  const s=(q||'').trim().toLowerCase();
- const list=db.adminMembers.filter(m=>(m.name+' '+m.roleTitle+' '+m.unitName+' '+(m.phone||'')+' '+m.status).toLowerCase().includes(s));
+ const list=db.adminMembers.filter(m=>!s||(m.name+' '+m.roleTitle+' '+m.unitName+' '+(m.phone||'')+' '+m.status).toLowerCase().includes(s));
  $('adminMemberRows').innerHTML=list.map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.roleTitle)}</td><td><span class="badge">${esc(m.unitName)}</span></td><td>${fmt(m.monthlyAllowance)}</td><td>${esc(m.phone||'—')}</td><td>${esc(m.status)}</td><td><button class="small gold" onclick="editAdminMember('${m.key}')">تعديل</button> <button class="small danger" onclick="deleteAdminMember('${m.key}')">حذف</button></td></tr>`).join('');
  $('auMembersCount').textContent=db.adminMembers.length;
 }
@@ -725,7 +936,355 @@ function renderIncentives(){
  $('kIncentives').textContent=fmt(daily+monthly);
 }
 
-// 6) لوحة المؤشرات والملخص التنفيذي
+// 6) مركز الخدمات الزراعية والاستشارات
+$('agServiceForm').elements.date.value=today();
+$('agConsultForm').elements.date.value=today();
+$('agServiceForm').onsubmit=e=>{
+ e.preventDefault();if(currentUser?.role==='viewer')return;
+ const x=Object.fromEntries(new FormData(e.target));
+ x.qty=+x.qty||0;x.unitPrice=+x.unitPrice||0;
+ const totalAmt=+(x.qty*x.unitPrice).toFixed(2);
+ if(x.qty<=0)return alert('أدخل كمية صحيحة');
+ x.totalAmount=totalAmt;
+ x.key=uid();
+ x.noticeNo=nextVoucher('خدمة-ز','agSvc');
+ const refTag='خدمة-'+x.key;
+ x.refTag=refTag;
+
+ if(x.stockCode){
+  const item=db.inventory.find(z=>z.code===x.stockCode);
+  if(item&&(+item.qty||0)<x.qty)return alert('الرصيد المتاح في المخزون ('+item.qty+') أقل من الكمية المطلوبة ('+x.qty+')');
+  deductStockIfLinked(x.stockCode,x.qty,x.date||today(),'صرف خدمات زراعية ['+x.noticeNo+'] - '+x.itemName);
+ }
+
+ if(x.paymentMode==='قرض أبيض (بدون فوائد)'){
+  const loanNo='ق-أبيض-'+String((db.loans.length||0)+1).padStart(4,'0');
+  db.loans.push({
+   key:uid(),loanNo,farmerId:x.farmerId,
+   loanType:'قرض أبيض (بدون فوائد) – خدمات زراعية',
+   principal:totalAmt,paid:0,date:x.date||today(),dueDate:x.dueDate||'',
+   guarantee:'إشعار صرف '+x.noticeNo,method:'عيني',status:'قائم',
+   notes:'قرض أبيض بدون فوائد مقابل '+x.itemName+' (كمية '+x.qty+')'
+  });
+  postToFinanceAndJournal({
+   farmerId:x.farmerId,kind:'payment',amount:totalAmt,date:x.date||today(),
+   desc:'قرض أبيض (بدون فوائد) – خدمات زراعية ['+x.noticeNo+']: '+x.itemName,
+   method:'عيني',category:'قروض بيضاء (خدمات زراعية)',ref:refTag,
+   debitAcc:'حساب القروض البيضاء - '+nameOf(x.farmerId),creditAcc:'مركز الخدمات الزراعية'
+  });
+ }else if(x.paymentMode==='نقداً'){
+  postToFinanceAndJournal({
+   farmerId:x.farmerId,kind:'receipt',amount:totalAmt,date:x.date||today(),
+   desc:'صرف نقدي خدمات زراعية ['+x.noticeNo+']: '+x.itemName,
+   method:'نقداً',category:'إيرادات الخدمات الزراعية',ref:refTag,
+   debitAcc:'الصندوق',creditAcc:'إيرادات الخدمات الزراعية'
+  });
+ }else{
+  postToFinanceAndJournal({
+   farmerId:x.farmerId,kind:'payment',amount:totalAmt,date:x.date||today(),
+   desc:'صرف آجل خدمات زراعية ['+x.noticeNo+']: '+x.itemName,
+   method:'آجل',category:'ذمم الخدمات الزراعية',ref:refTag,
+   debitAcc:'حساب المزارع - '+nameOf(x.farmerId),creditAcc:'مركز الخدمات الزراعية'
+  });
+ }
+
+ db.agServices.push(x);
+ logAudit('صرف خدمات زراعية',x.noticeNo+' – '+x.itemName+' ('+x.paymentMode+') بمبلغ '+fmt(totalAmt));
+ e.target.reset();$('agServiceForm').elements.date.value=today();save();
+};
+
+function printAgServiceNotice(k){
+ const x=db.agServices.find(z=>z.key===k);if(!x)return;
+ const html=`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2>
+ <h3>إشعار / فاتورة صرف مركز الخدمات الزراعية رقم ${esc(x.noticeNo)}</h3>
+ <p><b>التاريخ:</b> ${esc(x.date)} | <b>المزارع:</b> ${esc(nameOf(x.farmerId))} (${esc(x.farmerId)})</p>
+ <p><b>التصنيف:</b> ${esc(x.serviceCategory)} | <b>الصنف:</b> ${esc(x.itemName)} | <b>الكمية:</b> ${fmt(x.qty)}</p>
+ <p><b>سعر الوحدة:</b> ${fmt(x.unitPrice)} | <b>الإجمالي:</b> <b>${fmt(x.totalAmount)}</b></p>
+ <p><b>نظام الصرف:</b> ${esc(x.paymentMode)} ${x.dueDate?'| <b>تاريخ الاستحقاق:</b> '+esc(x.dueDate):''}</p>
+ <p>${esc(x.notes||'')}</p><br>
+ <p>توقيع المستلم: .......................... &nbsp;&nbsp; مسؤول المركز: ..........................</p>`;
+ printHtml(html,'إشعار صرف خدمات زراعية');
+}
+function deleteAgService(k){
+ if(currentUser?.role==='viewer')return;if(!confirm('حذف عملية الصرف الزراعي؟'))return;
+ const x=db.agServices.find(z=>z.key===k);
+ if(x?.refTag)purgeByRefTag(x.refTag);
+ db.agServices=db.agServices.filter(z=>z.key!==k);
+ logAudit('حذف صرف خدمات زراعية',x?.noticeNo||k);save();
+}
+function renderAgServices(q=''){
+ const s=(q||'').trim().toLowerCase();
+ const list=db.agServices.filter(x=>!s||((x.noticeNo||'')+' '+nameOf(x.farmerId)+' '+(x.serviceCategory||'')+' '+(x.itemName||'')+' '+(x.paymentMode||'')).toLowerCase().includes(s));
+ $('agServiceRows').innerHTML=list.slice().reverse().map(x=>`<tr><td>${esc(x.noticeNo||'')}</td><td>${esc(x.date)}</td><td>${esc(nameOf(x.farmerId))}</td><td>${esc(x.serviceCategory)}</td><td>${esc(x.itemName)}</td><td>${fmt(x.qty)}</td><td>${fmt(x.totalAmount)}</td><td><span class="badge">${esc(x.paymentMode)}</span></td><td><button class="small light" onclick="printAgServiceNotice('${x.key}')">طباعة إشعار</button> <button class="small danger" onclick="deleteAgService('${x.key}')">حذف</button></td></tr>`).join('');
+ const totAmt=db.agServices.reduce((a,x)=>a+(+x.totalAmount||0),0);
+ const whiteAmt=db.agServices.filter(x=>x.paymentMode==='قرض أبيض (بدون فوائد)').reduce((a,x)=>a+(+x.totalAmount||0),0);
+ const otherAmt=Math.max(0,totAmt-whiteAmt);
+ $('agSvcCount').textContent=db.agServices.length;
+ $('agSvcTotalAmt').textContent=fmt(totAmt);
+ $('agWhiteLoanAmt').textContent=fmt(whiteAmt);
+ $('agCashCreditAmt').textContent=fmt(otherAmt);
+ $('kAgSvc').textContent=fmt(totAmt);
+}
+
+$('agConsultForm').onsubmit=e=>{
+ e.preventDefault();if(currentUser?.role==='viewer')return;
+ const x=Object.fromEntries(new FormData(e.target));
+ if(x.key){const i=db.agConsultations.findIndex(z=>z.key===x.key);if(i>-1)db.agConsultations[i]=x;}
+ else{x.key=uid();db.agConsultations.push(x);}
+ resetForm('agConsultForm');$('agConsultForm').elements.date.value=today();save();
+};
+function deleteAgConsult(k){
+ if(currentUser?.role==='viewer')return;if(!confirm('حذف سجل الاستشارة؟'))return;
+ db.agConsultations=db.agConsultations.filter(z=>z.key!==k);save();
+}
+function renderAgConsultations(){
+ $('agConsultRows').innerHTML=db.agConsultations.slice().reverse().map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(nameOf(x.farmerId))}</td><td>${esc(x.advisor)}</td><td>${esc(x.topic)}</td><td>${esc(x.advice)}</td><td>${esc(x.followUpDate||'—')}</td><td><span class="badge">${esc(x.status)}</span></td><td><button class="small danger" onclick="deleteAgConsult('${x.key}')">حذف</button></td></tr>`).join('');
+ $('agConsultCount').textContent=db.agConsultations.length;
+ if($('kConsults'))$('kConsults').textContent=db.agConsultations.length;
+}
+
+// 7) قسم تجميع وتسويق الألبان
+$('milkDeliveryForm').elements.date.value=today();
+$('milkBatchPayForm').elements.date.value=today();
+$('milkSaleForm').elements.date.value=today();
+
+function toggleMilkFarmerSelect(){
+ const scope=$('milkPayScope')?.value||'batch';
+ const wrap=$('milkSingleFarmerWrap');
+ if(wrap)wrap.style.display=scope==='single'?'block':'none';
+}
+
+$('milkDeliveryForm').onsubmit=e=>{
+ e.preventDefault();if(currentUser?.role==='viewer')return;
+ const x=Object.fromEntries(new FormData(e.target));
+ x.grossLiters=+x.grossLiters||0;
+ x.spoiledLiters=+x.spoiledLiters||0;
+ x.pricePerLiter=+x.pricePerLiter||0;
+ if(x.spoiledLiters>x.grossLiters)return alert('الكمية التالفة لا يمكن أن تتجاوز الكمية المستلمة إجمالاً');
+ const netLiters=Math.max(0,+(x.grossLiters-x.spoiledLiters).toFixed(2));
+ const dueAmount=+(netLiters*x.pricePerLiter).toFixed(2);
+ x.netLiters=netLiters;
+ x.dueAmount=dueAmount;
+ x.paidAmount=0;
+ x.remainingDue=dueAmount;
+ if(x.key){
+  const idx=db.milkDeliveries.findIndex(z=>z.key===x.key);
+  if(idx>-1){
+   const prevPaid=+db.milkDeliveries[idx].paidAmount||0;
+   x.paidAmount=Math.min(dueAmount,prevPaid);
+   x.remainingDue=Math.max(0,+(dueAmount-x.paidAmount).toFixed(2));
+   db.milkDeliveries[idx]=x;
+  }
+ }else{
+  x.key=uid();
+  db.milkDeliveries.push(x);
+ }
+ logAudit('توريد حليب','المربي '+nameOf(x.farmerId)+' – صافي '+fmt(netLiters)+' لتر (تالف: '+fmt(x.spoiledLiters)+' لتر)');
+ resetForm('milkDeliveryForm');$('milkDeliveryForm').elements.date.value=today();save();
+};
+
+$('milkBatchPayForm').onsubmit=e=>{
+ e.preventDefault();if(currentUser?.role==='viewer')return;
+ const p=Object.fromEntries(new FormData(e.target));
+ const scope=p.scope||'batch';
+ const targets=db.milkDeliveries.filter(d=>{
+  const rem=Math.max(0,(+d.dueAmount||0)-(+d.paidAmount||0));
+  if(rem<=0)return false;
+  if(scope==='single')return d.farmerId===p.farmerId;
+  return true;
+ });
+ if(!targets.length)return alert('لا توجد مستحقات متبقية للتوريد المحدد');
+ let totalPaidNow=0;
+ const byFarmer={};
+ targets.forEach(d=>{
+  const rem=Math.max(0,(+d.dueAmount||0)-(+d.paidAmount||0));
+  d.paidAmount=+((+d.paidAmount||0)+rem).toFixed(2);
+  d.remainingDue=0;
+  totalPaidNow+=rem;
+  byFarmer[d.farmerId]=(byFarmer[d.farmerId]||0)+rem;
+ });
+ Object.entries(byFarmer).forEach(([fId,amt])=>{
+  const refTag='ألبان-صرف-'+uid();
+  if(p.payMethod==='مقاصة'){
+   postToFinanceAndJournal({
+    farmerId:fId,kind:'receipt',amount:amt,date:p.date||today(),
+    desc:'مقاصة مستحقات توريد ألبان – '+nameOf(fId)+(p.note?' ('+p.note+')':''),
+    method:'تحويل',category:'مقاصة ألبان',ref:refTag,
+    debitAcc:'مستحقات الألبان',creditAcc:'حساب المزارع - '+nameOf(fId)
+   });
+  }else{
+   postToFinanceAndJournal({
+    farmerId:fId,kind:'payment',amount:amt,date:p.date||today(),
+    desc:'صرف نقدي مستحقات ألبان – '+nameOf(fId)+(p.note?' ('+p.note+')':''),
+    method:'نقداً',category:'مستحقات الألبان',ref:refTag,
+    debitAcc:'مستحقات الألبان',creditAcc:'الصندوق'
+   });
+  }
+ });
+ logAudit('صرف مستحقات ألبان','النظام: '+(scope==='batch'?'دفعة واحدة':'مربي محدد')+' | الطريقة: '+p.payMethod+' | الإجمالي: '+fmt(totalPaidNow));
+ alert('تم اعتماد وصرف المستحقات بنجاح بإجمالي: '+fmt(totalPaidNow));
+ e.target.reset();$('milkBatchPayForm').elements.date.value=today();toggleMilkFarmerSelect();save();
+};
+
+function deleteMilkDelivery(k){
+ if(currentUser?.role==='viewer')return;if(!confirm('حذف سجل توريد الحليب؟'))return;
+ db.milkDeliveries=db.milkDeliveries.filter(z=>z.key!==k);save();
+}
+
+function printMilkStatement(){
+ const rows=db.milkDeliveries.map(d=>{
+  const net=+d.netLiters||0,due=+d.dueAmount||0,paid=+d.paidAmount||0,rem=Math.max(0,due-paid);
+  return `<tr><td>${esc(d.date)}</td><td>${esc(nameOf(d.farmerId))}</td><td>${fmt(d.grossLiters)}</td><td>${fmt(d.spoiledLiters)}</td><td>${esc(d.spoilReason||'—')}</td><td>${fmt(net)}</td><td>${fmt(due)}</td><td>${fmt(paid)}</td><td>${fmt(rem)}</td></tr>`;
+ }).join('');
+ const html=`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2>
+ <h3>كشف توريد واستلام ومستحقات الألبان</h3>
+ <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px">
+ <thead><tr><th>التاريخ</th><th>المربي</th><th>الإجمالي (لتر)</th><th>التالف</th><th>سبب التلف</th><th>الصافي (لتر)</th><th>المستحق</th><th>المدفوع</th><th>المتبقي</th></tr></thead>
+ <tbody>${rows||'<tr><td colspan="9">لا توجد بيانات</td></tr>'}</tbody></table>`;
+ printHtml(html,'كشف توريد الألبان');
+}
+
+function renderMilkDeliveries(q=''){
+ const s=(q||'').trim().toLowerCase();
+ const list=db.milkDeliveries.filter(d=>!s||(nameOf(d.farmerId)+' '+(d.spoilReason||'')+' '+(d.date||'')+' '+(d.shift||'')).toLowerCase().includes(s));
+ $('milkDeliveryRows').innerHTML=list.slice().reverse().map(d=>{
+  const net=+d.netLiters||0,due=+d.dueAmount||0,paid=+d.paidAmount||0,rem=Math.max(0,due-paid);
+  const st=rem<=0.001?'مسدد':'متبقي';
+  return `<tr><td>${esc(d.date)}</td><td>${esc(nameOf(d.farmerId))}</td><td>${fmt(d.grossLiters)}</td><td>${fmt(d.spoiledLiters)}</td><td>${esc(d.spoilReason||'—')}</td><td><b>${fmt(net)}</b></td><td>${fmt(d.pricePerLiter)}</td><td>${fmt(due)}</td><td>${fmt(paid)}</td><td>${fmt(rem)}</td><td><span class="badge">${st}</span></td><td><button class="small danger" onclick="deleteMilkDelivery('${d.key}')">حذف</button></td></tr>`;
+ }).join('');
+ const gross=db.milkDeliveries.reduce((a,d)=>a+(+d.grossLiters||0),0);
+ const spoiled=db.milkDeliveries.reduce((a,d)=>a+(+d.spoiledLiters||0),0);
+ const net=db.milkDeliveries.reduce((a,d)=>a+(+d.netLiters||0),0);
+ const unpaid=db.milkDeliveries.reduce((a,d)=>a+Math.max(0,(+d.dueAmount||0)-(+d.paidAmount||0)),0);
+ $('mkGrossLiters').textContent=fmt(gross);
+ $('mkSpoiledLiters').textContent=fmt(spoiled);
+ $('mkNetLiters').textContent=fmt(net);
+ $('mkUnpaidDue').textContent=fmt(unpaid);
+ $('kMilkNet').textContent=fmt(net);
+}
+
+$('milkSaleForm').onsubmit=e=>{
+ e.preventDefault();if(currentUser?.role==='viewer')return;
+ const x=Object.fromEntries(new FormData(e.target));
+ x.soldLiters=+x.soldLiters||0;x.sellPrice=+x.sellPrice||0;x.unitCost=+x.unitCost||0;x.extraExpense=+x.extraExpense||0;
+ const saleTotal=+(x.soldLiters*x.sellPrice).toFixed(2);
+ const costTotal=+((x.soldLiters*x.unitCost)+x.extraExpense).toFixed(2);
+ const netMargin=+(saleTotal-costTotal).toFixed(2);
+ x.saleTotal=saleTotal;x.costTotal=costTotal;x.netMargin=netMargin;
+ x.key=uid();
+ const refTag='بيع-ألبان-'+x.key;x.refTag=refTag;
+ if(x.method==='نقداً'&&saleTotal>0){
+  postToFinanceAndJournal({
+   farmerId:'',kind:'receipt',amount:saleTotal,date:x.date||today(),
+   desc:'مبيعات ألبان إلى '+x.buyer+' ('+fmt(x.soldLiters)+' لتر)',
+   method:'نقداً',category:'مبيعات الألبان',ref:refTag,
+   debitAcc:'الصندوق',creditAcc:'مبيعات وتسويق الألبان'
+  });
+ }
+ db.milkSales.push(x);
+ logAudit('تسويق ألبان','بيع '+fmt(x.soldLiters)+' لتر إلى '+x.buyer+' – صافي الهامش: '+fmt(netMargin));
+ resetForm('milkSaleForm');$('milkSaleForm').elements.date.value=today();save();
+};
+function deleteMilkSale(k){
+ if(currentUser?.role==='viewer')return;if(!confirm('حذف سجل تسويق الألبان؟'))return;
+ const s=db.milkSales.find(z=>z.key===k);
+ if(s?.refTag)purgeByRefTag(s.refTag);
+ db.milkSales=db.milkSales.filter(z=>z.key!==k);save();
+}
+function renderMilkSales(){
+ $('milkSaleRows').innerHTML=db.milkSales.slice().reverse().map(x=>{
+  const st=+(x.saleTotal??((+x.soldLiters||0)*(+x.sellPrice||0)));
+  const ct=+(x.costTotal??(((+x.soldLiters||0)*(+x.unitCost||0))+(+x.extraExpense||0)));
+  const nm=+(x.netMargin??(st-ct));
+  return `<tr><td>${esc(x.date)}</td><td>${esc(x.buyer)}</td><td>${fmt(x.soldLiters)}</td><td>${fmt(st)}</td><td>${fmt(ct)}</td><td><b>${fmt(nm)}</b></td><td>${esc(x.method||'نقداً')}</td><td><button class="small danger" onclick="deleteMilkSale('${x.key}')">حذف</button></td></tr>`;
+ }).join('');
+ const marginSum=db.milkSales.reduce((a,x)=>{
+  const st=+(x.saleTotal??((+x.soldLiters||0)*(+x.sellPrice||0)));
+  const ct=+(x.costTotal??(((+x.soldLiters||0)*(+x.unitCost||0))+(+x.extraExpense||0)));
+  return a+(+(x.netMargin??(st-ct)));
+ },0);
+ $('mkNetMargin').textContent=fmt(marginSum);
+ if($('kMilkMargin'))$('kMilkMargin').textContent=fmt(marginSum);
+}
+
+// 8) قسم العيادة البيطرية
+$('vetForm').elements.date.value=today();
+$('vetForm').onsubmit=e=>{
+ e.preventDefault();if(currentUser?.role==='viewer')return;
+ const x=Object.fromEntries(new FormData(e.target));
+ x.animalCount=+x.animalCount||1;
+ x.qty=+x.qty||0;
+ x.withdrawalDays=+x.withdrawalDays||0;
+ x.fee=+x.fee||0;
+ x.key=uid();
+ x.code=nextVoucher('بيطري','vet');
+ const refTag='بيطري-'+x.key;x.refTag=refTag;
+
+ if(x.stockCode){
+  const item=db.inventory.find(z=>z.code===x.stockCode);
+  if(item&&(+item.qty||0)<x.qty)return alert('الرصيد المتاح في المخزون ('+item.qty+') أقل من الكمية ('+x.qty+')');
+  deductStockIfLinked(x.stockCode,x.qty,x.date||today(),'صرف عيادة بيطرية ['+x.code+'] - '+x.medicineName);
+ }
+
+ if(x.fee>0){
+  if(x.settlement==='قرض أبيض (بدون فوائد)'){
+   db.loans.push({
+    key:uid(),loanNo:'ق-بيطري-'+String((db.loans.length||0)+1).padStart(4,'0'),
+    farmerId:x.farmerId,loanType:'قرض أبيض (بدون فوائد) – عيادة بيطرية',
+    principal:x.fee,paid:0,date:x.date||today(),dueDate:'',
+    guarantee:'سجل بيطري '+x.code,method:'عيني',status:'قائم',
+    notes:x.medicineName+' لـ '+x.animalType+' ('+x.animalCount+')'
+   });
+   postToFinanceAndJournal({
+    farmerId:x.farmerId,kind:'payment',amount:x.fee,date:x.date||today(),
+    desc:'قرض أبيض بيطري ['+x.code+']: '+x.medicineName+' ('+x.animalType+')',
+    method:'عيني',category:'العيادة البيطرية',ref:refTag,
+    debitAcc:'حساب القروض البيضاء - '+nameOf(x.farmerId),creditAcc:'العيادة البيطرية'
+   });
+  }else if(x.settlement==='نقداً'){
+   postToFinanceAndJournal({
+    farmerId:x.farmerId,kind:'receipt',amount:x.fee,date:x.date||today(),
+    desc:'رسوم عيادة بيطرية ['+x.code+']: '+x.medicineName+' ('+x.animalType+')',
+    method:'نقداً',category:'إيرادات العيادة البيطرية',ref:refTag,
+    debitAcc:'الصندوق',creditAcc:'إيرادات العيادة البيطرية'
+   });
+  }else if(x.settlement==='آجل'){
+   postToFinanceAndJournal({
+    farmerId:x.farmerId,kind:'payment',amount:x.fee,date:x.date||today(),
+    desc:'مستحقات عيادة بيطرية آجلة ['+x.code+']: '+x.medicineName,
+    method:'آجل',category:'ذمم العيادة البيطرية',ref:refTag,
+    debitAcc:'حساب المزارع - '+nameOf(x.farmerId),creditAcc:'العيادة البيطرية'
+   });
+  }
+ }
+
+ db.vetRecords.push(x);
+ logAudit('صرف عيادة بيطرية',x.code+' – '+x.medicineName+' لـ '+x.animalType+' ('+x.animalCount+') – تحريم '+x.withdrawalDays+' يوم');
+ e.target.reset();$('vetForm').elements.date.value=today();save();
+};
+function deleteVetRecord(k){
+ if(currentUser?.role==='viewer')return;if(!confirm('حذف السجل البيطري والقيود المرتبطة به؟'))return;
+ const v=db.vetRecords.find(z=>z.key===k);
+ if(v?.refTag)purgeByRefTag(v.refTag);
+ db.vetRecords=db.vetRecords.filter(z=>z.key!==k);save();
+}
+function renderVetRecords(q=''){
+ const s=(q||'').trim().toLowerCase();
+ const list=db.vetRecords.filter(x=>!s||((x.code||'')+' '+nameOf(x.farmerId)+' '+(x.animalType||'')+' '+(x.medicineName||'')+' '+(x.vetName||'')+' '+(x.dosage||'')).toLowerCase().includes(s));
+ $('vetRows').innerHTML=list.slice().reverse().map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(nameOf(x.farmerId))}</td><td><span class="badge">${esc(x.animalType)}</span></td><td>${fmt(x.animalCount)}</td><td>${esc(x.medicineName)}</td><td>${fmt(x.qty)}</td><td>${esc(x.dosage)}</td><td>${(+x.withdrawalDays||0)>0?'<b>'+x.withdrawalDays+' يوم</b>':'لا يوجد'}</td><td>${fmt(x.fee)} (${esc(x.settlement)})</td><td>${esc(x.vetName)}</td><td><button class="small danger" onclick="deleteVetRecord('${x.key}')">حذف</button></td></tr>`).join('');
+ const totAnimals=db.vetRecords.reduce((a,x)=>a+(+x.animalCount||0),0);
+ const wdCount=db.vetRecords.filter(x=>(+x.withdrawalDays||0)>0).length;
+ const totFees=db.vetRecords.reduce((a,x)=>a+(+x.fee||0),0);
+ const whiteLoans=db.vetRecords.filter(x=>x.settlement==='قرض أبيض (بدون فوائد)').reduce((a,x)=>a+(+x.fee||0),0);
+ $('vetTotalCases').textContent=db.vetRecords.length;
+ $('vetTotalAnimals').textContent=fmt(totAnimals);
+ $('vetWithdrawalCount').textContent=wdCount;
+ $('vetTotalFees').textContent=fmt(totFees);
+ $('vetWhiteLoans').textContent=fmt(whiteLoans);
+ if($('kVetCases'))$('kVetCases').textContent=db.vetRecords.length;
+}
+
+// 9) لوحة المؤشرات والملخص التنفيذي
 function renderExecutiveDashboard(){
  if(!$('executiveDashboardOut'))return;
  const farmersCount=db.farmers.length;
@@ -742,21 +1301,25 @@ function renderExecutiveDashboard(){
  const goat=db.livestock.filter(x=>x.category==='ماعز').reduce((s,x)=>s+(+x.count||0),0);
  const sheep=db.livestock.filter(x=>x.category==='أغنام').reduce((s,x)=>s+(+x.count||0),0);
  const bee=db.livestock.filter(x=>x.category==='نحل').reduce((s,x)=>s+(+x.count||0),0);
+ const camel=db.livestock.filter(x=>x.category==='جمال').reduce((s,x)=>s+(+x.count||0),0);
  const fuTotal=db.followup.length;
  const fuDone=db.followup.filter(x=>x.status==='منجز').length;
  const fuRate=fuTotal?Math.round((fuDone/fuTotal)*100):0;
  const dailyInc=db.incentives.filter(x=>x.frequency==='يومي').reduce((s,x)=>s+(+x.amount||0),0);
  const monthlyInc=db.incentives.filter(x=>x.frequency==='شهري').reduce((s,x)=>s+(+x.amount||0),0);
- const totalInc=dailyInc+monthlyInc;
+ const agTotal=db.agServices.reduce((s,x)=>s+(+x.totalAmount||0),0);
+ const milkNet=db.milkDeliveries.reduce((s,x)=>s+(+x.netLiters||0),0);
+ const milkSpoiled=db.milkDeliveries.reduce((s,x)=>s+(+d_spoiled(x)),0);
+ const milkMargin=db.milkSales.reduce((s,x)=>s+(+(x.netMargin??(((+x.soldLiters||0)*(+x.sellPrice||0))-(((+x.soldLiters||0)*(+x.unitCost||0))+(+x.extraExpense||0))))),0);
+ const vetCases=db.vetRecords.length;
  const cashInc=cashTotals().income,cashExp=cashTotals().expense,cashBal=cashInc-cashExp;
- const stockItems=db.inventory.length,stockTotalQty=db.inventory.reduce((s,x)=>s+(+x.qty||0),0);
 
  $('executiveDashboardOut').innerHTML=`
  <div class="kpis">
   <div class="kpi"><small>رصيد الصندوق النقدي</small><strong>${fmt(cashBal)}</strong></div>
   <div class="kpi"><small>إجمالي الإيرادات</small><strong>${fmt(cashInc)}</strong></div>
   <div class="kpi"><small>إجمالي المصروفات</small><strong>${fmt(cashExp)}</strong></div>
-  <div class="kpi"><small>إجمالي الحوافز (يومي + شهري)</small><strong>${fmt(totalInc)}</strong></div>
+  <div class="kpi"><small>إجمالي الحوافز (يومي + شهري)</small><strong>${fmt(dailyInc+monthlyInc)}</strong></div>
   <div class="kpi"><small>نسبة إنجاز المتابعة</small><strong>${fuRate}%</strong></div>
  </div>
  <div class="tablewrap"><table>
@@ -766,15 +1329,17 @@ function renderExecutiveDashboard(){
    <tr><td><b>المحاصيل الزراعية</b></td><td>المساحة الكلية / الإنتاج الكلي</td><td>${fmt(totalArea)} هكتار / ${fmt(totalYield)} كجم</td><td>عدد السجلات الزراعية: ${db.crops.length}</td></tr>
    <tr><td><b>الزراعة التعاقدية</b></td><td>قيمة التوريد / المدفوع / المتبقي</td><td>${fmt(contractVal)} / ${fmt(contractPaid)} / ${fmt(contractRem)}</td><td>عدد العقود المسجلة: ${db.contracts.length}</td></tr>
    <tr><td><b>القروض والتمويل</b></td><td>إجمالي القروض / المسدد / المتبقي</td><td>${fmt(loansPrincipal)} / ${fmt(loansPaid)} / ${fmt(loansRem)}</td><td>عدد القروض: ${db.loans.length}</td></tr>
-   <tr><td><b>الثروة الحيوانية والنحل</b></td><td>أبقار: ${fmt(cow)} | ماعز: ${fmt(goat)} | أغنام: ${fmt(sheep)} | نحل: ${fmt(bee)}</td><td>${fmt(cow+goat+sheep+bee)} رأس/خلية</td><td>عدد السجلات: ${db.livestock.length}</td></tr>
-   <tr><td><b>المتابعة الميدانية</b></td><td>المنجز من إجمالي المهام</td><td>${fuDone} من ${fuTotal} (${fuRate}%)</td><td>قيد المتابعة: ${db.followup.filter(x=>x.status==='قيد المتابعة').length} | متأخر: ${db.followup.filter(x=>x.status==='متأخر').length}</td></tr>
-   <tr><td><b>الهيئة الإدارية والوحدات</b></td><td>الحوافز اليومية / الشهرية</td><td>${fmt(dailyInc)} / ${fmt(monthlyInc)}</td><td>عدد الأعضاء: ${db.adminMembers.length} | عمليات الحوافز: ${db.incentives.length}</td></tr>
-   <tr><td><b>المخزون</b></td><td>عدد الأصناف / إجمالي الأرصدة</td><td>${stockItems} صنف / ${fmt(stockTotalQty)}</td><td>عدد حركات المخزون: ${db.movements.length}</td></tr>
+   <tr><td><b>الثروة الحيوانية والنحل</b></td><td>أبقار: ${fmt(cow)} | ماعز: ${fmt(goat)} | أغنام: ${fmt(sheep)} | نحل: ${fmt(bee)} | جمال: ${fmt(camel)}</td><td>${fmt(cow+goat+sheep+bee+camel)}</td><td>عدد السجلات: ${db.livestock.length}</td></tr>
+   <tr><td><b>مركز الخدمات الزراعية</b></td><td>إجمالي الصرف / الاستشارات</td><td>${fmt(agTotal)} / ${db.agConsultations.length}</td><td>شامل القروض البيضاء والنقد والآجل</td></tr>
+   <tr><td><b>تجميع وتسويق الألبان</b></td><td>صافي الحليب (لتر) / التالف / صافي الهامش</td><td>${fmt(milkNet)} / ${fmt(milkSpoiled)} / ${fmt(milkMargin)}</td><td>عمليات التوريد: ${db.milkDeliveries.length} | التسويق: ${db.milkSales.length}</td></tr>
+   <tr><td><b>العيادة البيطرية</b></td><td>عدد الحالات البيطرية / فترات التحريم</td><td>${vetCases} / ${db.vetRecords.filter(x=>(+x.withdrawalDays||0)>0).length}</td><td>تغطي الجمال والأبقار والأغنام والماعز</td></tr>
+   <tr><td><b>الهيئة الإدارية والوحدات</b></td><td>الحوافز اليومية / الشهرية</td><td>${fmt(dailyInc)} / ${fmt(monthlyInc)}</td><td>عدد الأعضاء: ${db.adminMembers.length} | الحوافز: ${db.incentives.length}</td></tr>
   </tbody>
  </table></div>`;
 }
+function d_spoiled(x){return +x.spoiledLiters||0;}
 
-// 7) مركز التنبيهات الذكية
+// 10) مركز التنبيهات الذكية
 function renderAlerts(){
  if(!$('alertsOut'))return;
  const lowTh=Math.max(0,+($('lowStockThreshold')?.value||10));
@@ -805,9 +1370,19 @@ function renderAlerts(){
    alerts.push({type:'متابعة',level:'تنبيه',title:'مهمة متابعة متأخرة: '+f.subject,detail:'القسم: '+f.department+' | المسؤول: '+f.assignee+' | الموعد: '+(f.nextDate||f.date)});
   }
  });
+ db.agConsultations.forEach(c=>{
+  if(c.followUpDate&&c.followUpDate<=todayStr&&c.status!=='تمت المتابعة'){
+   alerts.push({type:'متابعة',level:'إرشاد',title:'موعد متابعة استشارة زراعية: '+c.topic,detail:'المزارع: '+nameOf(c.farmerId)+' | المرشد: '+c.advisor+' | الموعد: '+c.followUpDate});
+  }
+ });
  db.livestock.forEach(ls=>{
   if(ls.healthStatus&&ls.healthStatus!=='سليم ومحصّن'){
    alerts.push({type:'ثروة',level:'بيطري',title:ls.category+' بحاجة لمتابعة صحية ('+nameOf(ls.farmerId)+')',detail:'الحالة: '+ls.healthStatus+' | العدد: '+fmt(ls.count)+' | الموقع: '+(ls.location||'—')});
+  }
+ });
+ db.vetRecords.forEach(v=>{
+  if((+v.withdrawalDays||0)>0){
+   alerts.push({type:'بيطري',level:'تحريم ('+v.withdrawalDays+' يوم)',title:'فترة تحريم دوائي: '+v.medicineName+' ('+v.animalType+')',detail:'المربي: '+nameOf(v.farmerId)+' | التاريخ: '+v.date+' | الجرعة: '+v.dosage});
   }
  });
  const shown=alerts.filter(a=>!filterType||a.type===filterType);
@@ -816,12 +1391,12 @@ function renderAlerts(){
   :'<div class="notice">لا توجد تنبيهات أو متأخرات مطابقة للفلتر الحالي. الوضع التشغيلي مستقر.</div>';
 }
 
-// 8) سجل العمليات والرقابة
+// 11) سجل العمليات والرقابة
 function renderAuditLog(q=''){
  if(!$('auditRows'))return;
  if(!Array.isArray(db.auditLog))db.auditLog=[];
  const s=(q||'').trim().toLowerCase();
- const list=db.auditLog.filter(x=>(x.time+' '+x.user+' '+x.role+' '+x.actionType+' '+x.details).toLowerCase().includes(s));
+ const list=db.auditLog.filter(x=>!s||(x.time+' '+x.user+' '+x.role+' '+x.actionType+' '+x.details).toLowerCase().includes(s));
  $('auditRows').innerHTML=list.length?list.map(x=>`<tr><td>${esc(x.time)}</td><td>${esc(x.user)}</td><td><span class="badge">${esc(x.role)}</span></td><td><b>${esc(x.actionType)}</b></td><td>${esc(x.details)}</td></tr>`).join(''):'<tr><td colspan="5">لا توجد سجلات رقابية بعد</td></tr>';
 }
 function clearAuditLog(){
@@ -839,9 +1414,188 @@ window.renderAll=function(){
  renderFollowup($('followup .search')?.value||'');
  renderAdminMembers($('adminUnits .search')?.value||'');
  renderIncentives();
+ renderAgServices($('agServices .search')?.value||'');
+ renderAgConsultations();
+ renderMilkDeliveries($('milkDept .search')?.value||'');
+ renderMilkSales();
+ renderVetRecords($('vetClinic .search')?.value||'');
  renderExecutiveDashboard();
  renderAlerts();
  renderAuditLog($('auditLog .search')?.value||'');
+};
+
+
+function closeModal(){const m=$('modal');if(m)m.style.display='none';}
+function openModal(title,bodyHtml){const m=$('modal'),t=$('modalTitle'),b=$('modalBody');if(t)t.textContent=title||'تفاصيل';if(b)b.innerHTML=bodyHtml||'';if(m)m.style.display='flex';}
+
+
+window.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+if($('modal'))$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal();});
+
+
+// === قسم الدواجن ومسلخ الدواجن (شراء – ذبح وتجهيز – تسويق) ===
+$('poultryBuyForm').elements.date.value=today();
+$('poultrySaleForm').elements.date.value=today();
+
+function poultrySupplierLabel(x){
+ if(x.farmerId){const n=nameOf(x.farmerId);if(n&&n!=='—')return n;}
+ return x.supplierName||'مورد دواجن';
+}
+
+$('poultryBuyForm').onsubmit=e=>{
+ e.preventDefault();if(currentUser?.role==='viewer')return;
+ const x=Object.fromEntries(new FormData(e.target));
+ x.boughtCount=Math.max(1,parseInt(x.boughtCount,10)||1);
+ x.rejectedCount=Math.max(0,parseInt(x.rejectedCount,10)||0);
+ if(x.rejectedCount>x.boughtCount)return alert('العدد النافق/المرفوض لا يمكن أن يتجاوز العدد المشتراة');
+ x.liveWeightKg=+x.liveWeightKg||0;
+ x.processedWeightKg=+x.processedWeightKg||0;
+ x.purchaseCost=+x.purchaseCost||0;
+ x.slaughterCost=+x.slaughterCost||0;
+ const totalCost=+(x.purchaseCost+x.slaughterCost).toFixed(2);
+ x.totalCost=totalCost;
+ x.key=uid();
+ x.voucherNo=nextVoucher('دواجن-ش','poultry');
+ const refTag='دواجن-ش-'+x.key;x.refTag=refTag;
+ const supName=poultrySupplierLabel(x);
+
+ if(totalCost>0){
+  if(x.payMethod==='قرض أبيض (بدون فوائد)'&&x.farmerId){
+   db.loans.push({
+    key:uid(),loanNo:'ق-دواجن-'+String((db.loans.length||0)+1).padStart(4,'0'),
+    farmerId:x.farmerId,loanType:'قرض أبيض (بدون فوائد) – دواجن ومسلخ',
+    principal:totalCost,paid:0,date:x.date||today(),dueDate:'',
+    guarantee:'سجل دواجن '+x.voucherNo,method:'عيني',status:'قائم',
+    notes:x.birdType+' ('+x.boughtCount+' طير)'
+   });
+   postToFinanceAndJournal({
+    farmerId:x.farmerId,kind:'payment',amount:totalCost,date:x.date||today(),
+    desc:'قرض أبيض دواجن ومسلخ ['+x.voucherNo+']: '+x.birdType+' من '+supName,
+    method:'عيني',category:'الدواجن ومسلخ الدواجن',ref:refTag,
+    debitAcc:'حساب القروض البيضاء - '+supName,creditAcc:'الدواجن ومسلخ الدواجن'
+   });
+  }else if(x.payMethod==='نقداً'){
+   postToFinanceAndJournal({
+    farmerId:x.farmerId||'',kind:'payment',amount:totalCost,date:x.date||today(),
+    desc:'شراء وتجهيز دواجن ['+x.voucherNo+']: '+x.birdType+' ('+supName+')',
+    method:'نقداً',category:'مشتريات ومسلخ الدواجن',ref:refTag,
+    debitAcc:'مشتريات ومسلخ الدواجن',creditAcc:'الصندوق'
+   });
+  }else{
+   postToFinanceAndJournal({
+    farmerId:x.farmerId||'',kind:'payment',amount:totalCost,date:x.date||today(),
+    desc:'شراء آجل دواجن ومسلخ ['+x.voucherNo+']: '+x.birdType+' ('+supName+')',
+    method:'آجل',category:'ذمم الدواجن والمسلخ',ref:refTag,
+    debitAcc:'مشتريات ومسلخ الدواجن',creditAcc:'ذمم الموردين - '+supName
+   });
+  }
+ }
+
+ db.poultryPurchases.push(x);
+ logAudit('شراء وتجهيز دواجن',x.voucherNo+' – '+x.birdType+' ('+x.boughtCount+' طير، صافي '+fmt(x.processedWeightKg)+' كجم) بتكلفة '+fmt(totalCost));
+ e.target.reset();$('poultryBuyForm').elements.date.value=today();save();
+};
+
+function deletePoultryPurchase(k){
+ if(currentUser?.role==='viewer')return;if(!confirm('حذف سجل شراء وتجهيز الدواجن والقيود المرتبطة به؟'))return;
+ const p=db.poultryPurchases.find(z=>z.key===k);
+ if(p?.refTag)purgeByRefTag(p.refTag);
+ db.poultryPurchases=db.poultryPurchases.filter(z=>z.key!==k);save();
+}
+
+function renderPoultryPurchases(q=''){
+ const s=(q||'').trim().toLowerCase();
+ const list=db.poultryPurchases.filter(x=>!s||(poultrySupplierLabel(x)+' '+(x.birdType||'')+' '+(x.payMethod||'')+' '+(x.date||'')+' '+(x.notes||'')).toLowerCase().includes(s));
+ $('poultryBuyRows').innerHTML=list.slice().reverse().map(x=>{
+  const tot=+(x.totalCost??((+x.purchaseCost||0)+(+x.slaughterCost||0)));
+  return `<tr><td>${esc(x.date)}</td><td>${esc(poultrySupplierLabel(x))}</td><td><span class="badge">${esc(x.birdType)}</span></td><td>${fmt(x.boughtCount)}</td><td>${fmt(x.rejectedCount)}</td><td><b>${fmt(x.processedWeightKg)}</b></td><td>${fmt(x.purchaseCost)}</td><td>${fmt(x.slaughterCost)}</td><td><b>${fmt(tot)}</b></td><td>${esc(x.payMethod)}</td><td><button class="small danger" onclick="deletePoultryPurchase('${x.key}')">حذف</button></td></tr>`;
+ }).join('');
+ const bCnt=db.poultryPurchases.reduce((a,x)=>a+(+x.boughtCount||0),0);
+ const rCnt=db.poultryPurchases.reduce((a,x)=>a+(+x.rejectedCount||0),0);
+ const pKg=db.poultryPurchases.reduce((a,x)=>a+(+x.processedWeightKg||0),0);
+ const costSum=db.poultryPurchases.reduce((a,x)=>a+(+(x.totalCost??((+x.purchaseCost||0)+(+x.slaughterCost||0)))),0);
+ $('plBoughtCount').textContent=fmt(bCnt);
+ $('plRejectedCount').textContent=fmt(rCnt);
+ $('plProcessedKg').textContent=fmt(pKg);
+ $('plTotalCost').textContent=fmt(costSum);
+}
+
+$('poultrySaleForm').onsubmit=e=>{
+ e.preventDefault();if(currentUser?.role==='viewer')return;
+ const x=Object.fromEntries(new FormData(e.target));
+ x.soldQty=+x.soldQty||0;x.sellPrice=+x.sellPrice||0;x.saleExpense=+x.saleExpense||0;
+ const saleTotal=+(x.soldQty*x.sellPrice).toFixed(2);
+ const netMargin=+(saleTotal-x.saleExpense).toFixed(2);
+ x.saleTotal=saleTotal;x.netMargin=netMargin;
+ x.key=uid();
+ const refTag='دواجن-بيع-'+x.key;x.refTag=refTag;
+ if(x.collectMethod==='نقداً'&&saleTotal>0){
+  postToFinanceAndJournal({
+   farmerId:'',kind:'receipt',amount:saleTotal,date:x.date||today(),
+   desc:'مبيعات دواجن ومسلخ إلى '+x.buyer+' ('+x.productType+' – '+fmt(x.soldQty)+')',
+   method:'نقداً',category:'مبيعات الدواجن والمسلخ',ref:refTag,
+   debitAcc:'الصندوق',creditAcc:'مبيعات الدواجن ومسلخ الدواجن'
+  });
+ }
+ db.poultrySales.push(x);
+ logAudit('تسويق دواجن','بيع '+fmt(x.soldQty)+' من '+x.productType+' إلى '+x.buyer+' بإجمالي '+fmt(saleTotal));
+ e.target.reset();$('poultrySaleForm').elements.date.value=today();save();
+};
+
+function deletePoultrySale(k){
+ if(currentUser?.role==='viewer')return;if(!confirm('حذف سجل تسويق الدواجن؟'))return;
+ const s=db.poultrySales.find(z=>z.key===k);
+ if(s?.refTag)purgeByRefTag(s.refTag);
+ db.poultrySales=db.poultrySales.filter(z=>z.key!==k);save();
+}
+
+function renderPoultrySales(){
+ $('poultrySaleRows').innerHTML=db.poultrySales.slice().reverse().map(x=>{
+  const st=+(x.saleTotal??((+x.soldQty||0)*(+x.sellPrice||0)));
+  const exp=+x.saleExpense||0;
+  const nm=+(x.netMargin??(st-exp));
+  return `<tr><td>${esc(x.date)}</td><td>${esc(x.buyer)}</td><td>${esc(x.productType)}</td><td>${fmt(x.soldQty)}</td><td>${fmt(x.sellPrice)}</td><td>${fmt(st)}</td><td>${fmt(exp)}</td><td><b>${fmt(nm)}</b></td><td>${esc(x.collectMethod||'نقداً')}</td><td><button class="small danger" onclick="deletePoultrySale('${x.key}')">حذف</button></td></tr>`;
+ }).join('');
+ const totalCost=db.poultryPurchases.reduce((a,x)=>a+(+(x.totalCost??((+x.purchaseCost||0)+(+x.slaughterCost||0)))),0);
+ const totalSales=db.poultrySales.reduce((a,x)=>a+(+(x.saleTotal??((+x.soldQty||0)*(+x.sellPrice||0)))),0);
+ const totalSaleExp=db.poultrySales.reduce((a,x)=>a+(+x.saleExpense||0),0);
+ const overallMargin=+(totalSales-totalCost-totalSaleExp).toFixed(2);
+ $('plNetMargin').textContent=fmt(overallMargin);
+ if($('kPoultryMargin'))$('kPoultryMargin').textContent=fmt(overallMargin);
+}
+
+function printPoultryReport(){
+ const buyRows=db.poultryPurchases.map(x=>{
+  const tot=+(x.totalCost??((+x.purchaseCost||0)+(+x.slaughterCost||0)));
+  return `<tr><td>${esc(x.date)}</td><td>${esc(poultrySupplierLabel(x))}</td><td>${esc(x.birdType)}</td><td>${fmt(x.boughtCount)}</td><td>${fmt(x.rejectedCount)}</td><td>${fmt(x.processedWeightKg)}</td><td>${fmt(tot)}</td></tr>`;
+ }).join('');
+ const saleRows=db.poultrySales.map(x=>{
+  const st=+(x.saleTotal??((+x.soldQty||0)*(+x.sellPrice||0)));
+  return `<tr><td>${esc(x.date)}</td><td>${esc(x.buyer)}</td><td>${esc(x.productType)}</td><td>${fmt(x.soldQty)}</td><td>${fmt(st)}</td></tr>`;
+ }).join('');
+ const html=`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2>
+ <h3>تقرير قسم الدواجن ومسلخ الدواجن (الشراء والتجهيز والتسويق)</h3>
+ <h4>عمليات الشراء والمذبوحة في المسلخ</h4>
+ <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px">
+ <thead><tr><th>التاريخ</th><th>المورد</th><th>النوع</th><th>المشتراة</th><th>النافق</th><th>الصافي (كجم)</th><th>إجمالي التكلفة</th></tr></thead>
+ <tbody>${buyRows||'<tr><td colspan="7">لا توجد عمليات شراء</td></tr>'}</tbody></table><br>
+ <h4>عمليات التسويق والمبيعات</h4>
+ <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px">
+ <thead><tr><th>التاريخ</th><th>المشتري</th><th>الصنف</th><th>الكمية</th><th>إجمالي البيع</th></tr></thead>
+ <tbody>${saleRows||'<tr><td colspan="5">لا توجد عمليات تسويق</td></tr>'}</tbody></table>`;
+ printHtml(html,'تقرير الدواجن ومسلخ الدواجن');
+}
+
+const _origRenderAllIntegrated=window.renderAll;
+window.renderAll=function(){
+ if(typeof _origRenderAllIntegrated==='function')_origRenderAllIntegrated();
+ if(typeof renderAgServices==='function')renderAgServices($('agServices .search')?.value||'');
+ if(typeof renderAgConsultations==='function')renderAgConsultations();
+ if(typeof renderMilkDeliveries==='function')renderMilkDeliveries($('milkDept .search')?.value||'');
+ if(typeof renderMilkSales==='function')renderMilkSales();
+ if(typeof renderVetRecords==='function')renderVetRecords($('vetClinic .search')?.value||'');
+ if(typeof renderPoultryPurchases==='function')renderPoultryPurchases($('poultryDept .search')?.value||'');
+ if(typeof renderPoultrySales==='function')renderPoultrySales();
 };
 
 load(); if($('reportYear'))$('reportYear').value=new Date().getFullYear(); // تجهيز قاعدة البيانات المحلية قبل تسجيل الدخول
