@@ -640,7 +640,28 @@ $('importPreview').innerHTML='<p><span class="badge">تم التعرف على: '
 }catch(err){pendingImport=null;alert('تعذر تحليل الملف: '+err.message)}}
 function targetLabel(t){return{farmers:'المزارعون',crops:'المحاصيل',inventory:'المخزون',finance:'الحسابات'}[t]}
 function parseCSV(t){let lines=t.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean);let parse=s=>{let a=[],v='',q=false;for(let i=0;i<s.length;i++){if(s[i]==='"'&&s[i+1]==='"'&&q){v+='"';i++}else if(s[i]==='"')q=!q;else if(s[i]===','&&!q){a.push(v);v=''}else v+=s[i]}a.push(v);return a};let h=parse(lines.shift());return lines.map(l=>Object.fromEntries(parse(l).map((v,i)=>[h[i],v])))}
-function commitImport(){if(!pendingImport)return;let {target,rows}=pendingImport;if($('importMode').value==='replace'&&!confirm('سيتم استبدال بيانات قسم '+targetLabel(target)+'. متابعة؟'))return;if($('importMode').value==='replace')db[target]=[];let added=0;rows.forEach(x=>{if(target==='farmers'){if(!db.farmers.some(z=>z.id===x.id)){db.farmers.push(x);added++}}else if(target==='inventory'){if(!db.inventory.some(z=>z.code===x.code)){db.inventory.push(x);added++}}else if(target==='crops'){if(db.farmers.some(z=>z.id===x.farmerId)){db.crops.push(x);added++}}else{if(db.farmers.some(z=>z.id===x.farmerId)){if(!x.voucher)x.voucher='مستورد-'+uid().slice(-5);db.finance.push(x);added++}}});save();pendingImport=null;$('importPreview').innerHTML='';alert('اكتمل الاستيراد. السجلات المضافة: '+added)}
+function commitImport(){
+ if(!pendingImport)return;
+ const target=pendingImport.target,rows=pendingImport.rows,replace=$('importMode').value==='replace';
+ const farmerIds=new Set(db.farmers.map(x=>String(x.id)));
+ if((target==='crops'||target==='finance')&&rows.some(x=>!farmerIds.has(String(x.farmerId))))return alert('توقف الاستيراد للحماية: يوجد رقم عضوية غير مسجل. لم يتم تغيير أي بيانات. أضف المزارع أو صحح أرقام العضوية ثم أعد المحاولة.');
+ if(replace&&!confirm('سيتم استبدال بيانات قسم '+targetLabel(target)+' بعد التحقق من السجلات. هل تريد المتابعة؟'))return;
+ const keyField=target==='farmers'?'id':target==='inventory'?'code':'';
+ const seen=new Set();
+ const safeRows=rows.filter(x=>{if(!keyField)return true;const k=String(x[keyField]??'').trim();if(!k||seen.has(k))return false;seen.add(k);return true});
+ if(replace)db[target]=[];
+ let added=0,skipped=0;
+ safeRows.forEach(x=>{
+  if(target==='farmers'){
+   if(!db.farmers.some(z=>String(z.id)===String(x.id))){db.farmers.push(x);added++}else skipped++;
+  }else if(target==='inventory'){
+   if(!db.inventory.some(z=>String(z.code)===String(x.code))){db.inventory.push(x);added++}else skipped++;
+  }else if(target==='crops'){db.crops.push(x);added++}
+  else{if(!x.voucher)x.voucher='مستورد-'+uid().slice(-5);db.finance.push(x);added++}
+ });
+ save();pendingImport=null;$('importPreview').innerHTML='';
+ alert('اكتمل الاستيراد بعد التحقق. السجلات المضافة: '+added+' | السجلات المتجاوزة كتكرار: '+skipped);
+}
 
 // === المنظومة المتكاملة وإصلاحات الخبير (الإصدار السابع) ===
 const fmt=n=>(+n||0).toLocaleString('en-US',{maximumFractionDigits:2});
