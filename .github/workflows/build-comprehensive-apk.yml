@@ -90,13 +90,15 @@ jobs:
           if end<0:
               raise SystemExit("Malformed applicationId value")
           current_id=rest[1:end]
-          if not current_id.endswith(".comprehensive"):
-              current_id += ".comprehensive"
+          if current_id.endswith(".comprehensive"):
+              current_id += ".v2"
+          elif not current_id.endswith(".comprehensive.v2"):
+              current_id += ".comprehensive.v2"
           s=prefix+"applicationId "+quote+current_id+quote+rest[end+1:]
           if ".comprehensive" not in s:
               raise SystemExit("Could not assign a unique applicationId")
           p.write_text(s,encoding="utf-8")
-          print("Separate Android package identity configured for the comprehensive app.")
+          print("Versioned Android package identity configured to preserve the previous installation and its data.")
           PY
 
       - name: Set association logo as Android launcher icon
