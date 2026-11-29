@@ -638,6 +638,7 @@ let meta='السجلات الصالحة: '+mapped.length+' من '+rows.length+' 
 let head=Object.keys(mapped[0]).map(k=>'<th>'+esc(k)+'</th>').join(''),body=mapped.slice(0,8).map(r=>'<tr>'+Object.values(r).map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('');
 $('importPreview').innerHTML='<p><span class="badge">تم التعرف على: '+targetLabel(target)+'</span></p><p class="muted">'+meta+'</p><div class="tablewrap"><table><thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody></table></div><button class="gold" onclick="commitImport()">اعتماد الاستيراد وحفظ البيانات</button>'
 }catch(err){pendingImport=null;alert('تعذر تحليل الملف: '+err.message)}}
+function openQuickTab(el){const b=document.querySelector('.tab[data-tab="'+el.dataset.tab+'"]');if(b)b.click()}
 function targetLabel(t){return{farmers:'المزارعون',crops:'المحاصيل',inventory:'المخزون',finance:'الحسابات'}[t]}
 function parseCSV(t){let lines=t.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean);let parse=s=>{let a=[],v='',q=false;for(let i=0;i<s.length;i++){if(s[i]==='"'&&s[i+1]==='"'&&q){v+='"';i++}else if(s[i]==='"')q=!q;else if(s[i]===','&&!q){a.push(v);v=''}else v+=s[i]}a.push(v);return a};let h=parse(lines.shift());return lines.map(l=>Object.fromEntries(parse(l).map((v,i)=>[h[i],v])))}
 function commitImport(){
