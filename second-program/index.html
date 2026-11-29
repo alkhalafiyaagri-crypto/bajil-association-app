@@ -1514,8 +1514,8 @@ function renderDataQualityReport(){
  });
  const visible=issues.slice(0,80);
  const html=issues.length
-  ?'<div class="formbox" id="dataQualityReport"><h3>فحص جودة البيانات والروابط</h3><div class="notice">تم رصد '+issues.length+' ملاحظة تحتاج مراجعة. هذا الفحص لا يغيّر البيانات ولا يحذفها تلقائياً حفاظاً على السجلات.</div><div class="tablewrap"><table><thead><tr><th>القسم</th><th>نوع الملاحظة</th><th>التفاصيل</th></tr></thead><tbody>'+visible.map(x=>'<tr><td>'+esc(x.section)+'</td><td><b>'+esc(x.kind)+'</b></td><td>'+esc(x.detail)+'</td></tr>').join('')+'</tbody></table></div>'+(issues.length>visible.length?'<p class="muted">تم عرض أول '+visible.length+' ملاحظة من أصل '+issues.length+'.</p>':'')+'</div>'
-  :'<div class="formbox" id="dataQualityReport"><h3>فحص جودة البيانات والروابط</h3><div class="notice">لم يتم العثور على مشكلات في الفحوصات الأساسية للمعرّفات والروابط والقيم الرقمية التي يغطيها هذا الفحص.</div></div>';
+  ?'<div class="formbox"><h3>فحص جودة البيانات والروابط</h3><div class="notice">تم رصد '+issues.length+' ملاحظة تحتاج مراجعة. هذا الفحص لا يغيّر البيانات ولا يحذفها تلقائياً حفاظاً على السجلات.</div><div class="tablewrap"><table><thead><tr><th>القسم</th><th>نوع الملاحظة</th><th>التفاصيل</th></tr></thead><tbody>'+visible.map(x=>'<tr><td>'+esc(x.section)+'</td><td><b>'+esc(x.kind)+'</b></td><td>'+esc(x.detail)+'</td></tr>').join('')+'</tbody></table></div>'+(issues.length>visible.length?'<p class="muted">تم عرض أول '+visible.length+' ملاحظة من أصل '+issues.length+'.</p>':'')+'</div>'
+  :'<div class="formbox"><h3>فحص جودة البيانات والروابط</h3><div class="notice">لم يتم العثور على مشكلات في الفحوصات الأساسية للمعرّفات والروابط والقيم الرقمية التي يغطيها هذا الفحص.</div></div>';
  box.insertAdjacentHTML('beforeend',html);
 }
 
