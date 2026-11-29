@@ -42,7 +42,7 @@ body{background-image:url('./assets/logo-watermark.png');background-position:cen
 <div class="kpis"><div class="kpi"><small>عقود الزراعة التعاقدية</small><strong id="kContracts">0</strong></div><div class="kpi"><small>رصيد القروض القائمة</small><strong id="kLoans">0</strong></div><div class="kpi"><small>الثروة الحيوانية والنحل</small><strong id="kLivestock">0</strong></div><div class="kpi"><small>المتابعات قيد التنفيذ</small><strong id="kFollowUp">0</strong></div><div class="kpi"><small>حوافز الهيئة والوحدات</small><strong id="kIncentives">0</strong></div></div>
 <div class="kpis"><div class="kpi"><small>صرف الخدمات الزراعية</small><strong id="kAgSvc">0</strong></div><div class="kpi"><small>صافي الحليب المستلم (لتر)</small><strong id="kMilkNet">0</strong></div><div class="kpi"><small>صافي هامش الألبان</small><strong id="kMilkMargin">0</strong></div><div class="kpi"><small>حالات العيادة البيطرية</small><strong id="kVetCases">0</strong></div><div class="kpi"><small>الاستشارات والإرشاد</small><strong id="kConsults">0</strong></div><div class="kpi"><small>هامش الدواجن والمسلخ</small><strong id="kPoultryMargin">0</strong></div></div>
 <nav class="tabs noprint" id="tabs">
-<button class="tab active" data-tab="farmers">المزارعون</button><button class="tab" data-tab="crops">المحاصيل والتقارير</button><button class="tab" data-tab="contracts">الزراعة التعاقدية</button><button class="tab" data-tab="loans">القروض والتمويل</button><button class="tab" data-tab="livestock">الثروة الحيوانية والنحل</button><button class="tab" data-tab="followup">قسم المتابعة</button><button class="tab" data-tab="adminUnits">الهيئة الإدارية والوحدات</button><button class="tab" data-tab="agServices">مركز الخدمات الزراعية</button><button class="tab" data-tab="milkDept">تجميع وتسويق الألبان</button><button class="tab" data-tab="vetClinic">العيادة البيطرية</button><button class="tab" data-tab="poultryDept">الدواجن ومسلخ الدواجن</button><button class="tab" data-tab="dashboard">لوحة المؤشرات والملخص</button><button class="tab" data-tab="alerts">التنبيهات والمتأخرات</button><button class="tab" data-tab="inventory">المخزون</button><button class="tab" data-tab="finance">حسابات المزارعين والسندات</button><button class="tab" data-tab="cash">الصندوق والإيرادات والمصروفات</button><button class="tab" data-tab="journal">اليومية والأستاذ العام</button><button class="tab" data-tab="reports">التقارير الشهرية والسنوية</button><button class="tab" data-tab="settings">إعدادات الحساب</button><button class="tab" data-tab="users" data-role="admin">المستخدمون والصلاحيات</button><button class="tab" data-tab="imports" data-role="admin">استيراد الملفات</button><button class="tab" data-tab="auditLog" data-role="admin">سجل الرقابة والعمليات</button>
+<button class="tab active" data-tab="farmers">المزارعون</button><button class="tab" data-tab="crops">المحاصيل والتقارير</button><button class="tab" data-tab="contracts">الزراعة التعاقدية</button><button class="tab" data-tab="loans">القروض والتمويل</button><button class="tab" data-tab="livestock">الثروة الحيوانية والنحل</button><button class="tab" data-tab="followup">قسم المتابعة</button><button class="tab" data-tab="adminUnits">الهيئة الإدارية والوحدات</button><button class="tab" data-tab="agServices">مركز الخدمات الزراعية</button><button class="tab" data-tab="milkDept">تجميع وتسويق الألبان</button><button class="tab" data-tab="vetClinic">العيادة البيطرية</button><button class="tab" data-tab="poultryDept">الدواجن ومسلخ الدواجن</button><button class="tab" data-tab="communityProjects">مشاريع المبادرات المجتمعية</button><button class="tab" data-tab="dashboard">لوحة المؤشرات والملخص</button><button class="tab" data-tab="alerts">التنبيهات والمتأخرات</button><button class="tab" data-tab="inventory">المخزون</button><button class="tab" data-tab="finance">حسابات المزارعين والسندات</button><button class="tab" data-tab="cash">الصندوق والإيرادات والمصروفات</button><button class="tab" data-tab="journal">اليومية والأستاذ العام</button><button class="tab" data-tab="reports">التقارير الشهرية والسنوية</button><button class="tab" data-tab="settings">إعدادات الحساب</button><button class="tab" data-tab="users" data-role="admin">المستخدمون والصلاحيات</button><button class="tab" data-tab="imports" data-role="admin">استيراد الملفات</button><button class="tab" data-tab="auditLog" data-role="admin">سجل الرقابة والعمليات</button>
 </nav>
 <section id="farmers" class="panel active"><h2>إدارة المزارعين</h2><div class="formbox"><form id="farmerForm"><input type="hidden" name="oldId"><div class="grid">
 <div class="field"><label>رقم العضوية *</label><input name="id" required></div><div class="field"><label>اسم المزارع *</label><input name="name" required></div><div class="field"><label>نوع البطاقة</label><select name="cardType"><option value="">بدون بطاقة</option><option>بطاقة شخصية</option><option>بطاقة عائلية</option><option>بطاقة انتخابية</option><option>جواز سفر</option><option>بطاقة أخرى</option></select></div><div class="field"><label>رقم البطاقة</label><input name="cardNumber" autocomplete="off" placeholder="أدخل رقم البطاقة"></div><div class="field"><label>القرية</label><input name="village"></div><div class="field"><label>العزلة</label><input name="isolation"></div><div class="field"><label>المديرية</label><input name="district" value="باجل"></div><div class="field"><label>المحافظة</label><input name="governorate" value="الحديدة"></div><div class="field"><label>الانتساب للجمعية</label><select name="membership"><option>منتسب للجمعية</option><option>غير منتسب للجمعية</option></select></div><div class="field"><label>رقم الهاتف</label><input name="phone" inputmode="tel"></div><div class="field"><label>ملاحظات</label><input name="notes"></div></div><div class="buttons"><button>حفظ المزارع</button><button type="button" class="light" onclick="resetForm('farmerForm')">تفريغ الحقول</button></div></form></div><input class="search" placeholder="بحث بالاسم أو العضوية أو البطاقة أو القرية أو العزلة أو الهاتف" oninput="renderFarmers(this.value)"><div class="tablewrap"><table><thead><tr><th>العضوية</th><th>اسم المزارع</th><th>نوع البطاقة</th><th>رقم البطاقة</th><th>القرية</th><th>العزلة</th><th>المديرية</th><th>المحافظة</th><th>الانتساب</th><th>رقم الهاتف</th><th>الملاحظات</th><th>الإجراءات</th></tr></thead><tbody id="farmerRows"></tbody></table></div></section>
@@ -419,6 +419,71 @@ body{background-image:url('./assets/logo-watermark.png');background-position:cen
 <h3>سجل تسويق وبيع الدواجن</h3>
 <div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>المشتري</th><th>الصنف</th><th>الكمية</th><th>سعر البيع</th><th>إجمالي البيع</th><th>المصاريف</th><th>صافي الهامش</th><th>التحصيل</th><th>إجراء</th></tr></thead><tbody id="poultrySaleRows"></tbody></table></div>
 </section>
+<section id="communityProjects" class="panel">
+<h2>إدارة مشاريع المبادرات المجتمعية</h2>
+<div class="notice">تسجيل المبادرات التي تنفذها الجمعية والشركاء والمجتمع والجهات الأخرى في المجالات الزراعية والتعليمية والطرقات والمياه والبنية التحتية وغيرها. نسب المشاركة تُحسب تلقائياً من قيمة المساهمات النقدية والعينية المسجلة، ولا تُدخل يدوياً.</div>
+<div class="kpis">
+<div class="kpi"><small>إجمالي المبادرات</small><strong id="cpCount">0</strong></div>
+<div class="kpi"><small>قيمة المساهمات المسجلة</small><strong id="cpTotalContrib">0</strong></div>
+<div class="kpi"><small>مساهمة الشركاء</small><strong id="cpPartnerShare">0%</strong></div>
+<div class="kpi"><small>مساهمة المجتمع</small><strong id="cpCommunityShare">0%</strong></div>
+<div class="kpi"><small>مساهمة الجمعية</small><strong id="cpAssociationShare">0%</strong></div>
+<div class="kpi"><small>مبادرات قيد التنفيذ</small><strong id="cpActive">0</strong></div>
+</div>
+<div class="formbox">
+<h3>أولاً: بيانات المبادرة / المشروع</h3>
+<form id="communityProjectForm">
+<input type="hidden" name="key">
+<div class="grid">
+<div class="field"><label>رقم المبادرة *</label><input name="projectNo" required placeholder="مثال: مب-2026-001"></div>
+<div class="field"><label>اسم المبادرة *</label><input name="title" required placeholder="اسم واضح للمبادرة"></div>
+<div class="field"><label>المجال *</label><select name="domain" required><option value="">اختر المجال</option><option>زراعي</option><option>استصلاح الأراضي</option><option>التعليم</option><option>الطرقات</option><option>المياه والري</option><option>البيئة والتشجير</option><option>البنية التحتية</option><option>الصحة</option><option>تنمية مجتمعية</option><option>مجال آخر</option></select></div>
+<div class="field"><label>نوع الأعمال</label><input name="activityType" placeholder="إضافة فصول، ردم طريق، تسوية أرض..."></div>
+<div class="field"><label>الموقع (القرية / العزلة)</label><input name="location" placeholder="الموقع التفصيلي"></div>
+<div class="field"><label>الشريك / الجهة الرئيسية</label><input name="mainPartner" placeholder="اسم الشريك أو الجهة"></div>
+<div class="field"><label>تاريخ البداية</label><input name="startDate" type="date"></div>
+<div class="field"><label>التاريخ المستهدف للإنجاز</label><input name="endDate" type="date"></div>
+<div class="field"><label>حالة المشروع</label><select name="status"><option>مقترح</option><option>قيد التجهيز</option><option>قيد التنفيذ</option><option>متوقف</option><option>منجز</option><option>ملغي</option></select></div>
+<div class="field"><label>نسبة الإنجاز الفعلية (%)</label><input name="progress" type="number" min="0" max="100" step="1" value="0"></div>
+<div class="field"><label>التكلفة / الموازنة التقديرية</label><input name="targetBudget" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>التكلفة الفعلية المسجلة</label><input name="actualCost" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>المساحة المستهدفة (هكتار)</label><input name="targetArea" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>المساحة المنفذة (هكتار)</label><input name="completedArea" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>طول الطريق المستهدف (كم)</label><input name="targetRoadKm" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>طول الطريق المنفذ (كم)</label><input name="completedRoadKm" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>عدد الفصول المستهدف</label><input name="targetClassrooms" type="number" min="0" step="1" value="0"></div>
+<div class="field"><label>عدد الفصول المنفذ</label><input name="completedClassrooms" type="number" min="0" step="1" value="0"></div>
+<div class="field"><label>عدد المستفيدين المتوقع</label><input name="beneficiaries" type="number" min="0" step="1" value="0"></div>
+<div class="field"><label>المسؤول عن المتابعة</label><input name="supervisor" placeholder="اسم المسؤول"></div>
+</div>
+<div class="field"><label>وصف الأعمال والمخرجات المتوقعة</label><textarea name="description" rows="2" placeholder="مثال: استصلاح وتسوية أرض زراعية، ردم وتسوية طريق، بناء فصول دراسية..."></textarea></div>
+<div class="field"><label>ملاحظات</label><textarea name="notes" rows="2"></textarea></div>
+<div class="buttons"><button>حفظ بيانات المبادرة</button><button type="button" class="light" onclick="resetForm('communityProjectForm')">تفريغ الحقول</button></div>
+</form>
+</div>
+<div class="formbox">
+<h3>ثانياً: تسجيل مساهمات الجهات المشاركة</h3>
+<p class="muted">أضف سجلاً مستقلاً لكل مساهمة. أدخل القيمة النقدية، أو القيمة التقديرية للمساهمة العينية (مثل المعدات والآليات والمواد وساعات العمل) دون تكرار قيمتها في النقدي والعيني.</p>
+<form id="communityContributionForm">
+<div class="grid">
+<div class="field"><label>المبادرة *</label><select name="projectKey" id="cpProjectSelect" required><option value="">اختر المبادرة</option></select></div>
+<div class="field"><label>اسم الجهة / المساهم *</label><input name="contributorName" required placeholder="اسم الشريك أو ممثل المجتمع"></div>
+<div class="field"><label>تصنيف المساهم *</label><select name="contributorType" required><option value="">اختر التصنيف</option><option>الشركاء</option><option>المجتمع</option><option>الجمعية</option><option>جهة حكومية</option><option>جهة أخرى</option></select></div>
+<div class="field"><label>المساهمة النقدية</label><input name="cashAmount" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>القيمة التقديرية للمساهمة العينية</label><input name="inKindValue" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>تاريخ المساهمة</label><input name="date" type="date"></div>
+<div class="field"><label>رقم السند / المرجع (إن وجد)</label><input name="reference" placeholder="رقم سند أو محضر أو مستند"></div>
+</div>
+<div class="field"><label>تفاصيل المساهمة العينية أو الملاحظات</label><textarea name="details" rows="2" placeholder="معدات، آليات، مواد بناء، عمالة، نقل، أرض، ساعات عمل..."></textarea></div>
+<div class="buttons"><button>إضافة المساهمة</button><button type="button" class="light" onclick="resetForm('communityContributionForm')">تفريغ الحقول</button></div>
+</form>
+</div>
+<div class="notice"><b>طريقة الاحتساب:</b> قيمة المساهمة = النقدي + القيمة العينية. نسبة كل جهة = إجمالي مساهمات تصنيفها ÷ إجمالي مساهمات المشروع × 100. النسب المعروضة تخص المساهمات المسجلة فقط، ولا تعني بالضرورة نسبة الإنجاز أو نسبة تمويل الموازنة الكاملة.</div>
+<input class="search" id="cpSearch" placeholder="بحث برقم المبادرة أو الاسم أو المجال أو الموقع أو الشريك" oninput="renderCommunityProjects()">
+<div class="tablewrap"><table><thead><tr><th>رقم المبادرة</th><th>المبادرة والمجال</th><th>الموقع</th><th>الحالة</th><th>الإنجاز</th><th>الموازنة التقديرية</th><th>التكلفة الفعلية</th><th>إجمالي المساهمات</th><th>الشركاء %</th><th>المجتمع %</th><th>الجمعية %</th><th>الحكومية %</th><th>أخرى %</th><th>إجراءات</th></tr></thead><tbody id="communityProjectRows"></tbody></table></div>
+<h3>سجل مساهمات الجهات</h3>
+<div class="tablewrap"><table><thead><tr><th>المبادرة</th><th>الجهة المساهمة</th><th>التصنيف</th><th>نقدي</th><th>عيني</th><th>إجمالي المساهمة</th><th>نسبة المساهمة من إجمالي المشروع</th><th>التاريخ</th><th>المرجع / التفاصيل</th><th>إجراءات</th></tr></thead><tbody id="communityContributionRows"></tbody></table></div>
+</section>
 <section id="dashboard" class="panel">
 <h2>لوحة المؤشرات والملخص التنفيذي الشامل</h2>
 <div class="notice">ملخص شامل لجميع أقسام المنظومة (المزارعون، المحاصيل، الزراعة التعاقدية، القروض، الثروة الحيوانية والنحل، المتابعة، الهيئة الإدارية والحوافز، مركز الخدمات الزراعية، تجميع وتسويق الألبان، العيادة البيطرية، المخزون، والصندوق).</div>
@@ -484,10 +549,10 @@ body{background-image:url('./assets/logo-watermark.png');background-position:cen
 </main>
 <div id="modal"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">تفاصيل</h2><button class="danger" onclick="closeModal()">إغلاق</button></div><div id="modalBody"></div></div></div>
 <script>
-const DBKEY='bajil_khalfiyah_v8';const OLDKEY='bajil_khalfiyah_v7';const LEGACYKEY='bajil_khalfiyah_v6';const OLDERKEY='bajil_khalfiyah_v3';const OLDESTKEY='bajil_khalfiyah_v2';let db={farmers:[],crops:[],inventory:[],finance:[],movements:[],users:[],counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,poultry:0},journal:[],cashOps:[],contracts:[],loans:[],livestock:[],followup:[],adminMembers:[],incentives:[],auditLog:[],agServices:[],agConsultations:[],milkDeliveries:[],milkSales:[],vetRecords:[],poultryPurchases:[],poultrySales:[]};let currentUser=null,pendingImport=null,lastStatement='';
+const DBKEY='bajil_khalfiyah_v8';const OLDKEY='bajil_khalfiyah_v7';const LEGACYKEY='bajil_khalfiyah_v6';const OLDERKEY='bajil_khalfiyah_v3';const OLDESTKEY='bajil_khalfiyah_v2';let db={farmers:[],crops:[],inventory:[],finance:[],movements:[],users:[],counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,poultry:0},journal:[],cashOps:[],contracts:[],loans:[],livestock:[],followup:[],adminMembers:[],incentives:[],auditLog:[],agServices:[],agConsultations:[],milkDeliveries:[],milkSales:[],vetRecords:[],poultryPurchases:[],poultrySales:[],communityProjects:[]};let currentUser=null,pendingImport=null,lastStatement='';
 const $=x=>document.getElementById(x),today=()=>new Date().toISOString().slice(0,10),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function load(){try{let raw=localStorage.getItem(DBKEY)||localStorage.getItem(OLDKEY)||localStorage.getItem(LEGACYKEY)||localStorage.getItem(OLDERKEY)||localStorage.getItem(OLDESTKEY);let d=raw?JSON.parse(raw):null;if(d)db={...db,...d,counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,poultry:0,...(d.counters||{})},journal:d.journal||[],cashOps:d.cashOps||[],contracts:d.contracts||[],loans:d.loans||[],livestock:d.livestock||[],followup:d.followup||[],adminMembers:d.adminMembers||[],incentives:d.incentives||[],auditLog:d.auditLog||[],agServices:d.agServices||[],agConsultations:d.agConsultations||[],milkDeliveries:d.milkDeliveries||[],milkSales:d.milkSales||[],vetRecords:d.vetRecords||[],poultryPurchases:d.poultryPurchases||[],poultrySales:d.poultrySales||[]};}catch(e){alert('تعذرت قراءة قاعدة البيانات المحلية')};db.farmers=db.farmers.map(f=>({...f,cardType:f.cardType||'',cardNumber:f.cardNumber||''}));if(!db.users.length)db.users=[{username:'الخلفية',password:'1234',role:'admin',active:true}]}
+function load(){try{let raw=localStorage.getItem(DBKEY)||localStorage.getItem(OLDKEY)||localStorage.getItem(LEGACYKEY)||localStorage.getItem(OLDERKEY)||localStorage.getItem(OLDESTKEY);let d=raw?JSON.parse(raw):null;if(d)db={...db,...d,counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,poultry:0,...(d.counters||{})},journal:d.journal||[],cashOps:d.cashOps||[],contracts:d.contracts||[],loans:d.loans||[],livestock:d.livestock||[],followup:d.followup||[],adminMembers:d.adminMembers||[],incentives:d.incentives||[],auditLog:d.auditLog||[],agServices:d.agServices||[],agConsultations:d.agConsultations||[],milkDeliveries:d.milkDeliveries||[],milkSales:d.milkSales||[],vetRecords:d.vetRecords||[],poultryPurchases:d.poultryPurchases||[],poultrySales:d.poultrySales||[],communityProjects:Array.isArray(d.communityProjects)?d.communityProjects:[]};}catch(e){alert('تعذرت قراءة قاعدة البيانات المحلية')};db.farmers=db.farmers.map(f=>({...f,cardType:f.cardType||'',cardNumber:f.cardNumber||''}));if(!db.users.length)db.users=[{username:'الخلفية',password:'1234',role:'admin',active:true}]}
 function save(){try{localStorage.setItem(DBKEY,JSON.stringify(db));renderAll()}catch(e){alert('مساحة التخزين غير كافية. نزّل نسخة احتياطية واحذف الملفات/البيانات غير اللازمة.')}} 
 function login(e){e.preventDefault();load();let u=$('loginUser').value.trim(),p=$('loginPass').value,user=db.users.find(x=>x.username===u&&x.password===p&&x.active);if(!user){$('loginError').style.display='block';return}currentUser=user;$('login').style.display='none';$('app').style.display='block';$('welcome').textContent='المستخدم: '+u+' – '+roleName(user.role);applyPermissions();renderAll()}
 function logout(){$('app').style.display='none';$('login').style.display='flex';$('loginPass').value='';currentUser=null}
@@ -545,9 +610,9 @@ function downloadCSV(rows,name){
 }
 function exportCropReport(){cropReport();const rows=window.reportRows||[];if(window.XLSX)exportRowsXLSX(rows,'تقرير المحاصيل');else downloadCSV(rows,'تقرير المحاصيل')}
 function backup(){let a=document.createElement('a'),blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='نسخة_جمعية_الخلفية_'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
-function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.farmers)||!Array.isArray(x.finance))throw 0;if(!confirm('سيتم استبدال بيانات البرنامج الحالية. هل تريد المتابعة؟'))return;db={...db,...x,counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,...(x.counters||{})},journal:x.journal||[],cashOps:x.cashOps||[],contracts:x.contracts||[],loans:x.loans||[],livestock:x.livestock||[],followup:x.followup||[],adminMembers:x.adminMembers||[],incentives:x.incentives||[],auditLog:x.auditLog||[],agServices:x.agServices||[],agConsultations:x.agConsultations||[],milkDeliveries:x.milkDeliveries||[],milkSales:x.milkSales||[],vetRecords:x.vetRecords||[]};save();alert('تمت الاستعادة')}catch(_){alert('ملف النسخة الاحتياطية غير صالح')}e.target.value=''};r.readAsText(f)}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.farmers)||!Array.isArray(x.finance))throw 0;if(!confirm('سيتم استبدال بيانات البرنامج الحالية. هل تريد المتابعة؟'))return;db={...db,...x,counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,...(x.counters||{})},journal:x.journal||[],cashOps:x.cashOps||[],contracts:x.contracts||[],loans:x.loans||[],livestock:x.livestock||[],followup:x.followup||[],adminMembers:x.adminMembers||[],incentives:x.incentives||[],auditLog:x.auditLog||[],agServices:x.agServices||[],agConsultations:x.agConsultations||[],milkDeliveries:x.milkDeliveries||[],milkSales:x.milkSales||[],vetRecords:x.vetRecords||[],communityProjects:Array.isArray(x.communityProjects)?x.communityProjects:[]};save();alert('تمت الاستعادة')}catch(_){alert('ملف النسخة الاحتياطية غير صالح')}e.target.value=''};r.readAsText(f)}
 function exportRowsXLSX(rows,name){if(!window.XLSX)return alert('مكتبة Excel غير متاحة. تحقق من الاتصال بالإنترنت');let ws=XLSX.utils.json_to_sheet(rows),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,name.slice(0,31));XLSX.writeFile(wb,name+'_'+today()+'.xlsx')}
-function exportExcel(){if(!window.XLSX){downloadCSV(db.farmers,'بيانات_المزارعين');alert('تم تصدير بيانات المزارعين بصيغة CSV. للحصول على جميع الأقسام دفعة واحدة استخدم النسخة الاحتياطية JSON.');return}let wb=XLSX.utils.book_new();[['المزارعون',db.farmers],['المحاصيل',db.crops],['الزراعة التعاقدية',db.contracts],['القروض والتمويل',db.loans],['الثروة الحيوانية والنحل',db.livestock],['المتابعة',db.followup],['الهيئة والوحدات',db.adminMembers],['الحوافز',db.incentives],['الخدمات الزراعية',db.agServices],['الاستشارات الزراعية',db.agConsultations],['توريد الألبان',db.milkDeliveries],['تسويق الألبان',db.milkSales],['العيادة البيطرية',db.vetRecords],['شراء ومسلخ الدواجن',db.poultryPurchases],['تسويق الدواجن',db.poultrySales],['المخزون',db.inventory],['الحسابات',db.finance],['حركات المخزون',db.movements],['دفتر اليومية',db.journal.map(({attachment,...x})=>x)],['الصندوق',db.cashOps.map(({attachment,...x})=>x)],['سجل الرقابة',db.auditLog||[]],['المستخدمون',db.users.map(({password,...x})=>x)]].forEach(([n,a])=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(a),n));XLSX.writeFile(wb,'بيانات_جمعية_الخلفية_'+today()+'.xlsx')}
+function exportExcel(){if(!window.XLSX){downloadCSV(db.farmers,'بيانات_المزارعين');alert('تم تصدير بيانات المزارعين بصيغة CSV. للحصول على جميع الأقسام دفعة واحدة استخدم النسخة الاحتياطية JSON.');return}let wb=XLSX.utils.book_new();[['المزارعون',db.farmers],['المحاصيل',db.crops],['الزراعة التعاقدية',db.contracts],['القروض والتمويل',db.loans],['الثروة الحيوانية والنحل',db.livestock],['المتابعة',db.followup],['الهيئة والوحدات',db.adminMembers],['الحوافز',db.incentives],['الخدمات الزراعية',db.agServices],['الاستشارات الزراعية',db.agConsultations],['توريد الألبان',db.milkDeliveries],['تسويق الألبان',db.milkSales],['العيادة البيطرية',db.vetRecords],['شراء ومسلخ الدواجن',db.poultryPurchases],['تسويق الدواجن',db.poultrySales],['المخزون',db.inventory],['الحسابات',db.finance],['حركات المخزون',db.movements],['دفتر اليومية',db.journal.map(({attachment,...x})=>x)],['الصندوق',db.cashOps.map(({attachment,...x})=>x)],['سجل الرقابة',db.auditLog||[]],['المبادرات المجتمعية',db.communityProjects.map(p=>({...p,contributions:JSON.stringify(p.contributions||[])}))],['مساهمات المبادرات',db.communityProjects.flatMap(p=>(p.contributions||[]).map(c=>({projectNo:p.projectNo,projectTitle:p.title,...c})))],['المستخدمون',db.users.map(({password,...x})=>x)]].forEach(([n,a])=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(a),n));XLSX.writeFile(wb,'بيانات_جمعية_الخلفية_'+today()+'.xlsx')}
 const aliases={id:['رقم العضوية','العضوية','كود المزارع','farmerid','id','member id'],name:['اسم المزارع','المزارع','الاسم','name','farmer name'],village:['القرية','المحل','village'],isolation:['العزلة','isolation'],district:['المديرية','district'],governorate:['المحافظة','governorate'],phone:['الهاتف','رقم الهاتف','الجوال','phone'],cardType:['نوع البطاقة','نوع الوثيقة','card type','cardtype'],cardNumber:['رقم البطاقة','رقم الوثيقة','رقم الهوية','card number','cardnumber','national id'],membership:['الانتساب','الحالة','عضوية الجمعية','membership'],farmerId:['رقم العضوية','العضوية','كود المزارع','farmerid','id'],type:['المحصول','نوع المحصول','crop','crop type'],otherType:['محصول آخر','اسم المحصول'],area:['المساحة','المساحة هكتار','area'],seed:['البذور','كمية البذور','seed'],yield:['الإنتاج','الانتاج','الإنتاج كجم','yield'],season:['الموسم','الموسم الزراعي','season'],date:['التاريخ','تاريخ التسجيل','date'],code:['الكود','كود الصنف','code'],qty:['الكمية','الرصيد','qty','quantity'],unit:['الوحدة','unit'],desc:['البيان','الوصف','التفاصيل','description'],debit:['مدين','مديونية','قرض','debit'],credit:['دائن','سداد','credit'],amount:['المبلغ','amount'],status:['الحالة','status']};
 function norm(s){return String(s??'').trim().toLowerCase().replace(/[ًٌٍَُِّْـ]/g,'').replace(/[\s_\-\/]/g,'')}
 function guessTarget(headers){let h=headers.map(norm);if(h.some(x=>aliases.type.some(a=>norm(a)===x))&&h.some(x=>aliases.area.some(a=>norm(a)===x)))return'crops';if(h.some(x=>aliases.code.some(a=>norm(a)===x))&&h.some(x=>aliases.qty.some(a=>norm(a)===x)))return'inventory';if(h.some(x=>aliases.id.some(a=>norm(a)===x))&&h.some(x=>aliases.name.some(a=>norm(a)===x)))return'farmers';if(h.some(x=>aliases.debit.some(a=>norm(a)===x))||h.some(x=>aliases.credit.some(a=>norm(a)===x)))return'finance';return''}
@@ -1597,6 +1662,125 @@ window.renderAll=function(){
  if(typeof renderPoultryPurchases==='function')renderPoultryPurchases($('poultryDept .search')?.value||'');
  if(typeof renderPoultrySales==='function')renderPoultrySales();
 };
+
+
+/* bajil-community-projects-v1: independent project and contribution register */
+(function(){
+ const cpNum=v=>{const n=Number(v);return Number.isFinite(n)&&n>0?n:0;};
+ const cpFmt=v=>cpNum(v).toLocaleString('en-US',{maximumFractionDigits:2});
+ const cpPct=(a,b)=>b>0?((a/b)*100).toFixed(2)+'%':'0%';
+ const cpTotals=p=>{
+  const a=Array.isArray(p.contributions)?p.contributions:[];
+  const by={الشركاء:0,المجتمع:0,الجمعية:0,'جهة حكومية':0,'جهة أخرى':0};
+  let total=0,cash=0,inkind=0;
+  a.forEach(x=>{const v=cpNum(x.cashAmount)+cpNum(x.inKindValue);total+=v;cash+=cpNum(x.cashAmount);inkind+=cpNum(x.inKindValue);by[x.contributorType]=(by[x.contributorType]||0)+v;});
+  return {total,cash,inkind,by};
+ };
+ function refreshCpProjects(){
+  const sel=$('cpProjectSelect');if(!sel)return;
+  const cur=sel.value;
+  sel.innerHTML='<option value="">اختر المبادرة</option>'+db.communityProjects.map(p=>'<option value="'+esc(p.key)+'">'+esc(p.projectNo)+' - '+esc(p.title)+'</option>').join('');
+  if(db.communityProjects.some(p=>p.key===cur))sel.value=cur;
+ }
+ window.renderCommunityProjects=function(){
+  if(!$('communityProjectRows'))return;
+  refreshCpProjects();
+  const q=($('cpSearch')?.value||'').trim().toLowerCase();
+  const projects=db.communityProjects.filter(p=>!q||[p.projectNo,p.title,p.domain,p.location,p.mainPartner,p.activityType,p.status].join(' ').toLowerCase().includes(q));
+  $('communityProjectRows').innerHTML=projects.map(p=>{
+   const t=cpTotals(p),b=t.by;
+   return '<tr><td>'+esc(p.projectNo)+'</td><td><b>'+esc(p.title)+'</b><br><span class="muted">'+esc(p.domain)+' – '+esc(p.activityType||'')+'</span></td><td>'+esc(p.location||'—')+'</td><td>'+esc(p.status||'—')+'</td><td>'+cpFmt(p.progress)+'%</td><td>'+cpFmt(p.targetBudget)+'</td><td>'+cpFmt(p.actualCost)+'</td><td><b>'+cpFmt(t.total)+'</b></td><td>'+cpPct(b['الشركاء']||0,t.total)+'</td><td>'+cpPct(b['المجتمع']||0,t.total)+'</td><td>'+cpPct(b['الجمعية']||0,t.total)+'</td><td>'+cpPct(b['جهة حكومية']||0,t.total)+'</td><td>'+cpPct(b['جهة أخرى']||0,t.total)+'</td><td><button class="small" onclick="editCommunityProject(\''+p.key+'\')">تعديل</button> <button class="small danger" onclick="deleteCommunityProject(\''+p.key+'\')">حذف</button></td></tr>';
+  }).join('')||'<tr><td colspan="14">لا توجد مبادرات مسجلة</td></tr>';
+  const contribRows=[];
+  db.communityProjects.forEach(p=>{
+   const t=cpTotals(p);
+   (p.contributions||[]).forEach(c=>{
+    const val=cpNum(c.cashAmount)+cpNum(c.inKindValue);
+    contribRows.push('<tr><td>'+esc(p.projectNo)+' - '+esc(p.title)+'</td><td>'+esc(c.contributorName)+'</td><td>'+esc(c.contributorType)+'</td><td>'+cpFmt(c.cashAmount)+'</td><td>'+cpFmt(c.inKindValue)+'</td><td><b>'+cpFmt(val)+'</b></td><td>'+cpPct(val,t.total)+'</td><td>'+esc(c.date||'—')+'</td><td>'+esc(c.reference||'')+' '+esc(c.details||'')+'</td><td><button class="small" onclick="editCommunityContribution(\''+p.key+'\',\''+c.key+'\')">تعديل</button> <button class="small danger" onclick="deleteCommunityContribution(\''+p.key+'\',\''+c.key+'\')">حذف</button></td></tr>');
+   });
+  });
+  $('communityContributionRows').innerHTML=contribRows.join('')||'<tr><td colspan="10">لا توجد مساهمات مسجلة بعد</td></tr>';
+  const all={total:0,by:{الشركاء:0,المجتمع:0,الجمعية:0}};
+  db.communityProjects.forEach(p=>{const t=cpTotals(p);all.total+=t.total;Object.keys(all.by).forEach(k=>all.by[k]+=t.by[k]||0);});
+  $('cpCount').textContent=db.communityProjects.length;
+  $('cpTotalContrib').textContent=cpFmt(all.total);
+  $('cpPartnerShare').textContent=cpPct(all.by['الشركاء'],all.total);
+  $('cpCommunityShare').textContent=cpPct(all.by['المجتمع'],all.total);
+  $('cpAssociationShare').textContent=cpPct(all.by['الجمعية'],all.total);
+  $('cpActive').textContent=db.communityProjects.filter(p=>p.status==='قيد التنفيذ').length;
+ };
+ $('communityProjectForm').onsubmit=e=>{
+  e.preventDefault();if(currentUser?.role==='viewer')return;
+  const x=Object.fromEntries(new FormData(e.target));
+  x.projectNo=x.projectNo.trim();x.title=x.title.trim();
+  if(!x.projectNo||!x.title)return alert('أدخل رقم المبادرة واسمها');
+  if(x.endDate&&x.startDate&&x.endDate<x.startDate)return alert('تاريخ الانتهاء لا يمكن أن يسبق تاريخ البداية');
+  const n=Number(x.progress);if(!Number.isFinite(n)||n<0||n>100)return alert('نسبة الإنجاز يجب أن تكون بين 0 و100');
+  ['targetBudget','actualCost','targetArea','completedArea','targetRoadKm','completedRoadKm','targetClassrooms','completedClassrooms','beneficiaries'].forEach(k=>{x[k]=cpNum(x[k]);});
+  x.progress=n;
+  const duplicate=db.communityProjects.find(p=>p.projectNo.toLowerCase()===x.projectNo.toLowerCase()&&p.key!==x.key);
+  if(duplicate)return alert('رقم المبادرة مسجل مسبقاً');
+  if(x.key){
+   const i=db.communityProjects.findIndex(p=>p.key===x.key);if(i<0)return alert('لم يتم العثور على المبادرة المطلوب تعديلها');
+   x.contributions=db.communityProjects[i].contributions||[];
+   db.communityProjects[i]={...db.communityProjects[i],...x};
+   if(typeof logAudit==='function')logAudit('تعديل مبادرة مجتمعية',x.projectNo+' – '+x.title);
+  }else{
+   x.key=uid();x.contributions=[];db.communityProjects.push(x);
+   if(typeof logAudit==='function')logAudit('إضافة مبادرة مجتمعية',x.projectNo+' – '+x.title);
+  }
+  resetForm('communityProjectForm');save();
+ };
+ $('communityContributionForm').elements.date.value=today();
+ $('communityContributionForm').onsubmit=e=>{
+  e.preventDefault();if(currentUser?.role==='viewer')return;
+  const x=Object.fromEntries(new FormData(e.target));
+  const p=db.communityProjects.find(z=>z.key===x.projectKey);
+  if(!p)return alert('اختر مبادرة صحيحة أولاً');
+  x.cashAmount=cpNum(x.cashAmount);x.inKindValue=cpNum(x.inKindValue);
+  if(x.cashAmount+x.inKindValue<=0)return alert('أدخل قيمة نقدية أو قيمة عينية أكبر من صفر');
+  if(!x.contributorName.trim())return alert('أدخل اسم الجهة أو المساهم');
+  if(x.key){
+   const i=(p.contributions||[]).findIndex(c=>c.key===x.key);if(i<0)return alert('تعذر العثور على سجل المساهمة');
+   p.contributions[i]={...p.contributions[i],...x};
+   if(typeof logAudit==='function')logAudit('تعديل مساهمة مجتمعية',p.projectNo+' – '+x.contributorName);
+  }else{
+   x.key=uid();p.contributions=p.contributions||[];p.contributions.push(x);
+   if(typeof logAudit==='function')logAudit('إضافة مساهمة مجتمعية',p.projectNo+' – '+x.contributorName+' – '+cpFmt(x.cashAmount+x.inKindValue));
+  }
+  resetForm('communityContributionForm');$('communityContributionForm').elements.date.value=today();save();
+ };
+ window.editCommunityProject=function(k){
+  const x=db.communityProjects.find(p=>p.key===k);if(!x)return;
+  const f=$('communityProjectForm');Object.keys(x).forEach(a=>{if(f.elements[a]&&a!=='contributions')f.elements[a].value=x[a]??'';});
+  f.elements.key.value=x.key;document.querySelector('[data-tab="communityProjects"]').click();
+ };
+ window.deleteCommunityProject=function(k){
+  if(currentUser?.role==='viewer')return;
+  const p=db.communityProjects.find(x=>x.key===k);if(!p)return;
+  if(!confirm('سيتم حذف المبادرة وجميع سجلات مساهماتها. لا يتم حذف أي بيانات من الأقسام المالية الأخرى. هل تريد المتابعة؟'))return;
+  db.communityProjects=db.communityProjects.filter(x=>x.key!==k);
+  if(typeof logAudit==='function')logAudit('حذف مبادرة مجتمعية',p.projectNo+' – '+p.title);
+  save();
+ };
+ window.editCommunityContribution=function(pk,ck){
+  const p=db.communityProjects.find(x=>x.key===pk),c=p?.contributions?.find(x=>x.key===ck);if(!p||!c)return;
+  const f=$('communityContributionForm');refreshCpProjects();
+  Object.keys(c).forEach(a=>{if(f.elements[a])f.elements[a].value=c[a]??'';});
+  f.elements.projectKey.value=pk;f.elements.key.value=ck;
+  document.querySelector('[data-tab="communityProjects"]').click();
+ };
+ window.deleteCommunityContribution=function(pk,ck){
+  if(currentUser?.role==='viewer')return;
+  const p=db.communityProjects.find(x=>x.key===pk);if(!p)return;
+  if(!confirm('حذف سجل المساهمة؟'))return;
+  p.contributions=(p.contributions||[]).filter(c=>c.key!==ck);
+  if(typeof logAudit==='function')logAudit('حذف مساهمة مجتمعية',p.projectNo);
+  save();
+ };
+ const baseRenderAll=renderAll;
+ renderAll=function(){baseRenderAll();renderCommunityProjects();};
+})();
 
 load(); if($('reportYear'))$('reportYear').value=new Date().getFullYear(); // تجهيز قاعدة البيانات المحلية قبل تسجيل الدخول
 function updateNetworkStatus(){const el=$('networkStatus');if(el){el.textContent=navigator.onLine?'● متصل بالإنترنت':'● يعمل دون إنترنت';el.style.color=navigator.onLine?'#b7f7c7':'#ffd38a';}}
