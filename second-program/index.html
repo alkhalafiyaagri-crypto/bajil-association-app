@@ -2740,7 +2740,7 @@ function renderPanel(panelId){
 }
 function activateTab(button){
  if(!button||!button.dataset||!button.dataset.tab)return;
- if(button.dataset.role==='admin'&&(!window.currentUser||window.currentUser.role!=='admin'))return;
+ if(button.dataset.role==='admin'&&(typeof currentUser==='undefined'||!currentUser||currentUser.role!=='admin'))return;
  const id=button.dataset.tab,panel=document.getElementById(id);if(!panel){console.error('Missing tab panel:',id);return;}
  document.querySelectorAll('.tab,.panel').forEach(el=>el.classList.remove('active'));
  button.classList.add('active');panel.classList.add('active');
