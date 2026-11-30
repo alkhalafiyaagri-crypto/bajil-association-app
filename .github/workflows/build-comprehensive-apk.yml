@@ -885,7 +885,7 @@ jobs:
           p=Path("bajil_android_project/app/src/main/assets/index.html")
           s=p.read_text(encoding="utf-8")
           # Move the branch label out of the association title into its own line.
-          if 'class="association-branch"' not in s:
+          if 'class="association-branch"' not in s and 'class="brand-branch"' not in s:
               s,n=re.subn(r'(<h1>)([^<]*?)\s*[–-]\s*فرع عزلة الخلفية(</h1>)',
                           r'\1\2\3<div class="association-branch">فرع عزلة الخلفية</div>',s,count=1)
               if n!=1:
