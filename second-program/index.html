@@ -2397,6 +2397,19 @@ window.BajilInternal={
 };
 })();
 
+window.BajilInternal={
+ getCurrentUser:()=>currentUser,
+ renderers:{
+  farmers:[renderFarmers],crops:[renderCrops,cropReport],contracts:[renderContracts],loans:[renderLoans],
+  agServices:[renderAgServices,renderAgConsultations],followup:[renderFollowup],communityProjects:[refreshCpProjects],
+  livestock:[renderLivestock],beeUnit:[renderBeeUnit],seedBank:[()=>window.renderSeedBank&&window.renderSeedBank()],
+  dieselUnit:[()=>window.renderDieselUnit&&window.renderDieselUnit()],vetClinic:[renderVetRecords],
+  milkDept:[renderMilkDeliveries,renderMilkSales],poultryDept:[renderPoultryPurchases,renderPoultrySales],
+  adminUnits:[renderAdminMembers,renderIncentives],inventory:[renderStock],finance:[renderFinance],
+  cash:[renderCash],journal:[renderJournal,renderLedger],dashboard:[renderExecutiveDashboard],
+  alerts:[renderAlerts],reports:[runFinancialReport],auditLog:[renderAuditLog],users:[renderUsers]
+ }
+};
 load(); if($('reportYear'))$('reportYear').value=new Date().getFullYear(); // تجهيز قاعدة البيانات المحلية قبل تسجيل الدخول
 
 </script>
@@ -2550,7 +2563,7 @@ window.addEventListener('load',()=>{
   window.editMachine=function(code){const machine=arr('machines').find(x=>x.code===code);if(!machine)return;const form=$('machineForm');if(!form.elements.editKey){const h=document.createElement('input');h.type='hidden';h.name='editKey';form.appendChild(h);}Object.keys(machine).forEach(k=>{if(form.elements[k])form.elements[k].value=machine[k]??'';});form.elements.editKey.value=machine.key||machine.code;form.scrollIntoView({behavior:'smooth',block:'center'});};
   window.deleteMachine=function(code){if(arr('machineOperations').some(x=>x.machineCode===code)||arr('dieselMoves').some(x=>x.machineCode===code))return alert('لا يمكن حذف معدة مرتبطة بحركات أو عمليات سابقة.');if(!confirm('حذف المعدة '+code+'؟'))return;const old=arr('machines').slice();db.machines=old.filter(x=>x.code!==code);if(!save())db.machines=old;};
   window.deleteMachineOperation=function(key){const op=arr('machineOperations').find(x=>x.key===key);if(!op)return;const linked=arr('dieselMoves').filter(x=>x.sourceOperationKey===key);if(n(op.liters)>0&&!linked.length)return alert('لا يمكن حذف عملية قديمة لا يوجد لها رابط صرف وقود آمن.');if(!confirm('حذف عملية التشغيل وعكس خصم الوقود المرتبط بها؟'))return;const oldOps=arr('machineOperations').slice(),oldMoves=arr('dieselMoves').slice(),machine=arr('machines').find(x=>x.code===op.machineCode),oldMeter=machine?n(machine.hourMeter):null;db.machineOperations=oldOps.filter(x=>x.key!==key);db.dieselMoves=oldMoves.filter(x=>x.sourceOperationKey!==key);if(machine)machine.hourMeter=Math.max(0,n(machine.hourMeter)-n(op.hours));if(!save()){db.machineOperations=oldOps;db.dieselMoves=oldMoves;if(machine)machine.hourMeter=oldMeter;}};
-  $('seedLotForm').addEventListener('submit',e=>{e.preventDefault();if(currentUser?.role==='viewer')return;const form=e.target,x=Object.fromEntries(new FormData(form)),editKey=x.editKey;delete x.editKey;x.code=String(x.code||'').trim();x.qty=n(x.qty);if(!x.code||!String(x.crop||'').trim())return alert('أدخل كود الصنف والمحصول');if(arr('seedLots').some(z=>z.code===x.code&&String(z.key||z.code)!==String(editKey||'')))return alert('كود الصنف مسجل مسبقاً');const old=arr('seedLots').slice(),existing=editKey?arr('seedLots').find(z=>String(z.key||z.code)===String(editKey)):null;if(editKey&&!existing)return alert('تعذر العثور على صنف البذور المطلوب');if(existing){const hasMoves=arr('seedMoves').some(m=>m.lotCode===existing.code);x.key=existing.key||uid();if(hasMoves)x.qty=n(existing.qty);if(existing.code!==x.code&&hasMoves)arr('seedMoves').forEach(m=>{if(m.lotCode===existing.code)m.lotCode=x.code;});db.seedLots=db.seedLots.map(z=>z===existing?x:z);}else{x.key=uid();arr('seedLots').push(x);}if(!save()){db.seedLots=old;return;}resetForm('seedLotForm');if(form.elements.editKey)form.elements.editKey.value='';});
+  $('seedLotForm').addEventListener('submit',e=>{e.preventDefault();if(currentUser?.role==='viewer')return;const form=e.target,x=Object.fromEntries(new FormData(form)),editKey=x.editKey;delete x.editKey;x.code=String(x.code||'').trim();x.qty=n(x.qty);if(!x.code||!String(x.crop||'').trim())return alert('أدخل كود الصنف والمحصول');if(arr('seedLots').some(z=>z.code===x.code&&String(z.key||z.code)!==String(editKey||'')))return alert('كود الصنف مسجل مسبقاً');const old=arr('seedLots').slice(),oldMoves=arr('seedMoves').slice(),existing=editKey?arr('seedLots').find(z=>String(z.key||z.code)===String(editKey)):null;if(editKey&&!existing)return alert('تعذر العثور على صنف البذور المطلوب');if(existing){const hasMoves=arr('seedMoves').some(m=>m.lotCode===existing.code);x.key=existing.key||uid();if(hasMoves)x.qty=n(existing.qty);if(existing.code!==x.code&&hasMoves)arr('seedMoves').forEach(m=>{if(m.lotCode===existing.code)m.lotCode=x.code;});db.seedLots=db.seedLots.map(z=>z===existing?x:z);}else{x.key=uid();arr('seedLots').push(x);}if(!save()){db.seedLots=old;db.seedMoves=oldMoves;return;}resetForm('seedLotForm');if(form.elements.editKey)form.elements.editKey.value='';});
   $('seedMoveForm').addEventListener('submit',e=>{e.preventDefault();if(currentUser?.role==='viewer')return;const x=Object.fromEntries(new FormData(e.target)),lot=arr('seedLots').find(z=>z.code===x.lotCode);x.qty=n(x.qty);if(!lot)return alert('اختر صنف بذور صحيحاً');if(!(x.qty>0))return alert('أدخل كمية صحيحة أكبر من صفر');if(x.kind==='out'&&x.qty>n(lot.qty))return alert('الكمية المطلوبة أكبر من رصيد الصنف المتاح');const oldQty=n(lot.qty),oldMoves=arr('seedMoves').slice();lot.qty+=x.kind==='in'?x.qty:-x.qty;x.crop=lot.crop;x.key=uid();arr('seedMoves').push(x);if(!save()){lot.qty=oldQty;db.seedMoves=oldMoves;return;}resetForm('seedMoveForm');});
   $('machineForm').addEventListener('submit',e=>{e.preventDefault();if(currentUser?.role==='viewer')return;const form=e.target,x=Object.fromEntries(new FormData(form)),editKey=x.editKey;delete x.editKey;x.code=String(x.code||'').trim();x.hourMeter=n(x.hourMeter);if(!x.code||!String(x.name||'').trim())return alert('أدخل كود المعدة واسمها');if(arr('machines').some(z=>z.code===x.code&&String(z.key||z.code)!==String(editKey||'')))return alert('كود المعدة مسجل مسبقاً');const oldMachines=arr('machines').slice(),oldOps=arr('machineOperations').slice(),oldMoves=arr('dieselMoves').slice(),existing=editKey?arr('machines').find(z=>String(z.key||z.code)===String(editKey)):null;if(editKey&&!existing)return alert('تعذر العثور على المعدة المطلوبة');if(existing){const oldCode=existing.code;x.key=existing.key||uid();if(oldCode!==x.code){arr('machineOperations').forEach(op=>{if(op.machineCode===oldCode)op.machineCode=x.code;});arr('dieselMoves').forEach(m=>{if(m.machineCode===oldCode){m.machineCode=x.code;m.machineName=x.name;}});}else arr('dieselMoves').forEach(m=>{if(m.machineCode===oldCode)m.machineName=x.name;});db.machines=db.machines.map(z=>z===existing?x:z);}else{x.key=uid();arr('machines').push(x);}if(!save()){db.machines=oldMachines;db.machineOperations=oldOps;db.dieselMoves=oldMoves;return;}resetForm('machineForm');if(form.elements.editKey)form.elements.editKey.value='';});
   $('dieselMoveForm').addEventListener('submit',e=>{e.preventDefault();if(currentUser?.role==='viewer')return;const x=Object.fromEntries(new FormData(e.target));x.liters=n(x.liters);x.price=n(x.price);if(!(x.liters>0))return alert('أدخل كمية صحيحة أكبر من صفر');if(x.price<0)return alert('سعر اللتر لا يمكن أن يكون سالباً');const t=dieselTotals(),balance=t.inside-t.outside;if(x.kind==='out'&&x.liters>balance)return alert('لا يمكن صرف كمية أكبر من رصيد الديزل المتاح ('+fmt(balance)+' لتر)');x.machineName=nameOfMachine(x.machineCode);x.key=uid();const old=arr('dieselMoves').slice();arr('dieselMoves').push(x);if(!save()){db.dieselMoves=old;return;}resetForm('dieselMoveForm');});
@@ -2716,19 +2729,6 @@ window.cropReport=function(){
  window.reportRows=rows;
 };
 
-window.BajilInternal={
- getCurrentUser:()=>currentUser,
- renderers:{
-  farmers:[renderFarmers],crops:[renderCrops,cropReport],contracts:[renderContracts],loans:[renderLoans],
-  agServices:[renderAgServices,renderAgConsultations],followup:[renderFollowup],communityProjects:[refreshCpProjects],
-  livestock:[renderLivestock],beeUnit:[renderBeeUnit],seedBank:[renderSeedBank],dieselUnit:[renderDieselUnit],
-  vetClinic:[renderVetRecords],milkDept:[renderMilkDeliveries,renderMilkSales],
-  poultryDept:[renderPoultryPurchases,renderPoultrySales],adminUnits:[renderAdminMembers,renderIncentives],
-  inventory:[renderStock],finance:[renderFinance],cash:[renderCash],journal:[renderJournal,renderLedger],
-  dashboard:[renderExecutiveDashboard],alerts:[renderAlerts],reports:[runFinancialReport],
-  auditLog:[renderAuditLog],users:[renderUsers]
- }
-};
 try{normalizeAndLoad()}catch(err){console.error(err)}
 })();
 </script>
