@@ -658,7 +658,7 @@ header.association-header .association-brand>img{
 </section>
 <section id="dashboard" class="panel">
 <h2>لوحة المؤشرات والملخص التنفيذي الشامل</h2>
-<div class="notice">ملخص شامل لجميع أقسام المنظومة (المزارعون، المحاصيل، الزراعة التعاقدية، القروض، الثروة الحيوانية والنحل، المتابعة، الهيئة الإدارية والحوافز، مركز الخدمات الزراعية، تجميع وتسويق الألبان، العيادة البيطرية، المخزون، والصندوق).</div>
+<div class="notice">ملخص شامل لجميع أقسام المنظومة (المزارعون، المحاصيل، الزراعة التعاقدية، القروض، الثروة الحيوانية، وحدة النحل، المتابعة، الهيئة الإدارية والحوافز، مركز الخدمات الزراعية، تجميع وتسويق الألبان، العيادة البيطرية، المخزون، والصندوق).</div>
 <div class="actions noprint" style="margin-bottom:12px">
 <button type="button" onclick="renderExecutiveDashboard()">تحديث الملخص</button>
 <button type="button" class="light" onclick="window.print()">طباعة الملخص</button>
@@ -670,7 +670,7 @@ header.association-header .association-brand>img{
 <div class="notice">رصد تلقائي للقروض والعقود المتأخرة، انخفاض أو نفاد أرصدة المخزون، مهام المتابعة والاستشارات المتأخرة، الحالات البيطرية وفترات التحريم، وحالات الثروة الحيوانية.</div>
 <div class="formbox"><div class="grid">
 <div class="field"><label>حد التنبيه لانخفاض رصيد المخزون</label><input id="lowStockThreshold" type="number" min="0" step="1" value="10" onchange="renderAlerts()"></div>
-<div class="field"><label>تصفية التنبيهات حسب النوع</label><select id="alertFilterType" onchange="renderAlerts()"><option value="">كل التنبيهات</option><option value="قروض">القروض والتمويل</option><option value="عقود">الزراعة التعاقدية</option><option value="مخزون">المخزون</option><option value="متابعة">المتابعة والاستشارات</option><option value="ثروة">الثروة الحيوانية والنحل</option><option value="بيطري">العيادة البيطرية والتحريم</option></select></div>
+<div class="field"><label>تصفية التنبيهات حسب النوع</label><select id="alertFilterType" onchange="renderAlerts()"><option value="">كل التنبيهات</option><option value="قروض">القروض والتمويل</option><option value="عقود">الزراعة التعاقدية</option><option value="مخزون">المخزون</option><option value="متابعة">المتابعة والاستشارات</option><option value="ثروة">الثروة الحيوانية</option><option value="نحل">وحدة النحل</option><option value="بيطري">العيادة البيطرية والتحريم</option></select></div>
 </div></div>
 <div id="alertsOut"></div>
 </section>
@@ -1195,7 +1195,7 @@ function renderLoans(q=''){
  $('kLoans').textContent=fmt(bTot);
 }
 
-// 3) الثروة الحيوانية والنحل والجمال
+// 3) الثروة الحيوانية والجمال
 $('livestockForm').elements.date.value=today();
 $('livestockForm').onsubmit=e=>{
  e.preventDefault();if(currentUser?.role==='viewer')return;
@@ -1757,7 +1757,7 @@ function renderExecutiveDashboard(){
    <tr><td><b>المحاصيل الزراعية</b></td><td>المساحة الكلية / الإنتاج الكلي</td><td>${fmt(totalArea)} هكتار / ${fmt(totalYield)} كجم</td><td>عدد السجلات الزراعية: ${db.crops.length}</td></tr>
    <tr><td><b>الزراعة التعاقدية</b></td><td>قيمة التوريد / المدفوع / المتبقي</td><td>${fmt(contractVal)} / ${fmt(contractPaid)} / ${fmt(contractRem)}</td><td>عدد العقود المسجلة: ${db.contracts.length}</td></tr>
    <tr><td><b>القروض والتمويل</b></td><td>إجمالي القروض / المسدد / المتبقي</td><td>${fmt(loansPrincipal)} / ${fmt(loansPaid)} / ${fmt(loansRem)}</td><td>عدد القروض: ${db.loans.length}</td></tr>
-   <tr><td><b>الثروة الحيوانية والنحل</b></td><td>أبقار: ${fmt(cow)} | ماعز: ${fmt(goat)} | أغنام: ${fmt(sheep)} | نحل: ${fmt(bee)} | جمال: ${fmt(camel)}</td><td>${fmt(cow+goat+sheep+bee+camel)}</td><td>عدد السجلات: ${db.livestock.length}</td></tr>
+   <tr><td><b>الثروة الحيوانية</b></td><td>أبقار: ${fmt(cow)} | ماعز: ${fmt(goat)} | أغنام: ${fmt(sheep)} | جمال: ${fmt(camel)}</td><td>${fmt(cow+goat+sheep+camel)}</td><td>عدد السجلات: ${db.livestock.filter(x=>x.category!=='نحل').length}</td></tr><tr><td><b>وحدة النحل</b></td><td>الخلايا: ${fmt(bee)} | تقليدية: ${fmt(db.beeRecords.filter(x=>x.hiveType==='تقليدية').reduce((a,x)=>a+(+x.totalHives||0),0))} | حديثة: ${fmt(db.beeRecords.filter(x=>x.hiveType==='حديثة').reduce((a,x)=>a+(+x.totalHives||0),0))}</td><td>${fmt(db.beeRecords.reduce((a,x)=>a+(+x.honeyKg||0),0))} كجم عسل</td><td>عدد سجلات المربين: ${db.beeRecords.length}</td></tr>
    <tr><td><b>مركز الخدمات الزراعية</b></td><td>إجمالي الصرف / الاستشارات</td><td>${fmt(agTotal)} / ${db.agConsultations.length}</td><td>شامل القروض البيضاء والنقد والآجل</td></tr>
    <tr><td><b>تجميع وتسويق الألبان</b></td><td>صافي الحليب (لتر) / التالف / صافي الهامش</td><td>${fmt(milkNet)} / ${fmt(milkSpoiled)} / ${fmt(milkMargin)}</td><td>عمليات التوريد: ${db.milkDeliveries.length} | التسويق: ${db.milkSales.length}</td></tr>
    <tr><td><b>العيادة البيطرية</b></td><td>عدد الحالات البيطرية / فترات التحريم</td><td>${vetCases} / ${db.vetRecords.filter(x=>(+x.withdrawalDays||0)>0).length}</td><td>تغطي الجمال والأبقار والأغنام والماعز</td></tr>
