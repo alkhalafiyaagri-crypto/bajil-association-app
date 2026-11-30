@@ -817,6 +817,14 @@ function cropExportFields(){
  {key:'date',label:'تاريخ التسجيل | Registration Date',width:22}
  ];
 }
+function deliverXLSXFile(wb,fileName){
+ const mime='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+ if(typeof savePhoneFile==='function'){
+  const b64=XLSX.write(wb,{bookType:'xlsx',type:'base64'});
+  const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+  savePhoneFile(new Blob([bytes],{type:mime}),fileName,mime);
+ }else XLSX.writeFile(wb,fileName);
+}
 function exportRowsXLSX(rows,name,schema){
  if(!window.XLSX)return alert('مكتبة Excel غير متاحة. تحقق من الاتصال بالإنترنت');
  if(!rows||!rows.length)return alert('لا توجد بيانات للتصدير');
@@ -824,7 +832,7 @@ function exportRowsXLSX(rows,name,schema){
  if(schema==='crops')fixedExportSheet(rows,cropExportFields(),name);
  else if(schema==='farmers')fixedExportSheet(rows,farmerExportFields,name);
  else {const keys=[...new Set(rows.flatMap(x=>Object.keys(x)))];const fields=keys.map(k=>({key:k,label:k,width:18}));fixedExportSheet(rows,fields,name);}
- XLSX.writeFile(wb,name+'_'+today()+'.xlsx');
+ deliverXLSXFile(wb,name+'_'+today()+'.xlsx');
 }
 
 function exportExcel(){
@@ -838,7 +846,7 @@ function exportExcel(){
   const keys=[...new Set(rows.flatMap(x=>Object.keys(x)))];
   fixedExportSheet(rows,keys.map(k=>({key:k,label:k,width:18})),n);
  });
- XLSX.writeFile(wb,'بيانات_جمعية_الخلفية_'+today()+'.xlsx');
+ deliverXLSXFile(wb,'بيانات_جمعية_الخلفية_'+today()+'.xlsx');
 }
 const aliases={
 id:['رقم العضوية','رقم عضوية المزارع','رقم المزارع','الرقم الزراعي','كود المزارع','كود العضوية','معرف المزارع','المعرف','العضوية','member id','membership id','farmer id','farmer code','farmer number','farmer no','member no','id'],
