@@ -2713,56 +2713,53 @@ window.cropReport=function(){
  $('cropReportOut').innerHTML='<p>عدد سجلات الزراعة: <b>'+rows.length+'</b> | إجمالي المساحة: <b>'+area.toFixed(2)+' هكتار</b> | إجمالي البذور: <b>'+seed.toLocaleString('en-US')+' كجم</b> | إجمالي الإنتاج: <b>'+yieldKg.toLocaleString('en-US')+' كجم</b></p>';
  window.reportRows=rows;
 };
+
+window.BajilInternal={
+ getCurrentUser:()=>currentUser,
+ renderers:{
+  farmers:[renderFarmers],crops:[renderCrops,cropReport],contracts:[renderContracts],loans:[renderLoans],
+  agServices:[renderAgServices,renderAgConsultations],followup:[renderFollowup],communityProjects:[refreshCpProjects],
+  livestock:[renderLivestock],beeUnit:[renderBeeUnit],seedBank:[renderSeedBank],dieselUnit:[renderDieselUnit],
+  vetClinic:[renderVetRecords],milkDept:[renderMilkDeliveries,renderMilkSales],
+  poultryDept:[renderPoultryPurchases,renderPoultrySales],adminUnits:[renderAdminMembers,renderIncentives],
+  inventory:[renderStock],finance:[renderFinance],cash:[renderCash],journal:[renderJournal,renderLedger],
+  dashboard:[renderExecutiveDashboard],alerts:[renderAlerts],reports:[runFinancialReport],
+  auditLog:[renderAuditLog],users:[renderUsers]
+ }
+};
 try{normalizeAndLoad()}catch(err){console.error(err)}
 })();
 </script>
 
-<script id="bajil-section-reliability-v2">
+<script id="bajil-section-reliability-v3">
 (function(){
 'use strict';
-const renderByPanel={
- crops:['renderCrops','cropReport'],contracts:['renderContracts'],loans:['renderLoans'],
- livestock:['renderLivestock'],beeUnit:['renderBeeUnit'],seedBank:['renderSeedBank'],
- dieselUnit:['renderDieselUnit'],followup:['renderFollowup'],
- adminUnits:['renderAdminMembers','renderIncentives'],agServices:['renderAgServices'],
- milkDept:['renderMilkDeliveries','renderMilkSales'],vetClinic:['renderVetRecords'],
- poultryDept:['renderPoultryPurchases','renderPoultrySales'],communityProjects:['refreshCpProjects'],
- dashboard:['renderExecutiveDashboard'],alerts:['renderAlerts'],auditLog:['renderAuditLog'],
- inventory:['renderStock'],finance:['renderFinance'],cash:['renderCash'],journal:['renderJournal'],
- reports:['runFinancialReport'],users:['renderUsers']
-};
+const renderers=window.BajilInternal&&window.BajilInternal.renderers||{};
 let renderQueue=0;
 function renderPanel(panelId){
  const panel=document.getElementById(panelId);if(!panel)return false;
- let failed=0;
- for(const name of (renderByPanel[panelId]||[])){
-  try{const fn=window.BajilInternal?.renderers?.[name]||window[name];if(typeof fn==='function')fn();}
-  catch(err){failed++;console.error('Section render failed:',panelId,name,err);}
- }
- if(failed)console.error('One or more renderers failed in section:',panelId);
+ const list=renderers[panelId]||[];let failed=0;
+ list.forEach(function(fn){try{if(typeof fn==='function')fn();}catch(err){failed++;console.error('Section renderer failed:',panelId,err);}});
+ if(failed)console.error('Section render completed with errors:',panelId,failed);
  return failed===0;
 }
-function activateTab(button){
+function activateTab(button,event){
  if(!button||!button.dataset||!button.dataset.tab)return;
- if(button.dataset.role==='admin'&&(!window.BajilInternal?.getCurrentUser?.()||window.BajilInternal.getCurrentUser().role!=='admin'))return;
- const id=button.dataset.tab,panel=document.getElementById(id);if(!panel){console.error('Missing tab panel:',id);return;}
- document.querySelectorAll('.tab,.panel').forEach(el=>el.classList.remove('active'));
- button.classList.add('active');panel.classList.add('active');
- const ticket=++renderQueue;
- requestAnimationFrame(()=>{if(ticket===renderQueue&&panel.classList.contains('active'))renderPanel(id);});
+ const user=window.BajilInternal&&window.BajilInternal.getCurrentUser();
+ if(button.dataset.role==='admin'&&(!user||user.role!=='admin'))return;
+ const panel=document.getElementById(button.dataset.tab);if(!panel){console.error('Missing section panel:',button.dataset.tab);return;}
+ const original=button.__bajilOriginalClick;if(typeof original==='function')original.call(button,event);
+ const ticket=++renderQueue,schedule=window.requestAnimationFrame||function(fn){return window.setTimeout(fn,0);};
+ schedule(function(){if(ticket!==renderQueue||!panel.classList.contains('active'))return;renderPanel(button.dataset.tab);});
 }
-document.querySelectorAll('#tabs .tab').forEach(button=>{
- button.type='button';button.onclick=function(event){event.preventDefault();activateTab(button);};
+document.querySelectorAll('#tabs .tab').forEach(function(button){
+ if(button.__bajilWrapped)return;
+ button.__bajilOriginalClick=button.onclick;button.__bajilWrapped=true;button.type='button';
+ button.addEventListener('click',function(event){activateTab(button,event);});
 });
-window.addEventListener('error',event=>{
- const target=event.target;
- if(target&&target!==window&&['SCRIPT','LINK','IMG'].includes(target.tagName))
-  console.error('Resource loading error:',target.src||target.href||target.tagName);
-},true);
-window.addEventListener('unhandledrejection',event=>console.error('Asynchronous operation failed:',event.reason));
 window.BajilSectionDiagnostics={
- list:()=>Array.from(document.querySelectorAll('#tabs .tab')).map(b=>({id:b.dataset.tab,exists:!!document.getElementById(b.dataset.tab),rendererCount:(renderByPanel[b.dataset.tab]||[]).filter(n=>typeof window[n]==='function').length})),
- render:id=>renderPanel(id)
+ list:function(){return Array.from(document.querySelectorAll('#tabs .tab')).map(function(b){return {id:b.dataset.tab,exists:!!document.getElementById(b.dataset.tab),rendererCount:(renderers[b.dataset.tab]||[]).length,adminOnly:b.dataset.role==='admin'};});},
+ render:function(id){return renderPanel(id);}
 };
 })();
 </script>
