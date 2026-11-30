@@ -1923,6 +1923,14 @@ function renderExecutiveDashboard(){
  const milkMargin=db.milkSales.reduce((s,x)=>s+(+(x.netMargin??(((+x.soldLiters||0)*(+x.sellPrice||0))-(((+x.soldLiters||0)*(+x.unitCost||0))+(+x.extraExpense||0))))),0);
  const vetCases=db.vetRecords.length;
  const cashInc=cashTotals().income,cashExp=cashTotals().expense,cashBal=cashInc-cashExp;
+ const seedQty=db.seedLots.reduce((a,x)=>a+(Number(x.qty)||0),0);
+ const seedIn=db.seedMoves.filter(x=>x.kind==='in').reduce((a,x)=>a+(Number(x.qty)||0),0);
+ const seedOut=db.seedMoves.filter(x=>x.kind==='out').reduce((a,x)=>a+(Number(x.qty)||0),0);
+ const dieselIn=db.dieselMoves.filter(x=>x.kind==='in').reduce((a,x)=>a+(Number(x.liters)||0),0);
+ const dieselOut=db.dieselMoves.filter(x=>x.kind==='out').reduce((a,x)=>a+(Number(x.liters)||0),0);
+ const dieselBal=dieselIn-dieselOut;
+ const machineHours=db.machineOperations.reduce((a,x)=>a+(Number(x.hours)||0),0);
+
 
  $('executiveDashboardOut').innerHTML=`
  <div class="kpis">
@@ -1944,6 +1952,8 @@ function renderExecutiveDashboard(){
    <tr><td><b>تجميع وتسويق الألبان</b></td><td>صافي الحليب (لتر) / التالف / صافي الهامش</td><td>${fmt(milkNet)} / ${fmt(milkSpoiled)} / ${fmt(milkMargin)}</td><td>عمليات التوريد: ${db.milkDeliveries.length} | التسويق: ${db.milkSales.length}</td></tr>
    <tr><td><b>العيادة البيطرية</b></td><td>عدد الحالات البيطرية / فترات التحريم</td><td>${vetCases} / ${db.vetRecords.filter(x=>(+x.withdrawalDays||0)>0).length}</td><td>تغطي الجمال والأبقار والأغنام والماعز</td></tr>
    <tr><td><b>الهيئة الإدارية والوحدات</b></td><td>الحوافز اليومية / الشهرية</td><td>${fmt(dailyInc)} / ${fmt(monthlyInc)}</td><td>عدد الأعضاء: ${db.adminMembers.length} | الحوافز: ${db.incentives.length}</td></tr>
+   <tr><td><b>بنك البذور</b></td><td>عدد الدفعات / الرصيد / التوريد / الصرف</td><td>${db.seedLots.length} / ${fmt(seedQty)} / ${fmt(seedIn)} / ${fmt(seedOut)}</td><td>عدد حركات البذور: ${db.seedMoves.length}</td></tr>
+   <tr><td><b>الديزل والميكنة</b></td><td>رصيد الوقود / التوريد / الصرف</td><td>${fmt(dieselBal)} / ${fmt(dieselIn)} / ${fmt(dieselOut)} لتر</td><td>المعدات: ${db.machines.length} | ساعات التشغيل: ${fmt(machineHours)} | العمليات: ${db.machineOperations.length}</td></tr>
   </tbody>
  </table></div>`;
 }
@@ -1995,6 +2005,16 @@ function renderAlerts(){
    alerts.push({type:'بيطري',level:'تحريم ('+v.withdrawalDays+' يوم)',title:'فترة تحريم دوائي: '+v.medicineName+' ('+v.animalType+')',detail:'المربي: '+nameOf(v.farmerId)+' | التاريخ: '+v.date+' | الجرعة: '+v.dosage});
   }
  });
+ db.seedLots.forEach(x=>{
+  const qty=Number(x.qty)||0,expiry=String(x.expiry||'');
+  if(qty<=lowTh)alerts.push({type:'مخزون',level:qty===0?'حرج':'تنبيه',title:(qty===0?'نفاد بذور: ':'انخفاض رصيد البذور: ')+(x.crop||x.code),detail:'الكود: '+x.code+' | الرصيد: '+fmt(qty)+' '+(x.unit||'')});
+  if(expiry&&expiry<=todayStr&&qty>0)alerts.push({type:'مخزون',level:expiry<todayStr?'عاجل':'تنبيه',title:'موعد صلاحية / فحص دفعة بذور: '+(x.crop||x.code),detail:'الكود: '+x.code+' | التاريخ: '+expiry+' | الرصيد: '+fmt(qty)+' '+(x.unit||'')});
+ });
+ const dieselIn=db.dieselMoves.filter(x=>x.kind==='in').reduce((a,x)=>a+(Number(x.liters)||0),0);
+ const dieselOut=db.dieselMoves.filter(x=>x.kind==='out').reduce((a,x)=>a+(Number(x.liters)||0),0);
+ const dieselBalance=dieselIn-dieselOut;
+ if(dieselBalance<=lowTh)alerts.push({type:'مخزون',level:dieselBalance<0?'حرج':dieselBalance===0?'تنبيه':'تنبيه',title:'انخفاض رصيد الديزل المتاح',detail:'الرصيد الحالي: '+fmt(dieselBalance)+' لتر'});
+ db.machines.filter(x=>['تحتاج صيانة','متوقفة'].includes(x.status)).forEach(x=>alerts.push({type:'متابعة',level:x.status==='متوقفة'?'عاجل':'صيانة',title:'حالة معدة تتطلب إجراء: '+x.name,detail:'الكود: '+x.code+' | الحالة: '+x.status+' | قراءة العداد: '+fmt(x.hourMeter)}));
  const shown=alerts.filter(a=>!filterType||a.type===filterType);
  $('alertsOut').innerHTML=shown.length
   ?`<div class="tablewrap"><table><thead><tr><th>القسم</th><th>الأولوية</th><th>التنبيه</th><th>التفاصيل</th></tr></thead><tbody>${shown.map(a=>`<tr><td><span class="badge">${esc(a.type)}</span></td><td><b>${esc(a.level)}</b></td><td>${esc(a.title)}</td><td>${esc(a.detail)}</td></tr>`).join('')}</tbody></table></div>`
