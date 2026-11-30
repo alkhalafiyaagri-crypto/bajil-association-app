@@ -787,32 +787,121 @@ function backup(){let a=document.createElement('a'),blob=new Blob([JSON.stringif
 function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.farmers)||!Array.isArray(x.finance))throw 0;if(!confirm('سيتم استبدال بيانات البرنامج الحالية. هل تريد المتابعة؟'))return;db={...db,...x,counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,...(x.counters||{})},journal:x.journal||[],cashOps:x.cashOps||[],contracts:x.contracts||[],loans:x.loans||[],livestock:x.livestock||[],followup:x.followup||[],adminMembers:x.adminMembers||[],incentives:x.incentives||[],auditLog:x.auditLog||[],agServices:x.agServices||[],agConsultations:x.agConsultations||[],milkDeliveries:x.milkDeliveries||[],milkSales:x.milkSales||[],vetRecords:x.vetRecords||[],communityProjects:Array.isArray(x.communityProjects)?x.communityProjects:[]};save();alert('تمت الاستعادة')}catch(_){alert('ملف النسخة الاحتياطية غير صالح')}e.target.value=''};r.readAsText(f)}
 function exportRowsXLSX(rows,name){if(!window.XLSX)return alert('مكتبة Excel غير متاحة. تحقق من الاتصال بالإنترنت');let ws=XLSX.utils.json_to_sheet(rows),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,name.slice(0,31));XLSX.writeFile(wb,name+'_'+today()+'.xlsx')}
 function exportExcel(){if(!window.XLSX){downloadCSV(db.farmers,'بيانات_المزارعين');alert('تم تصدير بيانات المزارعين بصيغة CSV. للحصول على جميع الأقسام دفعة واحدة استخدم النسخة الاحتياطية JSON.');return}let wb=XLSX.utils.book_new();[['المزارعون',db.farmers],['المحاصيل',db.crops],['الزراعة التعاقدية',db.contracts],['القروض والتمويل',db.loans],['الثروة الحيوانية والنحل',db.livestock],['المتابعة',db.followup],['الهيئة والوحدات',db.adminMembers],['الحوافز',db.incentives],['الخدمات الزراعية',db.agServices],['الاستشارات الزراعية',db.agConsultations],['توريد الألبان',db.milkDeliveries],['تسويق الألبان',db.milkSales],['العيادة البيطرية',db.vetRecords],['شراء ومسلخ الدواجن',db.poultryPurchases],['تسويق الدواجن',db.poultrySales],['المخزون',db.inventory],['الحسابات',db.finance],['حركات المخزون',db.movements],['دفتر اليومية',db.journal.map(({attachment,...x})=>x)],['الصندوق',db.cashOps.map(({attachment,...x})=>x)],['سجل الرقابة',db.auditLog||[]],['المبادرات المجتمعية',db.communityProjects.map(p=>({...p,contributions:JSON.stringify(p.contributions||[])}))],['مساهمات المبادرات',db.communityProjects.flatMap(p=>(p.contributions||[]).map(c=>({projectNo:p.projectNo,projectTitle:p.title,...c})))],['المستخدمون',db.users.map(({password,...x})=>x)]].forEach(([n,a])=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(a),n));XLSX.writeFile(wb,'بيانات_جمعية_الخلفية_'+today()+'.xlsx')}
-const aliases={id:['رقم العضوية','رقم المزارع','العضوية','كود المزارع','كود العضوية','farmerid','farmer id','id','member id','membership id'],name:['اسم المزارع','اسم العضو','اسم المستفيد','المزارع','الاسم','name','farmer name','member name'],village:['القرية','المحل','village'],isolation:['العزلة','isolation'],district:['المديرية','district'],governorate:['المحافظة','governorate'],phone:['الهاتف','رقم الهاتف','الجوال','phone'],cardType:['نوع البطاقة','نوع الوثيقة','card type','cardtype'],cardNumber:['رقم البطاقة','رقم الوثيقة','رقم الهوية','card number','cardnumber','national id'],membership:['الانتساب','الحالة','عضوية الجمعية','membership'],farmerId:['رقم العضوية','رقم المزارع','العضوية','كود المزارع','كود العضوية','farmerid','farmer id','id','member id','membership id'],type:['المحصول','نوع المحصول','اسم المحصول','المحصول الزراعي','crop','crop type','crop name'],otherType:['محصول آخر','اسم المحصول'],area:['المساحة','المساحة هكتار','المساحة معاد','هكتار','معاد','area','hectare','hectares','maad'],seed:['البذور','كمية البذور','seed'],yield:['الإنتاج','الانتاج','الإنتاج كجم','yield'],season:['الموسم','الموسم الزراعي','season'],date:['التاريخ','تاريخ التسجيل','date'],code:['الكود','كود الصنف','code'],qty:['الكمية','الرصيد','qty','quantity'],unit:['الوحدة','unit'],desc:['البيان','الوصف','التفاصيل','description'],debit:['مدين','مديونية','قرض','debit'],credit:['دائن','سداد','credit'],amount:['المبلغ','amount'],status:['الحالة','status']};
-function norm(s){return String(s??'').trim().toLowerCase().replace(/[ًٌٍَُِّْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/[\s_\-\/.,:؛،()\[\]{}]+/g,'')}
-function fieldForHeader(header,field){const h=norm(header);return aliases[field].some(a=>{const n=norm(a);return h===n||(n.length>=4&&h.includes(n))})}
-function targetScore(headers,target){const has=f=>headers.some(x=>fieldForHeader(x,f));if(target==='farmers')return(has('id')?3:0)+(has('name')?3:0)+(has('village')?1:0)+(has('phone')?1:0);if(target==='crops')return(has('type')?3:0)+(has('area')?3:0)+(has('farmerId')?1:0)+(has('seed')?1:0)+(has('yield')?1:0);if(target==='inventory')return(has('code')?3:0)+(has('qty')?3:0)+(has('name')?1:0);if(target==='finance')return((has('debit')||has('credit')||has('amount'))?4:0)+(has('farmerId')?2:0)+(has('desc')?1:0)+(has('date')?1:0);return 0}
-function guessTarget(headers){const ts=['farmers','crops','inventory','finance'].map(target=>({target,score:targetScore(headers,target)})).sort((a,b)=>b.score-a.score);return ts[0].score>=6&&ts[0].score!==ts[1].score?ts[0].target:''}
-function mapRow(row,target){let out={};for(let field of Object.keys(aliases)){if(target==='farmers'&&!['id','name','village','phone','cardType','cardNumber','membership','status'].includes(field))continue;if(target==='crops'&&!['farmerId','type','otherType','area','seed','yield','season','date'].includes(field))continue;if(target==='inventory'&&!['code','name','qty','unit'].includes(field))continue;if(target==='finance'&&!['farmerId','desc','debit','credit','amount','date'].includes(field))continue;let key=Object.keys(row).find(k=>fieldForHeader(k,field));if(key!==undefined)out[field]=row[key]}
-if(target==='farmers'){out.id=String(out.id??'').trim();out.name=String(out.name??'').trim();out.cardType=String(out.cardType??'').trim();out.cardNumber=String(out.cardNumber??'').trim();out.membership=String(out.membership||'').includes('غير')?'غير منتسب للجمعية':'منتسب للجمعية'}
-if(target==='crops'){out.farmerId=String(out.farmerId??'').trim();out.type=String(out.type??'').trim()||'محصول آخر';out.area=+out.area||0;out.seed=+out.seed||0;out.yield=+out.yield||0;out.date=excelDate(out.date)||today();out.key=uid()}
-if(target==='inventory'){out.code=String(out.code??'').trim();out.name=String(out.name??'').trim();out.qty=+out.qty||0;out.unit=out.unit||'كيس'}
-if(target==='finance'){out.farmerId=String(out.farmerId??'').trim();out.desc=String(out.desc??'').trim()||'قيد مستورد';out.debit=+out.debit||0;out.credit=+out.credit||0;out.date=excelDate(out.date)||today();out.key=uid();out.voucher='مستورد-'+uid().slice(-5);out.amount=out.debit+out.credit}
-return out}
+const aliases={
+id:['رقم العضوية','رقم عضوية المزارع','رقم المزارع','الرقم الزراعي','كود المزارع','كود العضوية','معرف المزارع','المعرف','العضوية','member id','membership id','farmer id','farmer code','farmer number','farmer no','member no','id'],
+name:['اسم المزارع','اسم ولقب المزارع','اسم العضو','اسم المستفيد','اسم صاحب الحيازة','اسم صاحب المزرعة','اسم','المزارع','الاسم الكامل','farmer name','member name','beneficiary name','full name','name'],
+cardType:['نوع البطاقة','نوع الهوية','نوع الوثيقة','نوع الاثبات','card type','document type','identity type'],
+cardNumber:['رقم البطاقة','رقم الهوية','رقم الوثيقة','رقم البطاقة الشخصية','رقم الاثبات','الرقم الوطني','national id','id number','card number','document number'],
+village:['اسم القرية','القرية','المحل','الموضع','village name','village','locality'],
+isolation:['اسم العزلة','العزلة','العزل','isolation name','isolation','subdistrict'],
+district:['اسم المديرية','المديرية','district name','district'],
+governorate:['اسم المحافظة','المحافظة','governorate name','governorate'],
+membership:['الانتساب للجمعية','حالة الانتساب','حالة العضوية','الانتساب','عضوية الجمعية','منتسب','membership status','membership','affiliation'],
+phone:['رقم الهاتف','الهاتف','رقم الجوال','الجوال','التلفون','الهاتف المحمول','phone number','mobile number','mobile','telephone','phone'],
+notes:['الملاحظات','ملاحظات','ملاحظة','البيان','تفاصيل','ملاحظات عامة','notes','remarks','comment'],
+farmerId:['رقم عضوية المزارع','رقم العضوية','رقم المزارع','كود المزارع','farmer id','member id','membership id','id'],
+type:['نوع المحصول','اسم المحصول','المحصول الزراعي','المحصول','crop type','crop name','crop'],
+otherType:['اسم المحصول الآخر','محصول آخر','other crop'],
+area:['المساحة المزروعة','المساحة','المساحة هكتار','المساحة معاد','هكتار','معاد','area','hectare','hectares','maad'],
+seed:['كمية البذور','البذور','البذور كجم','seed quantity','seed'],
+yield:['كمية الإنتاج','الإنتاج','الانتاج','الإنتاج كجم','yield','production'],
+season:['الموسم الزراعي','الموسم','season'],
+date:['تاريخ التسجيل','تاريخ الحركة','التاريخ','date'],
+code:['كود الصنف','رمز الصنف','الكود','رقم الصنف','item code','code','sku'],
+qty:['الكمية المتاحة','الرصيد','الكمية','quantity','qty','stock'],
+unit:['وحدة القياس','الوحدة','unit'],
+desc:['وصف الحركة','تفاصيل الحركة','البيان','الوصف','التفاصيل','description','details'],
+debit:['المبلغ المدين','مدين','المديونية','قرض','debit'],
+credit:['المبلغ الدائن','دائن','السداد','المسدد','credit'],
+amount:['قيمة المبلغ','المبلغ','القيمة','amount'],
+status:['حالة المزارع','الحالة','status']
+};
+function norm(s){return String(s??'').toLowerCase().normalize('NFKC').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/[ؤ]/g,'و').replace(/[ئ]/g,'ي').replace(/[^a-z0-9\u0600-\u06ff]+/g,'')}
+function headerFieldScore(header,field){
+ const h=norm(header);if(!h)return 0;
+ let best=0;
+ for(const alias of (aliases[field]||[])){const a=norm(alias);if(!a)continue;
+  if(h===a)best=Math.max(best,100);
+  else if(a.length>=5&&(h.startsWith(a)||h.endsWith(a)))best=Math.max(best,82);
+  else if(a.length>=5&&h.includes(a))best=Math.max(best,72);
+  else if(a.length>=5&&a.includes(h)&&h.length>=5)best=Math.max(best,65);
+ }
+ return best;
+}
+function buildColumnMap(headers,target){
+ const allowed=target==='farmers'?['id','name','cardType','cardNumber','village','isolation','district','governorate','membership','phone','notes','status']:target==='crops'?['farmerId','type','otherType','area','seed','yield','season','date']:target==='inventory'?['code','name','qty','unit']:['farmerId','desc','debit','credit','amount','date'];
+ const candidates=[];
+ headers.forEach((h,index)=>{let best={field:'',score:0};for(const field of allowed){const score=headerFieldScore(h,field);if(score>best.score)best={field,score}}if(best.score>=65)candidates.push({index,header:String(h??''),...best})});
+ candidates.sort((a,b)=>b.score-a.score);
+ const used=new Set(),map={};
+ for(const c of candidates){if(!used.has(c.field)){map[c.index]=c.field;used.add(c.field)}}
+ const fields=Object.values(map);
+ const score=target==='farmers'?(fields.includes('id')?4:0)+(fields.includes('name')?4:0)+fields.filter(x=>['phone','village','cardNumber','cardType','isolation','district','governorate','membership'].includes(x)).length:
+ target==='crops'?(fields.includes('type')?4:0)+(fields.includes('area')?3:0)+(fields.includes('farmerId')?2:0)+(fields.includes('seed')?1:0)+(fields.includes('yield')?1:0):
+ target==='inventory'?(fields.includes('code')?4:0)+(fields.includes('name')?3:0)+(fields.includes('qty')?3:0):
+ (fields.includes('farmerId')?3:0)+(fields.some(x=>['debit','credit','amount'].includes(x))?4:0)+(fields.includes('desc')?1:0)+(fields.includes('date')?1:0);
+ return {map,score,fields,valid:target==='farmers'?fields.includes('id')&&fields.includes('name'):target==='crops'?fields.includes('type')&&(fields.includes('farmerId')||fields.includes('area')||fields.includes('seed')||fields.includes('yield')):target==='inventory'?fields.includes('name')&&(fields.includes('code')||fields.includes('qty')):fields.includes('farmerId')&&fields.some(x=>['debit','credit','amount'].includes(x))};
+}
+function targetScore(headers,target){return buildColumnMap(headers,target).score}
+function guessTarget(headers){const options=['farmers','crops','inventory','finance'].map(target=>({target,...buildColumnMap(headers,target)})).filter(x=>x.valid).sort((a,b)=>b.score-a.score);return options.length&&(!options[1]||options[0].score-options[1].score>=2)?options[0].target:''}
+function mapRow(row,target){const out={};const headers=Object.keys(row||{}),mapping=buildColumnMap(headers,target).map;for(const [i,field] of Object.entries(mapping))out[field]=row[headers[+i]];return normalizeImportedRow(out,target)}
+function mapCellRow(cells,mapping,target){const out={};for(const [i,field] of Object.entries(mapping))out[field]=cells[+i]??'';return normalizeImportedRow(out,target)}
+function normalizeImportedRow(out,target){
+ if(target==='farmers'){out.id=String(out.id??'').trim();out.name=String(out.name??'').trim();out.cardType=String(out.cardType??'').trim();out.cardNumber=String(out.cardNumber??'').trim();out.village=String(out.village??'').trim();out.isolation=String(out.isolation??'').trim();out.district=String(out.district??'').trim()||'باجل';out.governorate=String(out.governorate??'').trim()||'الحديدة';out.phone=String(out.phone??'').trim();out.notes=String(out.notes??'').trim();const m=String(out.membership??'').trim();out.membership=/غير|لا يوجد|ليس منتسب|غير عضو/i.test(m)?'غير منتسب للجمعية':'منتسب للجمعية';}
+ if(target==='crops'){out.farmerId=String(out.farmerId??'').trim();out.type=String(out.type??'').trim()||'محصول آخر';out.area=+out.area||0;out.seed=+out.seed||0;out.yield=+out.yield||0;out.date=excelDate(out.date)||today();out.key=uid()}
+ if(target==='inventory'){out.code=String(out.code??'').trim();out.name=String(out.name??'').trim();out.qty=+out.qty||0;out.unit=out.unit||'كيس'}
+ if(target==='finance'){out.farmerId=String(out.farmerId??'').trim();out.desc=String(out.desc??'').trim()||'قيد مستورد';out.debit=+out.debit||0;out.credit=+out.credit||0;if(out.amount&&!out.debit&&!out.credit)out.debit=+out.amount||0;out.date=excelDate(out.date)||today();out.key=uid();out.voucher='مستورد-'+uid().slice(-5);out.amount=out.debit+out.credit}
+ return out;
+}
 function excelDate(v){if(!v)return'';if(typeof v==='number'&&window.XLSX){let d=XLSX.SSF.parse_date_code(v);if(d)return `${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`}let s=String(v);if(/^\d{4}-\d\d-\d\d/.test(s))return s.slice(0,10);return s}
 function startImport(e){let f=e.target.files[0];if(!f)return;document.querySelector('[data-tab=imports]').click();previewImport(f);e.target.value=''}
 async function previewImport(fileOverride=null){
-let f=fileOverride||$('smartFile').files[0];if(!f)return alert('اختر ملفاً أولاً');
-try{let rows=[],target=$('importTarget').value,sheetName='',headerRow=1;
-if(f.name.toLowerCase().endsWith('.json')){let x=JSON.parse(await f.text());if(target==='auto')target=['farmers','crops','inventory','finance'].find(k=>Array.isArray(x[k]))||'';if(!target||!Array.isArray(x[target]))throw Error('لم يتم تحديد جدول بيانات معروف');rows=x[target]}
-else{let wb;if(window.XLSX){wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});let best=null;for(let sn of wb.SheetNames){let sh=wb.Sheets[sn],grid=XLSX.utils.sheet_to_json(sh,{header:1,defval:''});for(let ri=0;ri<Math.min(grid.length,12);ri++){let hs=(grid[ri]||[]).map(v=>String(v??'').trim()),t=target==='auto'?guessTarget(hs):target,score=targetScore(hs,t);if(t&&score>=(target==='auto'?6:1)&&(!best||score>best.score))best={sh,sn,ri,t,score}}}if(!best)throw Error('تعذر التعرف على عناوين الأعمدة. اختر نوع البيانات يدوياً أو راجع أسماء الأعمدة.');target=best.t;sheetName=best.sn;headerRow=best.ri+1;rows=XLSX.utils.sheet_to_json(best.sh,{range:best.ri,defval:''})}else if(f.name.toLowerCase().endsWith('.csv')){rows=parseCSV(await f.text());if(target==='auto')target=guessTarget(Object.keys(rows[0]||{}))}else throw Error('مكتبة Excel غير متاحة؛ استخدم CSV أو أعد المحاولة عند توفر الإنترنت')}
-if(!rows.length)throw Error('لا توجد سجلات في الملف');if(!target)throw Error('لم يتم تحديد نوع البيانات تلقائياً؛ اختر القسم يدوياً');
-let mapped=rows.map(r=>mapRow(r,target)).filter(r=>target==='farmers'?r.id&&r.name:target==='inventory'?r.code&&r.name:target==='crops'?r.farmerId&&r.type&&(r.area||r.seed||r.yield):r.farmerId&&(r.debit||r.credit));
-if(!mapped.length)throw Error('لم يتم العثور على سجلات مكتملة. تحقق من صف العناوين والحقول الأساسية.');
-let foreign=(target==='crops'||target==='finance')?mapped.filter(x=>!db.farmers.some(y=>String(y.id)===String(x.farmerId))).length:0;let skipped=rows.length-mapped.length;pendingImport={target,rows:mapped};
-let meta='السجلات الصالحة: '+mapped.length+' من '+rows.length+' | صفوف مستبعدة: '+skipped+(sheetName?' | ورقة العمل: '+esc(sheetName):'')+(headerRow>1?' | صف العناوين: '+headerRow:'')+(foreign?' | أرقام عضوية غير مطابقة: '+foreign:'');
-let head=Object.keys(mapped[0]).map(k=>'<th>'+esc(k)+'</th>').join(''),body=mapped.slice(0,8).map(r=>'<tr>'+Object.values(r).map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('');
-$('importPreview').innerHTML='<p><span class="badge">تم التعرف على: '+targetLabel(target)+'</span></p><p class="muted">'+meta+'</p><div class="tablewrap"><table><thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody></table></div><button class="gold" onclick="commitImport()">اعتماد الاستيراد وحفظ البيانات</button>'
-}catch(err){pendingImport=null;alert('تعذر تحليل الملف: '+err.message)}}
+ const f=fileOverride||$('smartFile').files[0];if(!f)return alert('اختر ملفاً أولاً');
+ try{
+  let target=$('importTarget').value,sheetName='',headerRow=1,rows=[],mapping={},headers=[],rawCount=0;
+  const ext=f.name.toLowerCase().split('.').pop();
+  if(ext==='json'){
+   const x=JSON.parse(await f.text());if(target==='auto')target=['farmers','crops','inventory','finance'].find(k=>Array.isArray(x[k]))||'';
+   if(!target||!Array.isArray(x[target]))throw Error('لم يتم تحديد جدول بيانات معروف في ملف JSON');
+   rows=x[target].map(r=>mapRow(r,target));
+  }else if(['xlsx','xls','xlsm','ods'].includes(ext)&&window.XLSX){
+   const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});
+   let best=null;
+   for(const sn of wb.SheetNames){const grid=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:'',raw:true});
+    for(let ri=0;ri<Math.min(grid.length,40);ri++){
+     const hs=grid[ri]||[];const targets=target==='auto'?['farmers','crops','inventory','finance']:[target];
+     for(const t of targets){const m=buildColumnMap(hs,t);if(!m.valid)continue;const filled=(grid.slice(ri+1,Math.min(grid.length,ri+8))).filter(row=>row&&row.some(v=>String(v??'').trim()!=='')).length;const rank=m.score+Math.min(filled,5)*0.15;
+      if(!best||rank>best.rank)best={sh:wb.Sheets[sn],grid,sn,ri,t,m,rank};
+     }
+    }
+   }
+   if(!best)throw Error('لم أجد صف عناوين موثوقاً. يلزم وجود عمود لرقم العضوية واسم المزارع، حتى لو كانت الأعمدة بترتيب مختلف.');
+   if(target==='auto'&&best.t!=='farmers'&&best.m.score<7)throw Error('لم أستطع تحديد نوع البيانات بثقة كافية. اختر نوع البيانات يدوياً.');
+   target=best.t;sheetName=best.sn;headerRow=best.ri+1;headers=best.grid[best.ri]||[];mapping=best.m.map;
+   const data=best.grid.slice(best.ri+1);rawCount=data.filter(row=>row&&row.some(v=>String(v??'').trim()!=='')).length;
+   rows=data.filter(row=>row&&row.some(v=>String(v??'').trim()!=='')).map(row=>mapCellRow(row,mapping,target));
+  }else if(ext==='csv'){
+   const matrix=parseCSVMatrix(await f.text());let best=null;const max=Math.min(matrix.length,40);
+   for(let ri=0;ri<max;ri++){const targets=target==='auto'?['farmers','crops','inventory','finance']:[target];for(const t of targets){const m=buildColumnMap(matrix[ri]||[],t);if(m.valid&&(!best||m.score>best.m.score))best={ri,t,m}}}
+   if(!best)throw Error('تعذر تحديد عناوين CSV. تحقق من وجود رقم العضوية واسم المزارع.');
+   target=best.t;headerRow=best.ri+1;headers=matrix[best.ri]||[];mapping=best.m.map;const data=matrix.slice(best.ri+1).filter(row=>row&&row.some(v=>String(v??'').trim()!==''));
+   rawCount=data.length;rows=data.map(row=>mapCellRow(row,mapping,target));
+  }else throw Error('نوع الملف غير مدعوم أو مكتبة Excel غير متاحة. اختر XLSX أو XLS أو CSV أو JSON.');
+  if(!rows.length)throw Error('لم توجد سجلات بعد صف العناوين المحدد.');
+  const required=target==='farmers'?r=>r.id&&r.name:target==='inventory'?r=>r.name&&(r.code||r.qty!==undefined):target==='crops'?r=>r.type&&(r.farmerId||r.area||r.seed||r.yield):r=>r.farmerId&&(r.debit||r.credit||r.amount);
+  const mapped=rows.filter(required);
+  if(!mapped.length)throw Error('تم التعرف على الأعمدة لكن لم توجد سجلات مكتملة. تأكد أن أرقام العضوية وأسماء المزارعين موجودة في صفوف البيانات.');
+  const foreign=(target==='crops'||target==='finance')?mapped.filter(x=>!db.farmers.some(y=>String(y.id)===String(x.farmerId))).length:0;
+  const skipped=rows.length-mapped.length;pendingImport={target,rows:mapped};
+  const fieldNames={id:'رقم العضوية',name:'اسم المزارع',cardType:'نوع البطاقة',cardNumber:'رقم البطاقة',village:'القرية',isolation:'العزلة',district:'المديرية',governorate:'المحافظة',membership:'الانتساب',phone:'الهاتف',notes:'الملاحظات',farmerId:'رقم العضوية',type:'المحصول',area:'المساحة',seed:'البذور',yield:'الإنتاج',season:'الموسم',date:'التاريخ',code:'الكود',qty:'الكمية',unit:'الوحدة',desc:'البيان',debit:'مدين',credit:'دائن',amount:'المبلغ'};
+  const mappedCols=Object.entries(mapping).map(([i,field])=>'<tr><td>'+esc(headers[+i]??'')+'</td><td>'+esc(fieldNames[field]||field)+'</td></tr>').join('');
+  const fields=Object.keys(mapped[0]);const head=fields.map(k=>'<th>'+esc(fieldNames[k]||k)+'</th>').join('');
+  const body=mapped.slice(0,8).map(row=>'<tr>'+fields.map(k=>'<td>'+esc(row[k]??'')+'</td>').join('')+'</tr>').join('');
+  const meta='الأوراق: '+(sheetName?esc(sheetName):'ملف بيانات')+' | صف العناوين: '+headerRow+' | السجلات المكتشفة: '+rawCount+' | السجلات الصالحة: '+mapped.length+' | المستبعدة: '+skipped+(foreign?' | عضويات غير مطابقة: '+foreign:'');
+  $('importPreview').innerHTML='<p><span class="badge">التعرف التلقائي: '+targetLabel(target)+'</span></p><p class="muted">'+meta+'</p><h3>خريطة الأعمدة التي تعرّف عليها النظام</h3><div class="tablewrap"><table><thead><tr><th>عنوان العمود في الملف</th><th>الحقل في المنظومة</th></tr></thead><tbody>'+mappedCols+'</tbody></table></div><h3>معاينة أول '+Math.min(8,mapped.length)+' سجلات</h3><div class="tablewrap"><table><thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody></table></div><button class="gold" onclick="commitImport()">اعتماد الاستيراد وحفظ البيانات</button>';
+ }catch(err){pendingImport=null;$('importPreview').innerHTML='<p class="notice" style="color:#991b1b">تعذر تحليل الملف: '+esc(err.message||err)+'</p>';}
+}
+function parseCSVMatrix(text){const input=String(text||'').replace(/^\uFEFF/,'');const rows=[];let row=[],cell='',quoted=false;for(let i=0;i<input.length;i++){const c=input[i];if(c==='"'&&input[i+1]==='"'&&quoted){cell+='"';i++}else if(c==='"'){quoted=!quoted}else if((c===','||c===';'||c==='\t')&&!quoted){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&input[i+1]==='\n')i++;row.push(cell);if(row.some(v=>String(v).trim()!==''))rows.push(row);row=[];cell=''}else cell+=c;}row.push(cell);if(row.some(v=>String(v).trim()!==''))rows.push(row);return rows;}
 function targetLabel(t){return{farmers:'المزارعون',crops:'المحاصيل',inventory:'المخزون',finance:'الحسابات'}[t]}
 function parseCSV(t){let lines=t.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean);let parse=s=>{let a=[],v='',q=false;for(let i=0;i<s.length;i++){if(s[i]==='"'&&s[i+1]==='"'&&q){v+='"';i++}else if(s[i]==='"')q=!q;else if(s[i]===','&&!q){a.push(v);v=''}else v+=s[i]}a.push(v);return a};let h=parse(lines.shift());return lines.map(l=>Object.fromEntries(parse(l).map((v,i)=>[h[i],v])))}
 function commitImport(){
