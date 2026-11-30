@@ -2391,6 +2391,10 @@ window.renderAll=function(){
  };
  const baseRenderAll=renderAll;
  renderAll=function(){baseRenderAll();renderCommunityProjects();};
+window.BajilInternal={
+ getCurrentUser:()=>currentUser,
+ renderers:{renderCrops,cropReport,renderContracts,renderLoans,renderLivestock,renderBeeUnit,renderFollowup,renderAdminMembers,renderIncentives,renderAgServices,renderMilkDeliveries,renderMilkSales,renderVetRecords,renderPoultryPurchases,renderPoultrySales,renderExecutiveDashboard,renderAlerts,renderAuditLog,renderStock,renderFinance,renderCash,renderJournal,runFinancialReport,renderUsers}
+};
 })();
 
 load(); if($('reportYear'))$('reportYear').value=new Date().getFullYear(); // تجهيز قاعدة البيانات المحلية قبل تسجيل الدخول
@@ -2732,7 +2736,7 @@ function renderPanel(panelId){
  const panel=document.getElementById(panelId);if(!panel)return false;
  let failed=0;
  for(const name of (renderByPanel[panelId]||[])){
-  try{const fn=window[name];if(typeof fn==='function')fn();}
+  try{const fn=window.BajilInternal?.renderers?.[name]||window[name];if(typeof fn==='function')fn();}
   catch(err){failed++;console.error('Section render failed:',panelId,name,err);}
  }
  if(failed)console.error('One or more renderers failed in section:',panelId);
@@ -2740,7 +2744,7 @@ function renderPanel(panelId){
 }
 function activateTab(button){
  if(!button||!button.dataset||!button.dataset.tab)return;
- if(button.dataset.role==='admin'&&(typeof currentUser==='undefined'||!currentUser||currentUser.role!=='admin'))return;
+ if(button.dataset.role==='admin'&&(!window.BajilInternal?.getCurrentUser?.()||window.BajilInternal.getCurrentUser().role!=='admin'))return;
  const id=button.dataset.tab,panel=document.getElementById(id);if(!panel){console.error('Missing tab panel:',id);return;}
  document.querySelectorAll('.tab,.panel').forEach(el=>el.classList.remove('active'));
  button.classList.add('active');panel.classList.add('active');
