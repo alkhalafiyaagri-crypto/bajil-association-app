@@ -2712,5 +2712,56 @@ window.cropReport=function(){
 try{normalizeAndLoad()}catch(err){console.error(err)}
 })();
 </script>
+
+<script id="bajil-section-reliability-v2">
+(function(){
+'use strict';
+const renderByPanel={
+ crops:['renderCrops','cropReport'],contracts:['renderContracts'],loans:['renderLoans'],
+ livestock:['renderLivestock'],beeUnit:['renderBeeUnit'],seedBank:['renderSeedBank'],
+ dieselUnit:['renderDieselUnit'],followup:['renderFollowup'],
+ adminUnits:['renderAdminMembers','renderIncentives'],agServices:['renderAgServices'],
+ milkDept:['renderMilkDeliveries','renderMilkSales'],vetClinic:['renderVetRecords'],
+ poultryDept:['renderPoultryPurchases','renderPoultrySales'],communityProjects:['refreshCpProjects'],
+ dashboard:['renderExecutiveDashboard'],alerts:['renderAlerts'],auditLog:['renderAuditLog'],
+ inventory:['renderStock'],finance:['renderFinance'],cash:['renderCash'],journal:['renderJournal'],
+ reports:['runFinancialReport'],users:['renderUsers']
+};
+let renderQueue=0;
+function renderPanel(panelId){
+ const panel=document.getElementById(panelId);if(!panel)return false;
+ let failed=0;
+ for(const name of (renderByPanel[panelId]||[])){
+  try{const fn=window[name];if(typeof fn==='function')fn();}
+  catch(err){failed++;console.error('Section render failed:',panelId,name,err);}
+ }
+ if(failed)console.error('One or more renderers failed in section:',panelId);
+ return failed===0;
+}
+function activateTab(button){
+ if(!button||!button.dataset||!button.dataset.tab)return;
+ if(button.dataset.role==='admin'&&(!window.currentUser||window.currentUser.role!=='admin'))return;
+ const id=button.dataset.tab,panel=document.getElementById(id);if(!panel){console.error('Missing tab panel:',id);return;}
+ document.querySelectorAll('.tab,.panel').forEach(el=>el.classList.remove('active'));
+ button.classList.add('active');panel.classList.add('active');
+ const ticket=++renderQueue;
+ requestAnimationFrame(()=>{if(ticket===renderQueue&&panel.classList.contains('active'))renderPanel(id);});
+}
+document.querySelectorAll('#tabs .tab').forEach(button=>{
+ button.type='button';button.onclick=function(event){event.preventDefault();activateTab(button);};
+});
+window.addEventListener('error',event=>{
+ const target=event.target;
+ if(target&&target!==window&&['SCRIPT','LINK','IMG'].includes(target.tagName))
+  console.error('Resource loading error:',target.src||target.href||target.tagName);
+},true);
+window.addEventListener('unhandledrejection',event=>console.error('Asynchronous operation failed:',event.reason));
+window.BajilSectionDiagnostics={
+ list:()=>Array.from(document.querySelectorAll('#tabs .tab')).map(b=>({id:b.dataset.tab,exists:!!document.getElementById(b.dataset.tab),rendererCount:(renderByPanel[b.dataset.tab]||[]).filter(n=>typeof window[n]==='function').length})),
+ render:id=>renderPanel(id)
+};
+})();
+</script>
+
 </body>
 </html>
