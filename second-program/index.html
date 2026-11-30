@@ -2756,7 +2756,7 @@ function activateTab(button,event){
 }
 document.querySelectorAll('#tabs .tab').forEach(function(button){
  if(button.__bajilWrapped)return;
- button.__bajilOriginalClick=button.onclick;button.__bajilWrapped=true;button.type='button';
+ button.__bajilOriginalClick=button.onclick;button.onclick=null;button.__bajilWrapped=true;button.type='button';
  button.addEventListener('click',function(event){activateTab(button,event);});
 });
 window.BajilSectionDiagnostics={
