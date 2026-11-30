@@ -902,7 +902,7 @@ function runFinancialReport(){let y=$('reportYear').value||String(new Date().get
 $('credentialsForm').onsubmit=async e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target)),u=db.users.find(x=>x.username===currentUser.username);if(!u||!(await verifyUserPassword(u,f.oldPassword)))return alert('كلمة المرور الحالية غير صحيحة');if(f.newPassword!==f.confirmPassword)return alert('تأكيد كلمة المرور غير مطابق');if(f.username.trim()!==u.username&&db.users.some(x=>x.username===f.username.trim()))return alert('اسم المستخدم الجديد مستخدم');const saltBytes=crypto.getRandomValues(new Uint8Array(16));u.passwordSalt=btoa(String.fromCharCode(...saltBytes));u.passwordHash=await hashLoginPassword(f.newPassword,u.passwordSalt);delete u.password;u.username=f.username.trim();currentUser=u;$('welcome').textContent='المستخدم: '+u.username+' – '+roleName(u.role);e.target.reset();$('loginUser').value='';save();alert('تم تحديث اسم المستخدم وكلمة المرور')};
 
 function renderUsers(){$('userRows').innerHTML=db.users.map(x=>`<tr><td>${esc(x.username)}</td><td>${roleName(x.role)}</td><td>${x.active?'مفعّل':'موقوف'}</td><td><button class="small gold" onclick="editUser('${esc(x.username)}')">تعديل</button> <button class="small danger" onclick="deleteUser('${esc(x.username)}')">حذف</button></td></tr>`).join('')}
-$('userForm').onsubmit=e=>{e.preventDefault();if(currentUser.role!=='admin')return;let x=Object.fromEntries(new FormData(e.target));x.active=x.active==='true';let old=x.oldUsername;if(old){let i=db.users.findIndex(z=>z.username===old);if(x.username!==old&&db.users.some(z=>z.username===x.username))return alert('اسم المستخدم مستخدم');db.users[i]=x}else{if(db.users.some(z=>z.username===x.username))return alert('اسم المستخدم موجود');db.users.push(x)}resetForm('userForm');save()};
+/* Security hardening overrides are installed at end of document. */
 function editUser(u){let x=db.users.find(z=>z.username===u),f=$('userForm');Object.keys(x).forEach(k=>{if(f.elements[k])f.elements[k].value=String(x[k])});f.elements.oldUsername.value=u}
 function deleteUser(u){if(u===currentUser.username)return alert('لا يمكن حذف المستخدم الحالي');if(!confirm('حذف المستخدم؟'))return;db.users=db.users.filter(x=>x.username!==u);save()}
 function cropReport(){let type=$('reportCrop').value,season=$('reportSeason').value,a=db.crops.filter(x=>(!type||x.type===type)&&(!season||x.season===season));let area=a.reduce((s,x)=>s+(+x.area||0),0),seed=a.reduce((s,x)=>s+(+x.seed||0),0),yieldKg=a.reduce((s,x)=>s+(+x.yield||0),0);$('cropReportOut').innerHTML=`<p>عدد سجلات الزراعة: <b>${a.length}</b> | إجمالي المساحة: <b>${area.toFixed(2)} هكتار</b> | إجمالي البذور: <b>${seed.toLocaleString('en-US')} كجم</b> | إجمالي الإنتاج: <b>${yieldKg.toLocaleString('en-US')} كجم</b></p>`;window.reportRows=a}
@@ -2554,5 +2554,163 @@ window.addEventListener('load',()=>{
 })();
 </script>
 
+
+<script id="bajil-quality-security-hardening-v1">
+(function(){
+'use strict';
+const DEFAULT_ARRAYS=['farmers','crops','inventory','seedLots','seedMoves','machines','dieselMoves','machineOperations','finance','movements','users','journal','cashOps','contracts','loans','livestock','beeRecords','followup','adminMembers','incentives','auditLog','agServices','agConsultations','milkDeliveries','milkSales','vetRecords','poultryPurchases','poultrySales','communityProjects'];
+const DEFAULT_COUNTERS={receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,poultry:0};
+let lastGoodSerialized=null,lastActivity=Date.now(),loginBusy=false,failedAttempts=0,lockUntil=0;
+const IDLE_LIMIT=45*60*1000,MAX_ATTEMPTS=5,LOCK_DURATION=2*60*1000;
+function normalizeDatabase(source){
+ const clean=(source&&typeof source==='object'&&!Array.isArray(source))?source:{};
+ const next={...db,...clean};
+ DEFAULT_ARRAYS.forEach(k=>{next[k]=Array.isArray(clean[k])?clean[k]:(Array.isArray(db[k])?db[k]:[])});
+ next.counters={...DEFAULT_COUNTERS,...(clean.counters&&typeof clean.counters==='object'?clean.counters:{})};
+ return next;
+}
+function safeStorageGet(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function normalizeAndLoad(){
+ let raw=null;
+ for(const key of [DBKEY,OLDKEY,LEGACYKEY,OLDERKEY,OLDESTKEY]){raw=safeStorageGet(key);if(raw)break}
+ if(raw){
+  try{const parsed=JSON.parse(raw);if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw new Error('invalid root');db=normalizeDatabase(parsed)}
+  catch(err){console.error('Database load failed; existing local data was not overwritten.',err);throw new Error('تعذر قراءة قاعدة البيانات المحلية. لم يتم استبدال البيانات الأصلية.')}
+ }else db=normalizeDatabase(db);
+ const migrated=migrateLegacyBeeRecords();
+ db.farmers=db.farmers.map(f=>({...f,cardType:f.cardType||'',cardNumber:f.cardNumber||''}));
+ if(!db.users.length)db.users=[{username:'الخلفية',role:'admin',active:true}];
+ const authMigrated=safeStorageGet(AUTH_MIGRATION_KEY)==='1';
+ if(!authMigrated){
+  const admin=db.users.find(x=>x.role==='admin'&&x.active)||db.users.find(x=>x.role==='admin');
+  if(admin){admin.passwordSalt=ADMIN_PASSWORD_SALT;admin.passwordHash=ADMIN_PASSWORD_HASH;delete admin.password}
+  try{localStorage.setItem(DBKEY,JSON.stringify(db));localStorage.setItem(AUTH_MIGRATION_KEY,'1')}
+  catch(err){console.error('Authentication migration could not be persisted',err);throw new Error('تعذر حفظ ترقية أمان الحساب. تأكد من توفر مساحة تخزين ثم أعد المحاولة.')}
+ }else if(migrated){const encoded=JSON.stringify(db);localStorage.setItem(DBKEY,encoded)}
+ lastGoodSerialized=JSON.stringify(db);
+ return db;
+}
+window.load=function(){try{return normalizeAndLoad()}catch(err){alert(err.message||'تعذر تحميل البيانات');return db}};
+window.save=function(){
+ let serialized;
+ try{serialized=JSON.stringify(db);if(typeof serialized!=='string')throw new Error('serialization failed')}
+ catch(err){console.error('Database serialization failed',err);alert('تعذر تجهيز البيانات للحفظ. لم يتم تغيير النسخة المحفوظة.');return false}
+ try{
+  // localStorage.setItem is atomic for a single key: quota errors leave the previous DBKEY value intact.
+  localStorage.setItem(DBKEY,serialized);
+  lastGoodSerialized=serialized;
+ }catch(err){
+  console.error('Database persistence failed',err);
+  alert('فشل حفظ البيانات بسبب مساحة التخزين أو صلاحياتها. لم يتم استبدال النسخة السابقة. صدّر نسخة احتياطية، ثم أعد المحاولة.');
+  return false;
+ }
+ try{if(typeof renderAll==='function')renderAll()}catch(err){console.error('UI refresh failed after a successful save',err)}
+ return true;
+};
+async function verifyAndUpgradeUser(user,password){
+ if(user.passwordHash&&user.passwordSalt)return await hashLoginPassword(password,user.passwordSalt)===user.passwordHash;
+ if(typeof user.password==='string'&&user.password===password){
+  const salt=crypto.getRandomValues(new Uint8Array(16));
+  user.passwordSalt=btoa(String.fromCharCode(...salt));
+  user.passwordHash=await hashLoginPassword(password,user.passwordSalt);
+  delete user.password;
+  if(!window.save())throw new Error('تعذر حفظ ترقية كلمة المرور');
+  return true;
+ }
+ return false;
+}
+function readLoginThrottle(){
+ try{const x=JSON.parse(localStorage.getItem('bajil_login_throttle_v1')||'{}');failedAttempts=Number(x.count)||0;lockUntil=Number(x.until)||0}catch(_){}
+}
+function writeLoginThrottle(){try{localStorage.setItem('bajil_login_throttle_v1',JSON.stringify({count:failedAttempts,until:lockUntil}))}catch(_){}}
+window.login=async function(e){
+ e.preventDefault();if(loginBusy)return;loginBusy=true;
+ try{
+  readLoginThrottle();
+  if(Date.now()<lockUntil){$('loginError').style.display='block';$('loginPass').value='';return}
+  const username=$('loginUser').value.trim(),password=$('loginPass').value;
+  try{normalizeAndLoad()}catch(err){$('loginError').style.display='block';alert(err.message);return}
+  const user=db.users.find(x=>x.username===username&&x.active);
+  let valid=false;
+  try{valid=!!user&&await verifyAndUpgradeUser(user,password)}catch(err){console.error('Login verification failed',err);valid=false}
+  if(!valid){
+   failedAttempts++;if(failedAttempts>=MAX_ATTEMPTS){lockUntil=Date.now()+LOCK_DURATION;failedAttempts=0}
+   writeLoginThrottle();$('loginError').style.display='block';$('loginPass').value='';return;
+  }
+  failedAttempts=0;lockUntil=0;writeLoginThrottle();
+  currentUser=user;$('loginUser').value='';$('loginPass').value='';$('loginError').style.display='none';
+  $('login').style.display='none';$('app').style.display='block';
+  $('welcome').textContent='المستخدم: '+username+' – '+roleName(user.role);
+  applyPermissions();lastActivity=Date.now();renderAll();
+ }finally{loginBusy=false}
+};
+window.logout=function(){
+ currentUser=null;$('app').style.display='none';$('login').style.display='flex';
+ $('loginUser').value='';$('loginPass').value='';$('loginError').style.display='none';
+ lastActivity=Date.now();
+};
+function touchSession(){if(currentUser)lastActivity=Date.now()}
+['click','keydown','touchstart','pointerdown','input','change'].forEach(evt=>document.addEventListener(evt,touchSession,{passive:true,capture:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&currentUser)lastActivity=Math.min(lastActivity,Date.now()-IDLE_LIMIT)});
+setInterval(()=>{if(currentUser&&Date.now()-lastActivity>IDLE_LIMIT){logAudit('انتهاء الجلسة','تسجيل خروج تلقائي بعد عدم النشاط');window.save();window.logout()}},30000);
+window.addEventListener('error',e=>console.error('Application runtime error:',e.message,e.filename,e.lineno));
+window.addEventListener('unhandledrejection',e=>console.error('Unhandled application promise:',e.reason));
+window.backup=function(){
+ try{
+  const serialized=JSON.stringify(db,null,2),blob=new Blob([serialized],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='نسخة_جمعية_الخلفية_'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+ }catch(err){console.error('Backup failed',err);alert('تعذر إنشاء النسخة الاحتياطية.')}
+};
+window.restore=function(e){
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onerror=()=>{alert('تعذرت قراءة ملف النسخة الاحتياطية');e.target.value=''};
+ reader.onload=()=>{
+  const previous=db,previousRaw=safeStorageGet(DBKEY);
+  try{
+   const imported=JSON.parse(reader.result);
+   if(!imported||typeof imported!=='object'||Array.isArray(imported)||!Array.isArray(imported.farmers)||!Array.isArray(imported.finance))throw new Error('invalid backup');
+   if(!confirm('سيتم استبدال بيانات البرنامج الحالية. هل تريد المتابعة؟'))return;
+   db=normalizeDatabase(imported);migrateLegacyBeeRecords();
+   if(!window.save()){db=previous;return}
+   alert('تمت الاستعادة بنجاح');
+  }catch(err){
+   db=previous;
+   if(previousRaw!==null){try{localStorage.setItem(DBKEY,previousRaw)}catch(_){}}
+   console.error('Restore rejected; previous data retained',err);alert('ملف النسخة الاحتياطية غير صالح أو تعذر حفظه. تم الاحتفاظ بالبيانات السابقة.');
+  }finally{e.target.value=''}
+ };
+ reader.readAsText(file);
+};
+const userForm=$('userForm');
+if(userForm)userForm.onsubmit=async function(e){
+ e.preventDefault();if(!currentUser||currentUser.role!=='admin')return;
+ const form=e.target,x=Object.fromEntries(new FormData(form));x.username=String(x.username||'').trim();x.active=x.active==='true';
+ const password=String(x.password||'');const old=String(x.oldUsername||'');
+ if(!x.username)return alert('أدخل اسم المستخدم');
+ if(password.length<8)return alert('يجب ألا تقل كلمة المرور عن 8 أحرف');
+ if(db.users.some(z=>z.username===x.username&&z.username!==old))return alert('اسم المستخدم موجود مسبقاً');
+ try{
+  const salt=crypto.getRandomValues(new Uint8Array(16));x.passwordSalt=btoa(String.fromCharCode(...salt));x.passwordHash=await hashLoginPassword(password,x.passwordSalt);delete x.password;
+  const index=old?db.users.findIndex(z=>z.username===old):-1;
+  if(old&&index<0)return alert('المستخدم المطلوب تعديله غير موجود');
+  if(index>=0)db.users[index]={...db.users[index],...x};else db.users.push(x);
+  if(!window.save())return;
+  resetForm('userForm');
+ }catch(err){console.error('User update failed',err);alert('تعذر حفظ المستخدم. لم يتم اعتماد التغيير.')}
+};
+window.cropReport=function(){
+ const type=$('reportCrop').value,season=$('reportSeason').value,rows=[];
+ let area=0,seed=0,yieldKg=0;
+ for(const x of db.crops){
+  if((type&&x.type!==type)||(season&&x.season!==season))continue;
+  rows.push(x);area+=Number(x.area)||0;seed+=Number(x.seed)||0;yieldKg+=Number(x.yield)||0;
+ }
+ $('cropReportOut').innerHTML='<p>عدد سجلات الزراعة: <b>'+rows.length+'</b> | إجمالي المساحة: <b>'+area.toFixed(2)+' هكتار</b> | إجمالي البذور: <b>'+seed.toLocaleString('en-US')+' كجم</b> | إجمالي الإنتاج: <b>'+yieldKg.toLocaleString('en-US')+' كجم</b></p>';
+ window.reportRows=rows;
+};
+try{normalizeAndLoad()}catch(err){console.error(err)}
+})();
+</script>
 </body>
 </html>
