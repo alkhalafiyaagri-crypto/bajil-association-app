@@ -2103,21 +2103,21 @@ function clearAuditLog(){
 const _origRenderAll=window.renderAll;
 window.renderAll=function(){
  if(typeof _origRenderAll==='function')_origRenderAll();
- renderContracts($('contracts .search')?.value||'');
- renderLoans($('loans .search')?.value||'');
+ renderContracts(document.querySelector('#contracts .search')?.value||'');
+ renderLoans(document.querySelector('#loans .search')?.value||'');
  renderLivestock();
  renderBeeUnit();
- renderFollowup($('followup .search')?.value||'');
- renderAdminMembers($('adminUnits .search')?.value||'');
+ renderFollowup(document.querySelector('#followup .search')?.value||'');
+ renderAdminMembers(document.querySelector('#adminUnits .search')?.value||'');
  renderIncentives();
- renderAgServices($('agServices .search')?.value||'');
+ renderAgServices(document.querySelector('#agServices .search')?.value||'');
  renderAgConsultations();
- renderMilkDeliveries($('milkDept .search')?.value||'');
+ renderMilkDeliveries(document.querySelector('#milkDept .search')?.value||'');
  renderMilkSales();
- renderVetRecords($('vetClinic .search')?.value||'');
+ renderVetRecords(document.querySelector('#vetClinic .search')?.value||'');
  renderExecutiveDashboard();
  renderAlerts();
- renderAuditLog($('auditLog .search')?.value||'');
+ renderAuditLog(document.querySelector('#auditLog .search')?.value||'');
 };
 
 
@@ -2285,12 +2285,12 @@ function printPoultryReport(){
 const _origRenderAllIntegrated=window.renderAll;
 window.renderAll=function(){
  if(typeof _origRenderAllIntegrated==='function')_origRenderAllIntegrated();
- if(typeof renderAgServices==='function')renderAgServices($('agServices .search')?.value||'');
+ if(typeof renderAgServices==='function')renderAgServices(document.querySelector('#agServices .search')?.value||'');
  if(typeof renderAgConsultations==='function')renderAgConsultations();
- if(typeof renderMilkDeliveries==='function')renderMilkDeliveries($('milkDept .search')?.value||'');
+ if(typeof renderMilkDeliveries==='function')renderMilkDeliveries(document.querySelector('#milkDept .search')?.value||'');
  if(typeof renderMilkSales==='function')renderMilkSales();
- if(typeof renderVetRecords==='function')renderVetRecords($('vetClinic .search')?.value||'');
- if(typeof renderPoultryPurchases==='function')renderPoultryPurchases($('poultryDept .search')?.value||'');
+ if(typeof renderVetRecords==='function')renderVetRecords(document.querySelector('#vetClinic .search')?.value||'');
+ if(typeof renderPoultryPurchases==='function')renderPoultryPurchases(document.querySelector('#poultryDept .search')?.value||'');
  if(typeof renderPoultrySales==='function')renderPoultrySales();
 };
 
