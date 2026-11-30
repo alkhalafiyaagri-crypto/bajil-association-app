@@ -950,7 +950,7 @@ jobs:
           }
           </style>"""
           if 'id="bajil-final-toolbar-layout"' not in s:
-              s=s.replace("</head>",final_css+"\\n</head>",1)
+              s=s.replace("</head>",final_css+"\n</head>",1)
           # Clean only standalone text nodes consisting solely of stray escape markers.
           cleanup=r"""<script id="bajil-remove-stray-escape-marks">
           (function(){
