@@ -2565,7 +2565,7 @@ const IDLE_LIMIT=45*60*1000,MAX_ATTEMPTS=5,LOCK_DURATION=2*60*1000;
 function normalizeDatabase(source){
  const clean=(source&&typeof source==='object'&&!Array.isArray(source))?source:{};
  const next={...db,...clean};
- DEFAULT_ARRAYS.forEach(k=>{next[k]=Array.isArray(clean[k])?clean[k]:(Array.isArray(db[k])?db[k]:[])});
+ DEFAULT_ARRAYS.forEach(k=>{next[k]=Array.isArray(clean[k])?clean[k]:[]});
  next.counters={...DEFAULT_COUNTERS,...(clean.counters&&typeof clean.counters==='object'?clean.counters:{})};
  return next;
 }
