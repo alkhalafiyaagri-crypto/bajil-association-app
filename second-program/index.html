@@ -139,6 +139,74 @@ header.association-header .system-sections i{font-style:normal!important;color:#
  header.association-header .system-sections{font-size:7px!important;line-height:1.35!important;margin-top:4px!important}
 }
 </style>
+<style id="bajil-toolbar-logo-refinement-v6">
+/* Narrower toolbar controls; retain the established green, white and red colors. */
+.admin-actions{
+  display:grid!important;
+  grid-template-columns:repeat(6,minmax(82px,118px))!important;
+  justify-content:end!important;
+  align-items:stretch!important;
+  gap:6px!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+}
+.admin-actions .toolbar-action{
+  width:100%!important;
+  max-width:118px!important;
+  min-height:36px!important;
+  height:auto!important;
+  padding:5px 5px!important;
+  font-size:9px!important;
+  line-height:1.25!important;
+  border-radius:7px!important;
+}
+.admin-actions .toolbar-print{
+  background:#fff!important;color:#14532d!important;border:1px solid #b9c9bd!important;
+}
+.admin-actions .toolbar-exit{
+  background:#c62828!important;color:#fff!important;border:1px solid #a91f1f!important;
+}
+/* Larger logo frame with balanced, reduced inner white spacing and no image cropping. */
+header.association-header .association-brand>img{
+  box-sizing:border-box!important;
+  flex:0 0 76px!important;
+  width:76px!important;
+  min-width:76px!important;
+  max-width:76px!important;
+  height:56px!important;
+  padding:3px!important;
+  margin:0!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  background:#fff!important;
+  border:1px solid #d8b66b!important;
+  border-radius:8px!important;
+}
+@media(max-width:760px){
+  .admin-actions{
+    grid-template-columns:repeat(6,minmax(0,1fr))!important;
+    justify-content:stretch!important;
+    gap:3px!important;
+  }
+  .admin-actions .toolbar-action{
+    max-width:none!important;
+    min-height:34px!important;
+    padding:3px 2px!important;
+    font-size:7.5px!important;
+  }
+  header.association-header .association-brand>img{
+    flex-basis:64px!important;width:64px!important;min-width:64px!important;
+    max-width:64px!important;height:48px!important;padding:3px!important;
+  }
+}
+@media(max-width:420px){
+  .admin-actions .toolbar-action{font-size:7px!important;min-height:32px!important;padding:2px 1px!important}
+  header.association-header .association-brand>img{
+    flex-basis:58px!important;width:58px!important;min-width:58px!important;
+    max-width:58px!important;height:44px!important;padding:3px!important;
+  }
+}
+</style>
 </head><body>
 <div id="login"><form class="loginbox" onsubmit="login(event)"><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية – الإصدار السابع <span id="networkStatus" style="font-weight:bold;margin-right:8px">● جارٍ فحص الاتصال</span></p><div class="field"><label>اسم المستخدم</label><input id="loginUser" value="الخلفية" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="1234" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button style="width:100%">تسجيل الدخول</button><p class="muted">الدخول الافتراضي: الخلفية / 1234</p></form></div>
 <header class="association-header"><div class="association-brand"><img src="./assets/logo.png" alt="شعار الجمعية"><div class="association-heading"><h1 class="brand-title"><span class="brand-association-name">جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</span><span class="brand-separator"> - </span><span class="brand-branch">فرع عزلة الخلفية</span></h1><p class="system-sections" aria-label="أقسام المنظومة">منظومة إدارة المزارعين <i>-</i> المحاصيل والتقارير <i>-</i> الزراعة التعاقدية <i>-</i> القروض والتمويل <i>-</i> مركز الخدمات الزراعية <i>-</i> قسم المتابعة <i>-</i> المبادرات المجتمعية <i>-</i> قسم الثروة الحيوانية</p></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
