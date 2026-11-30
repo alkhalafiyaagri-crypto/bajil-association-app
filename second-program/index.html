@@ -782,11 +782,64 @@ function downloadCSV(rows,name){
  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'_'+today()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
-function exportCropReport(){cropReport();const rows=window.reportRows||[];if(window.XLSX)exportRowsXLSX(rows,'تقرير المحاصيل');else downloadCSV(rows,'تقرير المحاصيل')}
+function exportCropReport(){cropReport();const rows=window.reportRows||[];if(window.XLSX)exportRowsXLSX(rows,'تقرير المحاصيل','crops');else downloadCSV(rows,'تقرير المحاصيل')}
 function backup(){let a=document.createElement('a'),blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='نسخة_جمعية_الخلفية_'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
 function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.farmers)||!Array.isArray(x.finance))throw 0;if(!confirm('سيتم استبدال بيانات البرنامج الحالية. هل تريد المتابعة؟'))return;db={...db,...x,counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,...(x.counters||{})},journal:x.journal||[],cashOps:x.cashOps||[],contracts:x.contracts||[],loans:x.loans||[],livestock:x.livestock||[],followup:x.followup||[],adminMembers:x.adminMembers||[],incentives:x.incentives||[],auditLog:x.auditLog||[],agServices:x.agServices||[],agConsultations:x.agConsultations||[],milkDeliveries:x.milkDeliveries||[],milkSales:x.milkSales||[],vetRecords:x.vetRecords||[],communityProjects:Array.isArray(x.communityProjects)?x.communityProjects:[]};save();alert('تمت الاستعادة')}catch(_){alert('ملف النسخة الاحتياطية غير صالح')}e.target.value=''};r.readAsText(f)}
-function exportRowsXLSX(rows,name){if(!window.XLSX)return alert('مكتبة Excel غير متاحة. تحقق من الاتصال بالإنترنت');let ws=XLSX.utils.json_to_sheet(rows),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,name.slice(0,31));XLSX.writeFile(wb,name+'_'+today()+'.xlsx')}
-function exportExcel(){if(!window.XLSX){downloadCSV(db.farmers,'بيانات_المزارعين');alert('تم تصدير بيانات المزارعين بصيغة CSV. للحصول على جميع الأقسام دفعة واحدة استخدم النسخة الاحتياطية JSON.');return}let wb=XLSX.utils.book_new();[['المزارعون',db.farmers],['المحاصيل',db.crops],['الزراعة التعاقدية',db.contracts],['القروض والتمويل',db.loans],['الثروة الحيوانية والنحل',db.livestock],['المتابعة',db.followup],['الهيئة والوحدات',db.adminMembers],['الحوافز',db.incentives],['الخدمات الزراعية',db.agServices],['الاستشارات الزراعية',db.agConsultations],['توريد الألبان',db.milkDeliveries],['تسويق الألبان',db.milkSales],['العيادة البيطرية',db.vetRecords],['شراء ومسلخ الدواجن',db.poultryPurchases],['تسويق الدواجن',db.poultrySales],['المخزون',db.inventory],['الحسابات',db.finance],['حركات المخزون',db.movements],['دفتر اليومية',db.journal.map(({attachment,...x})=>x)],['الصندوق',db.cashOps.map(({attachment,...x})=>x)],['سجل الرقابة',db.auditLog||[]],['المبادرات المجتمعية',db.communityProjects.map(p=>({...p,contributions:JSON.stringify(p.contributions||[])}))],['مساهمات المبادرات',db.communityProjects.flatMap(p=>(p.contributions||[]).map(c=>({projectNo:p.projectNo,projectTitle:p.title,...c})))],['المستخدمون',db.users.map(({password,...x})=>x)]].forEach(([n,a])=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(a),n));XLSX.writeFile(wb,'بيانات_جمعية_الخلفية_'+today()+'.xlsx')}
+function fixedExportSheet(rows,fields,sheetName){
+ const safeValue=v=>v===null||v===undefined?'':(typeof v==='object'?JSON.stringify(v):v);
+ const aoa=[fields.map(f=>f.label),...(rows||[]).map(row=>fields.map(f=>safeValue(typeof f.get==='function'?f.get(row):row[f.key])))];
+ const ws=XLSX.utils.aoa_to_sheet(aoa);
+ ws['!cols']=fields.map(f=>({wch:f.width||18}));
+ XLSX.utils.book_append_sheet(exportWorkbook,ws,sheetName.slice(0,31));
+ return ws;
+}
+const farmerExportFields=[
+ {key:'id',label:'رقم العضوية | Membership ID',width:18},{key:'name',label:'اسم المزارع | Farmer Name',width:28},
+ {key:'cardType',label:'نوع البطاقة | Card Type',width:18},{key:'cardNumber',label:'رقم البطاقة | Card Number',width:20},
+ {key:'village',label:'القرية | Village',width:18},{key:'isolation',label:'العزلة | Isolation',width:18},
+ {key:'district',label:'المديرية | District',width:18},{key:'governorate',label:'المحافظة | Governorate',width:18},
+ {key:'membership',label:'الانتساب | Membership Status',width:24},{key:'phone',label:'رقم الهاتف | Phone',width:18},
+ {key:'notes',label:'الملاحظات | Notes',width:30}
+];
+function cropExportFields(){
+ return [
+ {key:'farmerId',label:'رقم العضوية | Membership ID',width:18},
+ {key:'farmerName',label:'اسم المزارع | Farmer Name',width:26,get:r=>nameOf(r.farmerId)},
+ {key:'village',label:'القرية | Village',width:18,get:r=>(db.farmers.find(f=>String(f.id)===String(r.farmerId))||{}).village||''},
+ {key:'isolation',label:'العزلة | Isolation',width:18,get:r=>(db.farmers.find(f=>String(f.id)===String(r.farmerId))||{}).isolation||''},
+ {key:'district',label:'المديرية | District',width:18,get:r=>(db.farmers.find(f=>String(f.id)===String(r.farmerId))||{}).district||''},
+ {key:'governorate',label:'المحافظة | Governorate',width:18,get:r=>(db.farmers.find(f=>String(f.id)===String(r.farmerId))||{}).governorate||''},
+ {key:'crop',label:'نوع المحصول | Crop',width:22,get:r=>r.type==='محصول آخر'?(r.otherType||r.type):(r.type||'')},
+ {key:'area',label:'المساحة (هكتار/معاد) | Area',width:20},
+ {key:'seed',label:'كمية البذور (كجم) | Seed Quantity (kg)',width:24},
+ {key:'yield',label:'الإنتاج (كجم) | Production (kg)',width:24},
+ {key:'season',label:'الموسم الزراعي | Season',width:18},
+ {key:'date',label:'تاريخ التسجيل | Registration Date',width:22}
+ ];
+}
+function exportRowsXLSX(rows,name,schema){
+ if(!window.XLSX)return alert('مكتبة Excel غير متاحة. تحقق من الاتصال بالإنترنت');
+ if(!rows||!rows.length)return alert('لا توجد بيانات للتصدير');
+ const wb=XLSX.utils.book_new();exportWorkbook=wb;
+ if(schema==='crops')fixedExportSheet(rows,cropExportFields(),name);
+ else if(schema==='farmers')fixedExportSheet(rows,farmerExportFields,name);
+ else {const keys=[...new Set(rows.flatMap(x=>Object.keys(x)))];const fields=keys.map(k=>({key:k,label:k,width:18}));fixedExportSheet(rows,fields,name);}
+ XLSX.writeFile(wb,name+'_'+today()+'.xlsx');
+}
+
+function exportExcel(){
+ if(!window.XLSX){downloadCSV(db.farmers,'بيانات_المزارعين');alert('تعذر إنشاء ملف Excel لأن مكتبة Excel غير متاحة. تم تنزيل بيانات المزارعين بصيغة CSV فقط.');return}
+ const wb=XLSX.utils.book_new();exportWorkbook=wb;
+ fixedExportSheet(db.farmers,farmerExportFields,'المزارعون');
+ fixedExportSheet(db.crops,cropExportFields(),'المحاصيل');
+ [['الزراعة التعاقدية',db.contracts],['القروض والتمويل',db.loans],['الثروة الحيوانية والنحل',db.livestock],['المتابعة',db.followup],['الهيئة والوحدات',db.adminMembers],['الحوافز',db.incentives],['الخدمات الزراعية',db.agServices],['الاستشارات الزراعية',db.agConsultations],['توريد الألبان',db.milkDeliveries],['تسويق الألبان',db.milkSales],['العيادة البيطرية',db.vetRecords],['شراء ومسلخ الدواجن',db.poultryPurchases],['تسويق الدواجن',db.poultrySales],['المخزون',db.inventory],['الحسابات',db.finance],['حركات المخزون',db.movements],['دفتر اليومية',db.journal.map(({attachment,...x})=>x)],['الصندوق',db.cashOps.map(({attachment,...x})=>x)],['سجل الرقابة',db.auditLog||[]],['المبادرات المجتمعية',db.communityProjects.map(p=>({...p,contributions:JSON.stringify(p.contributions||[])}))],['مساهمات المبادرات',db.communityProjects.flatMap(p=>(p.contributions||[]).map(c=>({projectNo:p.projectNo,projectTitle:p.title,...c})))],['المستخدمون',db.users.map(({password,...x})=>x)]].forEach(([n,a])=>{
+  const rows=Array.isArray(a)?a:[];
+  if(!rows.length){XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['لا توجد بيانات']]),n);return}
+  const keys=[...new Set(rows.flatMap(x=>Object.keys(x)))];
+  fixedExportSheet(rows,keys.map(k=>({key:k,label:k,width:18})),n);
+ });
+ XLSX.writeFile(wb,'بيانات_جمعية_الخلفية_'+today()+'.xlsx');
+}
 const aliases={
 id:['رقم العضوية','رقم عضوية المزارع','رقم المزارع','الرقم الزراعي','كود المزارع','كود العضوية','معرف المزارع','المعرف','العضوية','member id','membership id','farmer id','farmer code','farmer number','farmer no','member no','id'],
 name:['اسم المزارع','اسم ولقب المزارع','اسم العضو','اسم المستفيد','اسم صاحب الحيازة','اسم صاحب المزرعة','اسم','المزارع','الاسم الكامل','farmer name','member name','beneficiary name','full name','name'],
