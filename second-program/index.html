@@ -2397,7 +2397,7 @@ window.BajilInternal={
  getCurrentUser:()=>currentUser,
  renderers:{
   farmers:[renderFarmers],crops:[renderCrops,cropReport],contracts:[renderContracts],loans:[renderLoans],
-  agServices:[renderAgServices,renderAgConsultations],followup:[renderFollowup],communityProjects:[refreshCpProjects],
+  agServices:[renderAgServices,renderAgConsultations],followup:[renderFollowup],communityProjects:[()=>window.renderCommunityProjects&&window.renderCommunityProjects()],
   livestock:[renderLivestock],beeUnit:[renderBeeUnit],seedBank:[()=>window.renderSeedBank&&window.renderSeedBank()],
   dieselUnit:[()=>window.renderDieselUnit&&window.renderDieselUnit()],vetClinic:[renderVetRecords],
   milkDept:[renderMilkDeliveries,renderMilkSales],poultryDept:[renderPoultryPurchases,renderPoultrySales],
