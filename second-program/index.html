@@ -608,6 +608,102 @@ main#app textarea{height:auto!important;min-height:44px!important;padding:4px 6p
 }
 </style>
 
+
+<style id="bajil-agri-darkbrown-lightgold-theme-v1">
+:root{
+ --agri-brown:#3b2618;--agri-brown-2:#563820;--agri-gold:#d7ad55;
+ --agri-lightgold:#f6e7bd;--agri-cream:#fff8e8;--agri-leaf:#66813b;
+ --agri-olive:#84964b;--agri-soil:#795333;--agri-white:#fffdf7
+}
+/* Recolor the established interface only; preserve its existing structure and sizing. */
+html,body{background:linear-gradient(135deg,#f5e6bd 0%,#fff8e8 48%,#ead6a5 100%)!important;color:var(--agri-brown)!important}
+header.association-header{
+ background:linear-gradient(105deg,#342116 0%,#52351f 58%,#70502c 100%)!important;
+ border-bottom:3px solid #dfbd70!important;color:#fff7df!important
+}
+header.association-header *{color:inherit}
+#tabs .tab{
+ background:linear-gradient(135deg,#6c4a2b,#8a6a39)!important;
+ border-color:#c9a45c!important;color:#fff8e8!important
+}
+#tabs .tab.active{
+ background:linear-gradient(135deg,#3b2618,#674624)!important;
+ box-shadow:inset 0 -3px 0 #e5c77c!important;color:#fff5d9!important
+}
+.panel{
+ background:rgba(255,250,237,.96)!important;border-color:#ddc58e!important;
+ box-shadow:0 3px 13px rgba(72,48,23,.09)!important;color:#49331e!important
+}
+.panel h2{color:#4a2f1b!important}
+.formbox{
+ background:linear-gradient(135deg,#fffdf7 0%,#f9edcf 100%)!important;
+ border-color:#ddc58e!important;border-right:3px solid #c49a48!important;
+ box-shadow:0 2px 8px rgba(71,47,23,.06)!important
+}
+label{color:#62482c!important}
+input,select,textarea{
+ background:#fffdf8!important;color:#3b2a1a!important;
+ border-color:#d9c393!important;box-shadow:inset 0 1px 2px rgba(70,48,23,.035)!important
+}
+input:focus,select:focus,textarea:focus{
+ outline:2px solid #b9a05f!important;outline-offset:1px!important;border-color:#9b793d!important
+}
+button:not(.light):not(.danger):not(.toolbar-print):not(.toolbar-exit):not(.tab),
+.filebtn{
+ background:linear-gradient(135deg,#607b3c,#7d8d49)!important;
+ border-color:#9aa66b!important;color:#fffdf0!important
+}
+button.gold,.gold{background:linear-gradient(135deg,#f0d58f,#c69a45)!important;color:#3b2918!important}
+button.danger,.danger{background:linear-gradient(135deg,#a33b2d,#7d281f)!important;color:#fff!important}
+#executiveDashboardOut .dashboard-card{
+ background:linear-gradient(145deg,#fffdf7 0%,#f8edcf 70%,#f1dfb4 100%)!important;
+ border-color:#dfc98f!important;box-shadow:0 1px 4px rgba(70,48,23,.10)!important
+}
+#executiveDashboardOut .dashboard-card-title{color:#735b3b!important}
+#executiveDashboardOut .dashboard-card-value{color:#50331b!important}
+#executiveDashboardOut .dashboard-card:nth-child(8n+1){border-top-color:#6f8743!important}
+#executiveDashboardOut .dashboard-card:nth-child(8n+2){border-top-color:#d2a64e!important}
+#executiveDashboardOut .dashboard-card:nth-child(8n+3){border-top-color:#8c6337!important}
+#executiveDashboardOut .dashboard-card:nth-child(8n+4){border-top-color:#9b864b!important}
+#executiveDashboardOut .dashboard-card:nth-child(8n+5){border-top-color:#536c35!important}
+#executiveDashboardOut .dashboard-card:nth-child(8n+6){border-top-color:#b68a45!important}
+#executiveDashboardOut .dashboard-card:nth-child(8n+7){border-top-color:#795333!important}
+#executiveDashboardOut .dashboard-card:nth-child(8n){border-top-color:#c49a48!important}
+/* Farmer form: tighter, aligned fields while retaining all existing controls and labels. */
+#farmerForm{width:100%!important}
+#farmerForm .grid{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:6px 8px!important;align-items:end!important
+}
+#farmerForm .field{min-width:0!important;margin:0!important;padding:0!important}
+#farmerForm .field label{
+ display:block!important;margin:0 0 2px!important;font-size:10px!important;
+ line-height:1.15!important;font-weight:700!important
+}
+#farmerForm input:not([type="hidden"]),
+#farmerForm select,
+#farmerForm textarea{
+ width:100%!important;min-width:0!important;height:29px!important;min-height:29px!important;
+ padding:3px 6px!important;border-radius:5px!important;font-size:10px!important
+}
+#farmerForm textarea{height:auto!important;min-height:42px!important}
+#farmerForm button{min-height:27px!important;padding:4px 8px!important;font-size:9.5px!important}
+@media(max-width:760px){
+ #farmerForm .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px 6px!important}
+ #farmerForm .field label{font-size:9px!important;margin-bottom:2px!important}
+ #farmerForm input:not([type="hidden"]),#farmerForm select{
+  height:27px!important;min-height:27px!important;padding:3px 5px!important;font-size:9px!important
+ }
+ #farmerForm textarea{min-height:38px!important}
+}
+@media(max-width:360px){
+ #farmerForm .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important}
+ #farmerForm input:not([type="hidden"]),#farmerForm select{
+  height:26px!important;min-height:26px!important;padding:2px 4px!important;font-size:8.5px!important
+ }
+}
+</style>
+
 </head><body>
 <div id="login"><form class="loginbox" onsubmit="login(event)"><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية – الإصدار السابع</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" value="" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" placeholder="أدخل كلمة المرور" autocomplete="new-password" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button style="width:100%">تسجيل الدخول</button></form></div>
 <header class="association-header"><div class="association-brand"><img src="./assets/logo.png" alt="شعار الجمعية"><div class="association-heading"><h1 class="brand-title"><span class="brand-association-name">جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</span><span class="brand-separator"> - </span><span class="brand-branch">فرع عزلة الخلفية</span></h1><p class="system-sections" aria-label="أقسام المنظومة">منظومة إدارة المزارعين <i>-</i> المحاصيل والتقارير <i>-</i> الزراعة التعاقدية <i>-</i> القروض والتمويل <i>-</i> مركز الخدمات الزراعية <i>-</i> قسم المتابعة <i>-</i> المبادرات المجتمعية <i>-</i> قسم الثروة الحيوانية</p></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
