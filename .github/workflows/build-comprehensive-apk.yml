@@ -1242,9 +1242,11 @@ jobs:
               with tempfile.NamedTemporaryFile("w",suffix=".js",encoding="utf-8") as f:
                   f.write(code); f.flush()
                   subprocess.run(["node","--check",f.name],check=True)
-          if 'id="bajil-compact-sticky-header"' not in source:
-              raise SystemExit("Compact sticky header CSS was not applied")
-          print(f"Validated {len(parser.parts)} inline JavaScript blocks and compact header")
+          if 'id="bajil-professional-toolbar"' not in source:
+              raise SystemExit("The committed original interface stylesheet is missing")
+          if "bajil-save-result-contract-v2" not in source:
+              raise SystemExit("The verified save-result safety patch is missing")
+          print(f"Validated {len(parser.parts)} inline JavaScript blocks and unchanged original interface")
           PY
 
       - name: Build installable APK
