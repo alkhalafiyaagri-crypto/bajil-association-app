@@ -547,6 +547,67 @@ button,.filebtn{min-height:27px!important;padding:4px 7px!important;font-size:9.
 }
 </style>
 
+
+<style id="bajil-aqua-gold-specificity-lock-v3">
+/* High-specificity final lock: overrides legacy build-injected mobile rules. */
+main#app > div.kpis{
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ grid-auto-rows:48px!important;gap:5px!important;margin:5px 0!important;
+ width:100%!important;align-items:stretch!important
+}
+main#app > div.kpis > .kpi{
+ box-sizing:border-box!important;display:flex!important;flex-direction:column!important;
+ justify-content:center!important;align-items:center!important;text-align:center!important;
+ width:100%!important;min-width:0!important;min-height:0!important;height:48px!important;
+ padding:3px!important;gap:1px!important;overflow:hidden!important;
+ border:1px solid #dfc98d!important;border-right:3px solid #d6a62c!important;
+ border-radius:8px!important;background:linear-gradient(145deg,#fffefa,#effdfb)!important;
+ box-shadow:0 1px 4px rgba(14,80,83,.09)!important
+}
+main#app > div.kpis > .kpi > small{
+ display:block!important;width:100%!important;min-width:0!important;margin:0!important;
+ color:#49616b!important;font-size:clamp(6px,1vw,9px)!important;font-weight:700!important;
+ line-height:1.15!important;text-align:center!important;white-space:normal!important;
+ overflow:hidden!important;max-height:19px!important
+}
+main#app > div.kpis > .kpi > strong{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;
+ color:#075b50!important;font-size:clamp(10px,1.5vw,15px)!important;font-weight:900!important;
+ line-height:1.05!important;text-align:center!important;white-space:nowrap!important;
+ overflow:hidden!important;text-overflow:ellipsis!important
+}
+main#app .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;margin-bottom:6px!important}
+main#app .formbox{padding:7px!important;margin-bottom:8px!important}
+main#app label{font-size:9.5px!important;line-height:1.2!important;margin:0 0 2px!important}
+main#app input,main#app select,main#app textarea{
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;
+ height:29px!important;min-height:29px!important;padding:3px 6px!important;
+ border:1px solid #b8d9d6!important;border-radius:6px!important;
+ background:#fff!important;font-size:10px!important;line-height:1.2!important
+}
+main#app textarea{height:auto!important;min-height:44px!important;padding:4px 6px!important}
+@media(max-width:620px){
+ main#app > div.kpis{grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-rows:43px!important;gap:3px!important;margin:3px 0!important}
+ main#app > div.kpis > .kpi{height:43px!important;min-height:43px!important;padding:2px 1px!important;border-radius:6px!important;border-right-width:2px!important}
+ main#app > div.kpis > .kpi > small{font-size:clamp(5.5px,1.65vw,7px)!important;line-height:1.08!important;max-height:15px!important}
+ main#app > div.kpis > .kpi > strong{font-size:clamp(8px,2.3vw,11px)!important;line-height:1!important}
+ main#app .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important}
+ main#app .formbox{padding:6px!important}
+ main#app input,main#app select,main#app textarea{height:27px!important;min-height:27px!important;padding:3px 5px!important;font-size:9.5px!important}
+ main#app textarea{height:auto!important;min-height:40px!important}
+ main#app label{font-size:9px!important}
+}
+@media(max-width:360px){
+ main#app > div.kpis{grid-auto-rows:40px!important;gap:2px!important}
+ main#app > div.kpis > .kpi{height:40px!important;min-height:40px!important;padding:1px!important}
+ main#app > div.kpis > .kpi > small{font-size:5.3px!important;max-height:13px!important}
+ main#app > div.kpis > .kpi > strong{font-size:8px!important}
+ main#app input,main#app select,main#app textarea{height:26px!important;min-height:26px!important;font-size:9px!important;padding:2px 4px!important}
+ main#app textarea{height:auto!important;min-height:38px!important}
+}
+</style>
+
 </head><body>
 <div id="login"><form class="loginbox" onsubmit="login(event)"><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية – الإصدار السابع</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" value="" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" placeholder="أدخل كلمة المرور" autocomplete="new-password" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button style="width:100%">تسجيل الدخول</button></form></div>
 <header class="association-header"><div class="association-brand"><img src="./assets/logo.png" alt="شعار الجمعية"><div class="association-heading"><h1 class="brand-title"><span class="brand-association-name">جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</span><span class="brand-separator"> - </span><span class="brand-branch">فرع عزلة الخلفية</span></h1><p class="system-sections" aria-label="أقسام المنظومة">منظومة إدارة المزارعين <i>-</i> المحاصيل والتقارير <i>-</i> الزراعة التعاقدية <i>-</i> القروض والتمويل <i>-</i> مركز الخدمات الزراعية <i>-</i> قسم المتابعة <i>-</i> المبادرات المجتمعية <i>-</i> قسم الثروة الحيوانية</p></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
