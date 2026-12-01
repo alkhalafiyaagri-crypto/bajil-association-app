@@ -257,6 +257,24 @@ header.association-header .association-brand>img{
  #login form.loginbox button{height:35px!important;min-height:35px!important}
 }
 </style>
+<style id="bajil-gold-ui-dashboard15-v1">
+:root{--bg:#fff7e5;--line:#ead9ad}
+body{background:linear-gradient(145deg,#fff9eb 0%,#f8edcf 55%,#f3e4bb 100%)!important;overflow-x:hidden!important;overflow-y:auto!important;min-height:100%!important;height:auto!important}
+.wrap{background:transparent!important}
+#tabs.tabs{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:6px!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;padding:8px 4px 11px!important;margin:12px 0!important;border-bottom:3px solid #d6a62c!important;scrollbar-width:thin!important;scroll-behavior:smooth!important;-webkit-overflow-scrolling:touch!important}
+#tabs .tab{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;white-space:nowrap!important;background:#16a34a!important;color:#fff!important;border:1px solid #13833d!important;border-radius:8px!important;padding:8px 12px!important;font-weight:800!important;box-shadow:0 2px 5px rgba(20,83,45,.12)!important}
+#tabs .tab.active{background:#075b2c!important;border-color:#064522!important;box-shadow:inset 0 -3px 0 #f3c969!important}
+.panel{background:#fffdf7!important;border-color:#eadbb8!important;box-shadow:0 5px 18px rgba(105,75,20,.07)!important}
+.formbox{background:#fffaf0!important;border-color:#eadbb8!important}
+.notice{background:#fff3d2!important;border-color:#e8cc87!important}
+.dashboard-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-rows:minmax(138px,1fr)!important;gap:12px!important;align-items:stretch!important}
+.dashboard-card{display:flex!important;flex-direction:column!important;justify-content:space-between!important;align-items:flex-start!important;min-width:0!important;min-height:138px!important;padding:15px!important;border:1px solid #e6d3a5!important;border-top:4px solid #d6a62c!important;border-radius:12px!important;background:linear-gradient(155deg,#fff 0%,#fff8e8 100%)!important;box-shadow:0 4px 12px rgba(105,75,20,.08)!important;overflow-wrap:anywhere!important}
+.dashboard-card-title{font-size:12px!important;font-weight:800!important;color:#72521b!important;line-height:1.5!important}
+.dashboard-card-value{display:block!important;font-size:clamp(17px,1.7vw,25px)!important;font-weight:900!important;color:#14532d!important;line-height:1.35!important;margin:8px 0!important}
+.dashboard-card-note{font-size:10px!important;color:#6b6250!important;line-height:1.6!important}
+@media(max-width:1050px){.dashboard-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:620px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(125px,1fr)!important;gap:8px!important}.dashboard-card{min-height:125px!important;padding:10px!important}.dashboard-card-title{font-size:11px!important}.dashboard-card-value{font-size:17px!important}.dashboard-card-note{font-size:9px!important}}
+</style>
 </head><body>
 <div id="login"><form class="loginbox" onsubmit="login(event)"><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية – الإصدار السابع</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" value="" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" placeholder="أدخل كلمة المرور" autocomplete="new-password" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button style="width:100%">تسجيل الدخول</button></form></div>
 <header class="association-header"><div class="association-brand"><img src="./assets/logo.png" alt="شعار الجمعية"><div class="association-heading"><h1 class="brand-title"><span class="brand-association-name">جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</span><span class="brand-separator"> - </span><span class="brand-branch">فرع عزلة الخلفية</span></h1><p class="system-sections" aria-label="أقسام المنظومة">منظومة إدارة المزارعين <i>-</i> المحاصيل والتقارير <i>-</i> الزراعة التعاقدية <i>-</i> القروض والتمويل <i>-</i> مركز الخدمات الزراعية <i>-</i> قسم المتابعة <i>-</i> المبادرات المجتمعية <i>-</i> قسم الثروة الحيوانية</p></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
@@ -1954,8 +1972,8 @@ function renderExecutiveDashboard(){
  const cow=db.livestock.filter(x=>x.category==='أبقار').reduce((s,x)=>s+(+x.count||0),0);
  const goat=db.livestock.filter(x=>x.category==='ماعز').reduce((s,x)=>s+(+x.count||0),0);
  const sheep=db.livestock.filter(x=>x.category==='أغنام').reduce((s,x)=>s+(+x.count||0),0);
- const bee=db.beeRecords.reduce((s,x)=>s+(+x.totalHives||0),0);
  const camel=db.livestock.filter(x=>x.category==='جمال').reduce((s,x)=>s+(+x.count||0),0);
+ const bee=db.beeRecords.reduce((s,x)=>s+(+x.totalHives||0),0);
  const fuTotal=db.followup.length;
  const fuDone=db.followup.filter(x=>x.status==='منجز').length;
  const fuRate=fuTotal?Math.round((fuDone/fuTotal)*100):0;
@@ -1966,6 +1984,7 @@ function renderExecutiveDashboard(){
  const milkSpoiled=db.milkDeliveries.reduce((s,x)=>s+(+d_spoiled(x)),0);
  const milkMargin=db.milkSales.reduce((s,x)=>s+(+(x.netMargin??(((+x.soldLiters||0)*(+x.sellPrice||0))-(((+x.soldLiters||0)*(+x.unitCost||0))+(+x.extraExpense||0))))),0);
  const vetCases=db.vetRecords.length;
+ const withdrawalCases=db.vetRecords.filter(x=>(+x.withdrawalDays||0)>0).length;
  const cashInc=cashTotals().income,cashExp=cashTotals().expense,cashBal=cashInc-cashExp;
  const seedQty=db.seedLots.reduce((a,x)=>a+(Number(x.qty)||0),0);
  const seedIn=db.seedMoves.filter(x=>x.kind==='in').reduce((a,x)=>a+(Number(x.qty)||0),0);
@@ -1974,32 +1993,27 @@ function renderExecutiveDashboard(){
  const dieselOut=db.dieselMoves.filter(x=>x.kind==='out').reduce((a,x)=>a+(Number(x.liters)||0),0);
  const dieselBal=dieselIn-dieselOut;
  const machineHours=db.machineOperations.reduce((a,x)=>a+(Number(x.hours)||0),0);
-
-
- $('executiveDashboardOut').innerHTML=`
- <div class="kpis">
-  <div class="kpi"><small>رصيد الصندوق النقدي</small><strong>${fmt(cashBal)}</strong></div>
-  <div class="kpi"><small>إجمالي الإيرادات</small><strong>${fmt(cashInc)}</strong></div>
-  <div class="kpi"><small>إجمالي المصروفات</small><strong>${fmt(cashExp)}</strong></div>
-  <div class="kpi"><small>إجمالي الحوافز (يومي + شهري)</small><strong>${fmt(dailyInc+monthlyInc)}</strong></div>
-  <div class="kpi"><small>نسبة إنجاز المتابعة</small><strong>${fuRate}%</strong></div>
- </div>
- <div class="tablewrap"><table>
-  <thead><tr><th>المحور / القسم</th><th>المؤشر الرئيسي</th><th>القيمة / الإجمالي</th><th>ملاحظات تحليلية</th></tr></thead>
-  <tbody>
-   <tr><td><b>المزارعون والانتساب</b></td><td>إجمالي المزارعين / المنتسبين</td><td>${farmersCount} / ${membersCount}</td><td>نسبة الانتساب: ${farmersCount?Math.round((membersCount/farmersCount)*100):0}%</td></tr>
-   <tr><td><b>المحاصيل الزراعية</b></td><td>المساحة الكلية / الإنتاج الكلي</td><td>${fmt(totalArea)} هكتار / ${fmt(totalYield)} كجم</td><td>عدد السجلات الزراعية: ${db.crops.length}</td></tr>
-   <tr><td><b>الزراعة التعاقدية</b></td><td>قيمة التوريد / المدفوع / المتبقي</td><td>${fmt(contractVal)} / ${fmt(contractPaid)} / ${fmt(contractRem)}</td><td>عدد العقود المسجلة: ${db.contracts.length}</td></tr>
-   <tr><td><b>القروض والتمويل</b></td><td>إجمالي القروض / المسدد / المتبقي</td><td>${fmt(loansPrincipal)} / ${fmt(loansPaid)} / ${fmt(loansRem)}</td><td>عدد القروض: ${db.loans.length}</td></tr>
-   <tr><td><b>الثروة الحيوانية</b></td><td>أبقار: ${fmt(cow)} | ماعز: ${fmt(goat)} | أغنام: ${fmt(sheep)} | جمال: ${fmt(camel)}</td><td>${fmt(cow+goat+sheep+camel)}</td><td>عدد السجلات: ${db.livestock.filter(x=>x.category!=='نحل').length}</td></tr><tr><td><b>وحدة النحل</b></td><td>الخلايا: ${fmt(bee)} | تقليدية: ${fmt(db.beeRecords.filter(x=>x.hiveType==='تقليدية').reduce((a,x)=>a+(+x.totalHives||0),0))} | حديثة: ${fmt(db.beeRecords.filter(x=>x.hiveType==='حديثة').reduce((a,x)=>a+(+x.totalHives||0),0))}</td><td>${fmt(db.beeRecords.reduce((a,x)=>a+(+x.honeyKg||0),0))} كجم عسل</td><td>عدد سجلات المربين: ${db.beeRecords.length}</td></tr>
-   <tr><td><b>مركز الخدمات الزراعية</b></td><td>إجمالي الصرف / الاستشارات</td><td>${fmt(agTotal)} / ${db.agConsultations.length}</td><td>شامل القروض البيضاء والنقد والآجل</td></tr>
-   <tr><td><b>تجميع وتسويق الألبان</b></td><td>صافي الحليب (لتر) / التالف / صافي الهامش</td><td>${fmt(milkNet)} / ${fmt(milkSpoiled)} / ${fmt(milkMargin)}</td><td>عمليات التوريد: ${db.milkDeliveries.length} | التسويق: ${db.milkSales.length}</td></tr>
-   <tr><td><b>العيادة البيطرية</b></td><td>عدد الحالات البيطرية / فترات التحريم</td><td>${vetCases} / ${db.vetRecords.filter(x=>(+x.withdrawalDays||0)>0).length}</td><td>تغطي الجمال والأبقار والأغنام والماعز</td></tr>
-   <tr><td><b>الهيئة الإدارية والوحدات</b></td><td>الحوافز اليومية / الشهرية</td><td>${fmt(dailyInc)} / ${fmt(monthlyInc)}</td><td>عدد الأعضاء: ${db.adminMembers.length} | الحوافز: ${db.incentives.length}</td></tr>
-   <tr><td><b>بنك البذور</b></td><td>عدد الدفعات / الرصيد / التوريد / الصرف</td><td>${db.seedLots.length} / ${fmt(seedQty)} / ${fmt(seedIn)} / ${fmt(seedOut)}</td><td>عدد حركات البذور: ${db.seedMoves.length}</td></tr>
-   <tr><td><b>الديزل والميكنة</b></td><td>رصيد الوقود / التوريد / الصرف</td><td>${fmt(dieselBal)} / ${fmt(dieselIn)} / ${fmt(dieselOut)} لتر</td><td>المعدات: ${db.machines.length} | ساعات التشغيل: ${fmt(machineHours)} | العمليات: ${db.machineOperations.length}</td></tr>
-  </tbody>
- </table></div>`;
+ const cards=[
+  {id:'dashboard-farmers',label:'المزارعون',value:fmt(farmersCount),note:'إجمالي سجلات المزارعين'},
+  {id:'dashboard-members',label:'الانتساب للجمعية',value:fmt(membersCount),note:'نسبة الانتساب: '+(farmersCount?Math.round(membersCount/farmersCount*100):0)+'%'},
+  {id:'dashboard-crops',label:'المحاصيل الزراعية',value:fmt(db.crops.length)+' سجل',note:fmt(totalArea)+' هكتار | '+fmt(totalYield)+' كجم إنتاج'},
+  {id:'dashboard-contracts',label:'الزراعة التعاقدية',value:fmt(contractVal),note:'المدفوع: '+fmt(contractPaid)+' | المتبقي: '+fmt(contractRem)},
+  {id:'dashboard-loans',label:'القروض والتمويل',value:fmt(loansRem),note:'أصل القروض: '+fmt(loansPrincipal)+' | المسدد: '+fmt(loansPaid)},
+  {id:'dashboard-livestock',label:'الثروة الحيوانية',value:fmt(cow+goat+sheep+camel),note:'أبقار '+fmt(cow)+' | ماعز '+fmt(goat)+' | أغنام '+fmt(sheep)+' | جمال '+fmt(camel)},
+  {id:'dashboard-bees',label:'وحدة النحل',value:fmt(bee)+' خلية',note:'سجلات المربين: '+fmt(db.beeRecords.length)},
+  {id:'dashboard-services',label:'الخدمات الزراعية',value:fmt(agTotal),note:'الاستشارات والإرشاد: '+fmt(db.agConsultations.length)},
+  {id:'dashboard-milk',label:'تجميع وتسويق الألبان',value:fmt(milkNet)+' لتر',note:'التالف: '+fmt(milkSpoiled)+' | صافي الهامش: '+fmt(milkMargin)},
+  {id:'dashboard-vet',label:'العيادة البيطرية',value:fmt(vetCases)+' حالة',note:'حالات فترة التحريم: '+fmt(withdrawalCases)},
+  {id:'dashboard-admin',label:'الهيئة الإدارية والحوافز',value:fmt(dailyInc+monthlyInc),note:'يومي: '+fmt(dailyInc)+' | شهري: '+fmt(monthlyInc)+' | الأعضاء: '+fmt(db.adminMembers.length)},
+  {id:'dashboard-seeds',label:'بنك البذور',value:fmt(seedQty),note:'الدفعات: '+fmt(db.seedLots.length)+' | وارد: '+fmt(seedIn)+' | منصرف: '+fmt(seedOut)},
+  {id:'dashboard-diesel',label:'الديزل والميكنة',value:fmt(dieselBal)+' لتر',note:'وارد: '+fmt(dieselIn)+' | منصرف: '+fmt(dieselOut)+' | ساعات التشغيل: '+fmt(machineHours)},
+  {id:'dashboard-cash',label:'الصندوق والحسابات',value:fmt(cashBal),note:'الإيرادات: '+fmt(cashInc)+' | المصروفات: '+fmt(cashExp)},
+  {id:'dashboard-followup',label:'إنجاز المتابعة',value:fuRate+'%',note:'المهام المنجزة: '+fmt(fuDone)+' من '+fmt(fuTotal)}
+ ];
+ const html=cards.map(function(card){
+  return '<article class="dashboard-card" data-dashboard-card="'+card.id+'"><span class="dashboard-card-title">'+card.label+'</span><strong class="dashboard-card-value">'+card.value+'</strong><small class="dashboard-card-note">'+card.note+'</small></article>';
+ }).join('');
+ $('executiveDashboardOut').innerHTML='<div class="dashboard-grid" aria-label="لوحة المؤشرات - 15 بطاقة">'+html+'</div>';
 }
 function d_spoiled(x){return +x.spoiledLiters||0;}
 
@@ -2827,38 +2841,50 @@ body{position:relative!important}
 const internal=window.BajilInternal||{};
 const registry=internal.renderers||{};
 let sequence=0;
-let pending=[];
 function restoreScroll(){
  const root=document.documentElement,body=document.body,app=document.getElementById('app');
- if(root){root.style.setProperty('height','auto','important');root.style.setProperty('overflow-y','auto','important');root.style.setProperty('touch-action','pan-y pinch-zoom','important');}
- if(body){body.style.setProperty('height','auto','important');body.style.setProperty('overflow-y','auto','important');body.style.setProperty('overflow-x','hidden','important');body.style.setProperty('-webkit-overflow-scrolling','touch','important');body.style.setProperty('touch-action','pan-y pinch-zoom','important');}
- if(app){app.style.setProperty('height','auto','important');app.style.setProperty('max-height','none','important');app.style.setProperty('overflow','visible','important');}
+ if(root){
+  root.style.setProperty('height','auto','important');
+  root.style.setProperty('overflow-y','auto','important');
+  root.style.setProperty('touch-action','pan-y pinch-zoom','important');
+ }
+ if(body){
+  body.style.setProperty('height','auto','important');
+  body.style.setProperty('overflow-y','auto','important');
+  body.style.setProperty('overflow-x','hidden','important');
+  body.style.setProperty('-webkit-overflow-scrolling','touch','important');
+  body.style.setProperty('touch-action','pan-y pinch-zoom','important');
+ }
+ if(app){
+  app.style.setProperty('height','auto','important');
+  app.style.setProperty('max-height','none','important');
+  app.style.setProperty('overflow','visible','important');
+ }
 }
-function cancelPending(){pending.forEach(function(id){clearTimeout(id);});pending=[];}
-function runRenderers(panelId,ticket){
+function nextFrame(){
+ return new Promise(function(resolve){window.requestAnimationFrame(function(){resolve();});});
+}
+async function runRenderers(panelId,ticket){
  const list=registry[panelId]||[];
- let index=0;
- function next(){
+ for(let index=0;index<list.length;index++){
   if(ticket!==sequence)return;
   const active=document.getElementById(panelId);
   if(!active||!active.classList.contains('active'))return;
-  if(index>=list.length){restoreScroll();return;}
-  const fn=list[index++];
-  const task=window.setTimeout(function(){
-   if(ticket!==sequence)return;
-   const started=Date.now();
-   try{if(typeof fn==='function')fn();}
-   catch(err){console.error('Bajil section renderer error:',panelId,err);}
-   finally{
-    const elapsed=Date.now()-started;
-    if(elapsed>1500)console.warn('Slow section renderer:',panelId,elapsed+'ms');
-    restoreScroll();
-    next();
-   }
-  },0);
-  pending.push(task);
+  await nextFrame();
+  if(ticket!==sequence)return;
+  const fn=list[index],started=Date.now();
+  try{
+   if(typeof fn==='function')await Promise.resolve(fn());
+  }catch(err){
+   console.error('Bajil section renderer error:',panelId,err);
+  }finally{
+   const elapsed=Date.now()-started;
+   if(elapsed>1500)console.warn('Slow section renderer:',panelId,elapsed+'ms');
+   restoreScroll();
+  }
+  await new Promise(function(resolve){window.setTimeout(resolve,0);});
  }
- next();
+ restoreScroll();
 }
 function activate(button,event){
  if(!button||!button.dataset||!button.dataset.tab)return;
@@ -2867,13 +2893,12 @@ function activate(button,event){
  const panel=document.getElementById(button.dataset.tab);
  if(!panel){console.error('Bajil missing section panel:',button.dataset.tab);return;}
  if(event){event.preventDefault();event.stopImmediatePropagation();}
- sequence++;cancelPending();
+ sequence++;
  document.querySelectorAll('#tabs .tab').forEach(function(tab){tab.classList.toggle('active',tab===button);});
  document.querySelectorAll('#app .panel').forEach(function(section){section.classList.toggle('active',section===panel);});
  if(document.activeElement===button)button.blur();
  restoreScroll();
- const ticket=sequence;
- runRenderers(button.dataset.tab,ticket);
+ void runRenderers(button.dataset.tab,sequence);
 }
 function bindTabs(){
  document.querySelectorAll('#tabs .tab').forEach(function(button){
@@ -2887,7 +2912,7 @@ function bindTabs(){
 window.BajilRestorePageScroll=restoreScroll;
 window.BajilSectionDiagnostics={
  list:function(){return Array.from(document.querySelectorAll('#tabs .tab')).map(function(button){return {id:button.dataset.tab,exists:!!document.getElementById(button.dataset.tab),active:button.classList.contains('active'),rendererCount:(registry[button.dataset.tab]||[]).length,adminOnly:button.dataset.role==='admin'};});},
- render:function(id){if(!registry[id])return false;sequence++;cancelPending();runRenderers(id,sequence);return true;}
+ render:async function(id){if(!registry[id])return false;sequence++;await runRenderers(id,sequence);return true;}
 };
 bindTabs();
 window.addEventListener('pageshow',restoreScroll,{passive:true});
