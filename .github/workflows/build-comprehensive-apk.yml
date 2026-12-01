@@ -1278,6 +1278,12 @@ jobs:
               raise SystemExit("The compact royal mobile UI stylesheet is missing")
           if 'id="bajil-royal-compact-ui-v3-final"' not in source:
               raise SystemExit("The final compact royal cascade override is missing")
+          if 'id="bajil-aqua-gold-centered-cards-v4"' not in source:
+              raise SystemExit("The aqua-gold centered dashboard design is missing")
+          if "grid-auto-rows:38px!important" not in source or "justify-content:center!important" not in source or "text-align:center!important" not in source:
+              raise SystemExit("The extra-compact centered dashboard cards are missing")
+          if "min-height:27px!important;height:27px!important" not in source:
+              raise SystemExit("The extra-compact phone input sizing is missing")
           if "grid-auto-rows:58px!important" not in source or "grid-auto-rows:56px!important" not in source or "grid-auto-rows:52px!important" not in source:
               raise SystemExit("Dashboard cards are not compact across desktop and phone widths")
           if "min-height:34px!important;height:34px!important" not in source:
