@@ -2749,6 +2749,29 @@ try{normalizeAndLoad()}catch(err){console.error(err)}
 })();
 </script>
 
+<style id="bajil-mobile-scroll-recovery-v1">
+/* Restore native vertical page scrolling in Android WebView without changing the visual theme. */
+html,body{
+ height:auto!important;
+ min-height:100%!important;
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+ -webkit-overflow-scrolling:touch!important;
+ overscroll-behavior-y:auto!important;
+ touch-action:pan-y pinch-zoom!important;
+}
+body{position:relative!important}
+#app,.wrap,.panel{
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ overflow:visible!important;
+ touch-action:pan-y pinch-zoom!important;
+}
+#tabs{touch-action:pan-x pan-y!important}
+.tablewrap,.modalbox{ -webkit-overflow-scrolling:touch!important; touch-action:pan-x pan-y!important; }
+</style>
+
 <script id="bajil-section-reliability-v3">
 (function(){
 'use strict';
@@ -2761,15 +2784,29 @@ function renderPanel(panelId){
  if(failed)console.error('Section render completed with errors:',panelId,failed);
  return failed===0;
 }
+function restoreVerticalPageScroll(){
+ const root=document.documentElement,body=document.body;
+ if(root){root.style.setProperty('height','auto','important');root.style.setProperty('overflow-y','auto','important');root.style.setProperty('touch-action','pan-y pinch-zoom','important');}
+ if(body){body.style.setProperty('height','auto','important');body.style.setProperty('overflow-y','auto','important');body.style.setProperty('overflow-x','hidden','important');body.style.setProperty('position','relative','important');body.style.setProperty('-webkit-overflow-scrolling','touch','important');body.style.setProperty('touch-action','pan-y pinch-zoom','important');}
+ const app=document.getElementById('app');if(app){app.style.setProperty('height','auto','important');app.style.setProperty('max-height','none','important');app.style.setProperty('overflow','visible','important');}
+}
+window.BajilRestorePageScroll=restoreVerticalPageScroll;
 function activateTab(button,event){
  if(!button||!button.dataset||!button.dataset.tab)return;
  const user=window.BajilInternal&&window.BajilInternal.getCurrentUser();
  if(button.dataset.role==='admin'&&(!user||user.role!=='admin'))return;
  const panel=document.getElementById(button.dataset.tab);if(!panel){console.error('Missing section panel:',button.dataset.tab);return;}
+ restoreVerticalPageScroll();
  const original=button.__bajilOriginalClick;if(typeof original==='function')original.call(button,event);
+ if(document.activeElement===button)button.blur();
  const ticket=++renderQueue,schedule=window.requestAnimationFrame||function(fn){return window.setTimeout(fn,0);};
- schedule(function(){if(ticket!==renderQueue||!panel.classList.contains('active'))return;renderPanel(button.dataset.tab);});
+ schedule(function(){
+  if(ticket!==renderQueue||!panel.classList.contains('active'))return;
+  try{renderPanel(button.dataset.tab)}finally{restoreVerticalPageScroll();}
+ });
 }
+window.addEventListener('pageshow',restoreVerticalPageScroll,{passive:true});
+window.addEventListener('orientationchange',restoreVerticalPageScroll,{passive:true});
 document.querySelectorAll('#tabs .tab').forEach(function(button){
  if(button.__bajilWrapped)return;
  button.__bajilOriginalClick=button.onclick;button.onclick=null;button.__bajilWrapped=true;button.type='button';
