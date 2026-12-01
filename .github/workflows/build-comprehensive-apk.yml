@@ -1250,10 +1250,17 @@ jobs:
           missing=[marker for marker in required if marker not in source]
           if missing:
               raise SystemExit("Missing quality safeguards: "+", ".join(missing))
-          forms=re.findall(r'<form\\b[^>]*\\bid=["\\']([^"\\']+)["\\']',source,re.I)
-          bound=set(re.findall(r"\\$\\(['\\"]([^'\\"]+)['\\"]\\)\\.(?:addEventListener\\(['\\"]submit['\\"]|onsubmit\\s*=)",source))
-          if "userForm" not in source or len(forms)<30 or any(x not in bound and x!="userForm" for x in forms):
-              raise SystemExit("One or more data-entry forms has no submit handler")
+          forms=re.findall(r'<form[^>]*id="([^"]+)"',source,re.I)
+          def has_submit(fid):
+              return any(token in source for token in [
+                  "$('"+fid+"').addEventListener('submit'",
+                  '$("'+fid+'").addEventListener("submit"',
+                  "$('"+fid+"').onsubmit",
+                  '$("'+fid+'").onsubmit'
+              ]) or (fid=="userForm" and "userForm.onsubmit=" in source)
+          unbound=[fid for fid in forms if not has_submit(fid)]
+          if len(forms)<30 or unbound:
+              raise SystemExit("Forms without submit handlers: "+", ".join(unbound))
           print(f"Validated {len(parser.parts)} inline JavaScript blocks, {len(forms)} form handlers, and core data safeguards")
           PY
 
