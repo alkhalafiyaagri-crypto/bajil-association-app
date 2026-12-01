@@ -3005,6 +3005,295 @@ body{position:relative!important;background:linear-gradient(135deg,#f8edca 0%,#e
 .tablewrap{max-width:100%!important;overflow:auto!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-x pan-y!important}
 </style>
 
+
+<style id="bajil-five-cards-row-v3">
+/* Five compact, equal-height dashboard cards in every viewport, including Android phones. */
+#executiveDashboardOut .dashboard-grid{
+ display:grid!important;
+ grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ grid-auto-flow:row!important;
+ grid-auto-rows:94px!important;
+ gap:5px!important;
+ width:100%!important;
+ align-items:stretch!important;
+}
+#executiveDashboardOut .dashboard-card{
+ box-sizing:border-box!important;
+ display:flex!important;
+ flex-direction:column!important;
+ justify-content:space-between!important;
+ align-items:flex-start!important;
+ width:100%!important;
+ min-width:0!important;
+ min-height:94px!important;
+ height:94px!important;
+ max-height:94px!important;
+ padding:6px 5px!important;
+ border:1px solid #d8c38e!important;
+ border-top:3px solid #bd8c24!important;
+ border-radius:8px!important;
+ overflow:hidden!important;
+ box-shadow:0 2px 7px rgba(91,63,12,.09)!important;
+}
+#executiveDashboardOut .dashboard-card-title{
+ display:-webkit-box!important;
+ width:100%!important;
+ min-width:0!important;
+ max-height:25px!important;
+ overflow:hidden!important;
+ -webkit-box-orient:vertical!important;
+ -webkit-line-clamp:2!important;
+ font-size:clamp(7px,1.35vw,10px)!important;
+ font-weight:900!important;
+ line-height:1.25!important;
+ overflow-wrap:anywhere!important;
+}
+#executiveDashboardOut .dashboard-card-value{
+ display:block!important;
+ max-width:100%!important;
+ margin:2px 0!important;
+ overflow:hidden!important;
+ text-overflow:ellipsis!important;
+ white-space:nowrap!important;
+ font-size:clamp(10px,1.8vw,16px)!important;
+ line-height:1.2!important;
+ font-weight:900!important;
+}
+#executiveDashboardOut .dashboard-card-note{
+ display:-webkit-box!important;
+ width:100%!important;
+ max-height:22px!important;
+ overflow:hidden!important;
+ -webkit-box-orient:vertical!important;
+ -webkit-line-clamp:2!important;
+ font-size:clamp(6px,1.1vw,8px)!important;
+ line-height:1.2!important;
+ overflow-wrap:anywhere!important;
+}
+#executiveDashboardOut .dashboard-card:nth-child(6n+1){border-top-color:#16834a!important}
+#executiveDashboardOut .dashboard-card:nth-child(6n+2){border-top-color:#168c9b!important}
+#executiveDashboardOut .dashboard-card:nth-child(6n+3){border-top-color:#4169a8!important}
+#executiveDashboardOut .dashboard-card:nth-child(6n+4){border-top-color:#a66b23!important}
+#executiveDashboardOut .dashboard-card:nth-child(6n+5){border-top-color:#8b4a68!important}
+#executiveDashboardOut .dashboard-card:nth-child(6n){border-top-color:#8c761f!important}
+@media(max-width:620px){
+ #executiveDashboardOut .dashboard-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-rows:82px!important;gap:4px!important}
+ #executiveDashboardOut .dashboard-card{height:82px!important;min-height:82px!important;max-height:82px!important;padding:4px 3px!important;border-radius:6px!important}
+ #executiveDashboardOut .dashboard-card-title{font-size:7px!important;max-height:20px!important;line-height:1.15!important}
+ #executiveDashboardOut .dashboard-card-value{font-size:clamp(9px,2.3vw,12px)!important;margin:1px 0!important}
+ #executiveDashboardOut .dashboard-card-note{font-size:6px!important;max-height:17px!important;line-height:1.1!important}
+}
+@media(max-width:360px){
+ #executiveDashboardOut .dashboard-grid{gap:3px!important;grid-auto-rows:78px!important}
+ #executiveDashboardOut .dashboard-card{height:78px!important;min-height:78px!important;max-height:78px!important;padding:3px 2px!important}
+ #executiveDashboardOut .dashboard-card-title{font-size:6.5px!important}
+ #executiveDashboardOut .dashboard-card-value{font-size:9px!important}
+ #executiveDashboardOut .dashboard-card-note{font-size:5.5px!important}
+}
+</style>
+
+
+<script id="bajil-render-cache-chunk-v3">
+(function(){
+'use strict';
+if(window.__bajilRenderCacheChunkV3)return;
+window.__bajilRenderCacheChunkV3=true;
+
+/* Build the large farmer/stock option lists only when saved data changes.
+   Newly-created selects are still populated on demand. */
+let optionVersion=1,farmerOptionsHTML='',stockOptionsHTML='';
+let farmerNameIndex=null;
+function markDataChanged(){
+ optionVersion++;
+ farmerOptionsHTML='';
+ stockOptionsHTML='';
+ farmerNameIndex=null;
+}
+const baseNameOf=nameOf;
+nameOf=function(id){
+ if(!farmerNameIndex){
+  farmerNameIndex=new Map((db.farmers||[]).map(f=>[String(f.id),String(f.name||'—')]));
+ }
+ return farmerNameIndex.get(String(id))||'—';
+};
+window.nameOf=nameOf;
+
+const baseRefreshSelects=refreshSelects;
+refreshSelects=function(){
+ const version=String(optionVersion);
+ if(!farmerOptionsHTML)farmerOptionsHTML='<option value="">اختر المزارع</option>'+(db.farmers||[]).map(f=>'<option value="'+esc(f.id)+'">'+esc(f.id)+' - '+esc(f.name)+'</option>').join('');
+ if(!stockOptionsHTML)stockOptionsHTML='<option value="">اختر الصنف من المخزون</option>'+(db.inventory||[]).map(x=>'<option value="'+esc(x.code)+'">'+esc(x.code)+' - '+esc(x.name)+' (رصيد: '+esc(x.qty)+' '+esc(x.unit||'')+')</option>').join('');
+ document.querySelectorAll('.farmerOpts').forEach(function(select){
+  if(select.dataset.bajilFarmerOptionVersion===version)return;
+  const old=select.value;select.innerHTML=farmerOptionsHTML;select.value=old;
+  select.dataset.bajilFarmerOptionVersion=version;
+ });
+ document.querySelectorAll('.stockOpts').forEach(function(select){
+  if(select.dataset.bajilStockOptionVersion===version)return;
+  const old=select.value;select.innerHTML=stockOptionsHTML;select.value=old;
+  select.dataset.bajilStockOptionVersion=version;
+ });
+ return true;
+};
+window.BajilRefreshSelects=function(){try{refreshSelects();return true;}catch(err){console.error('Bajil cached select refresh failed',err);return false;}};
+
+/* Mark lookup data dirty after a successful database save, not on every tab click. */
+const baseSave=window.save;
+if(typeof baseSave==='function'){
+ window.save=function(){
+  const result=baseSave.apply(this,arguments);
+  if(result)markDataChanged();
+  return result;
+ };
+ save=window.save;
+}
+
+/* Chunk table DOM updates so long lists do not monopolize the Android WebView UI thread. */
+const renderTickets=new Map();
+function yieldToUI(){
+ return new Promise(function(resolve){
+  if(typeof window.requestAnimationFrame==='function')window.requestAnimationFrame(function(){window.setTimeout(resolve,0);});
+  else window.setTimeout(resolve,0);
+ });
+}
+async function renderRowsInChunks(targetId,rows,rowHTML,emptyHTML,batchSize){
+ const target=document.getElementById(targetId);
+ if(!target)return;
+ const ticket=(renderTickets.get(targetId)||0)+1;
+ renderTickets.set(targetId,ticket);
+ const panel=target.closest('.panel');
+ target.innerHTML='';
+ if(!rows.length){target.innerHTML=emptyHTML||'';return;}
+ const size=Math.max(15,Math.min(100,batchSize||40));
+ for(let start=0;start<rows.length;start+=size){
+  if(renderTickets.get(targetId)!==ticket)return;
+  if(panel&&!panel.classList.contains('active'))return;
+  const part=rows.slice(start,start+size).map(rowHTML).join('');
+  target.insertAdjacentHTML('beforeend',part);
+  if(start+size<rows.length)await yieldToUI();
+ }
+}
+window.BajilRenderRowsInChunks=renderRowsInChunks;
+
+/* Agricultural service centre: bounded DOM batches and cached farmer-name lookup. */
+renderAgServices=async function(q){
+ const search=String(q||'').trim().toLowerCase();
+ const list=(db.agServices||[]).filter(x=>!search||((x.noticeNo||'')+' '+nameOf(x.farmerId)+' '+(x.serviceCategory||'')+' '+(x.itemName||'')+' '+(x.paymentMode||'')).toLowerCase().includes(search)).slice().reverse();
+ await renderRowsInChunks('agServiceRows',list,x=>'<tr><td>'+esc(x.noticeNo||'')+'</td><td>'+esc(x.date)+'</td><td>'+esc(nameOf(x.farmerId))+'</td><td>'+esc(x.serviceCategory)+'</td><td>'+esc(x.itemName)+'</td><td>'+fmt(x.qty)+'</td><td>'+fmt(x.totalAmount)+'</td><td><span class="badge">'+esc(x.paymentMode)+'</span></td><td><button class="small light" onclick="printAgServiceNotice(\''+esc(x.key)+'\')">طباعة إشعار</button> <button class="small danger" onclick="deleteAgService(\''+esc(x.key)+'\')">حذف</button></td></tr>','<tr><td colspan="9">لا توجد عمليات خدمات زراعية</td></tr>',35);
+ let total=0,white=0;
+ for(const x of (db.agServices||[])){const amount=Number(x.totalAmount)||0;total+=amount;if(x.paymentMode==='قرض أبيض (بدون فوائد)')white+=amount;}
+ const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+ put('agSvcCount',(db.agServices||[]).length);put('agSvcTotalAmt',fmt(total));put('agWhiteLoanAmt',fmt(white));put('agCashCreditAmt',fmt(Math.max(0,total-white)));put('kAgSvc',fmt(total));
+};
+renderAgConsultations=async function(){
+ const list=(db.agConsultations||[]).slice().reverse();
+ await renderRowsInChunks('agConsultRows',list,x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(nameOf(x.farmerId))+'</td><td>'+esc(x.advisor)+'</td><td>'+esc(x.topic)+'</td><td>'+esc(x.advice)+'</td><td>'+esc(x.followUpDate||'—')+'</td><td><span class="badge">'+esc(x.status)+'</span></td><td><button class="small danger" onclick="deleteAgConsult(\''+esc(x.key)+'\')">حذف</button></td></tr>','<tr><td colspan="8">لا توجد استشارات مسجلة</td></tr>',35);
+ const count=(db.agConsultations||[]).length,el=document.getElementById('agConsultCount'),k=document.getElementById('kConsults');
+ if(el)el.textContent=count;if(k)k.textContent=count;
+};
+
+/* Later departments use the same chunked renderer to keep navigation responsive. */
+renderFollowup=async function(q){
+ const search=String(q||'').trim().toLowerCase();
+ const list=(db.followup||[]).filter(x=>!search||([x.code,x.department,x.subject,x.assignee,x.site,x.status].join(' ').toLowerCase().includes(search)));
+ await renderRowsInChunks('followupRows',list,x=>'<tr><td>'+esc(x.code)+'</td><td>'+esc(x.department)+'</td><td>'+esc(x.subject)+'</td><td>'+esc(x.assignee)+'</td><td>'+esc(x.site||'—')+'</td><td>'+fmt(x.progress)+'%</td><td><span class="badge">'+esc(x.status)+'</span></td><td>'+esc(x.date)+'</td><td><button class="small gold" onclick="editFollowup(\''+esc(x.key)+'\')">تعديل</button> <button class="small danger" onclick="deleteFollowup(\''+esc(x.key)+'\')">حذف</button></td></tr>','<tr><td colspan="9">لا توجد سجلات متابعة</td></tr>',45);
+ const total=(db.followup||[]).length,active=(db.followup||[]).filter(x=>x.status==='قيد المتابعة').length,done=(db.followup||[]).filter(x=>x.status==='منجز').length,late=(db.followup||[]).filter(x=>x.status==='متأخر').length,avg=total?Math.round((db.followup||[]).reduce((a,x)=>a+(Number(x.progress)||0),0)/total):0;
+ const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+ put('fuTotal',total);put('fuActive',active);put('fuDone',done);put('fuLate',late);put('fuAvg',avg+'%');put('kFollowUp',active);
+};
+renderMilkDeliveries=async function(q){
+ const search=String(q||'').trim().toLowerCase();
+ const list=(db.milkDeliveries||[]).filter(d=>!search||(nameOf(d.farmerId)+' '+(d.spoilReason||'')+' '+(d.date||'')+' '+(d.shift||'')).toLowerCase().includes(search)).slice().reverse();
+ await renderRowsInChunks('milkDeliveryRows',list,d=>{
+  const net=Number(d.netLiters)||0,due=Number(d.dueAmount)||0,paid=Number(d.paidAmount)||0,rem=Math.max(0,due-paid),status=rem<=0.001?'مسدد':'متبقي';
+  return '<tr><td>'+esc(d.date)+'</td><td>'+esc(nameOf(d.farmerId))+'</td><td>'+fmt(d.grossLiters)+'</td><td>'+fmt(d.spoiledLiters)+'</td><td>'+esc(d.spoilReason||'—')+'</td><td><b>'+fmt(net)+'</b></td><td>'+fmt(d.pricePerLiter)+'</td><td>'+fmt(due)+'</td><td>'+fmt(paid)+'</td><td>'+fmt(rem)+'</td><td><span class="badge">'+status+'</span></td><td><button class="small danger" onclick="deleteMilkDelivery(\''+esc(d.key)+'\')">حذف</button></td></tr>';
+ },'<tr><td colspan="12">لا توجد توريدات مسجلة</td></tr>',35);
+ const rows=db.milkDeliveries||[],gross=rows.reduce((a,d)=>a+(Number(d.grossLiters)||0),0),spoiled=rows.reduce((a,d)=>a+(Number(d.spoiledLiters)||0),0),net=rows.reduce((a,d)=>a+(Number(d.netLiters)||0),0),unpaid=rows.reduce((a,d)=>a+Math.max(0,(Number(d.dueAmount)||0)-(Number(d.paidAmount)||0)),0);
+ const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+ put('mkGrossLiters',fmt(gross));put('mkSpoiledLiters',fmt(spoiled));put('mkNetLiters',fmt(net));put('mkUnpaidDue',fmt(unpaid));put('kMilkNet',fmt(net));
+};
+renderMilkSales=async function(){
+ const list=(db.milkSales||[]).slice().reverse();
+ await renderRowsInChunks('milkSaleRows',list,x=>{
+  const sale=Number(x.saleTotal??((Number(x.soldLiters)||0)*(Number(x.sellPrice)||0)))||0,cost=Number(x.costTotal??((Number(x.soldLiters)||0)*(Number(x.unitCost)||0)+(Number(x.extraExpense)||0)))||0,margin=Number(x.netMargin??(sale-cost))||0;
+  return '<tr><td>'+esc(x.date)+'</td><td>'+esc(x.buyer)+'</td><td>'+fmt(x.soldLiters)+'</td><td>'+fmt(sale)+'</td><td>'+fmt(cost)+'</td><td><b>'+fmt(margin)+'</b></td><td>'+esc(x.method||'نقداً')+'</td><td><button class="small danger" onclick="deleteMilkSale(\''+esc(x.key)+'\')">حذف</button></td></tr>';
+ },'<tr><td colspan="8">لا توجد مبيعات ألبان</td></tr>',35);
+ const margin=(db.milkSales||[]).reduce((a,x)=>{const sale=Number(x.saleTotal??((Number(x.soldLiters)||0)*(Number(x.sellPrice)||0)))||0,cost=Number(x.costTotal??((Number(x.soldLiters)||0)*(Number(x.unitCost)||0)+(Number(x.extraExpense)||0)))||0;return a+(Number(x.netMargin??(sale-cost))||0);},0);
+ const el=document.getElementById('mkNetMargin'),k=document.getElementById('kMilkMargin');if(el)el.textContent=fmt(margin);if(k)k.textContent=fmt(margin);
+};
+renderVetRecords=async function(q){
+ const search=String(q||'').trim().toLowerCase();
+ const list=(db.vetRecords||[]).filter(x=>!search||((x.code||'')+' '+nameOf(x.farmerId)+' '+(x.animalType||'')+' '+(x.medicineName||'')+' '+(x.vetName||'')+' '+(x.dosage||'')).toLowerCase().includes(search)).slice().reverse();
+ await renderRowsInChunks('vetRows',list,x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(nameOf(x.farmerId))+'</td><td><span class="badge">'+esc(x.animalType)+'</span></td><td>'+fmt(x.animalCount)+'</td><td>'+esc(x.medicineName)+'</td><td>'+fmt(x.qty)+'</td><td>'+esc(x.dosage)+'</td><td>'+(Number(x.withdrawalDays)>0?'<b>'+fmt(x.withdrawalDays)+' يوم</b>':'لا يوجد')+'</td><td>'+fmt(x.fee)+' ('+esc(x.settlement)+')</td><td>'+esc(x.vetName)+'</td><td><button class="small danger" onclick="deleteVetRecord(\''+esc(x.key)+'\')">حذف</button></td></tr>','<tr><td colspan="11">لا توجد حالات بيطرية مسجلة</td></tr>',35);
+ const rows=db.vetRecords||[],animals=rows.reduce((a,x)=>a+(Number(x.animalCount)||0),0),withdrawals=rows.filter(x=>(Number(x.withdrawalDays)||0)>0).length,fees=rows.reduce((a,x)=>a+(Number(x.fee)||0),0),white=rows.filter(x=>x.settlement==='قرض أبيض (بدون فوائد)').reduce((a,x)=>a+(Number(x.fee)||0),0);
+ const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+ put('vetTotalCases',rows.length);put('vetTotalAnimals',fmt(animals));put('vetWithdrawalCount',withdrawals);put('vetTotalFees',fmt(fees));put('vetWhiteLoans',fmt(white));put('kVetCases',rows.length);
+};
+renderPoultryPurchases=async function(q){
+ const search=String(q||'').trim().toLowerCase();
+ const list=(db.poultryPurchases||[]).filter(x=>!search||(poultrySupplierLabel(x)+' '+(x.birdType||'')+' '+(x.payMethod||'')+' '+(x.date||'')+' '+(x.notes||'')).toLowerCase().includes(search)).slice().reverse();
+ await renderRowsInChunks('poultryBuyRows',list,x=>{
+  const total=Number(x.totalCost??((Number(x.purchaseCost)||0)+(Number(x.slaughterCost)||0)))||0;
+  return '<tr><td>'+esc(x.date)+'</td><td>'+esc(poultrySupplierLabel(x))+'</td><td><span class="badge">'+esc(x.birdType)+'</span></td><td>'+fmt(x.boughtCount)+'</td><td>'+fmt(x.rejectedCount)+'</td><td><b>'+fmt(x.processedWeightKg)+'</b></td><td>'+fmt(x.purchaseCost)+'</td><td>'+fmt(x.slaughterCost)+'</td><td><b>'+fmt(total)+'</b></td><td>'+esc(x.payMethod)+'</td><td><button class="small danger" onclick="deletePoultryPurchase(\''+esc(x.key)+'\')">حذف</button></td></tr>';
+ },'<tr><td colspan="11">لا توجد مشتريات دواجن</td></tr>',35);
+ const rows=db.poultryPurchases||[],count=rows.reduce((a,x)=>a+(Number(x.boughtCount)||0),0),rejected=rows.reduce((a,x)=>a+(Number(x.rejectedCount)||0),0),weight=rows.reduce((a,x)=>a+(Number(x.processedWeightKg)||0),0),cost=rows.reduce((a,x)=>a+(Number(x.totalCost??((Number(x.purchaseCost)||0)+(Number(x.slaughterCost)||0)))||0),0);
+ const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+ put('plBoughtCount',fmt(count));put('plRejectedCount',fmt(rejected));put('plProcessedKg',fmt(weight));put('plTotalCost',fmt(cost));
+};
+renderPoultrySales=async function(){
+ const list=(db.poultrySales||[]).slice().reverse();
+ await renderRowsInChunks('poultrySaleRows',list,x=>{
+  const sale=Number(x.saleTotal??((Number(x.soldQty)||0)*(Number(x.sellPrice)||0)))||0,expense=Number(x.saleExpense)||0,margin=Number(x.netMargin??(sale-expense))||0;
+  return '<tr><td>'+esc(x.date)+'</td><td>'+esc(x.buyer)+'</td><td>'+esc(x.productType)+'</td><td>'+fmt(x.soldQty)+'</td><td>'+fmt(x.sellPrice)+'</td><td>'+fmt(sale)+'</td><td>'+fmt(expense)+'</td><td><b>'+fmt(margin)+'</b></td><td>'+esc(x.collectMethod||'نقداً')+'</td><td><button class="small danger" onclick="deletePoultrySale(\''+esc(x.key)+'\')">حذف</button></td></tr>';
+ },'<tr><td colspan="10">لا توجد مبيعات دواجن</td></tr>',35);
+ const cost=(db.poultryPurchases||[]).reduce((a,x)=>a+(Number(x.totalCost??((Number(x.purchaseCost)||0)+(Number(x.slaughterCost)||0)))||0),0),sales=(db.poultrySales||[]).reduce((a,x)=>a+(Number(x.saleTotal??((Number(x.soldQty)||0)*(Number(x.sellPrice)||0)))||0),0),expenses=(db.poultrySales||[]).reduce((a,x)=>a+(Number(x.saleExpense)||0),0),margin=+(sales-cost-expenses).toFixed(2);
+ const el=document.getElementById('plNetMargin'),k=document.getElementById('kPoultryMargin');if(el)el.textContent=fmt(margin);if(k)k.textContent=fmt(margin);
+};
+renderAdminMembers=async function(q){
+ if(typeof refreshIncentiveMembers==='function')refreshIncentiveMembers();
+ const search=String(q||'').trim().toLowerCase(),list=(db.adminMembers||[]).filter(m=>!search||([m.name,m.roleTitle,m.unitName,m.phone,m.status].join(' ').toLowerCase().includes(search)));
+ await renderRowsInChunks('adminMemberRows',list,m=>'<tr><td>'+esc(m.name)+'</td><td>'+esc(m.roleTitle)+'</td><td><span class="badge">'+esc(m.unitName)+'</span></td><td>'+fmt(m.monthlyAllowance)+'</td><td>'+esc(m.phone||'—')+'</td><td>'+esc(m.status)+'</td><td><button class="small gold" onclick="editAdminMember(\''+esc(m.key)+'\')">تعديل</button> <button class="small danger" onclick="deleteAdminMember(\''+esc(m.key)+'\')">حذف</button></td></tr>','<tr><td colspan="7">لا يوجد أعضاء مسجلون</td></tr>',35);
+ const el=document.getElementById('auMembersCount');if(el)el.textContent=(db.adminMembers||[]).length;
+};
+renderIncentives=async function(){
+ const frequency=document.getElementById('incentiveFilterType')?.value||'',search=(document.getElementById('incentiveSearch')?.value||'').trim().toLowerCase();
+ const list=(db.incentives||[]).filter(x=>(!frequency||x.frequency===frequency)&&(!search||((x.memberName||'')+' '+(x.unitName||'')+' '+(x.reason||'')+' '+(x.period||'')+' '+(x.code||'')).toLowerCase().includes(search))).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ await renderRowsInChunks('incentiveRows',list,x=>'<tr><td>'+esc(x.date)+'</td><td><span class="badge">'+esc(x.frequency)+'</span></td><td>'+esc(x.memberName||'')+'</td><td>'+esc(x.unitName||'')+'</td><td>'+esc(x.period||'—')+'</td><td>'+esc(x.reason)+'</td><td>'+fmt(x.amount)+'</td><td>'+esc(x.method||'نقداً')+'</td><td><button class="small danger" onclick="deleteIncentive(\''+esc(x.key)+'\')">حذف</button></td></tr>','<tr><td colspan="9">لا توجد حوافز مسجلة</td></tr>',35);
+ const rows=db.incentives||[],daily=rows.filter(x=>x.frequency==='يومي').reduce((a,x)=>a+(Number(x.amount)||0),0),monthly=rows.filter(x=>x.frequency==='شهري').reduce((a,x)=>a+(Number(x.amount)||0),0);
+ const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+ put('auDailyTotal',fmt(daily));put('auMonthlyTotal',fmt(monthly));put('auAllIncentives',fmt(daily+monthly));put('auIncentivesCount',rows.length);put('kIncentives',fmt(daily+monthly));
+};
+
+/* Keep every tab registered. Imports/settings are functional static panels, not data tables. */
+const registry=window.BajilInternal&&window.BajilInternal.renderers;
+if(registry){
+ registry.agServices=[renderAgServices,renderAgConsultations];
+ registry.followup=[renderFollowup];
+ registry.milkDept=[renderMilkDeliveries,renderMilkSales];
+ registry.vetClinic=[renderVetRecords];
+ registry.poultryDept=[renderPoultryPurchases,renderPoultrySales];
+ registry.adminUnits=[renderAdminMembers,renderIncentives];
+ if(!registry.imports)registry.imports=[];
+ if(!registry.settings)registry.settings=[];
+}
+window.BajilRenderDiagnostics={
+ check:function(){
+  const tabs=Array.from(document.querySelectorAll('#tabs .tab'));
+  return tabs.map(function(tab){
+   const id=tab.dataset.tab,panel=document.getElementById(id),functions=registry&&registry[id]||[];
+   return {id:id,panelExists:!!panel,rendererRegistered:!!(registry&&Object.prototype.hasOwnProperty.call(registry,id)),rendererCount:functions.length};
+  });
+ }
+};
+window.BajilRefreshAllLinks=function(){
+ const result=window.BajilRenderDiagnostics.check();
+ return {ok:result.every(x=>x.panelExists&&x.rendererRegistered),sections:result};
+};
+window.BajilMarkSelectsDirty=markDataChanged;
+markDataChanged();
+})();
+</script>
+
 </body>
 </html>
 <!-- Verified Android build trigger: preserve the established professional login and interface. -->
