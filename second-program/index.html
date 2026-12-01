@@ -461,6 +461,92 @@ button.danger,.danger{background:linear-gradient(135deg,var(--royal-ruby),#9f123
  #executiveDashboardOut .dashboard-card-value{font-size:8px!important}
 }
 </style>
+
+<style id="bajil-aqua-gold-15cards-final-v2">
+/* Final compact aqua-gold dashboard: 15 KPI cards stay visible as 5 columns x 3 rows. */
+:root{
+ --royal-gold:#d6a62c;--royal-champagne:#fff2cc;--royal-aqua:#22c7c7;
+ --royal-turquoise:#0e9f9a;--royal-navy:#17345c;--royal-emerald:#08785b;
+ --royal-ruby:#bd2946;--royal-amethyst:#7250a8;
+}
+html,body{max-width:100%!important;overflow-x:hidden!important}
+.kpis{
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ grid-auto-rows:48px!important;gap:5px!important;margin:5px 0!important;
+ width:100%!important;align-items:stretch!important
+}
+.kpi{
+ box-sizing:border-box!important;display:flex!important;flex-direction:column!important;
+ justify-content:center!important;align-items:center!important;text-align:center!important;
+ width:100%!important;min-width:0!important;min-height:0!important;height:48px!important;
+ padding:3px 3px!important;gap:1px!important;overflow:hidden!important;
+ border:1px solid #dfc98d!important;border-right:3px solid var(--royal-gold)!important;
+ border-radius:8px!important;
+ background:linear-gradient(145deg,#fffefa 0%,#effdfb 100%)!important;
+ box-shadow:0 1px 4px rgba(14,80,83,.09)!important
+}
+.kpi small{
+ display:block!important;width:100%!important;min-width:0!important;margin:0!important;
+ color:#49616b!important;font-size:clamp(6px,1vw,9px)!important;
+ font-weight:700!important;line-height:1.15!important;text-align:center!important;
+ white-space:normal!important;overflow:hidden!important;text-overflow:clip!important;
+ max-height:19px!important
+}
+.kpi strong{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;
+ color:#075b50!important;font-size:clamp(10px,1.5vw,15px)!important;
+ font-weight:900!important;line-height:1.05!important;text-align:center!important;
+ white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important
+}
+.kpis:nth-of-type(1) .kpi:nth-child(5n+1){border-top:2px solid var(--royal-emerald)!important}
+.kpis:nth-of-type(1) .kpi:nth-child(5n+2){border-top:2px solid var(--royal-aqua)!important}
+.kpis:nth-of-type(1) .kpi:nth-child(5n+3){border-top:2px solid var(--royal-gold)!important}
+.kpis:nth-of-type(1) .kpi:nth-child(5n+4){border-top:2px solid var(--royal-navy)!important}
+.kpis:nth-of-type(1) .kpi:nth-child(5n){border-top:2px solid var(--royal-turquoise)!important}
+.kpis:nth-of-type(2) .kpi:nth-child(5n+1){border-top:2px solid var(--royal-aqua)!important}
+.kpis:nth-of-type(2) .kpi:nth-child(5n+2){border-top:2px solid var(--royal-gold)!important}
+.kpis:nth-of-type(2) .kpi:nth-child(5n+3){border-top:2px solid var(--royal-amethyst)!important}
+.kpis:nth-of-type(2) .kpi:nth-child(5n+4){border-top:2px solid var(--royal-emerald)!important}
+.kpis:nth-of-type(2) .kpi:nth-child(5n){border-top:2px solid var(--royal-ruby)!important}
+.kpis:nth-of-type(3) .kpi:nth-child(5n+1){border-top:2px solid var(--royal-gold)!important}
+.kpis:nth-of-type(3) .kpi:nth-child(5n+2){border-top:2px solid var(--royal-navy)!important}
+.kpis:nth-of-type(3) .kpi:nth-child(5n+3){border-top:2px solid var(--royal-turquoise)!important}
+.kpis:nth-of-type(3) .kpi:nth-child(5n+4){border-top:2px solid var(--royal-aqua)!important}
+.kpis:nth-of-type(3) .kpi:nth-child(5n){border-top:2px solid var(--royal-emerald)!important}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;margin-bottom:6px!important}
+.formbox{padding:7px!important;margin-bottom:8px!important;border-radius:8px!important}
+label{font-size:9.5px!important;line-height:1.2!important;margin:0 0 2px!important}
+input,select,textarea{
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;
+ height:29px!important;min-height:29px!important;padding:3px 6px!important;
+ border:1px solid #b8d9d6!important;border-radius:6px!important;
+ background:#fff!important;font-size:10px!important;line-height:1.2!important
+}
+textarea{height:auto!important;min-height:44px!important;padding:4px 6px!important}
+button,.filebtn{min-height:27px!important;padding:4px 7px!important;font-size:9.5px!important}
+@media(max-width:620px){
+ .wrap{padding-left:5px!important;padding-right:5px!important;margin:5px auto!important}
+ .kpis{grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-rows:43px!important;gap:3px!important;margin:3px 0!important}
+ .kpi{height:43px!important;min-height:43px!important;padding:2px 1px!important;border-radius:6px!important;border-right-width:2px!important}
+ .kpi small{font-size:clamp(5.5px,1.65vw,7px)!important;line-height:1.08!important;max-height:15px!important}
+ .kpi strong{font-size:clamp(8px,2.3vw,11px)!important;line-height:1!important}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important}
+ .formbox{padding:6px!important}
+ input,select,textarea{height:27px!important;min-height:27px!important;padding:3px 5px!important;font-size:9.5px!important}
+ textarea{height:auto!important;min-height:40px!important}
+ label{font-size:9px!important}
+}
+@media(max-width:360px){
+ .kpis{grid-auto-rows:40px!important;gap:2px!important}
+ .kpi{height:40px!important;min-height:40px!important;padding:1px!important}
+ .kpi small{font-size:5.3px!important;max-height:13px!important}
+ .kpi strong{font-size:8px!important}
+ input,select,textarea{height:26px!important;min-height:26px!important;font-size:9px!important;padding:2px 4px!important}
+ textarea{height:auto!important;min-height:38px!important}
+}
+</style>
+
 </head><body>
 <div id="login"><form class="loginbox" onsubmit="login(event)"><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية – الإصدار السابع</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" value="" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" placeholder="أدخل كلمة المرور" autocomplete="new-password" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button style="width:100%">تسجيل الدخول</button></form></div>
 <header class="association-header"><div class="association-brand"><img src="./assets/logo.png" alt="شعار الجمعية"><div class="association-heading"><h1 class="brand-title"><span class="brand-association-name">جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</span><span class="brand-separator"> - </span><span class="brand-branch">فرع عزلة الخلفية</span></h1><p class="system-sections" aria-label="أقسام المنظومة">منظومة إدارة المزارعين <i>-</i> المحاصيل والتقارير <i>-</i> الزراعة التعاقدية <i>-</i> القروض والتمويل <i>-</i> مركز الخدمات الزراعية <i>-</i> قسم المتابعة <i>-</i> المبادرات المجتمعية <i>-</i> قسم الثروة الحيوانية</p></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
