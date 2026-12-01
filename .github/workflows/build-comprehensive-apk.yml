@@ -1280,6 +1280,8 @@ jobs:
               raise SystemExit("The final compact royal cascade override is missing")
           if 'id="bajil-aqua-gold-centered-cards-v4"' not in source:
               raise SystemExit("The aqua-gold centered dashboard design is missing")
+          if 'id="bajil-card-number-true-center-v5"' not in source:
+              raise SystemExit("The exact centered-number card correction is missing")
           if "grid-auto-rows:38px!important" not in source or "justify-content:center!important" not in source or "text-align:center!important" not in source:
               raise SystemExit("The extra-compact centered dashboard cards are missing")
           if "min-height:27px!important;height:27px!important" not in source:
