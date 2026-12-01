@@ -1244,9 +1244,17 @@ jobs:
                   subprocess.run(["node","--check",f.name],check=True)
           if 'id="bajil-professional-toolbar"' not in source:
               raise SystemExit("The committed original interface stylesheet is missing")
-          if "bajil-save-result-contract-v2" not in source:
-              raise SystemExit("The verified save-result safety patch is missing")
-          print(f"Validated {len(parser.parts)} inline JavaScript blocks and unchanged original interface")
+          required=["bajil-save-result-contract-v2","lastSavedSnapshot","requiredDbArrays",
+                    "groupedQty=records=>","لا يمكن تغيير وحدة القياس بعد تسجيل حركات للصنف",
+                    "استهلاك العملية يتجاوز رصيد الديزل المتاح"]
+          missing=[marker for marker in required if marker not in source]
+          if missing:
+              raise SystemExit("Missing quality safeguards: "+", ".join(missing))
+          forms=re.findall(r'<form\\b[^>]*\\bid=["\\']([^"\\']+)["\\']',source,re.I)
+          bound=set(re.findall(r"\\$\\(['\\"]([^'\\"]+)['\\"]\\)\\.(?:addEventListener\\(['\\"]submit['\\"]|onsubmit\\s*=)",source))
+          if "userForm" not in source or len(forms)<30 or any(x not in bound and x!="userForm" for x in forms):
+              raise SystemExit("One or more data-entry forms has no submit handler")
+          print(f"Validated {len(parser.parts)} inline JavaScript blocks, {len(forms)} form handlers, and core data safeguards")
           PY
 
       - name: Build installable APK
