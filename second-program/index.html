@@ -1478,6 +1478,23 @@ function renderUsers(){$('userRows').innerHTML=db.users.map(x=>`<tr><td>${esc(x.
 function editUser(u){let x=db.users.find(z=>z.username===u),f=$('userForm');Object.keys(x).forEach(k=>{if(f.elements[k])f.elements[k].value=String(x[k])});f.elements.oldUsername.value=u}
 function deleteUser(u){if(u===currentUser.username)return alert('لا يمكن حذف المستخدم الحالي');if(!confirm('حذف المستخدم؟'))return;db.users=db.users.filter(x=>x.username!==u);save()}
 function cropReport(){let type=$('reportCrop').value,season=$('reportSeason').value,a=db.crops.filter(x=>(!type||x.type===type)&&(!season||x.season===season));let area=a.reduce((s,x)=>s+(+x.area||0),0),seed=a.reduce((s,x)=>s+(+x.seed||0),0),yieldKg=a.reduce((s,x)=>s+(+x.yield||0),0);$('cropReportOut').innerHTML=`<p>عدد سجلات الزراعة: <b>${a.length}</b> | إجمالي المساحة: <b>${area.toFixed(2)} هكتار</b> | إجمالي البذور: <b>${seed.toLocaleString('en-US')} كجم</b> | إجمالي الإنتاج: <b>${yieldKg.toLocaleString('en-US')} كجم</b></p>`;window.reportRows=a}
+function savePhoneFile(blob,name,mime){
+ const type=mime||blob.type||'application/octet-stream';
+ if(window.AndroidBridge&&typeof window.AndroidBridge.saveBase64==='function'){
+  const reader=new FileReader();
+  reader.onerror=()=>alert('تعذر تجهيز الملف للحفظ على الهاتف');
+  reader.onload=()=>{try{const result=String(reader.result||'');const b64=result.includes(',')?result.split(',')[1]:'';if(!b64)throw new Error('ملف فارغ');window.AndroidBridge.saveBase64(String(name||'download.bin'),type,b64);}catch(error){alert('تعذر حفظ الملف: '+error.message);}};
+  reader.readAsDataURL(blob);
+  return true;
+ }
+ try{
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=String(name||'download.bin');a.style.display='none';
+  document.body.appendChild(a);a.click();
+  setTimeout(()=>{a.remove();URL.revokeObjectURL(url);},5000);
+  return true;
+ }catch(error){console.error('File download failed',error);alert('تعذر تنزيل الملف: '+error.message);return false;}
+}
 function downloadCSV(rows,name){
  if(!rows||!rows.length)return alert('لا توجد بيانات للتصدير');
  const keys=[...new Set(rows.flatMap(x=>Object.keys(x)))];
@@ -1524,11 +1541,10 @@ function cropExportFields(){
 }
 function deliverXLSXFile(wb,fileName){
  const mime='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
- if(typeof savePhoneFile==='function'){
-  const b64=XLSX.write(wb,{bookType:'xlsx',type:'base64'});
-  const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
-  savePhoneFile(new Blob([bytes],{type:mime}),fileName,mime);
- }else XLSX.writeFile(wb,fileName);
+ const b64=XLSX.write(wb,{bookType:'xlsx',type:'base64'});
+ const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+ const blob=new Blob([bytes],{type:mime});
+ if(!savePhoneFile(blob,fileName,mime))throw new Error('تعذر إرسال ملف Excel إلى التنزيلات');
 }
 function exportRowsXLSX(rows,name,schema){
  if(!window.XLSX)return alert('مكتبة Excel غير متاحة. تحقق من الاتصال بالإنترنت');
@@ -1553,9 +1569,8 @@ function cleanExportRows(rows){
 }
 function exportExcel(){
  if(!window.XLSX||!window.XLSX.utils||!window.XLSX.write){
-  try{downloadCSV(Array.isArray(db.farmers)?db.farmers:[],'بيانات_المزارعين');}
-  catch(error){console.error('CSV export failed',error);}
-  alert('مكتبة Excel غير متاحة حالياً. تم استخدام تصدير CSV للمزارعين إن توفرت بيانات. أعد المحاولة بعد التأكد من تحميل مكتبة Excel.');
+  alert('مكتبة Excel غير محملة داخل التطبيق. لم يتم إنشاء ملف ناقص؛ أعد فتح التطبيق وحاول مجدداً.');
+  console.error('XLSX library missing', {XLSX:!!window.XLSX,utils:!!(window.XLSX&&window.XLSX.utils),write:!!(window.XLSX&&window.XLSX.write)});
   return;
  }
  try{
