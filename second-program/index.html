@@ -231,6 +231,32 @@ header.association-header .association-brand>img{
  .bajil-print-sheet h2,.bajil-print-sheet h3{text-align:center;margin:5px 0 9px}
 }
 </style>
+<style id="bajil-compact-login-previous">
+/* Restore the compact, centered login card from the earlier phone release. */
+#login{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;min-height:0!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:8px!important;overflow-y:auto!important;overflow-x:hidden!important}
+#login[style*="display: none"],#login[style*="display:none"]{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#login form.loginbox{box-sizing:border-box!important;display:block!important;width:min(100%,320px)!important;max-width:320px!important;min-width:0!important;max-height:calc(100dvh - 16px)!important;overflow-y:auto!important;margin:auto!important;padding:8px 12px!important;border-radius:14px!important;text-align:center!important;box-shadow:0 8px 22px rgba(0,0,0,.18)!important}
+#login form.loginbox .brand-logo{display:block!important;width:68px!important;height:auto!important;max-width:24vw!important;max-height:48px!important;object-fit:contain!important;margin:0 auto 3px!important}
+#login form.loginbox h2{font-size:clamp(13px,1.9vw,15px)!important;line-height:1.3!important;margin:3px 0!important}
+#login form.loginbox>p{font-size:10px!important;line-height:1.3!important;margin:3px 0!important}
+#login form.loginbox .field{text-align:right!important;margin:4px 0!important}
+#login form.loginbox label{display:block!important;font-size:11px!important;margin:0 0 2px!important}
+#login form.loginbox input{display:block!important;box-sizing:border-box!important;width:100%!important;min-height:36px!important;height:36px!important;padding:5px 9px!important;font-size:15px!important;border-radius:8px!important}
+#login form.loginbox button{display:block!important;width:100%!important;min-height:38px!important;height:38px!important;padding:6px 10px!important;margin-top:4px!important;font-size:14px!important;border-radius:8px!important}
+#login form.loginbox #loginError{font-size:10px!important;margin:3px 0!important}
+#login form.loginbox .muted{font-size:9px!important;margin:3px 0 0!important}
+@media(max-height:560px){
+ #login{padding:4px!important}
+ #login form.loginbox{padding:5px 10px!important;max-height:calc(100dvh - 8px)!important}
+ #login form.loginbox .brand-logo{width:48px!important;max-height:34px!important;margin-bottom:1px!important}
+ #login form.loginbox h2{font-size:12px!important;margin:1px 0!important}
+ #login form.loginbox>p{font-size:9px!important;margin:1px 0!important}
+ #login form.loginbox .field{margin:3px 0!important}
+ #login form.loginbox label{font-size:10px!important}
+ #login form.loginbox input{height:33px!important;min-height:33px!important}
+ #login form.loginbox button{height:35px!important;min-height:35px!important}
+}
+</style>
 </head><body>
 <div id="login"><form class="loginbox" onsubmit="login(event)"><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية – الإصدار السابع</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" value="" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" placeholder="أدخل كلمة المرور" autocomplete="new-password" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button style="width:100%">تسجيل الدخول</button></form></div>
 <header class="association-header"><div class="association-brand"><img src="./assets/logo.png" alt="شعار الجمعية"><div class="association-heading"><h1 class="brand-title"><span class="brand-association-name">جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</span><span class="brand-separator"> - </span><span class="brand-branch">فرع عزلة الخلفية</span></h1><p class="system-sections" aria-label="أقسام المنظومة">منظومة إدارة المزارعين <i>-</i> المحاصيل والتقارير <i>-</i> الزراعة التعاقدية <i>-</i> القروض والتمويل <i>-</i> مركز الخدمات الزراعية <i>-</i> قسم المتابعة <i>-</i> المبادرات المجتمعية <i>-</i> قسم الثروة الحيوانية</p></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
@@ -2795,48 +2821,81 @@ body{position:relative!important}
 .tablewrap,.modalbox{ -webkit-overflow-scrolling:touch!important; touch-action:pan-x pan-y!important; }
 </style>
 
-<script id="bajil-section-reliability-v3">
+<script id="bajil-section-navigation-fixed-v4">
 (function(){
 'use strict';
-const renderers=window.BajilInternal&&window.BajilInternal.renderers||{};
-let renderQueue=0;
-function renderPanel(panelId){
- const panel=document.getElementById(panelId);if(!panel)return false;
- const list=renderers[panelId]||[];let failed=0;
- list.forEach(function(fn){try{if(typeof fn==='function')fn();}catch(err){failed++;console.error('Section renderer failed:',panelId,err);}});
- if(failed)console.error('Section render completed with errors:',panelId,failed);
- return failed===0;
-}
-function restoreVerticalPageScroll(){
- const root=document.documentElement,body=document.body;
+const registry=(window.BajilInternal&&window.BajilInternal.renderers)||{};
+const renderMap={
+ crops:['renderCrops'],
+ contracts:['renderContracts'],
+ loans:['renderLoans'],
+ agServices:['renderAgServices'],
+ followup:['renderFollowup'],
+ livestock:['renderLivestock'],
+ beeUnit:['renderBeeUnit'],
+ seedBank:['renderSeedBank'],
+ dieselUnit:['renderDieselUnit'],
+ vetClinic:['renderVetRecords'],
+ milkDept:['renderMilkDeliveries','renderMilkSales'],
+ poultryDept:['renderPoultryPurchases','renderPoultrySales'],
+ adminUnits:['renderAdminMembers','renderIncentives'],
+ inventory:['renderStock'],
+ finance:['renderFinance'],
+ cash:['renderCash'],
+ journal:['renderJournal'],
+ dashboard:['renderExecutiveDashboard'],
+ alerts:['renderAlerts'],
+ auditLog:['renderAuditLog'],
+ users:['renderUsers']
+};
+let navigationSequence=0;
+function restoreScroll(){
+ const root=document.documentElement,body=document.body,app=document.getElementById('app');
  if(root){root.style.setProperty('height','auto','important');root.style.setProperty('overflow-y','auto','important');root.style.setProperty('touch-action','pan-y pinch-zoom','important');}
  if(body){body.style.setProperty('height','auto','important');body.style.setProperty('overflow-y','auto','important');body.style.setProperty('overflow-x','hidden','important');body.style.setProperty('position','relative','important');body.style.setProperty('-webkit-overflow-scrolling','touch','important');body.style.setProperty('touch-action','pan-y pinch-zoom','important');}
- const app=document.getElementById('app');if(app){app.style.setProperty('height','auto','important');app.style.setProperty('max-height','none','important');app.style.setProperty('overflow','visible','important');}
+ if(app){app.style.setProperty('height','auto','important');app.style.setProperty('max-height','none','important');app.style.setProperty('overflow','visible','important');}
 }
-window.BajilRestorePageScroll=restoreVerticalPageScroll;
+function renderPanel(panelId){
+ let failed=0;
+ (renderMap[panelId]||[]).forEach(function(name){
+  const fn=registry[name]||window[name];
+  if(typeof fn!=='function')return;
+  try{fn();}catch(err){failed++;console.error('Section renderer failed:',panelId,name,err);}
+ });
+ if(failed)console.error('Section render failures in '+panelId+': '+failed);
+ return failed===0;
+}
 function activateTab(button,event){
  if(!button||!button.dataset||!button.dataset.tab)return;
- const user=window.BajilInternal&&window.BajilInternal.getCurrentUser();
+ const user=window.BajilInternal&&window.BajilInternal.getCurrentUser&&window.BajilInternal.getCurrentUser();
  if(button.dataset.role==='admin'&&(!user||user.role!=='admin'))return;
- const panel=document.getElementById(button.dataset.tab);if(!panel){console.error('Missing section panel:',button.dataset.tab);return;}
- restoreVerticalPageScroll();
- const original=button.__bajilOriginalClick;if(typeof original==='function')original.call(button,event);
+ const panel=document.getElementById(button.dataset.tab);
+ if(!panel){console.error('Missing section panel:',button.dataset.tab);return;}
+ if(event&&event.preventDefault)event.preventDefault();
+ document.querySelectorAll('#tabs .tab').forEach(function(tab){tab.classList.remove('active');});
+ document.querySelectorAll('#app .panel').forEach(function(section){section.classList.remove('active');});
+ button.classList.add('active');
+ panel.classList.add('active');
  if(document.activeElement===button)button.blur();
- const ticket=++renderQueue,schedule=window.requestAnimationFrame||function(fn){return window.setTimeout(fn,0);};
+ restoreScroll();
+ const ticket=++navigationSequence;
+ const schedule=window.requestAnimationFrame||function(fn){return window.setTimeout(fn,0);};
  schedule(function(){
-  if(ticket!==renderQueue||!panel.classList.contains('active'))return;
-  try{renderPanel(button.dataset.tab)}finally{restoreVerticalPageScroll();}
+  if(ticket!==navigationSequence||!panel.classList.contains('active'))return;
+  try{renderPanel(button.dataset.tab);}finally{restoreScroll();}
  });
 }
-window.addEventListener('pageshow',restoreVerticalPageScroll,{passive:true});
-window.addEventListener('orientationchange',restoreVerticalPageScroll,{passive:true});
+window.BajilRestorePageScroll=restoreScroll;
+window.addEventListener('pageshow',restoreScroll,{passive:true});
+window.addEventListener('orientationchange',restoreScroll,{passive:true});
 document.querySelectorAll('#tabs .tab').forEach(function(button){
- if(button.__bajilWrapped)return;
- button.__bajilOriginalClick=button.onclick;button.onclick=null;button.__bajilWrapped=true;button.type='button';
+ if(button.__bajilNavigationV4)return;
+ button.type='button';
  button.addEventListener('click',function(event){activateTab(button,event);});
+ button.__bajilNavigationV4=true;
 });
 window.BajilSectionDiagnostics={
- list:function(){return Array.from(document.querySelectorAll('#tabs .tab')).map(function(b){return {id:b.dataset.tab,exists:!!document.getElementById(b.dataset.tab),rendererCount:(renderers[b.dataset.tab]||[]).length,adminOnly:b.dataset.role==='admin'};});},
+ list:function(){return Array.from(document.querySelectorAll('#tabs .tab')).map(function(button){return {id:button.dataset.tab,exists:!!document.getElementById(button.dataset.tab),active:button.classList.contains('active'),rendererNames:renderMap[button.dataset.tab]||[],adminOnly:button.dataset.role==='admin'};});},
  render:function(id){return renderPanel(id);}
 };
 })();
