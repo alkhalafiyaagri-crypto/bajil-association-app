@@ -2821,83 +2821,78 @@ body{position:relative!important}
 .tablewrap,.modalbox{ -webkit-overflow-scrolling:touch!important; touch-action:pan-x pan-y!important; }
 </style>
 
-<script id="bajil-section-navigation-fixed-v4">
+<script id="bajil-section-navigation-fixed-v5">
 (function(){
 'use strict';
-const registry=(window.BajilInternal&&window.BajilInternal.renderers)||{};
-const renderMap={
- crops:['renderCrops'],
- contracts:['renderContracts'],
- loans:['renderLoans'],
- agServices:['renderAgServices'],
- followup:['renderFollowup'],
- livestock:['renderLivestock'],
- beeUnit:['renderBeeUnit'],
- seedBank:['renderSeedBank'],
- dieselUnit:['renderDieselUnit'],
- vetClinic:['renderVetRecords'],
- milkDept:['renderMilkDeliveries','renderMilkSales'],
- poultryDept:['renderPoultryPurchases','renderPoultrySales'],
- adminUnits:['renderAdminMembers','renderIncentives'],
- inventory:['renderStock'],
- finance:['renderFinance'],
- cash:['renderCash'],
- journal:['renderJournal'],
- dashboard:['renderExecutiveDashboard'],
- alerts:['renderAlerts'],
- auditLog:['renderAuditLog'],
- users:['renderUsers']
-};
-let navigationSequence=0;
+const internal=window.BajilInternal||{};
+const registry=internal.renderers||{};
+let sequence=0;
+let pending=[];
 function restoreScroll(){
  const root=document.documentElement,body=document.body,app=document.getElementById('app');
  if(root){root.style.setProperty('height','auto','important');root.style.setProperty('overflow-y','auto','important');root.style.setProperty('touch-action','pan-y pinch-zoom','important');}
- if(body){body.style.setProperty('height','auto','important');body.style.setProperty('overflow-y','auto','important');body.style.setProperty('overflow-x','hidden','important');body.style.setProperty('position','relative','important');body.style.setProperty('-webkit-overflow-scrolling','touch','important');body.style.setProperty('touch-action','pan-y pinch-zoom','important');}
+ if(body){body.style.setProperty('height','auto','important');body.style.setProperty('overflow-y','auto','important');body.style.setProperty('overflow-x','hidden','important');body.style.setProperty('-webkit-overflow-scrolling','touch','important');body.style.setProperty('touch-action','pan-y pinch-zoom','important');}
  if(app){app.style.setProperty('height','auto','important');app.style.setProperty('max-height','none','important');app.style.setProperty('overflow','visible','important');}
 }
-function renderPanel(panelId){
- let failed=0;
- (renderMap[panelId]||[]).forEach(function(name){
-  const fn=registry[name]||window[name];
-  if(typeof fn!=='function')return;
-  try{fn();}catch(err){failed++;console.error('Section renderer failed:',panelId,name,err);}
- });
- if(failed)console.error('Section render failures in '+panelId+': '+failed);
- return failed===0;
+function cancelPending(){pending.forEach(function(id){clearTimeout(id);});pending=[];}
+function runRenderers(panelId,ticket){
+ const list=registry[panelId]||[];
+ let index=0;
+ function next(){
+  if(ticket!==sequence)return;
+  const active=document.getElementById(panelId);
+  if(!active||!active.classList.contains('active'))return;
+  if(index>=list.length){restoreScroll();return;}
+  const fn=list[index++];
+  const task=window.setTimeout(function(){
+   if(ticket!==sequence)return;
+   const started=Date.now();
+   try{if(typeof fn==='function')fn();}
+   catch(err){console.error('Bajil section renderer error:',panelId,err);}
+   finally{
+    const elapsed=Date.now()-started;
+    if(elapsed>1500)console.warn('Slow section renderer:',panelId,elapsed+'ms');
+    restoreScroll();
+    next();
+   }
+  },0);
+  pending.push(task);
+ }
+ next();
 }
-function activateTab(button,event){
+function activate(button,event){
  if(!button||!button.dataset||!button.dataset.tab)return;
- const user=window.BajilInternal&&window.BajilInternal.getCurrentUser&&window.BajilInternal.getCurrentUser();
+ const user=internal.getCurrentUser?internal.getCurrentUser():null;
  if(button.dataset.role==='admin'&&(!user||user.role!=='admin'))return;
  const panel=document.getElementById(button.dataset.tab);
- if(!panel){console.error('Missing section panel:',button.dataset.tab);return;}
- if(event&&event.preventDefault)event.preventDefault();
- document.querySelectorAll('#tabs .tab').forEach(function(tab){tab.classList.remove('active');});
- document.querySelectorAll('#app .panel').forEach(function(section){section.classList.remove('active');});
- button.classList.add('active');
- panel.classList.add('active');
+ if(!panel){console.error('Bajil missing section panel:',button.dataset.tab);return;}
+ if(event){event.preventDefault();event.stopImmediatePropagation();}
+ sequence++;cancelPending();
+ document.querySelectorAll('#tabs .tab').forEach(function(tab){tab.classList.toggle('active',tab===button);});
+ document.querySelectorAll('#app .panel').forEach(function(section){section.classList.toggle('active',section===panel);});
  if(document.activeElement===button)button.blur();
  restoreScroll();
- const ticket=++navigationSequence;
- const schedule=window.requestAnimationFrame||function(fn){return window.setTimeout(fn,0);};
- schedule(function(){
-  if(ticket!==navigationSequence||!panel.classList.contains('active'))return;
-  try{renderPanel(button.dataset.tab);}finally{restoreScroll();}
+ const ticket=sequence;
+ runRenderers(button.dataset.tab,ticket);
+}
+function bindTabs(){
+ document.querySelectorAll('#tabs .tab').forEach(function(button){
+  if(button.__bajilNavigationV5)return;
+  button.type='button';
+  button.onclick=null;
+  button.addEventListener('click',function(event){activate(button,event);},false);
+  button.__bajilNavigationV5=true;
  });
 }
 window.BajilRestorePageScroll=restoreScroll;
+window.BajilSectionDiagnostics={
+ list:function(){return Array.from(document.querySelectorAll('#tabs .tab')).map(function(button){return {id:button.dataset.tab,exists:!!document.getElementById(button.dataset.tab),active:button.classList.contains('active'),rendererCount:(registry[button.dataset.tab]||[]).length,adminOnly:button.dataset.role==='admin'};});},
+ render:function(id){if(!registry[id])return false;sequence++;cancelPending();runRenderers(id,sequence);return true;}
+};
+bindTabs();
 window.addEventListener('pageshow',restoreScroll,{passive:true});
 window.addEventListener('orientationchange',restoreScroll,{passive:true});
-document.querySelectorAll('#tabs .tab').forEach(function(button){
- if(button.__bajilNavigationV4)return;
- button.type='button';
- button.addEventListener('click',function(event){activateTab(button,event);});
- button.__bajilNavigationV4=true;
-});
-window.BajilSectionDiagnostics={
- list:function(){return Array.from(document.querySelectorAll('#tabs .tab')).map(function(button){return {id:button.dataset.tab,exists:!!document.getElementById(button.dataset.tab),active:button.classList.contains('active'),rendererNames:renderMap[button.dataset.tab]||[],adminOnly:button.dataset.role==='admin'};});},
- render:function(id){return renderPanel(id);}
-};
+window.addEventListener('resize',restoreScroll,{passive:true});
 })();
 </script>
 
