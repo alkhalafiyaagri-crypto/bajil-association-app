@@ -1218,7 +1218,7 @@ jobs:
           python3 - <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
-          import subprocess, tempfile
+          import re, subprocess, tempfile
           class Scripts(HTMLParser):
               def __init__(self):
                   super().__init__(); self.inline=False; self.parts=[]; self.current=[]
