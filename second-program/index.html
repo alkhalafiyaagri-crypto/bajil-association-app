@@ -960,7 +960,7 @@ button.danger,.danger{background:linear-gradient(135deg,#bd2924,#a51f1b)!importa
 <div class="field"><label>نوع الحركة</label><select name="kind"><option value="in">توريد / إضافة</option><option value="out">صرف</option></select></div>
 <div class="field"><label>الكمية باللتر *</label><input name="liters" type="number" min=".01" step=".01" required></div>
 <div class="field"><label>التاريخ *</label><input name="date" type="date" required></div>
-<div class="field"><label>المورد / المستلم</label><input name="party"></div>
+<div class="field"><label>المزارع المستفيد (لربط الصرف)</label><select name="farmerId" id="dieselFarmerSelect"><option value="">اختر المزارع المستفيد</option></select></div><div class="field"><label>المورد / المستلم</label><input name="party" placeholder="اسم المورد أو المستلم"></div>
 <div class="field"><label>المعدة المرتبطة</label><select name="machineCode" id="dieselMachineSelect"><option value="">بدون تحديد</option></select></div>
 <div class="field"><label>سعر اللتر</label><input name="price" type="number" min="0" step=".01" value="0"></div>
 <div class="field"><label>رقم السند</label><input name="voucher"></div>
@@ -971,7 +971,7 @@ button.danger,.danger{background:linear-gradient(135deg,#bd2924,#a51f1b)!importa
 <div class="field"><label>المعدة *</label><select name="machineCode" class="machineOpts" required></select></div>
 <div class="field"><label>تاريخ التشغيل *</label><input name="date" type="date" required></div>
 <div class="field"><label>اسم المشغل</label><input name="operator"></div>
-<div class="field"><label>المستفيد / المزارع</label><input name="beneficiary"></div>
+<div class="field"><label>المزارع المستفيد *</label><select name="farmerId" id="machineFarmerSelect" required><option value="">اختر المزارع من السجل</option></select></div>
 <div class="field"><label>الموقع / القرية / العزلة</label><input name="location"></div>
 <div class="field"><label>نوع العمل المنفذ</label><input name="work" placeholder="حراثة، تسوية، نقل..."></div>
 <div class="field"><label>ساعات التشغيل *</label><input name="hours" type="number" min=".1" step=".1" required></div>
@@ -1379,7 +1379,7 @@ button.danger,.danger{background:linear-gradient(135deg,#bd2924,#a51f1b)!importa
 </div>
 <div class="notice">تغيير بيانات الدخول يخص حسابك الحالي. لا تشارك كلمة المرور. الحماية الحالية محلية داخل المتصفح وليست بديلاً عن خادم آمن متعدد المستخدمين.</div></section>
 <section id="users" class="panel"><h2>إدارة المستخدمين والصلاحيات</h2><div class="notice">المسؤول يستطيع إدارة المستخدمين. الموظف يستطيع إدخال وتعديل البيانات دون إدارة المستخدمين. المشاهد يستطيع الاطلاع والطباعة فقط.</div><div class="formbox"><form id="userForm"><input type="hidden" name="oldUsername"><div class="grid"><div class="field"><label>اسم المستخدم *</label><input name="username" required></div><div class="field"><label>كلمة المرور *</label><input name="password" required></div><div class="field"><label>الصلاحية</label><select name="role"><option value="admin">مدير النظام</option><option value="staff">موظف إدخال</option><option value="viewer">مشاهد فقط</option></select></div><div class="field"><label>الحالة</label><select name="active"><option value="true">مفعّل</option><option value="false">موقوف</option></select></div></div><button>حفظ المستخدم</button></form></div><div class="tablewrap"><table><thead><tr><th>المستخدم</th><th>الصلاحية</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="userRows"></tbody></table></div></section>
-<section id="imports" class="panel"><h2>استيراد ملفات الهاتف إلى قاعدة بيانات البرنامج</h2><div class="notice">اختر ملف Excel أو CSV أو JSON من ذاكرة الهاتف. سيقرأ البرنامج الملف محلياً، ويتعرف على عناوين الأعمدة العربية والإنجليزية، ويعرض معاينة قبل الحفظ. لا تُرفع الملفات إلى الإنترنت.</div><div class="formbox"><label>اختيار ملف من ذاكرة الهاتف</label><input id="smartFile" type="file" accept=".xlsx,.xls,.csv,.json"><div class="grid" style="margin-top:10px"><div class="field"><label>نوع البيانات المستهدف</label><select id="importTarget"><option value="auto">اكتشاف تلقائي</option><option value="farmers">المزارعون</option><option value="crops">المحاصيل</option><option value="inventory">المخزون</option><option value="finance">الحسابات</option></select></div><div class="field"><label>طريقة الاستيراد</label><select id="importMode"><option value="append">إضافة إلى البيانات الحالية</option><option value="replace">استبدال بيانات القسم المحدد</option></select></div></div><button onclick="previewImport()">تحليل الملف ومعاينته</button><div id="importPreview"></div></div><div class="muted">قوالب الأعمدة المقترحة: المزارعون (رقم العضوية، اسم المزارع، القرية، الهاتف، الانتساب)؛ المحاصيل (رقم العضوية، المحصول، المساحة، البذور، الإنتاج، الموسم، التاريخ)؛ المخزون (الكود، الصنف، الكمية، الوحدة)؛ الحسابات (رقم العضوية، البيان، مدين، دائن، التاريخ).</div></section>
+<section id="imports" class="panel"><h2>استيراد ملفات الهاتف إلى قاعدة بيانات البرنامج</h2><div class="notice">اختر ملف Excel أو CSV أو JSON من ذاكرة الهاتف. سيقرأ البرنامج الملف محلياً، ويتعرف على عناوين الأعمدة العربية والإنجليزية، ويعرض معاينة قبل الحفظ. لا تُرفع الملفات إلى الإنترنت.</div><div class="formbox"><label>اختيار ملف من ذاكرة الهاتف</label><input id="smartFile" type="file" accept=".xlsx,.xls,.csv,.json"><div class="grid" style="margin-top:10px"><div class="field"><label>نوع البيانات المستهدف</label><select id="importTarget"><option value="auto">اكتشاف تلقائي</option><option value="farmers">المزارعون</option><option value="crops">المحاصيل</option><option value="inventory">المخزون</option><option value="finance">الحسابات</option><option value="dieselMoves">صرف الديزل للمزارعين</option></select></div><div class="field"><label>طريقة الاستيراد</label><select id="importMode"><option value="append">إضافة إلى البيانات الحالية</option><option value="replace">استبدال بيانات القسم المحدد</option></select></div></div><button onclick="previewImport()">تحليل الملف ومعاينته</button><div id="importPreview"></div></div><div class="muted">قوالب الأعمدة المقترحة: المزارعون (رقم العضوية، اسم المزارع، القرية، الهاتف، الانتساب)؛ المحاصيل (رقم العضوية، المحصول، المساحة، البذور، الإنتاج، الموسم، التاريخ)؛ المخزون (الكود، الصنف، الكمية، الوحدة)؛ الحسابات (رقم العضوية، البيان، مدين، دائن، التاريخ).</div></section>
 <p class="muted">تنبيه مهم: البيانات محفوظة محلياً في هذا الهاتف/المتصفح. الإدخال والتعديل والتقارير والنسخ الاحتياطي JSON واستيراد CSV/JSON تعمل دون إنترنت. استيراد وتصدير Excel يتطلبان تحميل مكتبة Excel عند توفر الإنترنت أول مرة. تعدد الأجهزة ومزامنة البيانات بينها يتطلبان خادماً آمناً غير مفعّل في هذه النسخة. احتفظ بنسخة JSON احتياطية دورياً.</p>
 </main>
 <div id="modal"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">تفاصيل</h2><button class="danger" onclick="closeModal()">إغلاق</button></div><div id="modalBody"></div></div></div>
@@ -1632,7 +1632,14 @@ desc:['وصف الحركة','تفاصيل الحركة','البيان','الوص
 debit:['المبلغ المدين','مدين','المديونية','قرض','debit'],
 credit:['المبلغ الدائن','دائن','السداد','المسدد','credit'],
 amount:['قيمة المبلغ','المبلغ','القيمة','amount'],
-status:['حالة المزارع','الحالة','status']
+status:['حالة المزارع','الحالة','status'],
+kind:['نوع حركة الديزل','نوع الحركة','حركة الوقود','نوع الصرف','توريد او صرف','kind','movement type','transaction type'],
+liters:['كمية الديزل باللتر','كمية الوقود','كمية الديزل','اللترات','الكمية باللتر','لتر','liters','litres','fuel quantity','quantity liters'],
+party:['المستلم','اسم المستلم','المزارع المستفيد','اسم المستفيد','المورد او المستلم','المورد/المستلم','المورد','party','recipient','supplier','beneficiary'],
+machineCode:['كود المعدة','رمز المعدة','رقم المعدة','machine code','equipment code'],
+price:['سعر اللتر','سعر الوحدة','سعر الديزل','price','unit price'],
+voucher:['رقم السند','رقم القسيمة','رقم الإيصال','voucher','receipt number'],
+purpose:['الغرض من الصرف','الغرض','البيان','سبب الصرف','نوع العمل','purpose','description']
 };
 function norm(s){return String(s??'').toLowerCase().normalize('NFKC').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/[ؤ]/g,'و').replace(/[ئ]/g,'ي').replace(/[^a-z0-9\u0600-\u06ff]+/g,'')}
 function headerFieldScore(header,field){
@@ -1647,7 +1654,7 @@ function headerFieldScore(header,field){
  return best;
 }
 function buildColumnMap(headers,target){
- const allowed=target==='farmers'?['id','name','cardType','cardNumber','village','isolation','district','governorate','membership','phone','notes','status']:target==='crops'?['farmerId','type','otherType','area','seed','yield','season','date']:target==='inventory'?['code','name','qty','unit']:['farmerId','desc','debit','credit','amount','date'];
+ const allowed=target==='dieselMoves'?['farmerId','kind','liters','date','party','machineCode','price','voucher','purpose','notes']:target==='farmers'?['id','name','cardType','cardNumber','village','isolation','district','governorate','membership','phone','notes','status']:target==='crops'?['farmerId','type','otherType','area','seed','yield','season','date']:target==='inventory'?['code','name','qty','unit']:['farmerId','desc','debit','credit','amount','date'];
  const candidates=[];
  headers.forEach((h,index)=>{let best={field:'',score:0};for(const field of allowed){const score=headerFieldScore(h,field);if(score>best.score)best={field,score}}if(best.score>=65)candidates.push({index,header:String(h??''),...best})});
  candidates.sort((a,b)=>b.score-a.score);
@@ -1657,17 +1664,27 @@ function buildColumnMap(headers,target){
  const score=target==='farmers'?(fields.includes('id')?4:0)+(fields.includes('name')?4:0)+fields.filter(x=>['phone','village','cardNumber','cardType','isolation','district','governorate','membership'].includes(x)).length:
  target==='crops'?(fields.includes('type')?4:0)+(fields.includes('area')?3:0)+(fields.includes('farmerId')?2:0)+(fields.includes('seed')?1:0)+(fields.includes('yield')?1:0):
  target==='inventory'?(fields.includes('code')?4:0)+(fields.includes('name')?3:0)+(fields.includes('qty')?3:0):
+ target==='dieselMoves'?(fields.includes('liters')?4:0)+(fields.includes('farmerId')?4:0)+(fields.includes('kind')?2:0)+(fields.includes('date')?1:0)+(fields.includes('party')?1:0):
  (fields.includes('farmerId')?3:0)+(fields.some(x=>['debit','credit','amount'].includes(x))?4:0)+(fields.includes('desc')?1:0)+(fields.includes('date')?1:0);
- return {map,score,fields,valid:target==='farmers'?fields.includes('id')&&fields.includes('name'):target==='crops'?fields.includes('type')&&(fields.includes('farmerId')||fields.includes('area')||fields.includes('seed')||fields.includes('yield')):target==='inventory'?fields.includes('name')&&(fields.includes('code')||fields.includes('qty')):fields.includes('farmerId')&&fields.some(x=>['debit','credit','amount'].includes(x))};
+ return {map,score,fields,valid:target==='farmers'?fields.includes('id')&&fields.includes('name'):target==='crops'?fields.includes('type')&&(fields.includes('farmerId')||fields.includes('area')||fields.includes('seed')||fields.includes('yield')):target==='inventory'?fields.includes('name')&&(fields.includes('code')||fields.includes('qty')):target==='dieselMoves'?fields.includes('liters')&&(fields.includes('farmerId')||fields.includes('party')):fields.includes('farmerId')&&fields.some(x=>['debit','credit','amount'].includes(x))};
 }
 function targetScore(headers,target){return buildColumnMap(headers,target).score}
-function guessTarget(headers){const options=['farmers','crops','inventory','finance'].map(target=>({target,...buildColumnMap(headers,target)})).filter(x=>x.valid).sort((a,b)=>b.score-a.score);return options.length&&(!options[1]||options[0].score-options[1].score>=2)?options[0].target:''}
+function guessTarget(headers){const options=['farmers','crops','inventory','finance','dieselMoves'].map(target=>({target,...buildColumnMap(headers,target)})).filter(x=>x.valid).sort((a,b)=>b.score-a.score);return options.length&&(!options[1]||options[0].score-options[1].score>=2)?options[0].target:''}
 function mapRow(row,target){const out={};const headers=Object.keys(row||{}),mapping=buildColumnMap(headers,target).map;for(const [i,field] of Object.entries(mapping))out[field]=row[headers[+i]];return normalizeImportedRow(out,target)}
 function mapCellRow(cells,mapping,target){const out={};for(const [i,field] of Object.entries(mapping))out[field]=cells[+i]??'';return normalizeImportedRow(out,target)}
 function normalizeImportedRow(out,target){
  if(target==='farmers'){out.id=String(out.id??'').trim();out.name=String(out.name??'').trim();out.cardType=String(out.cardType??'').trim();out.cardNumber=String(out.cardNumber??'').trim();out.village=String(out.village??'').trim();out.isolation=String(out.isolation??'').trim();out.district=String(out.district??'').trim()||'باجل';out.governorate=String(out.governorate??'').trim()||'الحديدة';out.phone=String(out.phone??'').trim();out.notes=String(out.notes??'').trim();const m=String(out.membership??'').trim();out.membership=/غير|لا يوجد|ليس منتسب|غير عضو/i.test(m)?'غير منتسب للجمعية':'منتسب للجمعية';}
  if(target==='crops'){out.farmerId=String(out.farmerId??'').trim();out.type=String(out.type??'').trim()||'محصول آخر';out.area=+out.area||0;out.seed=+out.seed||0;out.yield=+out.yield||0;out.date=excelDate(out.date)||today();out.key=uid()}
  if(target==='inventory'){out.code=String(out.code??'').trim();out.name=String(out.name??'').trim();out.qty=+out.qty||0;out.unit=out.unit||'كيس'}
+ if(target==='dieselMoves'){
+  out.farmerId=String(out.farmerId??'').trim();
+  out.kind=/توريد|اضاف|وارد|شراء|in|استلام/i.test(String(out.kind??''))?'in':'out';
+  out.liters=Number(String(out.liters??'').replace(/,/g,''))||0;
+  out.price=Number(String(out.price??'').replace(/,/g,''))||0;
+  out.date=excelDate(out.date)||today();out.party=String(out.party??'').trim();
+  out.machineCode=String(out.machineCode??'').trim();out.voucher=String(out.voucher??'').trim();
+  out.purpose=String(out.purpose??'').trim();out.notes=String(out.notes??'').trim();out.key=uid();
+ }
  if(target==='finance'){out.farmerId=String(out.farmerId??'').trim();out.desc=String(out.desc??'').trim()||'قيد مستورد';out.debit=+out.debit||0;out.credit=+out.credit||0;if(out.amount&&!out.debit&&!out.credit)out.debit=+out.amount||0;out.date=excelDate(out.date)||today();out.key=uid();out.voucher='مستورد-'+uid().slice(-5);out.amount=out.debit+out.credit}
  return out;
 }
@@ -1706,12 +1723,12 @@ async function previewImport(fileOverride=null){
    rawCount=data.length;rows=data.map(row=>mapCellRow(row,mapping,target));
   }else throw Error('نوع الملف غير مدعوم أو مكتبة Excel غير متاحة. اختر XLSX أو XLS أو CSV أو JSON.');
   if(!rows.length)throw Error('لم توجد سجلات بعد صف العناوين المحدد.');
-  const required=target==='farmers'?r=>r.id&&r.name:target==='inventory'?r=>r.name&&(r.code||r.qty!==undefined):target==='crops'?r=>r.type&&(r.farmerId||r.area||r.seed||r.yield):r=>r.farmerId&&(r.debit||r.credit||r.amount);
+  const required=target==='dieselMoves'?r=>r.liters>0&&(r.farmerId||r.party):target==='farmers'?r=>r.id&&r.name:target==='inventory'?r=>r.name&&(r.code||r.qty!==undefined):target==='crops'?r=>r.type&&(r.farmerId||r.area||r.seed||r.yield):r=>r.farmerId&&(r.debit||r.credit||r.amount);
   const mapped=rows.filter(required);
   if(!mapped.length)throw Error('تم التعرف على الأعمدة لكن لم توجد سجلات مكتملة. تأكد أن أرقام العضوية وأسماء المزارعين موجودة في صفوف البيانات.');
   const foreign=(target==='crops'||target==='finance')?mapped.filter(x=>!db.farmers.some(y=>String(y.id)===String(x.farmerId))).length:0;
   const skipped=rows.length-mapped.length;pendingImport={target,rows:mapped};
-  const fieldNames={id:'رقم العضوية',name:'اسم المزارع',cardType:'نوع البطاقة',cardNumber:'رقم البطاقة',village:'القرية',isolation:'العزلة',district:'المديرية',governorate:'المحافظة',membership:'الانتساب',phone:'الهاتف',notes:'الملاحظات',farmerId:'رقم العضوية',type:'المحصول',area:'المساحة',seed:'البذور',yield:'الإنتاج',season:'الموسم',date:'التاريخ',code:'الكود',qty:'الكمية',unit:'الوحدة',desc:'البيان',debit:'مدين',credit:'دائن',amount:'المبلغ'};
+  const fieldNames={id:'رقم العضوية',name:'اسم المزارع',cardType:'نوع البطاقة',cardNumber:'رقم البطاقة',village:'القرية',isolation:'العزلة',district:'المديرية',governorate:'المحافظة',membership:'الانتساب',phone:'الهاتف',notes:'الملاحظات',farmerId:'رقم العضوية',type:'المحصول',area:'المساحة',seed:'البذور',yield:'الإنتاج',season:'الموسم',date:'التاريخ',code:'الكود',qty:'الكمية',unit:'الوحدة',desc:'البيان',debit:'مدين',credit:'دائن',amount:'المبلغ',kind:'نوع الحركة',liters:'الكمية باللتر',party:'المستلم / المورد',machineCode:'كود المعدة',price:'سعر اللتر',voucher:'رقم السند',purpose:'الغرض'};
   const mappedCols=Object.entries(mapping).map(([i,field])=>'<tr><td>'+esc(headers[+i]??'')+'</td><td>'+esc(fieldNames[field]||field)+'</td></tr>').join('');
   const fields=Object.keys(mapped[0]);const head=fields.map(k=>'<th>'+esc(fieldNames[k]||k)+'</th>').join('');
   const body=mapped.slice(0,8).map(row=>'<tr>'+fields.map(k=>'<td>'+esc(row[k]??'')+'</td>').join('')+'</tr>').join('');
@@ -1720,28 +1737,30 @@ async function previewImport(fileOverride=null){
  }catch(err){pendingImport=null;$('importPreview').innerHTML='<p class="notice" style="color:#991b1b">تعذر تحليل الملف: '+esc(err.message||err)+'</p>';}
 }
 function parseCSVMatrix(text){const input=String(text||'').replace(/^\uFEFF/,'');const rows=[];let row=[],cell='',quoted=false;for(let i=0;i<input.length;i++){const c=input[i];if(c==='"'&&input[i+1]==='"'&&quoted){cell+='"';i++}else if(c==='"'){quoted=!quoted}else if((c===','||c===';'||c==='\t')&&!quoted){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&input[i+1]==='\n')i++;row.push(cell);if(row.some(v=>String(v).trim()!==''))rows.push(row);row=[];cell=''}else cell+=c;}row.push(cell);if(row.some(v=>String(v).trim()!==''))rows.push(row);return rows;}
-function targetLabel(t){return{farmers:'المزارعون',crops:'المحاصيل',inventory:'المخزون',finance:'الحسابات'}[t]}
+function targetLabel(t){return{farmers:'المزارعون',crops:'المحاصيل',inventory:'المخزون',finance:'الحسابات',dieselMoves:'صرف الديزل للمزارعين'}[t]}
 function parseCSV(t){let lines=t.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean);let parse=s=>{let a=[],v='',q=false;for(let i=0;i<s.length;i++){if(s[i]==='"'&&s[i+1]==='"'&&q){v+='"';i++}else if(s[i]==='"')q=!q;else if(s[i]===','&&!q){a.push(v);v=''}else v+=s[i]}a.push(v);return a};let h=parse(lines.shift());return lines.map(l=>Object.fromEntries(parse(l).map((v,i)=>[h[i],v])))}
 function commitImport(){
  if(!pendingImport)return;
  const target=pendingImport.target,rows=pendingImport.rows,replace=$('importMode').value==='replace';
  const farmerIds=new Set(db.farmers.map(x=>String(x.id)));
- if((target==='crops'||target==='finance')&&rows.some(x=>!farmerIds.has(String(x.farmerId))))return alert('توقف الاستيراد للحماية: يوجد رقم عضوية غير مسجل. لم يتم تغيير أي بيانات. أضف المزارع أو صحح أرقام العضوية ثم أعد المحاولة.');
+ if(['crops','finance','dieselMoves'].includes(target)&&rows.some(x=>x.farmerId&&!farmerIds.has(String(x.farmerId))))return alert('توقف الاستيراد للحماية: يوجد رقم عضوية غير مسجل. لم يتم تغيير أي بيانات.');
+ if(target==='dieselMoves'&&rows.some(x=>x.kind==='out'&&!x.farmerId&&!x.party))return alert('سجل الصرف يجب أن يحتوي اسم المستلم أو رقم المزارع.');
  if(replace&&!confirm('سيتم استبدال بيانات قسم '+targetLabel(target)+' بعد التحقق من السجلات. هل تريد المتابعة؟'))return;
- const keyField=target==='farmers'?'id':target==='inventory'?'code':'';
- const seen=new Set();
+ const keyField=target==='farmers'?'id':target==='inventory'?'code':'',seen=new Set();
  const safeRows=rows.filter(x=>{if(!keyField)return true;const k=String(x[keyField]??'').trim();if(!k||seen.has(k))return false;seen.add(k);return true});
- if(replace)db[target]=[];
+ const before=JSON.stringify(db[target]||[]);if(replace)db[target]=[];
  let added=0,skipped=0;
  safeRows.forEach(x=>{
-  if(target==='farmers'){
-   if(!db.farmers.some(z=>String(z.id)===String(x.id))){db.farmers.push(x);added++}else skipped++;
-  }else if(target==='inventory'){
-   if(!db.inventory.some(z=>String(z.code)===String(x.code))){db.inventory.push(x);added++}else skipped++;
-  }else if(target==='crops'){db.crops.push(x);added++}
-  else{if(!x.voucher)x.voucher='مستورد-'+uid().slice(-5);db.finance.push(x);added++}
+  if(target==='farmers'){if(!db.farmers.some(z=>String(z.id)===String(x.id))){db.farmers.push(x);added++}else skipped++}
+  else if(target==='inventory'){if(!db.inventory.some(z=>String(z.code)===String(x.code))){db.inventory.push(x);added++}else skipped++}
+  else if(target==='crops'){db.crops.push(x);added++}
+  else if(target==='dieselMoves'){
+   const duplicate=db.dieselMoves.some(z=>x.voucher&&String(z.voucher||'')===String(x.voucher)&&String(z.farmerId||'')===String(x.farmerId||'')&&String(z.date)===String(x.date)&&Number(z.liters)===Number(x.liters));
+   if(!duplicate){const farmer=db.farmers.find(f=>String(f.id)===String(x.farmerId));if(farmer&&!x.party)x.party=farmer.name;if(!x.key)x.key=uid();db.dieselMoves.push(x);added++}else skipped++;
+  }else{if(!x.voucher)x.voucher='مستورد-'+uid().slice(-5);db.finance.push(x);added++}
  });
- save();pendingImport=null;$('importPreview').innerHTML='';
+ if(!save()){try{db[target]=JSON.parse(before)}catch(_){}return;}
+ pendingImport=null;$('importPreview').innerHTML='';
  alert('اكتمل الاستيراد بعد التحقق. السجلات المضافة: '+added+' | السجلات المتجاوزة كتكرار: '+skipped);
 }
 
@@ -3991,6 +4010,55 @@ button.danger,button.toolbar-exit,.toolbar-exit{background:#b91c1c!important;col
 .tablewrap table tr:nth-child(even){background:#fbf6e9!important}
 </style>
 
+<script id="bajil-reliability-backup-print-diesel-v1">
+(function(){
+'use strict';
+const safeRows=k=>Array.isArray(db[k])?db[k]:[];
+function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+window.backup=function(){
+ try{const payload={format:'bajil-association-backup',version:2,exportedAt:new Date().toISOString(),application:'جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض - فرع الخلفية',database:db};const json=JSON.stringify(payload,null,2);if(window.savePhoneFile)window.savePhoneFile(new Blob([json],{type:'application/json'}),'نسخة_احتياطية_جمعية_الخلفية_'+today()+'.json','application/json');else downloadBlob(new Blob([json],{type:'application/json;charset=utf-8'}),'نسخة_احتياطية_جمعية_الخلفية_'+today()+'.json');return true;}catch(err){console.error('Backup failed',err);alert('تعذر إنشاء النسخة الاحتياطية: '+err.message);return false;}
+};
+window.restore=function(event){
+ const input=event&&event.target,file=input&&input.files&&input.files[0];if(!file)return;
+ const reader=new FileReader();reader.onerror=()=>{alert('تعذر قراءة ملف النسخة الاحتياطية.');if(input)input.value='';};
+ reader.onload=()=>{
+  let previous=null;
+  try{
+   const parsed=JSON.parse(reader.result),candidate=parsed&&parsed.format==='bajil-association-backup'?parsed.database:parsed;
+   if(!candidate||typeof candidate!=='object'||Array.isArray(candidate)||!Array.isArray(candidate.farmers)||!Array.isArray(candidate.finance))throw new Error('بنية النسخة غير مكتملة أو غير معروفة');
+   const required=['farmers','crops','inventory','finance','machines','dieselMoves','machineOperations','users'];for(const k of required)if(candidate[k]!==undefined&&!Array.isArray(candidate[k]))throw new Error('جدول غير صالح: '+k);
+   if(!confirm('تم التحقق من بنية النسخة. سيتم حفظ نسخة أمان من البيانات الحالية ثم استعادة البيانات. هل تريد المتابعة؟'))return;
+   previous=JSON.stringify(db);try{localStorage.setItem('bajil_pre_restore_'+Date.now(),previous)}catch(e){throw new Error('تعذر إنشاء نسخة أمان محلية قبل الاستعادة: '+e.message)}
+   const next={...db,...candidate},arrays=['farmers','crops','inventory','seedLots','seedMoves','machines','dieselMoves','machineOperations','finance','movements','users','journal','cashOps','contracts','loans','livestock','beeRecords','followup','adminMembers','incentives','auditLog','agServices','agConsultations','milkDeliveries','milkSales','vetRecords','poultryPurchases','poultrySales','communityProjects'];
+   arrays.forEach(k=>{next[k]=Array.isArray(candidate[k])?candidate[k]:[]});next.counters={...db.counters,...(candidate.counters||{})};db=next;
+   if(typeof migrateLegacyBeeRecords==='function')migrateLegacyBeeRecords();if(!save())throw new Error('لم تنجح كتابة البيانات المستعادة في ذاكرة الجهاز');
+   if(currentUser)currentUser=db.users.find(x=>x.username===currentUser.username)||currentUser;
+   alert('تمت الاستعادة بنجاح. المزارعون: '+db.farmers.length+' | حركات الديزل: '+db.dieselMoves.length+' | سجلات الحسابات: '+db.finance.length);
+  }catch(err){console.error('Restore failed',err);if(previous){try{db=JSON.parse(previous);localStorage.setItem(DBKEY,previous);renderAll()}catch(rollbackErr){console.error('Restore rollback failed',rollbackErr)}}alert('تعذرت الاستعادة ولم يُعتمد الملف: '+err.message);}
+  finally{if(input)input.value='';}
+ };reader.readAsText(file);
+};
+window.printCurrentView=function(){
+ const active=document.querySelector('#app .panel.active');if(!active){alert('افتح القسم الذي تريد طباعته أولاً.');return;}
+ const clone=active.cloneNode(true);clone.querySelectorAll('button,.noprint,.search,input[type=file],form').forEach(el=>el.remove());
+ const title=active.querySelector('h1,h2,h3')?.textContent||'تقرير القسم';
+ if(typeof printHtml==='function')printHtml(clone.innerHTML,title);else alert('خدمة الطباعة غير متاحة حالياً');
+};
+function farmerNameAndId(id){const f=safeRows('farmers').find(x=>String(x.id)===String(id));return f?f.name+' ('+f.id+')':'';}
+function fillDieselFarmerSelects(){['dieselFarmerSelect','machineFarmerSelect'].forEach(id=>{const el=$(id);if(!el)return;const v=el.value;el.innerHTML='<option value="">اختر المزارع المستفيد</option>'+safeRows('farmers').map(f=>'<option value="'+esc(f.id)+'">'+esc(f.id)+' - '+esc(f.name)+'</option>').join('');el.value=v;});}
+function bindDieselFarmerSelects(){
+ const move=$('dieselFarmerSelect'),party=$('dieselMoveForm')?.elements.party;
+ if(move&&!move.dataset.linked){move.dataset.linked='1';move.addEventListener('change',()=>{const f=safeRows('farmers').find(x=>String(x.id)===String(move.value));if(f&&party&&!party.value)party.value=f.name;});}
+ const op=$('machineFarmerSelect'),loc=$('machineOperationForm')?.elements.location;
+ if(op&&!op.dataset.linked){op.dataset.linked='1';op.addEventListener('change',()=>{const f=safeRows('farmers').find(x=>String(x.id)===String(op.value));if(f&&loc&&!loc.value)loc.value=[f.village,f.isolation].filter(Boolean).join(' / ');});}
+}
+const oldDieselRender=window.renderDieselUnit;
+window.renderDieselUnit=function(){if(typeof oldDieselRender==='function')oldDieselRender();const ops=safeRows('machineOperations').slice().reverse(),moves=safeRows('dieselMoves').slice().reverse();const opRows=$('machineOperationRows');if(opRows)opRows.querySelectorAll('tr').forEach((tr,i)=>{const x=ops[i];if(x&&x.farmerId&&tr.children[3])tr.children[3].textContent=farmerNameAndId(x.farmerId)||x.beneficiary||'—';});const moveRows=$('dieselMoveRows');if(moveRows)moveRows.querySelectorAll('tr').forEach((tr,i)=>{const x=moves[i];if(x&&x.farmerId&&tr.children[3])tr.children[3].textContent=farmerNameAndId(x.farmerId)||x.party||'—';});};
+const oldRender=window.renderAll;if(typeof oldRender==='function')window.renderAll=function(){oldRender();fillDieselFarmerSelects();bindDieselFarmerSelects();};
+fillDieselFarmerSelects();bindDieselFarmerSelects();
+window.BajilReliabilityDiagnostics=function(){const ids=['login','app','farmerForm','dieselMoveForm','machineOperationForm','dieselFarmerSelect','machineFarmerSelect','importTarget','importFile'];return {elements:Object.fromEntries(ids.map(id=>[id,!!$(id)])),tables:['farmers','dieselMoves','machineOperations','finance'].map(k=>({table:k,count:safeRows(k).length})),xlsxAvailable:!!(window.XLSX&&window.XLSX.read&&window.XLSX.write),backup:typeof window.backup,restore:typeof window.restore,print:typeof window.printCurrentView};};
+})();
+</script>
 </body>
 </html>
 <!-- Verified Android build trigger: preserve the established professional login and interface. -->
