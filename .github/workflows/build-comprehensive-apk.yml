@@ -1274,6 +1274,12 @@ jobs:
                   subprocess.run(["node","--check",f.name],check=True)
           if 'id="bajil-royal-eight-color-reference-v1"' not in source:
               raise SystemExit("The requested eight-color royal reference design is missing")
+          if 'id="bajil-royal-compact-ui-v2"' not in source:
+              raise SystemExit("The compact royal mobile UI stylesheet is missing")
+          if "grid-auto-rows:58px!important" not in source or "grid-auto-rows:56px!important" not in source or "grid-auto-rows:52px!important" not in source:
+              raise SystemExit("Dashboard cards are not compact across desktop and phone widths")
+          if "min-height:34px!important;height:34px!important" not in source:
+              raise SystemExit("Compact form input dimensions are missing")
           if 'id="bajil-professional-toolbar"' not in source:
               raise SystemExit("The committed original interface stylesheet is missing")
           if 'id="bajil-compact-login-previous"' not in source:
