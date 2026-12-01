@@ -1253,7 +1253,7 @@ jobs:
           missing_panels=sorted(set(tab_ids)-panel_ids)
           if not tab_ids or missing_panels:
               raise SystemExit("Tabs without matching panels: "+", ".join(missing_panels))
-          for marker in ["section.classList.toggle('active',section===panel)","button.classList.toggle('active',tab===button)",
+          for marker in ["section.classList.toggle('active',section===panel)","tab.classList.toggle('active',tab===button)",
                          "const registry=internal.renderers||{}","#login[style*=\"display: none\"]"]:
               if marker not in source:
                   raise SystemExit("Missing login/navigation regression safeguard: "+marker)
