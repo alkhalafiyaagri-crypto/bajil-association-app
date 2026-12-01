@@ -1276,6 +1276,8 @@ jobs:
               raise SystemExit("The requested eight-color royal reference design is missing")
           if 'id="bajil-royal-compact-ui-v2"' not in source:
               raise SystemExit("The compact royal mobile UI stylesheet is missing")
+          if 'id="bajil-royal-compact-ui-v3-final"' not in source:
+              raise SystemExit("The final compact royal cascade override is missing")
           if "grid-auto-rows:58px!important" not in source or "grid-auto-rows:56px!important" not in source or "grid-auto-rows:52px!important" not in source:
               raise SystemExit("Dashboard cards are not compact across desktop and phone widths")
           if "min-height:34px!important;height:34px!important" not in source:
