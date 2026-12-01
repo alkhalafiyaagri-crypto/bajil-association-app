@@ -1239,6 +1239,12 @@ jobs:
           source=p.read_text(encoding="utf-8")
           if 'id="bajil-gold-ui-dashboard15-v1"' not in source:
               raise SystemExit("Gold interface stylesheet is missing")
+          if 'id="bajil-five-cards-row-v3"' not in source or 'grid-template-columns:repeat(5,minmax(0,1fr))!important' not in source:
+              raise SystemExit("Five-card compact dashboard layout is missing")
+          if 'id="bajil-render-cache-chunk-v3"' not in source or 'BajilRenderRowsInChunks' not in source:
+              raise SystemExit("Cached/chunked section rendering repair is missing")
+          if 'renderAgServices=async function' not in source or 'BajilRefreshAllLinks' not in source:
+              raise SystemExit("Agricultural services responsiveness or section integration diagnostics are missing")
           if 'async function runRenderers' not in source or 'await Promise.resolve(fn())' not in source:
               raise SystemExit("Asynchronous section navigation repair is missing")
           if len(re.findall(r"id:'dashboard-[^']+'",source)) != 15:
@@ -1262,6 +1268,13 @@ jobs:
           missing_panels=sorted(set(tab_ids)-panel_ids)
           if not tab_ids or missing_panels:
               raise SystemExit("Tabs without matching panels: "+", ".join(missing_panels))
+          registry_start=source.find("window.BajilInternal={")
+          registry_end=source.find("};",registry_start)
+          registry_keys=set(re.findall(r"([A-Za-z][A-Za-z0-9]*):\\s*\\[",source[registry_start:registry_end]))
+          registry_keys.update(re.findall(r"registry\\.([A-Za-z][A-Za-z0-9]*)\\s*=",source))
+          missing_renderers=sorted(set(tab_ids)-registry_keys)
+          if missing_renderers:
+              raise SystemExit("Tabs without registered section renderers: "+", ".join(missing_renderers))
           for marker in ["section.classList.toggle('active',section===panel)","tab.classList.toggle('active',tab===button)",
                          "const registry=internal.renderers||{}","#login[style*=\"display: none\"]"]:
               if marker not in source:
@@ -1316,7 +1329,7 @@ jobs:
               raise SystemExit("APK interface differs from the verified GitHub source")
           if len(re.findall(r"id:'dashboard-[^']+'",embedded))!=15:
               raise SystemExit("APK dashboard does not contain exactly 15 cards")
-          for marker in ('id="bajil-compact-login-previous"','id="bajil-gold-ui-dashboard15-v1"','async function runRenderers'):
+          for marker in ('id="bajil-compact-login-previous"','id="bajil-gold-ui-dashboard15-v1"','id="bajil-five-cards-row-v3"','id="bajil-render-cache-chunk-v3"','async function runRenderers'):
               if marker not in embedded:
                   raise SystemExit("APK is missing required interface marker: "+marker)
           print("APK archive integrity passed; embedded web source matches GitHub and includes the preserved login, async navigation, gold theme and 15 dashboard cards.")
