@@ -1246,15 +1246,15 @@ jobs:
               raise SystemExit("The committed original interface stylesheet is missing")
           if 'id="bajil-compact-login-previous"' not in source:
               raise SystemExit("The previous compact login interface is missing")
-          if 'id="bajil-section-navigation-fixed-v4"' not in source:
+          if 'id="bajil-section-navigation-fixed-v5"' not in source:
               raise SystemExit("The repaired section navigation is missing")
           tab_ids=re.findall(r'<button class="tab[^"]*" data-tab="([^"]+)"',source)
           panel_ids=set(re.findall(r'<section id="([^"]+)" class="panel',source))
           missing_panels=sorted(set(tab_ids)-panel_ids)
           if not tab_ids or missing_panels:
               raise SystemExit("Tabs without matching panels: "+", ".join(missing_panels))
-          for marker in ["button.classList.add('active')","panel.classList.add('active')",
-                         "const renderMap={","#login[style*=\"display: none\"]"]:
+          for marker in ["section.classList.toggle('active',section===panel)","button.classList.toggle('active',tab===button)",
+                         "const registry=internal.renderers||{}","#login[style*=\"display: none\"]"]:
               if marker not in source:
                   raise SystemExit("Missing login/navigation regression safeguard: "+marker)
           required=["bajil-save-result-contract-v2","lastSavedSnapshot","requiredDbArrays",
