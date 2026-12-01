@@ -1237,6 +1237,14 @@ jobs:
           p=Path("bajil_android_project/app/src/main/assets/index.html")
           if not p.is_file(): raise SystemExit("index.html is missing")
           source=p.read_text(encoding="utf-8")
+          if 'id="bajil-gold-ui-dashboard15-v1"' not in source:
+              raise SystemExit("Gold interface stylesheet is missing")
+          if 'async function runRenderers' not in source or 'await Promise.resolve(fn())' not in source:
+              raise SystemExit("Asynchronous section navigation repair is missing")
+          if len(re.findall(r"id:'dashboard-[^']+'",source)) != 15:
+              raise SystemExit("Executive dashboard must contain exactly 15 equal cards")
+          if re.search(r'body\s*\{[^}]*overflow(?:-y)?\s*:\s*hidden',source,re.I):
+              raise SystemExit("Body scrolling is disabled by an overflow:hidden rule")
           parser=Scripts(); parser.feed(source)
           if not parser.parts: raise SystemExit("No inline JavaScript found")
           for i,code in enumerate(parser.parts,1):
@@ -1283,9 +1291,37 @@ jobs:
         run: gradle --no-daemon --stacktrace :app:assembleDebug
 
       - name: Verify APK
+        shell: bash
         run: |
-          test -s bajil_android_project/app/build/outputs/apk/debug/app-debug.apk
-          ls -lh bajil_android_project/app/build/outputs/apk/debug/app-debug.apk
+          set -e
+          APK="bajil_android_project/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          unzip -t "$APK" >/dev/null
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, zipfile
+          apk=Path("bajil_android_project/app/build/outputs/apk/debug/app-debug.apk")
+          source=Path("second-program/index.html").read_text(encoding="utf-8")
+          cdn='<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>'
+          local='<script src="./xlsx.full.min.js"></script>'
+          if cdn not in source:
+              raise SystemExit("Original Excel library reference is missing")
+          expected=source.replace(cdn,local,1)
+          with zipfile.ZipFile(apk) as z:
+              names=set(z.namelist())
+              if "assets/index.html" not in names:
+                  raise SystemExit("APK does not contain assets/index.html")
+              embedded=z.read("assets/index.html").decode("utf-8")
+          if embedded!=expected:
+              raise SystemExit("APK interface differs from the verified GitHub source")
+          if len(re.findall(r"id:'dashboard-[^']+'",embedded))!=15:
+              raise SystemExit("APK dashboard does not contain exactly 15 cards")
+          for marker in ('id="bajil-compact-login-previous"','id="bajil-gold-ui-dashboard15-v1"','async function runRenderers'):
+              if marker not in embedded:
+                  raise SystemExit("APK is missing required interface marker: "+marker)
+          print("APK archive integrity passed; embedded web source matches GitHub and includes the preserved login, async navigation, gold theme and 15 dashboard cards.")
+          PY
+          ls -lh "$APK"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
