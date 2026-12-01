@@ -1206,13 +1206,7 @@ jobs:
           final=source.replace(cdn_xlsx,local_xlsx,1)
           if not Path("bajil_android_project/app/src/main/assets/xlsx.full.min.js").is_file():
               raise SystemExit("Bundled Excel library is missing.")
-          def without_scripts_and_styles(value):
-              value=re.sub(r'<script\\b[^>]*>.*?</script>', '', value, flags=re.S|re.I)
-              value=re.sub(r'<style\\b[^>]*>.*?</style>', '', value, flags=re.S|re.I)
-              return value
-          def styles(value):
-              return re.findall(r'<style\\b[^>]*>(.*?)</style>', value, flags=re.S|re.I)
-          if styles(source)!=styles(final) or without_scripts_and_styles(source)!=without_scripts_and_styles(final):
+          if final.replace(local_xlsx,cdn_xlsx,1)!=source:
               raise SystemExit("Original UI integrity check failed.")
           asset.write_text(final,encoding="utf-8")
           print("APK UI restored directly from second-program/index.html; login, layout, colors, controls and CSS are unchanged.")
