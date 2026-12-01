@@ -2540,10 +2540,11 @@ function renderExecutiveDashboard(){
   {id:'dashboard-followup',label:'إنجاز المتابعة',value:fuRate+'%',note:'المهام المنجزة: '+fmt(fuDone)+' من '+fmt(fuTotal)}
  ];
  const html=cards.map(function(card){
-  return '<article class="dashboard-card" data-dashboard-card="'+card.id+'"><span class="dashboard-card-title">'+card.label+'</span><strong class="dashboard-card-value">'+card.value+'</strong><small class="dashboard-card-note">'+card.note+'</small></article>';
+  return '<article class="dashboard-card" role="button" tabindex="0" title="فتح قسم '+card.label+'" data-dashboard-card="'+card.id+'" onclick="openDashboardCard(\''+card.id+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openDashboardCard(\''+card.id+'\')}" aria-label="'+card.label+': '+card.value+'. فتح القسم"><span class="dashboard-card-title">'+card.label+'</span><strong class="dashboard-card-value">'+card.value+'</strong><small class="dashboard-card-note">'+card.note+'</small></article>';
  }).join('');
  $('executiveDashboardOut').innerHTML='<div class="dashboard-grid" aria-label="لوحة المؤشرات - 15 بطاقة">'+html+'</div>';
 }
+function openDashboardCard(id){const target={ 'dashboard-farmers':'farmers','dashboard-members':'farmers','dashboard-crops':'crops','dashboard-contracts':'contracts','dashboard-loans':'loans','dashboard-livestock':'livestock','dashboard-bees':'beeUnit','dashboard-services':'agServices','dashboard-milk':'milkDept','dashboard-vet':'vetClinic','dashboard-admin':'adminUnits','dashboard-seeds':'seedBank','dashboard-diesel':'dieselUnit','dashboard-cash':'cash','dashboard-followup':'followup'}[id];if(!target)return;const button=document.querySelector('#tabs .tab[data-tab="'+target+'"]');if(button)button.click();else console.warn('Dashboard target tab not found:',target);}
 function d_spoiled(x){return +x.spoiledLiters||0;}
 
 // 10) مركز التنبيهات الذكية
@@ -4010,13 +4011,26 @@ button.danger,button.toolbar-exit,.toolbar-exit{background:#b91c1c!important;col
 .tablewrap table tr:nth-child(even){background:#fbf6e9!important}
 </style>
 
+<style id="bajil-compact-green-table-inputs-v2">
+/* Preserve the existing professional layout while making data entry compact and table headers fresh green. */
+.tablewrap table th,table thead th{background:linear-gradient(180deg,#d9f2dc 0%,#bfe7c7 100%)!important;color:#174d2b!important;border-bottom:2px solid #79bd88!important;font-weight:800!important;text-align:center!important}
+.tablewrap table td{vertical-align:middle!important}
+#app input:not([type=checkbox]):not([type=radio]):not([type=file]),#app select{height:34px!important;min-height:34px!important;padding:5px 8px!important;font-size:12px!important;line-height:1.25!important;border-radius:7px!important}
+#app textarea{min-height:54px!important;height:54px!important;padding:6px 8px!important;font-size:12px!important;line-height:1.4!important}
+#app label{font-size:11px!important;margin-bottom:3px!important;line-height:1.35!important}
+#app .field{min-width:0!important}
+#app .grid{gap:8px!important;margin-bottom:8px!important}
+.dashboard-card{cursor:pointer!important;transition:transform .15s ease,box-shadow .15s ease!important}
+.dashboard-card:hover,.dashboard-card:focus-visible{transform:translateY(-2px)!important;box-shadow:0 7px 18px rgba(20,83,45,.16)!important;outline:2px solid #79bd88!important;outline-offset:2px!important}
+@media(max-width:560px){#app input:not([type=checkbox]):not([type=radio]):not([type=file]),#app select{height:32px!important;min-height:32px!important;padding:4px 7px!important;font-size:11.5px!important}#app textarea{height:50px!important;min-height:50px!important}}
+</style>
 <script id="bajil-reliability-backup-print-diesel-v1">
 (function(){
 'use strict';
 const safeRows=k=>Array.isArray(db[k])?db[k]:[];
-function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+function downloadBlob(blob,name){if(typeof window.savePhoneFile==='function'){window.savePhoneFile(blob,name,blob.type||'application/octet-stream');return true;}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(url);},2500);return true;}
 window.backup=function(){
- try{const payload={format:'bajil-association-backup',version:2,exportedAt:new Date().toISOString(),application:'جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض - فرع الخلفية',database:db};const json=JSON.stringify(payload,null,2);if(window.savePhoneFile)window.savePhoneFile(new Blob([json],{type:'application/json'}),'نسخة_احتياطية_جمعية_الخلفية_'+today()+'.json','application/json');else downloadBlob(new Blob([json],{type:'application/json;charset=utf-8'}),'نسخة_احتياطية_جمعية_الخلفية_'+today()+'.json');return true;}catch(err){console.error('Backup failed',err);alert('تعذر إنشاء النسخة الاحتياطية: '+err.message);return false;}
+ try{const payload={format:'bajil-association-backup',version:2,exportedAt:new Date().toISOString(),application:'جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض - فرع الخلفية',database:db};const json=JSON.stringify(payload,null,2);const blob=new Blob([json],{type:'application/json;charset=utf-8'});downloadBlob(blob,'نسخة_احتياطية_جمعية_الخلفية_'+today()+'.json');return true;}catch(err){console.error('Backup failed',err);alert('تعذر إنشاء النسخة الاحتياطية: '+err.message);return false;}
 };
 window.restore=function(event){
  const input=event&&event.target,file=input&&input.files&&input.files[0];if(!file)return;
