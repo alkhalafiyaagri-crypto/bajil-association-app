@@ -1270,8 +1270,8 @@ jobs:
               raise SystemExit("Tabs without matching panels: "+", ".join(missing_panels))
           registry_start=source.find("window.BajilInternal={")
           registry_end=source.find("};",registry_start)
-          registry_keys=set(re.findall(r"([A-Za-z][A-Za-z0-9]*):\\s*\\[",source[registry_start:registry_end]))
-          registry_keys.update(re.findall(r"registry\\.([A-Za-z][A-Za-z0-9]*)\\s*=",source))
+          registry_keys=set(re.findall(r"([A-Za-z][A-Za-z0-9]*):\s*\[",source[registry_start:registry_end]))
+          registry_keys.update(re.findall(r"registry\.([A-Za-z][A-Za-z0-9]*)\s*=",source))
           missing_renderers=sorted(set(tab_ids)-registry_keys)
           if missing_renderers:
               raise SystemExit("Tabs without registered section renderers: "+", ".join(missing_renderers))
