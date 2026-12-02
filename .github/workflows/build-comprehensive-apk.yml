@@ -10,6 +10,12 @@ on:
       - 'second-program/**'
       - 'source-uploads/**'
       - '.github/workflows/build-comprehensive-apk.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'second-program/**'
+      - 'source-uploads/**'
+      - '.github/workflows/build-comprehensive-apk.yml'
 
 permissions:
   contents: read
