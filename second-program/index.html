@@ -1214,7 +1214,7 @@ body>header.association-header .association-brand>img{
 <div id="login"><form class="loginbox" onsubmit="login(event)"><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية – الإصدار السابع</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" value="" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" placeholder="أدخل كلمة المرور" autocomplete="new-password" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button style="width:100%">تسجيل الدخول</button></form></div>
 <header class="association-header"><div class="association-brand"><img src="./assets/logo.png" alt="شعار الجمعية"><div class="association-heading"><h1 class="brand-title"><span class="brand-association-name">جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</span><span class="brand-separator"> - </span><span class="brand-branch">فرع عزلة الخلفية</span></h1><p class="system-sections" aria-label="أقسام المنظومة">منظومة إدارة المزارعين <i>-</i> المحاصيل والتقارير <i>-</i> الزراعة التعاقدية <i>-</i> القروض والتمويل <i>-</i> مركز الخدمات الزراعية <i>-</i> قسم المتابعة <i>-</i> المبادرات المجتمعية <i>-</i> قسم الثروة الحيوانية</p></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
 <main class="wrap" id="app" style="display:none">
-<div class="top admin-toolbar"><div class="admin-identity"><b id="welcome"></b><span class="muted">حفظ تلقائي محلي على هذا المتصفح والجهاز</span></div><div class="actions noprint admin-actions"><button class="toolbar-action" onclick="backup()">نسخة احتياطية</button><label class="filebtn toolbar-action">استعادة النسخة<input type="file" accept=".json,application/json" onchange="restore(event)" hidden></label><button class="toolbar-action" onclick="document.getElementById('importFile').click()">استيراد Excel</button><input id="importFile" type="file" accept=".xlsx,.xls,.csv,.json" hidden onchange="startImport(event)"><button class="toolbar-action" onclick="exportExcel()">تصدير Excel</button><button class="toolbar-action toolbar-print" onclick="printCurrentView()">طباعة</button><button class="toolbar-action toolbar-exit" onclick="logout()">خروج</button></div></div>
+<div class="top admin-toolbar"><div class="admin-identity"><b id="welcome"></b><span class="muted">حفظ تلقائي محلي على هذا المتصفح والجهاز</span></div><div class="actions noprint admin-actions"><button class="toolbar-action" onclick="backup()">نسخة احتياطية</button><label class="filebtn toolbar-action">استعادة النسخة<input type="file" accept=".json,.xlsx,.xls,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" onchange="restore(event)" hidden></label><button class="toolbar-action" onclick="document.getElementById('importFile').click()">استيراد Excel</button><input id="importFile" type="file" accept=".xlsx,.xls,.csv,.json" hidden onchange="startImport(event)"><button class="toolbar-action" onclick="exportExcel()">تصدير Excel</button><button class="toolbar-action toolbar-print" onclick="printCurrentView()">طباعة</button><button class="toolbar-action toolbar-exit" onclick="logout()">خروج</button></div></div>
 <div class="kpis"><div class="kpi"><small>المزارعون</small><strong id="kFarm">0</strong></div><div class="kpi"><small>المنتسبون للجمعية</small><strong id="kMember">0</strong></div><div class="kpi"><small>المساحات (هكتار / معاد)</small><strong id="kArea">0</strong></div><div class="kpi"><small>الإنتاج (كجم)</small><strong id="kYield">0</strong></div><div class="kpi"><small>صافي المديونية</small><strong id="kDebt">0</strong></div></div>
 <div class="kpis"><div class="kpi"><small>عقود الزراعة التعاقدية</small><strong id="kContracts">0</strong></div><div class="kpi"><small>رصيد القروض القائمة</small><strong id="kLoans">0</strong></div><div class="kpi"><small>الثروة الحيوانية</small><strong id="kLivestock">0</strong></div><div class="kpi"><small>خلايا النحل</small><strong id="kBeeUnit">0</strong></div><div class="kpi"><small>المتابعات قيد التنفيذ</small><strong id="kFollowUp">0</strong></div><span id="kIncentives" class="hidden" aria-hidden="true">0</span></div>
 <div class="kpis"><div class="kpi"><small>صرف الخدمات الزراعية</small><strong id="kAgSvc">0</strong></div><div class="kpi"><small>صافي الحليب المستلم (لتر)</small><strong id="kMilkNet">0</strong></div><div class="kpi"><small>صافي هامش الألبان</small><strong id="kMilkMargin">0</strong></div><div class="kpi"><small>حالات العيادة البيطرية</small><strong id="kVetCases">0</strong></div><div class="kpi"><small>الاستشارات والإرشاد</small><strong id="kConsults">0</strong></div></div>
@@ -1796,7 +1796,7 @@ body>header.association-header .association-brand>img{
 <div class="field"><label>حالة الربط</label><input id="driveStatus" value="غير مرتبط" readonly></div>
 </div>
 <div class="buttons">
-<button type="button" class="gold" onclick="saveDriveClientId()">حفظ إعداد الربط</button>
+<button type="button" class="gold" onclick="backupExcel()">تنزيل نسخة Excel احتياطية كاملة</button><button type="button" class="gold" onclick="saveDriveClientId()">حفظ إعداد الربط</button>
 <button type="button" onclick="requestDriveConnection()">طلب ربط Google Drive</button>
 <button type="button" class="light" onclick="uploadDriveBackup()">حفظ نسخة احتياطية في Drive</button>
 <button type="button" class="light" onclick="restoreDriveBackup()">استعادة آخر نسخة من Drive</button>
@@ -4691,6 +4691,179 @@ body>header.association-header:after{display:none!important;content:none!importa
  if(window.MutationObserver){
   new MutationObserver(removeLeadingDecorations).observe(document.body,{childList:true,subtree:true});
  }
+})();
+</script>
+
+
+<style id="bajil-data-entry-clarity-v1">
+/* Clear, high-contrast data entry without changing the login form. */
+#app input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+#app select,#app textarea{
+ color:#14251a!important;
+ background:#fff!important;
+ font-family:Tahoma,Arial,sans-serif!important;
+ font-size:16px!important;
+ font-weight:600!important;
+ line-height:1.55!important;
+ border:1.5px solid #9aab9f!important;
+ border-radius:8px!important;
+ caret-color:#14532d!important;
+}
+#app input::placeholder,#app textarea::placeholder{color:#68786e!important;opacity:1!important;font-weight:400!important}
+#app input:focus,#app select:focus,#app textarea:focus{
+ outline:2px solid rgba(20,83,45,.2)!important;
+ border-color:#14532d!important;
+ box-shadow:0 0 0 2px rgba(20,83,45,.10)!important;
+}
+#app input[readonly],#app textarea[readonly]{background:#f1f5f2!important;color:#34483a!important}
+@media(max-width:560px){
+ #app input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+ #app select,#app textarea{font-size:16px!important;min-height:42px}
+}
+</style>
+<style id="bajil-a4-table-print-v2">
+#bajil-print-root{display:none;direction:rtl}
+@media print{
+ @page{size:A4 landscape;margin:9mm}
+ html,body{width:100%!important;height:auto!important;margin:0!important;padding:0!important;background:#fff!important;background-image:none!important;color:#111!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.bajil-print-document>*:not(#bajil-print-root){display:none!important}
+ body.bajil-print-document #bajil-print-root{display:block!important;position:static!important;width:100%!important;margin:0!important;padding:0!important;background:#fff!important}
+ #bajil-print-root .bajil-print-sheet{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;direction:rtl!important;font-family:Tahoma,Arial,sans-serif!important;color:#111!important;font-size:10pt!important}
+ #bajil-print-root h2,#bajil-print-root h3{text-align:center!important;color:#111!important;margin:3mm 0!important;page-break-after:avoid!important}
+ #bajil-print-root .tablewrap{display:block!important;width:100%!important;max-width:100%!important;overflow:visible!important;border:0!important;margin:2mm 0!important;break-inside:auto!important}
+ #bajil-print-root table{display:table!important;width:100%!important;min-width:0!important;max-width:100%!important;border-collapse:collapse!important;table-layout:auto!important;font-family:Tahoma,Arial,sans-serif!important;font-size:8pt!important;direction:rtl!important}
+ #bajil-print-root thead{display:table-header-group!important}
+ #bajil-print-root tfoot{display:table-footer-group!important}
+ #bajil-print-root tr{break-inside:avoid!important;page-break-inside:avoid!important}
+ #bajil-print-root th,#bajil-print-root td{display:table-cell!important;border:1px solid #555!important;padding:4px 5px!important;color:#111!important;text-align:right!important;vertical-align:middle!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important}
+ #bajil-print-root th{background:#e8eee9!important;font-weight:800!important}
+ #bajil-print-root td{background:#fff!important}
+ #bajil-print-root .kpi,#bajil-print-root .dashboard-card{box-shadow:none!important;break-inside:avoid!important}
+ #bajil-print-root button,#bajil-print-root input,#bajil-print-root select,#bajil-print-root textarea,#bajil-print-root .noprint{display:none!important}
+}
+</style>
+<script id="bajil-backup-excel-restore-print-v3">
+(function(){
+ 'use strict';
+ const BACKUP_MARKER='BAJIL_ASSOCIATION_BACKUP_V4';
+ const tableKeys=['farmers','crops','inventory','seedLots','seedMoves','machines','dieselMoves','machineOperations','finance','movements','users','journal','cashOps','contracts','loans','livestock','beeRecords','followup','adminMembers','incentives','auditLog','agServices','agConsultations','milkDeliveries','milkSales','vetRecords','poultryPurchases','poultrySales','communityProjects'];
+ const arabicNames={farmers:'المزارعون',crops:'المحاصيل',inventory:'المخزون',seedLots:'بنك البذور',seedMoves:'حركات البذور',machines:'المعدات',dieselMoves:'حركات الديزل',machineOperations:'عمليات الميكنة',finance:'الحسابات',movements:'حركات المخزون',users:'المستخدمون',journal:'دفتر اليومية',cashOps:'الصندوق',contracts:'العقود الزراعية',loans:'القروض',livestock:'الثروة الحيوانية',beeRecords:'وحدة النحل',followup:'المتابعة',adminMembers:'الهيئة والوحدات',incentives:'الحوافز',auditLog:'سجل الرقابة',agServices:'الخدمات الزراعية',agConsultations:'الاستشارات الزراعية',milkDeliveries:'توريد الألبان',milkSales:'تسويق الألبان',vetRecords:'العيادة البيطرية',poultryPurchases:'مشتريات الدواجن',poultrySales:'مبيعات الدواجن',communityProjects:'المبادرات المجتمعية'};
+ function say(message){try{alert(message)}catch(error){console.error(message,error)}}
+ function notifySaveFailure(error){console.error('Bajil file operation failed',error);say('تعذرت العملية: '+(error&&error.message?error.message:String(error)));}
+ function setPrintLayout(ws){
+  if(!ws)return;
+  ws['!margins']={left:0.25,right:0.25,top:0.45,bottom:0.45,header:0.2,footer:0.2};
+  ws['!pageSetup']={orientation:'landscape',paperSize:9,fitToWidth:1,fitToHeight:0};
+  ws['!printOptions']={horizontalCentered:true,verticalCentered:false,gridLines:true,headings:false};
+  if(ws['!ref'])ws['!autofilter']={ref:ws['!ref']};
+ }
+ function addFullBackupSheet(wb){
+  if(!wb||!window.XLSX||!XLSX.utils||wb.SheetNames.indexOf('_BAJIL_BACKUP')!==-1)return;
+  const payload={format:'bajil-association-backup',version:4,exportedAt:new Date().toISOString(),application:'جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض - فرع عزلة الخلفية',database:db};
+  const serialized=JSON.stringify(payload),size=30000,total=Math.max(1,Math.ceil(serialized.length/size));
+  const rows=[[BACKUP_MARKER,'4',payload.exportedAt],['الجزء','إجمالي الأجزاء','بيانات النسخة']];
+  for(let i=0;i<total;i++)rows.push([i+1,total,serialized.slice(i*size,(i+1)*size)]);
+  const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:12},{wch:16},{wch:55}];
+  XLSX.utils.book_append_sheet(wb,ws,'_BAJIL_BACKUP');
+  wb.Workbook=wb.Workbook||{};
+  wb.Workbook.Sheets=wb.SheetNames.map(name=>({name:name,Hidden:name==='_BAJIL_BACKUP'?1:0}));
+ }
+ const originalDeliver=window.deliverXLSXFile;
+ if(typeof originalDeliver==='function'){
+  window.deliverXLSXFile=function(wb,fileName){
+   const name=String(fileName||'');
+   if(name.indexOf('بيانات_جمعية_الخلفية_')===0||name.indexOf('نسخة_احتياطية_اكسل_')===0){
+    addFullBackupSheet(wb);
+    (wb.SheetNames||[]).forEach(sn=>setPrintLayout(wb.Sheets[sn]));
+   }
+   return originalDeliver(wb,fileName);
+  };
+ }
+ window.backup=function(){
+  try{
+   if(!db||typeof db!=='object')throw new Error('قاعدة البيانات غير متاحة');
+   const payload={format:'bajil-association-backup',version:4,exportedAt:new Date().toISOString(),application:'جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض - فرع عزلة الخلفية',database:db};
+   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+   if(typeof savePhoneFile!=='function'||!savePhoneFile(blob,'نسخة_احتياطية_جمعية_الخلفية_'+today()+'.json','application/json'))throw new Error('تعذر إرسال ملف JSON إلى التنزيلات');
+   return true;
+  }catch(error){notifySaveFailure(error);return false;}
+ };
+ window.backupExcel=function(){
+  try{
+   if(!window.XLSX||!XLSX.utils||!XLSX.write)throw new Error('مكتبة Excel غير متاحة. افتح التطبيق مع اتصال بالإنترنت ثم أعد المحاولة.');
+   const wb=XLSX.utils.book_new();exportWorkbook=wb;
+   tableKeys.forEach(function(key){
+    const rows=Array.isArray(db[key])?cleanExportRows(db[key]):[];
+    if(!rows.length){const empty=XLSX.utils.aoa_to_sheet([['لا توجد بيانات']]);setPrintLayout(empty);XLSX.utils.book_append_sheet(wb,empty,(arabicNames[key]||key).slice(0,31));return;}
+    const columns=Array.from(new Set(rows.reduce((all,row)=>all.concat(Object.keys(row)),[])));
+    const ws=XLSX.utils.aoa_to_sheet([columns,...rows.map(row=>columns.map(col=>row[col]===undefined?'':row[col]))]);
+    ws['!cols']=columns.map(col=>({wch:Math.min(36,Math.max(14,String(col).length+4))}));
+    setPrintLayout(ws);XLSX.utils.book_append_sheet(wb,ws,(arabicNames[key]||key).slice(0,31));
+   });
+   addFullBackupSheet(wb);
+   deliverXLSXFile(wb,'نسخة_احتياطية_اكسل_جمعية_الخلفية_'+today()+'.xlsx');
+   return true;
+  }catch(error){notifySaveFailure(error);return false;}
+ };
+ async function readBackupFile(file){
+  const ext=String(file.name||'').toLowerCase().split('.').pop();
+  if(ext==='json')return JSON.parse(await file.text());
+  if(ext!=='xlsx'&&ext!=='xls')throw new Error('اختر ملف JSON أو Excel بصيغة XLSX أو XLS');
+  if(!window.XLSX||!XLSX.read||!XLSX.utils)throw new Error('مكتبة Excel غير محملة. افتح التطبيق مع اتصال بالإنترنت ثم أعد المحاولة.');
+  const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:false});
+  const sheet=wb.Sheets['_BAJIL_BACKUP'];
+  if(!sheet)throw new Error('هذا ملف Excel عادي وليس نسخة احتياطية كاملة صادرة من المنظومة. استخدم زر «استيراد Excel» لاستيراد جدول محدد.');
+  const rows=XLSX.utils.sheet_to_json(sheet,{header:1,raw:false,defval:''});
+  if(!rows.length||rows[0][0]!==BACKUP_MARKER)throw new Error('تعذر التعرف على علامة النسخة الاحتياطية داخل ملف Excel.');
+  const chunks=rows.slice(2).filter(row=>row&&row[2]!==undefined&&String(row[2])!=='').sort((a,b)=>(+a[0])-(+b[0]));
+  if(!chunks.length)throw new Error('ملف Excel لا يحتوي على بيانات النسخة الاحتياطية.');
+  const total=+chunks[0][1]||0;
+  if(chunks.length!==total||chunks.some((row,index)=>(+row[0])!==index+1||(+row[1])!==total))throw new Error('ملف النسخة الاحتياطية غير مكتمل أو أن بعض أجزائه مفقودة.');
+  return JSON.parse(chunks.map(row=>String(row[2])).join(''));
+ }
+ window.restore=async function(event){
+  const input=event&&event.target,file=input&&input.files&&input.files[0];if(!file)return false;
+  let before=null;
+  try{
+   const parsed=await readBackupFile(file);
+   const candidate=parsed&&parsed.format==='bajil-association-backup'?parsed.database:parsed;
+   if(!candidate||typeof candidate!=='object'||Array.isArray(candidate)||!Array.isArray(candidate.farmers)||!Array.isArray(candidate.finance))throw new Error('الملف ليس نسخة احتياطية صالحة أو أن الجداول الأساسية ناقصة.');
+   tableKeys.forEach(key=>{if(candidate[key]!==undefined&&!Array.isArray(candidate[key]))throw new Error('جدول غير صالح داخل النسخة: '+key);});
+   if(candidate.counters!==undefined&&(!candidate.counters||typeof candidate.counters!=='object'||Array.isArray(candidate.counters)))throw new Error('بيانات العدادات داخل النسخة غير صالحة.');
+   const recordCount=tableKeys.reduce((sum,key)=>sum+(Array.isArray(candidate[key])?candidate[key].length:0),0);
+   if(!confirm('تم التحقق من ملف النسخة الاحتياطية ('+recordCount+' سجل في الجداول). سيتم استبدال بيانات الجهاز الحالية بهذه النسخة. هل تريد المتابعة؟'))return false;
+   before=JSON.stringify(db);
+   const next={...db,...candidate};
+   tableKeys.forEach(key=>{next[key]=Array.isArray(candidate[key])?candidate[key]:(Array.isArray(db[key])?db[key]:[]);});
+   next.counters={...(db.counters||{}),...(candidate.counters||{})};
+   db=next;
+   if(typeof migrateLegacyBeeRecords==='function')migrateLegacyBeeRecords();
+   if(typeof save!=='function'||!save())throw new Error('لم يتم حفظ البيانات المستعادة في ذاكرة الهاتف.');
+   if(currentUser&&Array.isArray(db.users))currentUser=db.users.find(user=>user.username===currentUser.username)||currentUser;
+   say('تمت الاستعادة بنجاح. المزارعون: '+db.farmers.length+' | المحاصيل: '+db.crops.length+' | السجلات المالية: '+db.finance.length+' | إجمالي سجلات الجداول: '+recordCount+'.');
+   return true;
+  }catch(error){
+   console.error('Backup restore failed',error);
+   if(before){
+    try{db=JSON.parse(before);if(typeof renderAll==='function')renderAll();}
+    catch(rollbackError){console.error('Restore rollback failed',rollbackError);}
+   }
+   say('تعذرت الاستعادة ولم تُعتمد النسخة: '+(error&&error.message?error.message:String(error)));
+   return false;
+  }finally{if(input)input.value='';}
+ };
+ window.printCurrentView=function(){
+  const active=document.querySelector('#app .panel.active');
+  if(!active){say('افتح القسم أو التقرير الذي تريد طباعته أولاً.');return false;}
+  const clone=active.cloneNode(true);
+  clone.querySelectorAll('button,.noprint,.search,input,select,textarea,form,.actions,.filebtn').forEach(el=>el.remove());
+  const title=active.querySelector('h1,h2,h3')?.textContent||'تقرير القسم';
+  if(typeof printHtml==='function'){printHtml(clone.innerHTML,title);return true;}
+  say('خدمة الطباعة غير متاحة حالياً.');return false;
+ };
+ window.BajilReliabilityDiagnostics=function(){
+  return {login:!!document.getElementById('login'),app:!!document.getElementById('app'),xlsx:!!(window.XLSX&&XLSX.read&&XLSX.write),backup:typeof window.backup,backupExcel:typeof window.backupExcel,restore:typeof window.restore,import:typeof window.startImport,print:typeof window.printCurrentView,printBridge:!!(window.AndroidBridge&&window.AndroidBridge.printPage),fileBridge:!!(window.AndroidBridge&&window.AndroidBridge.saveBase64),tableCount:tableKeys.length};
+ };
 })();
 </script>
 
