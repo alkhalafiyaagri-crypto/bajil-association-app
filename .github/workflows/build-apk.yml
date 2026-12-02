@@ -1,9 +1,23 @@
+# Rebuild current centered one-line association header revision v9
+# CI trigger commit for the verified header build.
+# Re-triggered for the latest one-line header source revision on 2026-12-02.
 name: Build Android APK
-run-name: Build APK - ${{ github.sha }}
+run-name: Build Comprehensive APK - ${{ github.sha }}
 on:
   workflow_dispatch:
   push:
     branches: [ main ]
+    paths:
+      - 'second-program/**'
+      - 'source-uploads/**'
+      - '.github/workflows/build-comprehensive-apk.yml'
+      - '.github/workflows/build-apk.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'second-program/**'
+      - 'source-uploads/**'
+      - '.github/workflows/build-comprehensive-apk.yml'
 
 permissions:
   contents: read
@@ -28,7 +42,13 @@ jobs:
         shell: bash
         run: |
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
-          SDKMANAGER="$(find "$ANDROID_HOME" -type f -name sdkmanager | head -n 1)"
+          SDKMANAGER=""
+          for candidate in "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "$ANDROID_HOME/cmdline-tools/bin/sdkmanager" "$ANDROID_HOME/tools/bin/sdkmanager"; do
+            if [ -x "$candidate" ]; then SDKMANAGER="$candidate"; break; fi
+          done
+          if [ -z "$SDKMANAGER" ] && [ -d "$ANDROID_HOME/cmdline-tools" ]; then
+            SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager -print -quit 2>/dev/null || true)"
+          fi
           if [ -z "$SDKMANAGER" ]; then
             echo "sdkmanager was not found under $ANDROID_HOME"
             find "$ANDROID_HOME" -maxdepth 4 -type d
@@ -59,27 +79,43 @@ jobs:
 
       - name: Extract Android project
         run: unzip -q source-project.zip
-      - name: Install integrated version 7 interface and preserve version 6 data
+
+      - name: Install the confirmed second-program HTML source
         shell: bash
         run: |
           set -e
-          test -s app-source/index.html
-          cp app-source/index.html bajil_android_project/app/src/main/assets/index.html
+          test -s second-program/index.html
+          cp second-program/index.html bajil_android_project/app/src/main/assets/index.html
+          test -s bajil_android_project/app/src/main/assets/index.html
+          echo "Installed the confirmed comprehensive association system source."
           python3 - <<'PY'
           from pathlib import Path
           import re
-          p=Path("bajil_android_project/app/src/main/assets/index.html")
+          candidates=list(Path("bajil_android_project/app").glob("build.gradle*"))
+          if not candidates:
+              raise SystemExit("Gradle app configuration not found")
+          p=next((x for x in candidates if x.name=="build.gradle"),candidates[0])
           s=p.read_text(encoding="utf-8")
-          required=["agServices","milkDept","vetClinic","poultryDept"]
-          found=re.findall(r'<section id="([^"]+)"',s)
-          missing=[x for x in required if x not in found]
-          if missing:
-              raise SystemExit("Missing new sections: "+", ".join(missing))
-          if "localStorage.getItem(LEGACYKEY)" not in s or "bajil_khalfiyah_v6" not in s:
-              raise SystemExit("Version 6 local database migration is missing")
-          if "_origRenderAllIntegrated" not in s:
-              raise SystemExit("Integrated section refresh handler is missing")
-          print(f"Integrated interface installed: {len(found)} sections; v6 migration and section refresh verified.")
+          if "applicationId" not in s:
+              raise SystemExit("No applicationId property in Gradle configuration")
+          prefix,rest=s.split("applicationId",1)
+          rest=rest.lstrip()
+          quote=rest[0]
+          if quote not in ("'", '"'):
+              raise SystemExit("Unexpected applicationId syntax")
+          end=rest.find(quote,1)
+          if end<0:
+              raise SystemExit("Malformed applicationId value")
+          current_id=rest[1:end]
+          if current_id.endswith(".comprehensive"):
+              current_id += ".v2"
+          elif not current_id.endswith(".comprehensive.v2"):
+              current_id += ".comprehensive.v2"
+          s=prefix+"applicationId "+quote+current_id+quote+rest[end+1:]
+          if ".comprehensive" not in s:
+              raise SystemExit("Could not assign a unique applicationId")
+          p.write_text(s,encoding="utf-8")
+          print("Versioned Android package identity configured to preserve the previous installation and its data.")
           PY
 
       - name: Set association logo as Android launcher icon
@@ -170,39 +206,13 @@ jobs:
               s=s.replace("</head>",css+"\\n</head>",1)
           p.write_text(s,encoding="utf-8")
           print("Login header hidden, login layer raised, compact sticky header and lower watermark applied.")
-          # Hide the Android status bar at the native window level, preserving navigation controls.
-          roots=Path("bajil_android_project/app/src/main").rglob("*")
-          native=[x for x in roots if x.is_file() and x.suffix in (".kt",".java") and "MainActivity" in x.name]
-          if not native:
-              print("WARNING: MainActivity source not found; native status bar was not changed.")
-          for src in native:
-              code=src.read_text(encoding="utf-8")
-              if "SYSTEM_UI_FLAG_FULLSCREEN" in code or "WindowInsetsController" in code:
-                  print(f"Fullscreen status-bar handling already exists in {src}")
-                  continue
-              if src.suffix==".kt":
-                  snippet="""\\n        @Suppress("DEPRECATION")
-                  window.decorView.systemUiVisibility = (android.view.View.SYSTEM_UI_FLAG_FULLSCREEN
-                      or android.view.View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                      or android.view.View.SYSTEM_UI_FLAG_LAYOUT_STABLE)
-                  """
-                  code=re.sub(r'(super\\.onCreate\\(savedInstanceState\\))',r'\\1'+snippet,code,count=1)
-              else:
-                  snippet="""\\n        getWindow().getDecorView().setSystemUiVisibility(
-                  android.view.View.SYSTEM_UI_FLAG_FULLSCREEN
-                  | android.view.View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                  | android.view.View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
-                  """
-                  code=re.sub(r'(super\\.onCreate\\(savedInstanceState\\)\\s*;)',r'\\1'+snippet,code,count=1)
-              src.write_text(code,encoding="utf-8")
-              print(f"Applied immersive status bar handling in {src}")
           PY
           grep -q 'id="bajil-final-layout"' bajil_android_project/app/src/main/assets/index.html
 
       - name: Capture original interface for precise repair
         uses: actions/upload-artifact@v4
         with:
-          name: Bajil-UI-Source-Diagnostic
+          name: Bajil-Comprehensive-UI-Diagnostic
           path: bajil_android_project/app/src/main/assets/index.html
           if-no-files-found: error
           retention-days: 3
@@ -235,7 +245,7 @@ jobs:
           else:
               s=login_css+"\\n"+s
           s=s.replace('<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>','<script src="./xlsx.full.min.js"></script>')
-          s=s.replace('<script src="https://accounts.google.com/gsi/client" async defer></script>','')
+          # Keep Google Identity Services available when the phone has internet, preserving optional Drive backup.
           s=s.replace('function downloadCSV(rows,name){',"""function savePhoneFile(blob,name,mime){
            if(window.AndroidBridge&&window.AndroidBridge.saveBase64){
             const reader=new FileReader();reader.onload=()=>{const b64=String(reader.result).split(',')[1]||'';window.AndroidBridge.saveBase64(name,mime,b64)};reader.readAsDataURL(blob);return true;
@@ -424,53 +434,6 @@ jobs:
           # Leave AndroidManifest.xml attributes to the dedicated XML step below.
           p.write_text(s,encoding="utf-8")
           PY
-
-      - name: Remove visible escape artifacts and enable immersive top layout
-        shell: bash
-        run: |
-          set -e
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
-          p=Path("bajil_android_project/app/src/main/assets/index.html")
-          s=p.read_text(encoding="utf-8")
-          # Remove the literal two-character escape sequence only from the document's
-          # head/body preamble, where previous workflow edits accidentally emitted it.
-          body=re.search(r"<body\\b[^>]*>",s,re.I)
-          if body:
-              prefix=s[:body.end()]
-              tail=s[body.end():]
-              prefix=prefix.replace(chr(92)+"n","")
-              prefix=re.sub(r"(?is)(<body\\b[^>]*>)\\s*n\\s*"+re.escape(chr(92))+r"\\n(?:\\s*"+re.escape(chr(92))+r"\\n)*\\s*"+re.escape(chr(92))+r"?","\\1",prefix)
-              s=prefix+tail
-          # Remove a stray literal marker if it was emitted as the first visible body text.
-          s=re.sub(r"(?is)(<body\\b[^>]*>)\\s*n\\s*(?:"+re.escape(chr(92))+r"n\\s*){1,4}"+re.escape(chr(92))+r"?","\\1",s,count=1)
-          # The prior build inserted a literal slash-n before </head>; remove it safely.
-          s=s.replace("</style>"+chr(92)+"n</head>","</style>\\n</head>")
-          p.write_text(s,encoding="utf-8")
-          if re.search(r"(?is)<body[^>]*>\\s*n\\s*"+re.escape(chr(92))+r"n",s):
-              raise SystemExit("Visible escape artifact still detected before body content")
-          print("Removed visible escape artifact from HTML preamble.")
-          PY
-          python3 - <<'PY'
-          from pathlib import Path
-          p=Path("bajil_android_project/app/src/main/java/ye/org/bajil/association/MainActivity.java")
-          s=p.read_text(encoding="utf-8")
-          needle="super.onCreate(state);"
-          if needle not in s:
-              raise SystemExit("Could not locate MainActivity onCreate insertion point")
-          code="""super.onCreate(state);
-              getWindow().getDecorView().setSystemUiVisibility(
-                  android.view.View.SYSTEM_UI_FLAG_FULLSCREEN
-                  | android.view.View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                  | android.view.View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                  | android.view.View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);"""
-          if "SYSTEM_UI_FLAG_FULLSCREEN" not in s:
-              s=s.replace(needle,code,1)
-          p.write_text(s,encoding="utf-8")
-          print("Enabled immersive fullscreen to hide Android status bar icons and reclaim top space.")
-          PY
-          grep -q 'SYSTEM_UI_FLAG_FULLSCREEN' bajil_android_project/app/src/main/java/ye/org/bajil/association/MainActivity.java
 
       - name: Locate Android project
         run: |
@@ -879,7 +842,7 @@ jobs:
           p=Path("bajil_android_project/app/src/main/assets/index.html")
           s=p.read_text(encoding="utf-8")
           # Move the branch label out of the association title into its own line.
-          if 'class="association-branch"' not in s:
+          if 'class="association-branch"' not in s and 'class="brand-branch"' not in s:
               s,n=re.subn(r'(<h1>)([^<]*?)\s*[–-]\s*فرع عزلة الخلفية(</h1>)',
                           r'\1\2\3<div class="association-branch">فرع عزلة الخلفية</div>',s,count=1)
               if n!=1:
@@ -904,6 +867,51 @@ jobs:
               s=re.sub(r'<style id="bajil-header-logo-and-clean-top">.*?</style>',css,s,flags=re.S)
           else:
               s=s.replace("</head>",css+"\n</head>",1)
+          final_css = r"""<style id="bajil-final-toolbar-layout">
+          /* Final responsive header and compact toolbar; preserve all six existing actions. */
+          .association-header{padding:8px 12px!important;overflow:visible!important}
+          .association-brand{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:nowrap!important;min-width:0!important}
+          .association-header .association-brand>img{width:42px!important;height:40px!important;min-width:42px!important;max-width:42px!important;flex:0 0 42px!important;object-fit:contain!important;background:#fff!important;border:1px solid #d8b66b!important;border-radius:8px!important;padding:2px!important}
+          .association-header .association-heading{flex:1 1 auto!important;min-width:0!important;overflow:visible!important}
+          .association-header .brand-title{display:block!important;margin:0!important;font-size:clamp(11px,1.45vw,16px)!important;line-height:1.4!important;font-weight:800!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:normal!important;word-break:normal!important}
+          .association-header .brand-branch{display:inline!important;font:inherit!important;white-space:normal!important}
+          .association-header .system-sections{display:block!important;margin:4px 0 0!important;padding:0 0 2px!important;font-size:9px!important;line-height:1.5!important;color:#d9f2df!important;white-space:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;direction:rtl!important}
+          .association-header .system-sections i{font-style:normal!important;color:#f3c96b!important;font-weight:800!important;padding:0 2px!important}
+          .admin-toolbar{display:flex!important;align-items:center!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:5px!important;width:100%!important;max-width:1380px!important;margin:7px auto 10px!important;padding:5px 6px!important;background:#fff!important;border:1px solid #d5e0d8!important;border-right:4px solid #14532d!important;border-radius:9px!important;box-shadow:0 2px 8px rgba(11,50,28,.07)!important;overflow:hidden!important;box-sizing:border-box!important}
+          .admin-identity{display:flex!important;flex:0 0 100px!important;flex-direction:column!important;justify-content:center!important;gap:1px!important;min-width:0!important;max-width:100px!important}
+          .admin-identity #welcome{font-size:11px!important;line-height:1.3!important;color:#0b321c!important;white-space:normal!important;overflow-wrap:anywhere!important}
+          .admin-identity .muted{font-size:7px!important;line-height:1.2!important;white-space:normal!important}
+          .admin-actions{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;align-items:stretch!important;gap:3px!important;flex:1 1 auto!important;min-width:0!important}
+          .admin-actions .toolbar-action{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;min-height:31px!important;height:100%!important;padding:3px 2px!important;border:1px solid transparent!important;border-radius:6px!important;background:#17643a!important;color:#fff!important;font-family:Tahoma,Arial,sans-serif!important;font-size:8px!important;font-weight:700!important;line-height:1.2!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important;cursor:pointer!important;box-sizing:border-box!important}
+          .admin-actions .toolbar-print{background:#fff!important;color:#14532d!important;border:1px solid #b9c9bd!important}
+          .admin-actions .toolbar-exit{background:#c62828!important;color:#fff!important;border:1px solid #a91f1f!important}
+          @media(max-width:760px){
+           .association-header{padding:7px 8px!important}
+           .association-brand{gap:6px!important}
+           .association-header .brand-title{font-size:clamp(10px,2.6vw,13px)!important;line-height:1.45!important}
+           .association-header .brand-branch{display:block!important}
+           .admin-toolbar{gap:3px!important;padding:4px!important}
+           .admin-identity{flex:0 0 62px!important;max-width:62px!important}
+           .admin-identity #welcome{font-size:8px!important;line-height:1.2!important;text-align:center!important}
+           .admin-identity .muted{display:none!important}
+           .admin-actions{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:2px!important}
+           .admin-actions .toolbar-action{font-size:7.5px!important;min-height:34px!important;padding:2px 1px!important;line-height:1.15!important;border-radius:5px!important}
+          }
+          @media(max-width:420px){
+           .association-header{padding:6px 7px!important}
+           .association-brand{gap:5px!important}
+           .association-header .association-brand>img{width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;flex-basis:34px!important}
+           .association-header .brand-title{font-size:10px!important;line-height:1.5!important;letter-spacing:0!important}
+           .association-header .system-sections{font-size:8px!important}
+           .admin-toolbar{gap:2px!important;padding:3px!important}
+           .admin-identity{flex-basis:54px!important;max-width:54px!important}
+           .admin-identity #welcome{font-size:7px!important}
+           .admin-actions{gap:2px!important}
+           .admin-actions .toolbar-action{font-size:7px!important;min-height:32px!important;padding:2px 0!important}
+          }
+          </style>"""
+          if 'id="bajil-final-toolbar-layout"' not in s:
+              s=s.replace("</head>",final_css+"\n</head>",1)
           # Clean only standalone text nodes consisting solely of stray escape markers.
           cleanup=r"""<script id="bajil-remove-stray-escape-marks">
           (function(){
@@ -1192,84 +1200,36 @@ jobs:
           PY
           grep -q 'bajil-smart-import-and-crops-v2' bajil_android_project/app/src/main/assets/index.html
 
-      - name: Center association name, branch and system sections text
+      - name: Enforce unchanged original interface
         shell: bash
         run: |
-          set -e
           python3 - <<'PY'
           from pathlib import Path
-          p=Path("bajil_android_project/app/src/main/assets/index.html")
-          s=p.read_text(encoding="utf-8")
-          css = """<style id="bajil-centered-association-heading-v1">
-          /* Center the three association heading lines in the green header at one consistent size. */
-          header.association-header .association-brand,
-          header>div:first-child{align-items:center!important}
-          header.association-header .association-heading,
-          header>div:first-child>div{
-            flex:1 1 auto!important;min-width:0!important;width:100%!important;
-            display:flex!important;flex-direction:column!important;
-            align-items:center!important;justify-content:center!important;text-align:center!important
-          }
-          header.association-header h1.brand-title,
-          header h1{
-            display:flex!important;flex-direction:column!important;
-            align-items:center!important;justify-content:center!important;
-            width:100%!important;margin:0!important;padding:0!important;
-            text-align:center!important;white-space:normal!important;
-            font-family:Tahoma,Arial,sans-serif!important;
-            font-size:clamp(10px,1.35vw,14px)!important;
-            line-height:1.45!important;font-weight:900!important;
-            letter-spacing:0!important;overflow-wrap:anywhere!important;gap:1px!important
-          }
-          header.association-header h1.brand-title>span:first-child,
-          header h1>span:first-child,
-          header.association-header h1 .association-branch,
-          header h1 .association-branch,
-          header.association-header .association-heading>p,
-          header .association-heading>p,
-          header p{
-            display:block!important;width:100%!important;
-            margin:0!important;padding:0!important;
-            text-align:center!important;
-            font-family:Tahoma,Arial,sans-serif!important;
-            font-size:clamp(10px,1.35vw,14px)!important;
-            line-height:1.45!important;font-weight:900!important;
-            white-space:normal!important;overflow:visible!important;
-            overflow-wrap:anywhere!important;word-break:normal!important
-          }
-          @media(max-width:560px){
-            header.association-header h1.brand-title,header h1,
-            header.association-header h1.brand-title>span:first-child,
-            header h1>span:first-child,
-            header.association-header h1 .association-branch,
-            header h1 .association-branch,
-            header.association-header .association-heading>p,
-            header .association-heading>p,header p{
-              font-size:11px!important;line-height:1.4!important
-            }
-          }
-          </style>"""
-          if 'id="bajil-centered-association-heading-v1"' in s:
-              import re
-              s=re.sub(r'<style id="bajil-centered-association-heading-v1">.*?</style>',css,s,flags=re.S)
-          elif "</head>" in s:
-              s=s.replace("</head>",css+"\\n</head>",1)
-          else:
-              raise SystemExit("HTML head closing tag not found")
-          p.write_text(s,encoding="utf-8")
-          if 'id="bajil-centered-association-heading-v1"' not in s:
-              raise SystemExit("Centered heading CSS was not written")
-          if 'association-branch' not in s or 'منظومة إدارة المزارعين' not in s:
-              raise SystemExit("Required Arabic header text is missing")
-          print("Centered association heading CSS installed in the actual Android asset.")
+          import re
+          source=Path("second-program/index.html").read_text(encoding="utf-8")
+          asset=Path("bajil_android_project/app/src/main/assets/index.html")
+          # Use the committed HTML as the authority. Only point the existing Excel library
+          # reference to the locally bundled copy; do not carry any generated UI overrides.
+          local_xlsx='<script src="./xlsx.full.min.js"></script>'
+          cdn_xlsx='<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>'
+          if cdn_xlsx not in source:
+              raise SystemExit("Expected source Excel script reference not found.")
+          final=source.replace(cdn_xlsx,local_xlsx,1)
+          if not Path("bajil_android_project/app/src/main/assets/xlsx.full.min.js").is_file():
+              raise SystemExit("Bundled Excel library is missing.")
+          if final.replace(local_xlsx,cdn_xlsx,1)!=source:
+              raise SystemExit("Original UI integrity check failed.")
+          asset.write_text(final,encoding="utf-8")
+          print("APK UI restored directly from second-program/index.html; login, layout, colors, controls and CSS are unchanged.")
           PY
+
       - name: Validate app HTML and JavaScript
         shell: bash
         run: |
           python3 - <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
-          import subprocess, tempfile
+          import re, subprocess, tempfile
           class Scripts(HTMLParser):
               def __init__(self):
                   super().__init__(); self.inline=False; self.parts=[]; self.current=[]
@@ -1287,36 +1247,99 @@ jobs:
           p=Path("bajil_android_project/app/src/main/assets/index.html")
           if not p.is_file(): raise SystemExit("index.html is missing")
           source=p.read_text(encoding="utf-8")
+          if 'id="bajil-gold-ui-dashboard15-v1"' not in source:
+              raise SystemExit("Gold interface stylesheet is missing")
+          if 'id="bajil-five-cards-row-v3"' not in source or 'grid-template-columns:repeat(5,minmax(0,1fr))!important' not in source:
+              raise SystemExit("Five-card compact dashboard layout is missing")
+          if 'id="bajil-render-cache-chunk-v3"' not in source or 'BajilRenderRowsInChunks' not in source:
+              raise SystemExit("Cached/chunked section rendering repair is missing")
+          if 'renderAgServices=async function' not in source or 'BajilRefreshAllLinks' not in source:
+              raise SystemExit("Agricultural services responsiveness or section integration diagnostics are missing")
+          if 'async function runRenderers' not in source or 'await Promise.resolve(fn())' not in source:
+              raise SystemExit("Asynchronous section navigation repair is missing")
+          if len(re.findall(r"id:'dashboard-[^']+'",source)) != 15:
+              raise SystemExit("Executive dashboard must contain exactly 15 equal cards")
+          if re.search(r'body\s*\{[^}]*overflow(?:-y)?\s*:\s*hidden',source,re.I):
+              raise SystemExit("Body scrolling is disabled by an overflow:hidden rule")
           parser=Scripts(); parser.feed(source)
           if not parser.parts: raise SystemExit("No inline JavaScript found")
+          class SectionStructure(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.stack=[]; self.nested=[]; self.extra_closes=[]
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower()=="section":
+                      sid=dict(attrs).get("id","<without-id>")
+                      if self.stack: self.nested.append((sid,self.stack[-1]))
+                      self.stack.append(sid)
+              def handle_endtag(self, tag):
+                  if tag.lower()=="section":
+                      if self.stack: self.stack.pop()
+                      else: self.extra_closes.append("section")
+          section_check=SectionStructure(); section_check.feed(source)
+          if section_check.nested or section_check.stack or section_check.extra_closes:
+              raise SystemExit("Invalid panel structure: nested="+str(section_check.nested)+" unclosed="+str(section_check.stack)+" extra_closes="+str(section_check.extra_closes))
           for i,code in enumerate(parser.parts,1):
               with tempfile.NamedTemporaryFile("w",suffix=".js",encoding="utf-8") as f:
                   f.write(code); f.flush()
                   subprocess.run(["node","--check",f.name],check=True)
-          if 'id="bajil-compact-sticky-header"' not in source:
-              raise SystemExit("Compact sticky header CSS was not applied")
-          print(f"Validated {len(parser.parts)} inline JavaScript blocks and compact header")
-          PY
-
-      - name: Set application display to landscape
-        shell: bash
-        run: |
-          python3 - <<'PY'
-          import xml.etree.ElementTree as ET
-          from pathlib import Path
-          p = Path('bajil_android_project/app/src/main/AndroidManifest.xml')
-          tree = ET.parse(p)
-          root = tree.getroot()
-          ns = '{http://schemas.android.com/apk/res/android}'
-          app = root.find('application')
-          if app is None:
-              raise SystemExit('AndroidManifest.xml has no application element')
-          activities = app.findall('activity')
-          for activity in activities:
-              activity.set(ns + 'screenOrientation', 'landscape')
-          ET.register_namespace('android', 'http://schemas.android.com/apk/res/android')
-          tree.write(p, encoding='utf-8', xml_declaration=True)
-          print(f'Landscape orientation applied to {len(activities)} activity entries')
+          if 'id="bajil-royal-eight-color-reference-v1"' not in source:
+              raise SystemExit("The requested eight-color royal reference design is missing")
+          if 'id="bajil-royal-compact-ui-v2"' not in source:
+              raise SystemExit("The compact royal mobile UI stylesheet is missing")
+          if 'id="bajil-royal-compact-ui-v3-final"' not in source:
+              raise SystemExit("The final compact royal cascade override is missing")
+          if 'id="bajil-aqua-gold-centered-cards-v4"' not in source:
+              raise SystemExit("The aqua-gold centered dashboard design is missing")
+          if 'id="bajil-card-number-true-center-v5"' not in source:
+              raise SystemExit("The exact centered-number card correction is missing")
+          if "grid-auto-rows:38px!important" not in source or "justify-content:center!important" not in source or "text-align:center!important" not in source:
+              raise SystemExit("The extra-compact centered dashboard cards are missing")
+          if "min-height:27px!important;height:27px!important" not in source:
+              raise SystemExit("The extra-compact phone input sizing is missing")
+          if "grid-auto-rows:58px!important" not in source or "grid-auto-rows:56px!important" not in source or "grid-auto-rows:52px!important" not in source:
+              raise SystemExit("Dashboard cards are not compact across desktop and phone widths")
+          if "min-height:34px!important;height:34px!important" not in source:
+              raise SystemExit("Compact form input dimensions are missing")
+          if 'id="bajil-professional-toolbar"' not in source:
+              raise SystemExit("The committed original interface stylesheet is missing")
+          if 'id="bajil-compact-login-previous"' not in source:
+              raise SystemExit("The previous compact login interface is missing")
+          if 'id="bajil-section-navigation-fixed-v5"' not in source:
+              raise SystemExit("The repaired section navigation is missing")
+          tab_ids=re.findall(r'<button class="tab[^"]*" data-tab="([^"]+)"',source)
+          panel_ids=set(re.findall(r'<section id="([^"]+)" class="panel',source))
+          missing_panels=sorted(set(tab_ids)-panel_ids)
+          if not tab_ids or missing_panels:
+              raise SystemExit("Tabs without matching panels: "+", ".join(missing_panels))
+          registry_start=source.find("window.BajilInternal={")
+          registry_end=source.find("};",registry_start)
+          registry_keys=set(re.findall(r"([A-Za-z][A-Za-z0-9]*):\s*\[",source[registry_start:registry_end]))
+          registry_keys.update(re.findall(r"registry\.([A-Za-z][A-Za-z0-9]*)\s*=",source))
+          missing_renderers=sorted(set(tab_ids)-registry_keys)
+          if missing_renderers:
+              raise SystemExit("Tabs without registered section renderers: "+", ".join(missing_renderers))
+          for marker in ["section.classList.toggle('active',section===panel)","tab.classList.toggle('active',tab===button)",
+                         "const registry=internal.renderers||{}","#login[style*=\"display: none\"]"]:
+              if marker not in source:
+                  raise SystemExit("Missing login/navigation regression safeguard: "+marker)
+          required=["bajil-save-result-contract-v2","lastSavedSnapshot","requiredDbArrays",
+                    "groupedQty=records=>","لا يمكن تغيير وحدة القياس بعد تسجيل حركات للصنف",
+                    "استهلاك العملية يتجاوز رصيد الديزل المتاح"]
+          missing=[marker for marker in required if marker not in source]
+          if missing:
+              raise SystemExit("Missing quality safeguards: "+", ".join(missing))
+          forms=re.findall(r'<form[^>]*id="([^"]+)"',source,re.I)
+          def has_submit(fid):
+              return any(token in source for token in [
+                  "$('"+fid+"').addEventListener('submit'",
+                  '$("'+fid+'").addEventListener("submit"',
+                  "$('"+fid+"').onsubmit",
+                  '$("'+fid+'").onsubmit'
+              ]) or (fid=="userForm" and "userForm.onsubmit=" in source)
+          unbound=[fid for fid in forms if not has_submit(fid)]
+          if len(forms)<30 or unbound:
+              raise SystemExit("Forms without submit handlers: "+", ".join(unbound))
+          print(f"Validated {len(parser.parts)} inline JavaScript blocks, {len(forms)} form handlers, and core data safeguards")
           PY
 
       - name: Build installable APK
@@ -1324,14 +1347,42 @@ jobs:
         run: gradle --no-daemon --stacktrace :app:assembleDebug
 
       - name: Verify APK
+        shell: bash
         run: |
-          test -s bajil_android_project/app/build/outputs/apk/debug/app-debug.apk
-          ls -lh bajil_android_project/app/build/outputs/apk/debug/app-debug.apk
+          set -e
+          APK="bajil_android_project/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          unzip -t "$APK" >/dev/null
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, zipfile
+          apk=Path("bajil_android_project/app/build/outputs/apk/debug/app-debug.apk")
+          source=Path("second-program/index.html").read_text(encoding="utf-8")
+          cdn='<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>'
+          local='<script src="./xlsx.full.min.js"></script>'
+          if cdn not in source:
+              raise SystemExit("Original Excel library reference is missing")
+          expected=source.replace(cdn,local,1)
+          with zipfile.ZipFile(apk) as z:
+              names=set(z.namelist())
+              if "assets/index.html" not in names:
+                  raise SystemExit("APK does not contain assets/index.html")
+              embedded=z.read("assets/index.html").decode("utf-8")
+          if embedded!=expected:
+              raise SystemExit("APK interface differs from the verified GitHub source")
+          if len(re.findall(r"id:'dashboard-[^']+'",embedded))!=15:
+              raise SystemExit("APK dashboard does not contain exactly 15 cards")
+          for marker in ('id="bajil-compact-login-previous"','id="bajil-gold-ui-dashboard15-v1"','id="bajil-five-cards-row-v3"','id="bajil-render-cache-chunk-v3"','async function runRenderers'):
+              if marker not in embedded:
+                  raise SystemExit("APK is missing required interface marker: "+marker)
+          print("APK archive integrity passed; embedded web source matches GitHub and includes the preserved login, async navigation, gold theme and 15 dashboard cards.")
+          PY
+          ls -lh "$APK"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Bajil-Association-APK
+          name: Bajil-Comprehensive-Association-APK
           path: bajil_android_project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
