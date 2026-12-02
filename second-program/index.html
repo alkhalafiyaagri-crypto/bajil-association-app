@@ -1183,6 +1183,46 @@ header.association-header .system-sections i{font-style:normal!important;color:#
 header.association-header #installAppBtn{display:none!important}
 @media(max-width:560px){header.association-header{padding:0 6px 3px!important}header.association-header .association-brand{gap:5px!important}header.association-header .brand-title{font-size:clamp(7px,2.05vw,10px)!important;letter-spacing:-.35px!important;line-height:1.15!important}header.association-header .brand-separator{padding:0 2px!important}header.association-header .system-sections{font-size:6px!important;line-height:1.15!important;margin-top:2px!important}}
 </style>
+
+<style id="bajil-logo-frame-symmetry-v11">
+/* Focused brand refinement: larger emblem with a mathematically even white inset on all four sides. */
+#login .loginbox>img.brand-logo{
+  display:block!important;
+  width:148px!important;height:148px!important;
+  max-width:min(42vw,148px)!important;max-height:none!important;
+  aspect-ratio:1/1!important;box-sizing:border-box!important;
+  object-fit:contain!important;object-position:center!important;
+  padding:9px!important;margin:0 auto 12px!important;
+  background:#fff!important;border:1px solid #d8b66b!important;
+  border-radius:14px!important;
+}
+body>header.association-header .association-brand>img{
+  display:block!important;
+  flex:0 0 clamp(66px,8vw,82px)!important;
+  width:clamp(66px,8vw,82px)!important;
+  min-width:66px!important;max-width:82px!important;
+  height:clamp(66px,8vw,82px)!important;
+  aspect-ratio:1/1!important;box-sizing:border-box!important;
+  object-fit:contain!important;object-position:center!important;
+  padding:8px!important;
+  background:#fff!important;border:2px solid #fff!important;
+  outline:1px solid #d8b66b!important;border-radius:12px!important;
+  box-shadow:0 2px 7px rgba(0,0,0,.16)!important;
+}
+@media(max-width:560px){
+  #login .loginbox>img.brand-logo{
+    width:132px!important;height:132px!important;
+    max-width:min(46vw,132px)!important;
+    padding:8px!important;margin-bottom:10px!important;
+  }
+  body>header.association-header .association-brand>img{
+    flex-basis:64px!important;width:64px!important;
+    min-width:64px!important;max-width:64px!important;height:64px!important;
+    padding:7px!important;border-radius:11px!important;
+  }
+}
+</style>
+
 </head><body>
 <div id="login"><form class="loginbox" onsubmit="login(event)"><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية – الإصدار السابع</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" value="" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" placeholder="أدخل كلمة المرور" autocomplete="new-password" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button style="width:100%">تسجيل الدخول</button></form></div>
 <header class="association-header"><div class="association-brand"><img src="./assets/logo.png" alt="شعار الجمعية"><div class="association-heading"><h1 class="brand-title"><span class="brand-association-name">جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</span><span class="brand-separator"> - </span><span class="brand-branch">فرع عزلة الخلفية</span></h1><p class="system-sections" aria-label="أقسام المنظومة">منظومة إدارة المزارعين <i>-</i> المحاصيل والتقارير <i>-</i> الزراعة التعاقدية <i>-</i> القروض والتمويل <i>-</i> مركز الخدمات الزراعية <i>-</i> قسم المتابعة <i>-</i> المبادرات المجتمعية <i>-</i> قسم الثروة الحيوانية</p></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
