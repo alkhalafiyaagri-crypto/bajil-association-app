@@ -217,7 +217,7 @@ jobs:
               call = "        setContentView(webView);"
               if call not in s:
                   raise SystemExit("Expected V8 WebView setup was not found")
-              s = s.replace(call, call + "\\n        applyV8StatusBarPolicy();", 1)
+              s = s.replace(call, call + "\n        applyV8StatusBarPolicy();", 1)
               method = """
               // BAJIL_HIDE_STATUS_BAR_V8: hide only the Android status bar above the green association header.
               private void applyV8StatusBarPolicy() {
@@ -260,7 +260,7 @@ jobs:
               anchor_method = "    @Override public void onBackPressed() {"
               if anchor_method not in s:
                   raise SystemExit("Expected V8 Activity method insertion point was not found")
-              s = s.replace(anchor_method, method + "\\n" + anchor_method, 1)
+              s = s.replace(anchor_method, method + "\n" + anchor_method, 1)
               p.write_text(s, encoding="utf-8")
           check = p.read_text(encoding="utf-8")
           required = [
