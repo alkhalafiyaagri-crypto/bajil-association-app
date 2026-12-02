@@ -1986,7 +1986,7 @@ function commitImport(){
  if(replace&&!confirm('سيتم استبدال بيانات قسم '+targetLabel(target)+' بعد التحقق من السجلات. هل تريد المتابعة؟'))return;
  const keyFor=x=>{
   if(target==='farmers')return String(x.id??'').trim();
-  if(target==='inventory')return String(x.code??'').trim();
+  if(target==='inventory')return String(x.code??'').trim()||[x.name,x.unit,x.category].map(v=>String(v??'').trim()).join('|');
   if(target==='crops')return [x.farmerId,x.type,x.season,x.date,x.area].map(v=>String(v??'').trim()).join('|');
   if(target==='dieselMoves')return [x.voucher,x.farmerId,x.date,x.liters,x.kind].map(v=>String(v??'').trim()).join('|');
   return x.voucher?String(x.voucher):[x.farmerId,x.date,x.desc,x.debit,x.credit].map(v=>String(v??'').trim()).join('|');
