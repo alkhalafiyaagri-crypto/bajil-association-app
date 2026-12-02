@@ -1184,29 +1184,23 @@ header.association-header #installAppBtn{display:none!important}
 @media(max-width:560px){header.association-header{padding:0 6px 3px!important}header.association-header .association-brand{gap:5px!important}header.association-header .brand-title{font-size:clamp(7px,2.05vw,10px)!important;letter-spacing:-.35px!important;line-height:1.15!important}header.association-header .brand-separator{padding:0 2px!important}header.association-header .system-sections{font-size:6px!important;line-height:1.15!important;margin-top:2px!important}}
 </style>
 
-<style id="bajil-logo-frame-symmetry-v12">
-/* Keep the existing login screen untouched. Refine only the small logo in the fixed app header. */
+<style id="bajil-logo-frame-symmetry-v13">
+/* Equal white inset on all four sides; fixed frame and login screen remain unchanged. */
 body>header.association-header .association-brand>img{
-  display:block!important;
-  flex:0 0 44px!important;
-  width:44px!important;min-width:44px!important;max-width:44px!important;
-  height:40px!important;min-height:40px!important;max-height:40px!important;
-  box-sizing:border-box!important;
-  object-fit:contain!important;object-position:center!important;
-  padding:1px!important;
-  background:#fff!important;
-  border:1px solid #d8b66b!important;
-  border-radius:8px!important;
-  outline:none!important;
-  box-shadow:none!important;
+ display:block!important;box-sizing:border-box!important;
+ flex:0 0 44px!important;width:44px!important;min-width:44px!important;max-width:44px!important;
+ height:40px!important;min-height:40px!important;max-height:40px!important;
+ object-fit:contain!important;object-position:center center!important;
+ padding:2px!important;background:#fff!important;
+ border:1px solid #d8b66b!important;border-radius:8px!important;
+ outline:none!important;box-shadow:none!important;
 }
 @media(max-width:560px){
-  body>header.association-header .association-brand>img{
-    flex:0 0 44px!important;width:44px!important;
-    min-width:44px!important;max-width:44px!important;
-    height:40px!important;min-height:40px!important;max-height:40px!important;
-    padding:1px!important;border-radius:8px!important;
-  }
+ body>header.association-header .association-brand>img{
+  flex:0 0 44px!important;width:44px!important;min-width:44px!important;max-width:44px!important;
+  height:40px!important;min-height:40px!important;max-height:40px!important;
+  padding:2px!important;
+ }
 }
 </style>
 
@@ -2047,23 +2041,23 @@ function exportExcel(){
  }
 }
 const aliases={
-id:['رقم العضوية','رقم عضوية المزارع','رقم المزارع','الرقم الزراعي','كود المزارع','كود العضوية','معرف المزارع','المعرف','العضوية','member id','membership id','farmer id','farmer code','farmer number','farmer no','member no','id'],
-name:['اسم المزارع','اسم ولقب المزارع','اسم العضو','اسم المستفيد','اسم صاحب الحيازة','اسم صاحب المزرعة','اسم','المزارع','الاسم الكامل','farmer name','member name','beneficiary name','full name','name'],
+id:['رقم العضوية','رقم عضوية المزارع','رقم قيد المزارع','رقم المزارع','الرقم الزراعي','كود المزارع','كود العضوية','معرف المزارع','معرف العضو','المعرف','العضوية','member id','membership id','farmer id','farmer code','farmer number','farmer no','member no','id'],
+name:['اسم المزارع','اسم المزارع الثلاثي','اسم المزارع الرباعي','اسم ولقب المزارع','اسم العضو','اسم المستفيد','اسم صاحب الحيازة','اسم صاحب المزرعة','الاسم الرباعي','الاسم الكامل','اسم','المزارع','farmer name','member name','beneficiary name','full name','name'],
 cardType:['نوع البطاقة','نوع الهوية','نوع الوثيقة','نوع الاثبات','card type','document type','identity type'],
 cardNumber:['رقم البطاقة','رقم الهوية','رقم الوثيقة','رقم البطاقة الشخصية','رقم الاثبات','الرقم الوطني','national id','id number','card number','document number'],
-village:['اسم القرية','القرية','المحل','الموضع','village name','village','locality'],
-isolation:['اسم العزلة','العزلة','العزل','isolation name','isolation','subdistrict'],
-district:['اسم المديرية','المديرية','district name','district'],
-governorate:['اسم المحافظة','المحافظة','governorate name','governorate'],
+village:['اسم القرية','قرية المزارع','القرية','المحل','الموضع','village name','village','locality'],
+isolation:['اسم العزلة','عزلة المزارع','العزلة','العزل','isolation name','isolation','subdistrict'],
+district:['اسم المديرية','مديرية المزارع','المديرية','district name','district'],
+governorate:['اسم المحافظة','محافظة المزارع','المحافظة','governorate name','governorate'],
 membership:['الانتساب للجمعية','حالة الانتساب','حالة العضوية','الانتساب','عضوية الجمعية','منتسب','membership status','membership','affiliation'],
-phone:['رقم الهاتف','الهاتف','رقم الجوال','الجوال','التلفون','الهاتف المحمول','phone number','mobile number','mobile','telephone','phone'],
+phone:['رقم الهاتف','رقم التلفون','رقم الجوال','الجوال','التلفون','الهاتف المحمول','الهاتف','phone number','mobile number','mobile','telephone','phone'],
 notes:['الملاحظات','ملاحظات','ملاحظة','البيان','تفاصيل','ملاحظات عامة','notes','remarks','comment'],
 farmerId:['رقم عضوية المزارع','رقم العضوية','رقم المزارع','كود المزارع','farmer id','member id','membership id','id'],
 type:['نوع المحصول','اسم المحصول','المحصول الزراعي','المحصول','crop type','crop name','crop'],
 otherType:['اسم المحصول الآخر','محصول آخر','other crop'],
-area:['المساحة المزروعة','المساحة','المساحة هكتار','المساحة معاد','هكتار','معاد','area','hectare','hectares','maad'],
+area:['المساحة المزروعة','مساحة الزراعة','المساحة','المساحة هكتار','المساحة معاد','هكتار','معاد','area','hectare','hectares','maad'],
 seed:['كمية البذور','البذور','البذور كجم','seed quantity','seed'],
-yield:['كمية الإنتاج','الإنتاج','الانتاج','الإنتاج كجم','yield','production'],
+yield:['كمية الإنتاج','كمية المحصول','الإنتاج','الانتاج','الإنتاج كجم','yield','production'],
 season:['الموسم الزراعي','الموسم','season'],
 date:['تاريخ التسجيل','تاريخ الحركة','التاريخ','date'],
 code:['كود الصنف','رمز الصنف','الكود','رقم الصنف','item code','code','sku'],
@@ -3645,7 +3639,7 @@ window.addEventListener('load',()=>{
 const DEFAULT_ARRAYS=['farmers','crops','inventory','seedLots','seedMoves','machines','dieselMoves','machineOperations','finance','movements','users','journal','cashOps','contracts','loans','livestock','beeRecords','followup','adminMembers','incentives','auditLog','agServices','agConsultations','milkDeliveries','milkSales','vetRecords','poultryPurchases','poultrySales','communityProjects'];
 const DEFAULT_COUNTERS={receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,poultry:0};
 let lastGoodSerialized=null,lastActivity=Date.now(),loginBusy=false,failedAttempts=0,lockUntil=0;
-const IDLE_LIMIT=45*60*1000,MAX_ATTEMPTS=5,LOCK_DURATION=2*60*1000;
+const MAX_ATTEMPTS=5,LOCK_DURATION=2*60*1000;
 function normalizeDatabase(source){
  const clean=(source&&typeof source==='object'&&!Array.isArray(source))?source:{};
  const next={...db,...clean};
@@ -3725,18 +3719,16 @@ window.login=async function(e){
   currentUser=user;$('loginUser').value='';$('loginPass').value='';$('loginError').style.display='none';
   $('login').style.display='none';$('app').style.display='block';
   $('welcome').textContent='المستخدم: '+username+' – '+roleName(user.role);
-  applyPermissions();lastActivity=Date.now();renderAll();
+  applyPermissions();try{if(window.AndroidBridge&&typeof window.AndroidBridge.setSessionActive==='function')window.AndroidBridge.setSessionActive(true)}catch(bridgeError){console.warn('Native session bridge unavailable',bridgeError)}renderAll();
  }finally{loginBusy=false}
 };
 window.logout=function(){
+ if(currentUser){try{logAudit('تسجيل خروج يدوي','إنهاء الجلسة بواسطة زر الخروج');window.save()}catch(err){console.error('Logout audit save failed',err)}}
+ try{if(window.AndroidBridge&&typeof window.AndroidBridge.setSessionActive==='function')window.AndroidBridge.setSessionActive(false)}catch(bridgeError){console.warn('Native session bridge unavailable',bridgeError)}
  currentUser=null;$('app').style.display='none';$('login').style.display='flex';
  $('loginUser').value='';$('loginPass').value='';$('loginError').style.display='none';
- lastActivity=Date.now();
 };
-function touchSession(){if(currentUser)lastActivity=Date.now()}
-['click','keydown','touchstart','pointerdown','input','change'].forEach(evt=>document.addEventListener(evt,touchSession,{passive:true,capture:true}));
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&currentUser)lastActivity=Math.min(lastActivity,Date.now()-IDLE_LIMIT)});
-setInterval(()=>{if(currentUser&&Date.now()-lastActivity>IDLE_LIMIT){logAudit('انتهاء الجلسة','تسجيل خروج تلقائي بعد عدم النشاط');window.save();window.logout()}},30000);
+// Session remains active until the user explicitly presses the Exit button.
 window.addEventListener('error',e=>console.error('Application runtime error:',e.message,e.filename,e.lineno));
 window.addEventListener('unhandledrejection',e=>console.error('Unhandled application promise:',e.reason));
 window.backup=function(){
