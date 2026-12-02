@@ -1192,6 +1192,77 @@ jobs:
           PY
           grep -q 'bajil-smart-import-and-crops-v2' bajil_android_project/app/src/main/assets/index.html
 
+      - name: Center association name, branch and system sections text
+        shell: bash
+        run: |
+          set -e
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("bajil_android_project/app/src/main/assets/index.html")
+          s=p.read_text(encoding="utf-8")
+          css = """<style id="bajil-centered-association-heading-v1">
+          /* Center the three association heading lines in the green header at one consistent size. */
+          header.association-header .association-brand,
+          header>div:first-child{align-items:center!important}
+          header.association-header .association-heading,
+          header>div:first-child>div{
+            flex:1 1 auto!important;min-width:0!important;width:100%!important;
+            display:flex!important;flex-direction:column!important;
+            align-items:center!important;justify-content:center!important;text-align:center!important
+          }
+          header.association-header h1.brand-title,
+          header h1{
+            display:flex!important;flex-direction:column!important;
+            align-items:center!important;justify-content:center!important;
+            width:100%!important;margin:0!important;padding:0!important;
+            text-align:center!important;white-space:normal!important;
+            font-family:Tahoma,Arial,sans-serif!important;
+            font-size:clamp(10px,1.35vw,14px)!important;
+            line-height:1.45!important;font-weight:900!important;
+            letter-spacing:0!important;overflow-wrap:anywhere!important;gap:1px!important
+          }
+          header.association-header h1.brand-title>span:first-child,
+          header h1>span:first-child,
+          header.association-header h1 .association-branch,
+          header h1 .association-branch,
+          header.association-header .association-heading>p,
+          header .association-heading>p,
+          header p{
+            display:block!important;width:100%!important;
+            margin:0!important;padding:0!important;
+            text-align:center!important;
+            font-family:Tahoma,Arial,sans-serif!important;
+            font-size:clamp(10px,1.35vw,14px)!important;
+            line-height:1.45!important;font-weight:900!important;
+            white-space:normal!important;overflow:visible!important;
+            overflow-wrap:anywhere!important;word-break:normal!important
+          }
+          @media(max-width:560px){
+            header.association-header h1.brand-title,header h1,
+            header.association-header h1.brand-title>span:first-child,
+            header h1>span:first-child,
+            header.association-header h1 .association-branch,
+            header h1 .association-branch,
+            header.association-header .association-heading>p,
+            header .association-heading>p,header p{
+              font-size:11px!important;line-height:1.4!important
+            }
+          }
+          </style>"""
+          if 'id="bajil-centered-association-heading-v1"' in s:
+              import re
+              s=re.sub(r'<style id="bajil-centered-association-heading-v1">.*?</style>',css,s,flags=re.S)
+          elif "</head>" in s:
+              s=s.replace("</head>",css+"\\n</head>",1)
+          else:
+              raise SystemExit("HTML head closing tag not found")
+          p.write_text(s,encoding="utf-8")
+          if 'id="bajil-centered-association-heading-v1"' not in s:
+              raise SystemExit("Centered heading CSS was not written")
+          if 'association-branch' not in s or 'منظومة إدارة المزارعين' not in s:
+              raise SystemExit("Required Arabic header text is missing")
+          print("Centered association heading CSS installed in the actual Android asset.")
+          PY
       - name: Validate app HTML and JavaScript
         shell: bash
         run: |
