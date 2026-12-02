@@ -784,6 +784,114 @@ button.danger,.danger{background:linear-gradient(135deg,#bd2924,#a51f1b)!importa
 #executiveDashboardOut .dashboard-card:nth-child(8n){border-top-color:#b5a16e!important}
 </style>
 
+
+<style id="bajil-four-fields-centered-v1">
+/* Four equal data-entry fields per row across every application section.
+   Keep login screen untouched; center each field caption above its control. */
+#app .grid,
+#app main .grid,
+#farmerForm .grid,
+.modalbox .grid{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:8px!important;
+  align-items:end!important;
+}
+#app .grid>.field,
+#farmerForm .grid>.field,
+.modalbox .grid>.field{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-end!important;
+  min-width:0!important;
+  width:100%!important;
+  margin:0!important;
+}
+#app .grid>.field>label,
+#farmerForm .grid>.field>label,
+.modalbox .grid>.field>label{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-height:2.5em!important;
+  margin:0 0 4px!important;
+  text-align:center!important;
+  font-size:clamp(8px,1.05vw,11px)!important;
+  line-height:1.25!important;
+  overflow-wrap:anywhere!important;
+}
+#app .grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),
+#app .grid>.field>select,
+#farmerForm .grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),
+#farmerForm .grid>.field>select,
+.modalbox .grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),
+.modalbox .grid>.field>select{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  height:34px!important;
+  min-height:34px!important;
+  margin:0!important;
+  padding:4px 5px!important;
+  font-size:clamp(9px,1.05vw,11px)!important;
+  line-height:1.2!important;
+  text-align:center!important;
+  border-radius:7px!important;
+}
+#app .grid>.field>textarea,
+#farmerForm .grid>.field>textarea,
+.modalbox .grid>.field>textarea{
+  grid-column:span 4!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:48px!important;
+  text-align:right!important;
+}
+@media(max-width:620px){
+  #app .grid,
+  #app main .grid,
+  #farmerForm .grid,
+  .modalbox .grid{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:5px!important;
+  }
+  #app .grid>.field>label,
+  #farmerForm .grid>.field>label,
+  .modalbox .grid>.field>label{
+    min-height:3em!important;
+    margin-bottom:3px!important;
+    font-size:clamp(7px,2.15vw,9px)!important;
+    line-height:1.2!important;
+  }
+  #app .grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),
+  #app .grid>.field>select,
+  #farmerForm .grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),
+  #farmerForm .grid>.field>select,
+  .modalbox .grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),
+  .modalbox .grid>.field>select{
+    height:32px!important;
+    min-height:32px!important;
+    padding:3px 3px!important;
+    font-size:clamp(8px,2.2vw,9.5px)!important;
+  }
+}
+@media(max-width:360px){
+  #app .grid,
+  #app main .grid,
+  #farmerForm .grid,
+  .modalbox .grid{gap:4px!important}
+  #app .grid>.field>label,
+  #farmerForm .grid>.field>label,
+  .modalbox .grid>.field>label{font-size:7px!important}
+  #app .grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),
+  #app .grid>.field>select,
+  #farmerForm .grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),
+  #farmerForm .grid>.field>select,
+  .modalbox .grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),
+  .modalbox .grid>.field>select{font-size:8px!important;padding:2px!important}
+}
+</style>
 </head><body>
 <div id="login"><form class="loginbox" onsubmit="login(event)"><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية – الإصدار السابع</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" value="" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" placeholder="أدخل كلمة المرور" autocomplete="new-password" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button style="width:100%">تسجيل الدخول</button></form></div>
 <header class="association-header"><div class="association-brand"><img src="./assets/logo.png" alt="شعار الجمعية"><div class="association-heading"><h1 class="brand-title"><span class="brand-association-name">جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</span><span class="brand-separator"> - </span><span class="brand-branch">فرع عزلة الخلفية</span></h1><p class="system-sections" aria-label="أقسام المنظومة">منظومة إدارة المزارعين <i>-</i> المحاصيل والتقارير <i>-</i> الزراعة التعاقدية <i>-</i> القروض والتمويل <i>-</i> مركز الخدمات الزراعية <i>-</i> قسم المتابعة <i>-</i> المبادرات المجتمعية <i>-</i> قسم الثروة الحيوانية</p></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
