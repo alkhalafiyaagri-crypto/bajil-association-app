@@ -1032,6 +1032,21 @@ header.association-header .brand-title .material-symbols,
 header.association-header .brand-title [class*="fa-"],
 header.association-header .brand-title [class*="icon-"]{display:none!important;visibility:hidden!important}
 </style>
+<style id="bajil-top-screen-cleanup-v6">
+/* Remove only stray English app labels above the association banner; preserve login and all app sections. */
+html,body{margin-top:0!important;padding-top:0!important}
+body{padding-block-start:0!important}
+body>.top-english,body>.english-header,body>.app-title-en,body>.app-version-en,
+body>[data-top-english],body>[lang="en"]:not(#login),
+body>.header-english,body>.top-decoration{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important}
+header.association-header{
+ position:sticky!important;top:0!important;margin-block-start:0!important;
+ inset-block-start:0!important;z-index:100!important;
+}
+@media(max-width:560px){
+ header.association-header{margin-top:0!important;padding-top:2px!important}
+}
+</style>
 </head><body>
 <div id="login"><form class="loginbox" onsubmit="login(event)"><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية – الإصدار السابع</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" value="" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" placeholder="أدخل كلمة المرور" autocomplete="new-password" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button style="width:100%">تسجيل الدخول</button></form></div>
 <header class="association-header"><div class="association-brand"><img src="./assets/logo.png" alt="شعار الجمعية"><div class="association-heading"><h1 class="brand-title"><span class="brand-association-name">جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</span><span class="brand-separator"> - </span><span class="brand-branch">فرع عزلة الخلفية</span></h1><p class="system-sections" aria-label="أقسام المنظومة">منظومة إدارة المزارعين <i>-</i> المحاصيل والتقارير <i>-</i> الزراعة التعاقدية <i>-</i> القروض والتمويل <i>-</i> مركز الخدمات الزراعية <i>-</i> قسم المتابعة <i>-</i> المبادرات المجتمعية <i>-</i> قسم الثروة الحيوانية</p></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
