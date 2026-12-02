@@ -4614,6 +4614,59 @@ window.BajilReliabilityDiagnostics=function(){const ids=['login','app','farmerFo
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',applyHeader,{once:true});else applyHeader();
 })();
 </script>
+
+<style id="bajil-zero-top-gap-v10">
+html,body{
+  width:100%!important;min-height:100%!important;
+  margin:0!important;padding:0!important;
+  border:0!important;
+}
+body{padding-top:0!important;margin-top:0!important}
+body>header.association-header{
+  display:block!important;position:relative!important;
+  top:0!important;margin:0!important;margin-block-start:0!important;
+  padding-top:5px!important;transform:none!important;
+}
+body>header.association-header:before,
+body>header.association-header:after{display:none!important;content:none!important}
+@media(max-width:560px){
+ body>header.association-header{padding:0 6px 3px!important}
+}
+</style>
+<script id="bajil-zero-top-gap-runtime-v10">
+(function(){
+ 'use strict';
+ function removeLeadingDecorations(){
+  var h=document.querySelector('body>header.association-header');
+  if(!h)return;
+  var node=document.body.firstElementChild;
+  while(node&&node!==h){
+   var next=node.nextElementSibling;
+   if(node.id!=='login'){
+    node.style.setProperty('display','none','important');
+    node.style.setProperty('height','0','important');
+    node.style.setProperty('min-height','0','important');
+    node.style.setProperty('margin','0','important');
+    node.style.setProperty('padding','0','important');
+    node.setAttribute('aria-hidden','true');
+   }
+   node=next;
+  }
+  document.documentElement.style.setProperty('margin','0','important');
+  document.documentElement.style.setProperty('padding','0','important');
+  document.body.style.setProperty('margin','0','important');
+  document.body.style.setProperty('padding-top','0','important');
+  h.style.setProperty('margin-top','0','important');
+  h.style.setProperty('top','0','important');
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',removeLeadingDecorations,{once:true});
+ else removeLeadingDecorations();
+ if(window.MutationObserver){
+  new MutationObserver(removeLeadingDecorations).observe(document.body,{childList:true,subtree:true});
+ }
+})();
+</script>
+
 </body>
 </html>
 <!-- Verified Android build trigger: preserve the established professional login and interface. -->
