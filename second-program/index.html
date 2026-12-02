@@ -998,6 +998,31 @@ button.danger,.danger{background:linear-gradient(135deg,#bd2924,#a51f1b)!importa
 #app .panel .field>label,#app .panel label:not(.filebtn),#modal .field>label,.modalbox .field>label{color:#344f38!important;opacity:1!important;font-weight:800!important;font-size:12px!important;line-height:1.4!important;text-shadow:none!important}
 @media(max-width:560px){#app .panel .field>label,#app .panel label:not(.filebtn),#modal .field>label,.modalbox .field>label{font-size:11px!important;line-height:1.35!important}}
 </style>
+<style id="bajil-remove-top-english-symbols-v3">
+/* Keep the association logo, Arabic name, branch and the existing green header.
+   Remove the secondary strip and decorative separators/icons that clutter its top edge. */
+header.association-header .system-sections,
+header.association-header .system-sections *,
+header.association-header .header-english,
+header.association-header .header-icons,
+header.association-header .header-symbols,
+header.association-header .top-decoration,
+header.association-header [data-header-decoration],
+header.association-header [class*="english"],
+header.association-header [id*="english"],
+header.association-header [lang="en"]{
+ display:none!important;
+ visibility:hidden!important;
+}
+header.association-header .brand-association-name,
+header.association-header .brand-branch{
+ display:inline!important;
+ visibility:visible!important;
+}
+header.association-header .brand-title{
+ margin:0!important;
+}
+</style>
 </head><body>
 <div id="login"><form class="loginbox" onsubmit="login(event)"><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية – الإصدار السابع</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" value="" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" placeholder="أدخل كلمة المرور" autocomplete="new-password" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button style="width:100%">تسجيل الدخول</button></form></div>
 <header class="association-header"><div class="association-brand"><img src="./assets/logo.png" alt="شعار الجمعية"><div class="association-heading"><h1 class="brand-title"><span class="brand-association-name">جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</span><span class="brand-separator"> - </span><span class="brand-branch">فرع عزلة الخلفية</span></h1><p class="system-sections" aria-label="أقسام المنظومة">منظومة إدارة المزارعين <i>-</i> المحاصيل والتقارير <i>-</i> الزراعة التعاقدية <i>-</i> القروض والتمويل <i>-</i> مركز الخدمات الزراعية <i>-</i> قسم المتابعة <i>-</i> المبادرات المجتمعية <i>-</i> قسم الثروة الحيوانية</p></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
@@ -4380,6 +4405,31 @@ window.BajilReliabilityDiagnostics=function(){const ids=['login','app','farmerFo
  const header=document.querySelector('header.association-header');
  if(header&&window.MutationObserver){const observer=new MutationObserver(cleanTopText);observer.observe(header,{childList:true,subtree:true,characterData:true});}
  window.BajilReliabilityDiagnostics=function(){return {login:!!document.getElementById('login'),app:!!document.getElementById('app'),xlsx:!!(window.XLSX&&window.XLSX.read&&window.XLSX.write),backup:typeof window.backup,restore:typeof window.restore,import:typeof window.startImport,commitImport:typeof window.commitImport,print:typeof window.printCurrentView,androidFileBridge:!!(window.AndroidBridge&&window.AndroidBridge.saveBase64),androidPrintBridge:!!(window.AndroidBridge&&window.AndroidBridge.printPage)};};
+})();
+</script>
+<script id="bajil-remove-top-english-symbols-runtime-v3">
+(function(){
+ 'use strict';
+ function cleanAssociationHeader(){
+  const header=document.querySelector('header.association-header');
+  if(!header)return;
+  header.querySelectorAll('.system-sections,.header-english,.header-icons,.header-symbols,.top-decoration,[data-header-decoration],[lang="en"],[class*="english"],[id*="english"]').forEach(node=>node.remove());
+  const title=header.querySelector('.brand-title');
+  if(title){
+   title.querySelectorAll('i,svg,[aria-hidden="true"],.brand-separator').forEach(node=>node.remove());
+   title.querySelectorAll('.brand-association-name,.brand-branch').forEach(node=>{node.style.display='inline';node.style.visibility='visible';});
+  }
+  const walker=document.createTreeWalker(header,NodeFilter.SHOW_TEXT),nodes=[];
+  while(walker.nextNode())nodes.push(walker.currentNode);
+  for(const node of nodes){
+   const value=node.nodeValue||'';
+   if(/[A-Za-z]{2,}/.test(value))node.nodeValue=value.replace(/[A-Za-z][A-Za-z0-9 ._:/()\-]*/g,'').trim();
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cleanAssociationHeader,{once:true});
+ else cleanAssociationHeader();
+ const start=()=>{const header=document.querySelector('header.association-header');if(header&&window.MutationObserver){const observer=new MutationObserver(cleanAssociationHeader);observer.observe(header,{childList:true,subtree:true,characterData:true});}};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
 </script>
 </body>
