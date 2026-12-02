@@ -1,3 +1,4 @@
+# Rebuild current one-line association header revision
 name: Build Android APK - Comprehensive Association System
 run-name: Build Comprehensive APK - ${{ github.sha }}
 on:
