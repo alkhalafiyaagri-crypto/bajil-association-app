@@ -202,6 +202,113 @@ jobs:
           print('Launcher activity forced to landscape orientation')
           PY
 
+      - name: Hide Android status bar above V8 association header
+        shell: bash
+        run: |
+          set -e
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("bajil_android_project/app/src/main/java/ye/org/bajil/association/MainActivity.java")
+          if not p.is_file():
+              raise SystemExit("V8 MainActivity.java not found; refusing to build without applying the requested fix")
+          s = p.read_text(encoding="utf-8")
+          marker = "BAJIL_HIDE_STATUS_BAR_V8"
+          if marker not in s:
+              call = "        setContentView(webView);"
+              if call not in s:
+                  raise SystemExit("Expected V8 WebView setup was not found")
+              s = s.replace(call, call + "\\n        applyV8StatusBarPolicy();", 1)
+              method = """
+              // BAJIL_HIDE_STATUS_BAR_V8: hide only the Android status bar above the green association header.
+              private void applyV8StatusBarPolicy() {
+                  final android.view.Window window = getWindow();
+                  final android.view.View decor = window.getDecorView();
+                  if (android.os.Build.VERSION.SDK_INT >= 30) {
+                      android.view.WindowInsetsController controller = window.getInsetsController();
+                      if (controller == null) {
+                          android.util.Log.e("BajilStatusBar", "WindowInsetsController unavailable");
+                          return;
+                      }
+                      controller.hide(android.view.WindowInsets.Type.statusBars());
+                      controller.setSystemBarsBehavior(
+                          android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                      decor.post(() -> {
+                          android.view.WindowInsets insets = decor.getRootWindowInsets();
+                          if (insets == null) {
+                              android.util.Log.i("BajilStatusBar", "windowInsetsUnavailable");
+                          } else {
+                              android.util.Log.i("BajilStatusBar",
+                                  "statusBarsVisible=" + insets.isVisible(android.view.WindowInsets.Type.statusBars()));
+                          }
+                      });
+                  } else {
+                      window.setFlags(
+                          android.view.WindowManager.LayoutParams.FLAG_FULLSCREEN,
+                          android.view.WindowManager.LayoutParams.FLAG_FULLSCREEN);
+                      decor.setSystemUiVisibility(
+                          android.view.View.SYSTEM_UI_FLAG_FULLSCREEN
+                          | android.view.View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                          | android.view.View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
+                  }
+              }
+
+              @Override public void onWindowFocusChanged(boolean hasFocus) {
+                  super.onWindowFocusChanged(hasFocus);
+                  if (hasFocus) applyV8StatusBarPolicy();
+              }
+              """
+              anchor_method = "    @Override public void onBackPressed() {"
+              if anchor_method not in s:
+                  raise SystemExit("Expected V8 Activity method insertion point was not found")
+              s = s.replace(anchor_method, method + "\\n" + anchor_method, 1)
+              p.write_text(s, encoding="utf-8")
+          check = p.read_text(encoding="utf-8")
+          required = [
+              "BAJIL_HIDE_STATUS_BAR_V8",
+              "applyV8StatusBarPolicy();",
+              "WindowInsets.Type.statusBars()",
+              "onWindowFocusChanged(boolean hasFocus)"
+          ]
+          missing = [x for x in required if x not in check]
+          if missing:
+              raise SystemExit("Status-bar fix incomplete: " + ", ".join(missing))
+          print("V8 native status-bar hide policy installed and statically verified.")
+          PY
+
+      - name: Verify V8 status bar policy in Android 15 emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          script: |
+            set -e
+            APK="bajil_android_project/app/build/outputs/apk/debug/app-debug.apk"
+            test -s "$APK"
+            adb install -r "$APK"
+            adb shell am start -W -n ye.org.bajil.association/.MainActivity
+            for i in $(seq 1 20); do
+              LOG="$(adb logcat -d | grep 'BajilStatusBar' | tail -20 || true)"
+              if echo "$LOG" | grep -q 'statusBarsVisible=false'; then break; fi
+              sleep 1
+            done
+            echo "$LOG"
+            echo "$LOG" | grep -q 'statusBarsVisible=false'
+            adb shell pidof ye.org.bajil.association
+            mkdir -p emulator-test-output
+            adb exec-out screencap -p > emulator-test-output/v8-statusbar-hidden.png
+            test -s emulator-test-output/v8-statusbar-hidden.png
+
+      - name: Upload V8 Android emulator verification screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: V8-StatusBar-Emulator-Test
+          path: emulator-test-output/v8-statusbar-hidden.png
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Build installable APK
         working-directory: bajil_android_project
         run: gradle --no-daemon --stacktrace :app:assembleDebug
