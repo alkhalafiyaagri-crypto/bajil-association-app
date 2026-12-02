@@ -365,13 +365,13 @@ jobs:
           import java.util.Locale;
           public class MainActivity extends Activity {
             private WebView webView; private ValueCallback<Uri[]> fileCallback; private static final int PICK_FILE=8124;
-            private boolean pendingImageSelection=false;
+            private boolean pendingImageSelection=false; private volatile boolean sessionActive=false;
             @Override public void onCreate(Bundle state){super.onCreate(state);
               WebView.setWebContentsDebuggingEnabled(false);
               WebViewAssetLoader loader=new WebViewAssetLoader.Builder().addPathHandler("/assets/",new WebViewAssetLoader.AssetsPathHandler(this)).build();
               webView=new WebView(this);setContentView(webView);WebSettings s=webView.getSettings();
               s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setDatabaseEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(true);s.setLoadsImagesAutomatically(true);
-              s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);webView.addJavascriptInterface(new PhoneFiles(),"AndroidBridge");
+              s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setJavaScriptCanOpenWindowsAutomatically(false);s.setSupportMultipleWindows(false);s.setAllowFileAccessFromFileURLs(false);s.setAllowUniversalAccessFromFileURLs(false);if(android.os.Build.VERSION.SDK_INT>=26)s.setSafeBrowsingEnabled(true);android.webkit.CookieManager.getInstance().setAcceptThirdPartyCookies(webView,false);webView.addJavascriptInterface(new PhoneFiles(),"AndroidBridge");
               webView.setWebChromeClient(new WebChromeClient(){@Override public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> cb,FileChooserParams params){
                 if(fileCallback!=null)fileCallback.onReceiveValue(null);fileCallback=cb;
                 String[] accepted=params==null?null:params.getAcceptTypes();boolean imageOnly=false,found=false,allImages=true;
@@ -384,10 +384,11 @@ jobs:
                 try{startActivityForResult(Intent.createChooser(i,imageOnly?"اختر صورة من المعرض":"اختر ملفاً"),PICK_FILE);return true;}
                 catch(android.content.ActivityNotFoundException error){fileCallback=null;pendingImageSelection=false;cb.onReceiveValue(null);return false;}
               }});
-              webView.setWebViewClient(new WebViewClient(){@Override public WebResourceResponse shouldInterceptRequest(WebView v,android.webkit.WebResourceRequest r){return loader.shouldInterceptRequest(r.getUrl());}});
+              webView.setWebViewClient(new WebViewClient(){@Override public boolean shouldOverrideUrlLoading(WebView v,android.webkit.WebResourceRequest r){String host=r.getUrl()==null?null:r.getUrl().getHost();return !"appassets.androidplatform.net".equalsIgnoreCase(host);}@Override public WebResourceResponse shouldInterceptRequest(WebView v,android.webkit.WebResourceRequest r){return loader.shouldInterceptRequest(r.getUrl());}});
               webView.loadUrl("https://appassets.androidplatform.net/assets/index.html");
             }
             private class PhoneFiles {
+              @JavascriptInterface public void setSessionActive(boolean active){runOnUiThread(()->sessionActive=active);}
               @JavascriptInterface public void printPage(String title){
                 final String jobName=(title==null||title.trim().isEmpty())?"Bajil Association":title.trim();
                 webView.post(()->{
@@ -424,7 +425,7 @@ jobs:
               String name="import.xlsx";try(android.database.Cursor c=getContentResolver().query(uri,null,null,null,null)){if(c!=null&&c.moveToFirst()){int ix=c.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME);if(ix>=0)name=c.getString(ix);}}
               final String selectedName=name; final String selectedData=b64; webView.post(()->webView.evaluateJavascript("window.onNativeFileSelected("+org.json.JSONObject.quote(selectedName)+","+org.json.JSONObject.quote(selectedData)+")",null));
             }catch(Exception e){webView.post(()->webView.evaluateJavascript("alert('تعذرت قراءة الملف من الهاتف')",null));}}
-            @Override public void onBackPressed(){if(webView!=null&&webView.canGoBack())webView.goBack();else super.onBackPressed();}
+            @Override public void onBackPressed(){if(sessionActive){android.widget.Toast.makeText(this,"أنت داخل المنظومة. استخدم زر «خروج» لإنهاء الجلسة.",android.widget.Toast.LENGTH_SHORT).show();return;}if(webView!=null&&webView.canGoBack())webView.goBack();else super.onBackPressed();}
           }
           JAVA
           python3 - <<'PY'
