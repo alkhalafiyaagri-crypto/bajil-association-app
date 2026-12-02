@@ -3636,6 +3636,7 @@ window.addEventListener('load',()=>{
 <script id="bajil-quality-security-hardening-v1">
 (function(){
 'use strict';
+const restoreExcelFallback=window.restore;
 const DEFAULT_ARRAYS=['farmers','crops','inventory','seedLots','seedMoves','machines','dieselMoves','machineOperations','finance','movements','users','journal','cashOps','contracts','loans','livestock','beeRecords','followup','adminMembers','incentives','auditLog','agServices','agConsultations','milkDeliveries','milkSales','vetRecords','poultryPurchases','poultrySales','communityProjects'];
 const DEFAULT_COUNTERS={receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,poultry:0};
 let lastGoodSerialized=null,lastActivity=Date.now(),loginBusy=false,failedAttempts=0,lockUntil=0;
@@ -3739,6 +3740,12 @@ window.backup=function(){
 };
 window.restore=function(e){
  const file=e.target.files&&e.target.files[0];if(!file)return;
+ const extension=String(file.name||'').toLowerCase().split('.').pop();
+ if(extension==='xlsx'||extension==='xls'){
+  if(typeof restoreExcelFallback==='function')return restoreExcelFallback(e);
+  e.target.value='';alert('تعذر استعادة ملف Excel الاحتياطي؛ استخدم نسخة JSON.');return;
+ }
+ if(extension!=='json'){e.target.value='';alert('اختر ملف نسخة احتياطية JSON أو Excel.');return;}
  const reader=new FileReader();
  reader.onerror=()=>{alert('تعذرت قراءة ملف النسخة الاحتياطية');e.target.value=''};
  reader.onload=()=>{
@@ -4830,7 +4837,7 @@ body>header.association-header:after{display:none!important;content:none!importa
    next.counters={...(db.counters||{}),...(candidate.counters||{})};
    db=next;
    if(typeof migrateLegacyBeeRecords==='function')migrateLegacyBeeRecords();
-   if(typeof save!=='function'||!save())throw new Error('لم يتم حفظ البيانات المستعادة في ذاكرة الهاتف.');
+   if(typeof window.save!=='function'||!window.save())throw new Error('لم يتم حفظ البيانات المستعادة في ذاكرة الهاتف.');
    if(currentUser&&Array.isArray(db.users))currentUser=db.users.find(user=>user.username===currentUser.username)||currentUser;
    say('تمت الاستعادة بنجاح. المزارعون: '+db.farmers.length+' | المحاصيل: '+db.crops.length+' | السجلات المالية: '+db.finance.length+' | إجمالي سجلات الجداول: '+recordCount+'.');
    return true;
