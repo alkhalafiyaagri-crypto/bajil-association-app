@@ -895,8 +895,6 @@ button.danger,.danger{background:linear-gradient(135deg,#bd2924,#a51f1b)!importa
 
 
 
-/* USER REQUEST: exactly four equal entry fields per row in every application section.
-   Scope excludes the fixed login screen to preserve its original design. */
 <style id="bajil-four-fields-every-section-v2">
 #app .panel .grid,
 #app .panel form .grid,
@@ -1046,6 +1044,71 @@ header.association-header{
 @media(max-width:560px){
  header.association-header{margin-top:0!important;padding-top:2px!important}
 }
+</style>
+<style id="bajil-exact-header-layout-v7">
+/* Header-only adjustment. Login overlay, app panels, colours and application logic remain unchanged. */
+html,body{margin:0!important;padding:0!important}
+body{padding-top:0!important}
+header.association-header{
+  display:block!important;position:sticky!important;top:0!important;inset-block-start:0!important;
+  width:100%!important;max-width:100%!important;margin:0!important;
+  padding:5px 8px!important;box-sizing:border-box!important;z-index:100!important;
+}
+header.association-header .association-brand{
+  display:flex!important;flex-direction:row!important;direction:rtl!important;
+  align-items:center!important;flex-wrap:nowrap!important;width:100%!important;
+  min-width:0!important;gap:7px!important;margin:0!important;padding:0!important;
+}
+header.association-header .association-brand>img{
+  width:46px!important;height:44px!important;min-width:46px!important;max-width:46px!important;
+  flex:0 0 46px!important;object-fit:contain!important;
+}
+header.association-header .association-heading{
+  display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+  align-items:stretch!important;justify-content:center!important;
+  width:0!important;min-width:0!important;margin:0!important;padding:0!important;
+}
+header.association-header .brand-title{
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:flex-start!important;flex-wrap:nowrap!important;gap:3px!important;
+  width:100%!important;min-width:0!important;margin:0!important;padding:0!important;
+  font-family:Tahoma,Arial,sans-serif!important;
+  font-size:clamp(8px,1.45vw,19px)!important;line-height:1.35!important;
+  font-weight:900!important;letter-spacing:0!important;white-space:nowrap!important;
+  overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;
+  text-overflow:clip!important;
+}
+header.association-header .brand-title::-webkit-scrollbar,
+header.association-header .system-sections::-webkit-scrollbar{display:none!important}
+header.association-header .brand-association-name,
+header.association-header .brand-branch{
+  display:inline!important;flex:0 0 auto!important;width:auto!important;min-width:max-content!important;
+  margin:0!important;padding:0!important;font:inherit!important;font-weight:900!important;
+  line-height:inherit!important;white-space:nowrap!important;overflow:visible!important;
+}
+header.association-header .brand-separator{
+  display:inline!important;flex:0 0 auto!important;padding:0 2px!important;
+  font:inherit!important;white-space:pre!important;
+}
+header.association-header .system-sections{
+  display:block!important;width:100%!important;max-width:100%!important;
+  margin:3px 0 0!important;padding:0!important;
+  font-family:Tahoma,Arial,sans-serif!important;font-size:10px!important;
+  font-weight:700!important;line-height:1.25!important;
+  white-space:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;
+  text-overflow:clip!important;scrollbar-width:none!important;
+  direction:rtl!important;text-align:right!important;
+}
+header.association-header .system-sections i{display:inline!important;font-style:normal!important}
+@media(max-width:560px){
+ header.association-header{padding:3px 5px!important}
+ header.association-header .association-brand{gap:5px!important}
+ header.association-header .association-brand>img{width:40px!important;height:38px!important;min-width:40px!important;max-width:40px!important;flex-basis:40px!important}
+ header.association-header .brand-title{font-size:clamp(8px,2.25vw,12px)!important;gap:2px!important}
+ header.association-header .system-sections{font-size:10px!important}
+}
+/* Keep the fixed login screen's original layout and appearance. */
+#login{position:fixed!important;inset:0!important;z-index:1000!important}
 </style>
 </head><body>
 <div id="login"><form class="loginbox" onsubmit="login(event)"><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية – الإصدار السابع</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" value="" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" placeholder="أدخل كلمة المرور" autocomplete="new-password" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button style="width:100%">تسجيل الدخول</button></form></div>
