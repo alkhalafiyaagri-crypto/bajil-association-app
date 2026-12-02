@@ -1,4 +1,5 @@
 # Rebuild current centered one-line association header revision v9
+# CI trigger commit for the verified header build.
 name: Build Android APK - Comprehensive Association System
 run-name: Build Comprehensive APK - ${{ github.sha }}
 on:
