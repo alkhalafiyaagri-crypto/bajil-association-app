@@ -998,30 +998,17 @@ button.danger,.danger{background:linear-gradient(135deg,#bd2924,#a51f1b)!importa
 #app .panel .field>label,#app .panel label:not(.filebtn),#modal .field>label,.modalbox .field>label{color:#344f38!important;opacity:1!important;font-weight:800!important;font-size:12px!important;line-height:1.4!important;text-shadow:none!important}
 @media(max-width:560px){#app .panel .field>label,#app .panel label:not(.filebtn),#modal .field>label,.modalbox .field>label{font-size:11px!important;line-height:1.35!important}}
 </style>
-<style id="bajil-remove-top-english-symbols-v3">
-/* Keep the association logo, Arabic name, branch and the existing green header.
-   Remove the secondary strip and decorative separators/icons that clutter its top edge. */
-header.association-header .system-sections,
-header.association-header .system-sections *,
-header.association-header .header-english,
-header.association-header .header-icons,
-header.association-header .header-symbols,
-header.association-header .top-decoration,
-header.association-header [data-header-decoration],
-header.association-header [class*="english"],
-header.association-header [id*="english"],
-header.association-header [lang="en"]{
- display:none!important;
- visibility:hidden!important;
-}
-header.association-header .brand-association-name,
-header.association-header .brand-branch{
- display:inline!important;
- visibility:visible!important;
-}
-header.association-header .brand-title{
- margin:0!important;
-}
+<style id="bajil-remove-top-english-symbols-v4">
+/* Center all three Arabic header lines while preserving the logo and green header. */
+header.association-header .association-brand{display:flex!important;align-items:center!important;direction:rtl!important}
+header.association-header .association-heading{flex:1 1 auto!important;min-width:0!important;width:100%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+header.association-header .brand-title{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:100%!important;margin:0!important;padding:0!important;text-align:center!important;white-space:normal!important;gap:1px!important;font-family:Tahoma,Arial,sans-serif!important;font-size:clamp(11px,1.35vw,15px)!important;line-height:1.5!important;font-weight:900!important;overflow-wrap:anywhere!important}
+header.association-header .brand-association-name,header.association-header .brand-branch,header.association-header .system-sections{display:block!important;visibility:visible!important;width:100%!important;text-align:center!important;font-family:Tahoma,Arial,sans-serif!important;font-size:inherit!important;line-height:1.5!important;font-weight:900!important;white-space:normal!important;overflow:visible!important;margin:0!important;padding:0!important}
+header.association-header .brand-separator{display:none!important}
+header.association-header .system-sections{color:#f2e8cf!important;font-weight:800!important;overflow-wrap:anywhere!important;word-break:normal!important}
+header.association-header .system-sections i{color:#f4d27b!important;font-style:normal!important;font-weight:900!important;padding:0 3px!important}
+header.association-header .header-english,header.association-header .header-icons,header.association-header .header-symbols,header.association-header .top-decoration,header.association-header [data-header-decoration],header.association-header [lang="en"],header.association-header [class*="english"],header.association-header [id*="english"]{display:none!important;visibility:hidden!important}
+@media(max-width:560px){header.association-header .association-heading{padding:0 2px!important}header.association-header .brand-title{font-size:11px!important;line-height:1.45!important}header.association-header .system-sections{font-size:inherit!important}}
 </style>
 </head><body>
 <div id="login"><form class="loginbox" onsubmit="login(event)"><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية – الإصدار السابع</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" value="" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" placeholder="أدخل كلمة المرور" autocomplete="new-password" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button style="width:100%">تسجيل الدخول</button></form></div>
@@ -4407,27 +4394,24 @@ window.BajilReliabilityDiagnostics=function(){const ids=['login','app','farmerFo
  window.BajilReliabilityDiagnostics=function(){return {login:!!document.getElementById('login'),app:!!document.getElementById('app'),xlsx:!!(window.XLSX&&window.XLSX.read&&window.XLSX.write),backup:typeof window.backup,restore:typeof window.restore,import:typeof window.startImport,commitImport:typeof window.commitImport,print:typeof window.printCurrentView,androidFileBridge:!!(window.AndroidBridge&&window.AndroidBridge.saveBase64),androidPrintBridge:!!(window.AndroidBridge&&window.AndroidBridge.printPage)};};
 })();
 </script>
-<script id="bajil-remove-top-english-symbols-runtime-v3">
+<script id="bajil-remove-top-english-symbols-runtime-v4">
 (function(){
  'use strict';
  function cleanAssociationHeader(){
-  const header=document.querySelector('header.association-header');
-  if(!header)return;
-  header.querySelectorAll('.system-sections,.header-english,.header-icons,.header-symbols,.top-decoration,[data-header-decoration],[lang="en"],[class*="english"],[id*="english"]').forEach(node=>node.remove());
+  const header=document.querySelector('header.association-header');if(!header)return;
+  header.querySelectorAll('.header-english,.header-icons,.header-symbols,.top-decoration,[data-header-decoration],[lang="en"],[class*="english"],[id*="english"]').forEach(node=>node.remove());
   const title=header.querySelector('.brand-title');
   if(title){
-   title.querySelectorAll('i,svg,[aria-hidden="true"],.brand-separator').forEach(node=>node.remove());
-   title.querySelectorAll('.brand-association-name,.brand-branch').forEach(node=>{node.style.display='inline';node.style.visibility='visible';});
+   title.querySelectorAll('svg,[aria-hidden="true"]').forEach(node=>node.remove());
+   const nodes=[title.querySelector('.brand-association-name'),title.querySelector('.brand-branch'),header.querySelector('.system-sections')].filter(Boolean);
+   nodes.forEach(node=>{node.style.display='block';node.style.visibility='visible';node.style.width='100%';node.style.textAlign='center';node.style.fontSize='inherit';node.style.lineHeight='1.5';});
+   title.style.display='flex';title.style.flexDirection='column';title.style.alignItems='center';title.style.textAlign='center';
   }
-  const walker=document.createTreeWalker(header,NodeFilter.SHOW_TEXT),nodes=[];
-  while(walker.nextNode())nodes.push(walker.currentNode);
-  for(const node of nodes){
-   const value=node.nodeValue||'';
-   if(/[A-Za-z]{2,}/.test(value))node.nodeValue=value.replace(/[A-Za-z][A-Za-z0-9 ._:/()\-]*/g,'').trim();
-  }
+  const walker=document.createTreeWalker(header,NodeFilter.SHOW_TEXT),texts=[];
+  while(walker.nextNode())texts.push(walker.currentNode);
+  for(const node of texts){const value=node.nodeValue||'';if(/[A-Za-z]{2,}/.test(value))node.nodeValue=value.replace(/[A-Za-z][A-Za-z0-9 ._:/()\-]*/g,'').trim();}
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cleanAssociationHeader,{once:true});
- else cleanAssociationHeader();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cleanAssociationHeader,{once:true});else cleanAssociationHeader();
  const start=()=>{const header=document.querySelector('header.association-header');if(header&&window.MutationObserver){const observer=new MutationObserver(cleanAssociationHeader);observer.observe(header,{childList:true,subtree:true,characterData:true});}};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
