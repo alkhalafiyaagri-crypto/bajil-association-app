@@ -1010,6 +1010,28 @@ header.association-header .system-sections i{color:#f4d27b!important;font-style:
 header.association-header .header-english,header.association-header .header-icons,header.association-header .header-symbols,header.association-header .top-decoration,header.association-header [data-header-decoration],header.association-header [lang="en"],header.association-header [class*="english"],header.association-header [id*="english"]{display:none!important;visibility:hidden!important}
 @media(max-width:560px){header.association-header .association-heading{padding:0 2px!important}header.association-header .brand-title{font-size:11px!important;line-height:1.45!important}header.association-header .system-sections{font-size:inherit!important}}
 </style>
+<style id="bajil-hide-all-top-header-decorations-v5">
+/* Keep the green association banner and its Arabic identity exactly as designed. */
+header.association-header::before,header.association-header::after,
+header.association-header .association-brand::before,header.association-header .association-brand::after,
+header.association-header .association-heading::before,header.association-header .association-heading::after{content:none!important;display:none!important}
+header.association-header>.header-english,header.association-header>.header-icons,
+header.association-header>.header-symbols,header.association-header>.top-decoration,
+header.association-header>[data-header-decoration],
+header.association-header .header-english,header.association-header .header-icons,
+header.association-header .header-symbols,header.association-header .top-decoration,
+header.association-header [class*="header-icon"],header.association-header [class*="header-symbol"],
+header.association-header [class*="decoration"],header.association-header [data-header-decoration],
+header.association-header [lang="en"],header.association-header [class*="english"],header.association-header [id*="english"]{display:none!important;visibility:hidden!important}
+header.association-header .association-brand>svg,
+header.association-header .association-heading>svg,
+header.association-header .brand-title>svg,
+header.association-header .brand-title [aria-hidden="true"],
+header.association-header .brand-title .material-icons,
+header.association-header .brand-title .material-symbols,
+header.association-header .brand-title [class*="fa-"],
+header.association-header .brand-title [class*="icon-"]{display:none!important;visibility:hidden!important}
+</style>
 </head><body>
 <div id="login"><form class="loginbox" onsubmit="login(event)"><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية – الإصدار السابع</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" value="" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" placeholder="أدخل كلمة المرور" autocomplete="new-password" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button style="width:100%">تسجيل الدخول</button></form></div>
 <header class="association-header"><div class="association-brand"><img src="./assets/logo.png" alt="شعار الجمعية"><div class="association-heading"><h1 class="brand-title"><span class="brand-association-name">جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</span><span class="brand-separator"> - </span><span class="brand-branch">فرع عزلة الخلفية</span></h1><p class="system-sections" aria-label="أقسام المنظومة">منظومة إدارة المزارعين <i>-</i> المحاصيل والتقارير <i>-</i> الزراعة التعاقدية <i>-</i> القروض والتمويل <i>-</i> مركز الخدمات الزراعية <i>-</i> قسم المتابعة <i>-</i> المبادرات المجتمعية <i>-</i> قسم الثروة الحيوانية</p></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
@@ -4414,6 +4436,41 @@ window.BajilReliabilityDiagnostics=function(){const ids=['login','app','farmerFo
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cleanAssociationHeader,{once:true});else cleanAssociationHeader();
  const start=()=>{const header=document.querySelector('header.association-header');if(header&&window.MutationObserver){const observer=new MutationObserver(cleanAssociationHeader);observer.observe(header,{childList:true,subtree:true,characterData:true});}};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
+<script id="bajil-hide-all-top-header-decorations-runtime-v5">
+(function(){
+ 'use strict';
+ const selector='.header-english,.header-icons,.header-symbols,.top-decoration,[data-header-decoration],[lang="en"],[class*="english"],[id*="english"],[class*="header-icon"],[class*="header-symbol"],[class*="decoration"],svg,[aria-hidden="true"],.material-icons,.material-symbols,[class*="fa-"],[class*="icon-"]';
+ function clean(){
+  const header=document.querySelector('header.association-header');if(!header)return;
+  header.querySelectorAll(selector).forEach(node=>node.remove());
+  const title=header.querySelector('.brand-title');
+  if(title){
+   title.querySelectorAll(selector).forEach(node=>node.remove());
+   const walker=document.createTreeWalker(title,NodeFilter.SHOW_TEXT),nodes=[];
+   while(walker.nextNode())nodes.push(walker.currentNode);
+   nodes.forEach(node=>{
+    const value=node.nodeValue||'';
+    node.nodeValue=value
+     .replace(/[A-Za-z][A-Za-z0-9 ._:/()\-]*/g,'')
+     .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,'')
+     .replace(/[★☆✦✧◆◇●○■□▲△▼▽♛♕♜♞♟✓✔✕✖⚙☰☷⌂]/g,'')
+     .replace(/[ \t]{2,}/g,' ').trim();
+   });
+  }
+  header.querySelectorAll('i,span').forEach(node=>{
+   if(node.closest('.brand-association-name,.brand-branch,.system-sections'))return;
+   const text=(node.textContent||'').trim();
+   if(!text||/^[A-Za-z0-9\s._:/()\-★☆✦✧◆◇●○■□▲△▼▽♛♕♜♞♟✓✔✕✖⚙☰☷⌂]+$/.test(text))node.remove();
+  });
+ }
+ let scheduled=false;
+ function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;clean();});}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean,{once:true});else clean();
+ const observer=new MutationObserver(schedule);
+ const begin=()=>{const header=document.querySelector('header.association-header');if(header)observer.observe(header,{childList:true,subtree:true,characterData:true});};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',begin,{once:true});else begin();
 })();
 </script>
 </body>
