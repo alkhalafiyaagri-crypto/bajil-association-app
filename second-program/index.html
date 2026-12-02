@@ -892,6 +892,50 @@ button.danger,.danger{background:linear-gradient(135deg,#bd2924,#a51f1b)!importa
   .modalbox .grid>.field>select{font-size:8px!important;padding:2px!important}
 }
 </style>
+<style id="bajil-universal-four-field-row-final">
+/* Final override: four equal data-entry fields per row in every app section; login stays untouched. */
+#app .grid,#app main .grid,#farmerForm .grid,.modalbox .grid,.formbox .grid,.grid{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:clamp(3px,0.8vw,8px)!important;
+  align-items:end!important;
+}
+#app .grid>.field,#farmerForm .grid>.field,.modalbox .grid>.field,.formbox .grid>.field,.grid>.field{
+  min-width:0!important;width:100%!important;display:flex!important;flex-direction:column!important;
+}
+#app .grid>.field>label,#farmerForm .grid>.field>label,.modalbox .grid>.field>label,.formbox .grid>.field>label,.grid>.field>label{
+  display:flex!important;justify-content:center!important;align-items:center!important;
+  width:100%!important;text-align:center!important;min-height:2.5em!important;
+  margin:0 0 3px!important;overflow-wrap:anywhere!important;
+}
+#app .grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),
+#app .grid>.field>select,#farmerForm .grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),
+#farmerForm .grid>.field>select,.modalbox .grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),
+.modalbox .grid>.field>select,.formbox .grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),
+.formbox .grid>.field>select,.grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),.grid>.field>select{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;height:34px!important;min-height:34px!important;
+  padding:3px 4px!important;text-align:center!important;font-size:clamp(8px,1.05vw,11px)!important;
+}
+#app .grid>.field>textarea,#farmerForm .grid>.field>textarea,.modalbox .grid>.field>textarea,.formbox .grid>.field>textarea,.grid>.field>textarea{
+  grid-column:span 4!important;width:100%!important;min-width:0!important;
+}
+@media(max-width:620px){
+  #app .grid,#app main .grid,#farmerForm .grid,.modalbox .grid,.formbox .grid,.grid{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;
+  }
+  #app .grid>.field>label,#farmerForm .grid>.field>label,.modalbox .grid>.field>label,.formbox .grid>.field>label,.grid>.field>label{
+    min-height:3em!important;font-size:clamp(7px,2.1vw,9px)!important;line-height:1.15!important;
+  }
+  #app .grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),
+  #app .grid>.field>select,#farmerForm .grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),
+  #farmerForm .grid>.field>select,.modalbox .grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),
+  .modalbox .grid>.field>select,.formbox .grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),
+  .formbox .grid>.field>select,.grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),.grid>.field>select{
+    height:32px!important;min-height:32px!important;padding:2px!important;font-size:clamp(8px,2.1vw,9.5px)!important;
+  }
+}
+</style>
+
 </head><body>
 <div id="login"><form class="loginbox" onsubmit="login(event)"><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية – الإصدار السابع</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" value="" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" placeholder="أدخل كلمة المرور" autocomplete="new-password" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button style="width:100%">تسجيل الدخول</button></form></div>
 <header class="association-header"><div class="association-brand"><img src="./assets/logo.png" alt="شعار الجمعية"><div class="association-heading"><h1 class="brand-title"><span class="brand-association-name">جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</span><span class="brand-separator"> - </span><span class="brand-branch">فرع عزلة الخلفية</span></h1><p class="system-sections" aria-label="أقسام المنظومة">منظومة إدارة المزارعين <i>-</i> المحاصيل والتقارير <i>-</i> الزراعة التعاقدية <i>-</i> القروض والتمويل <i>-</i> مركز الخدمات الزراعية <i>-</i> قسم المتابعة <i>-</i> المبادرات المجتمعية <i>-</i> قسم الثروة الحيوانية</p></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
@@ -4199,48 +4243,3 @@ window.BajilReliabilityDiagnostics=function(){const ids=['login','app','farmerFo
 </body>
 </html>
 <!-- Verified Android build trigger: preserve the established professional login and interface. -->
-
-
-<style id="bajil-universal-four-field-row-final">
-/* Final override: four equal data-entry fields per row in every app section; login stays untouched. */
-#app .grid,#app main .grid,#farmerForm .grid,.modalbox .grid,.formbox .grid,.grid{
-  display:grid!important;
-  grid-template-columns:repeat(4,minmax(0,1fr))!important;
-  gap:clamp(3px,0.8vw,8px)!important;
-  align-items:end!important;
-}
-#app .grid>.field,#farmerForm .grid>.field,.modalbox .grid>.field,.formbox .grid>.field,.grid>.field{
-  min-width:0!important;width:100%!important;display:flex!important;flex-direction:column!important;
-}
-#app .grid>.field>label,#farmerForm .grid>.field>label,.modalbox .grid>.field>label,.formbox .grid>.field>label,.grid>.field>label{
-  display:flex!important;justify-content:center!important;align-items:center!important;
-  width:100%!important;text-align:center!important;min-height:2.5em!important;
-  margin:0 0 3px!important;overflow-wrap:anywhere!important;
-}
-#app .grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),
-#app .grid>.field>select,#farmerForm .grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),
-#farmerForm .grid>.field>select,.modalbox .grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),
-.modalbox .grid>.field>select,.formbox .grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),
-.formbox .grid>.field>select,.grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),.grid>.field>select{
-  box-sizing:border-box!important;width:100%!important;min-width:0!important;height:34px!important;min-height:34px!important;
-  padding:3px 4px!important;text-align:center!important;font-size:clamp(8px,1.05vw,11px)!important;
-}
-#app .grid>.field>textarea,#farmerForm .grid>.field>textarea,.modalbox .grid>.field>textarea,.formbox .grid>.field>textarea,.grid>.field>textarea{
-  grid-column:span 4!important;width:100%!important;min-width:0!important;
-}
-@media(max-width:620px){
-  #app .grid,#app main .grid,#farmerForm .grid,.modalbox .grid,.formbox .grid,.grid{
-    grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;
-  }
-  #app .grid>.field>label,#farmerForm .grid>.field>label,.modalbox .grid>.field>label,.formbox .grid>.field>label,.grid>.field>label{
-    min-height:3em!important;font-size:clamp(7px,2.1vw,9px)!important;line-height:1.15!important;
-  }
-  #app .grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),
-  #app .grid>.field>select,#farmerForm .grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),
-  #farmerForm .grid>.field>select,.modalbox .grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),
-  .modalbox .grid>.field>select,.formbox .grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),
-  .formbox .grid>.field>select,.grid>.field>input:not([type=checkbox]):not([type=radio]):not([type=file]),.grid>.field>select{
-    height:32px!important;min-height:32px!important;padding:2px!important;font-size:clamp(8px,2.1vw,9.5px)!important;
-  }
-}
-</style>
