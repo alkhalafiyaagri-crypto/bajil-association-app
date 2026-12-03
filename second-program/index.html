@@ -5332,17 +5332,24 @@ body input[type=file] {
 </style>
 
 
-<style id="bajil-dashboard-15-dark-green-frame-v8">
-/* Deep-green rounded frame for the fifteen dashboard cards; keep their outer dimensions unchanged. */
-.dashboard-grid > .dashboard-card,
-#executiveDashboardOut .dashboard-grid > article.dashboard-card {
+<style id="bajil-dashboard-15-dark-green-frame-v9">
+/* Force the same dark-green rounded outline as the form fields on every dashboard card.
+   The existing fixed card dimensions remain fixed; border-box keeps the outer size unchanged. */
+#executiveDashboardOut .dashboard-grid > .dashboard-card:nth-child(n),
+#executiveDashboardOut#executiveDashboardOut .dashboard-grid > .dashboard-card:nth-child(n),
+.dashboard-grid > .dashboard-card:nth-child(n) {
   box-sizing:border-box!important;
   border:2px solid #064e2b!important;
-  border-radius:12px!important;
-  box-shadow:inset 0 0 0 1px rgba(6,78,43,.12), 0 4px 12px rgba(6,78,43,.10)!important;
+  border-top:2px solid #064e2b!important;
+  border-right:2px solid #064e2b!important;
+  border-bottom:2px solid #064e2b!important;
+  border-left:2px solid #064e2b!important;
+  border-radius:9px!important;
+  box-shadow:0 0 0 1px rgba(6,78,43,.12), 0 3px 9px rgba(6,78,43,.10)!important;
 }
-.dashboard-grid > .dashboard-card:focus-visible,
-#executiveDashboardOut .dashboard-grid > article.dashboard-card:focus-visible {
+#executiveDashboardOut .dashboard-grid > .dashboard-card:nth-child(n):focus-visible,
+#executiveDashboardOut#executiveDashboardOut .dashboard-grid > .dashboard-card:nth-child(n):focus-visible,
+.dashboard-grid > .dashboard-card:nth-child(n):focus-visible {
   outline:2px solid #064e2b!important;
   outline-offset:2px!important;
 }
