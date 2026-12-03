@@ -4952,10 +4952,9 @@ body>header.association-header:after{display:none!important;content:none!importa
  if(typeof originalDeliver==='function'){
   window.deliverXLSXFile=function(wb,fileName){
    const name=String(fileName||'');
-   if(name.indexOf('بيانات_جمعية_الخلفية_')===0||name.indexOf('نسخة_احتياطية_اكسل_')===0){
-    addFullBackupSheet(wb);
-    (wb.SheetNames||[]).forEach(sn=>setPrintLayout(wb.Sheets[sn]));
-   }
+   /* Keep full backup payload where required; style every exported workbook. */
+   if(name.indexOf('بيانات_جمعية_الخلفية_')===0||name.indexOf('نسخة_احتياطية_اكسل_')===0)addFullBackupSheet(wb);
+   (wb.SheetNames||[]).forEach(sn=>setPrintLayout(wb.Sheets[sn]));
    return originalDeliver(wb,fileName);
   };
  }
@@ -5013,20 +5012,30 @@ body>header.association-header:after{display:none!important;content:none!importa
    const recordCount=tableKeys.reduce((sum,key)=>sum+(Array.isArray(candidate[key])?candidate[key].length:0),0);
    if(!confirm('تم التحقق من ملف النسخة الاحتياطية ('+recordCount+' سجل في الجداول). سيتم استبدال بيانات الجهاز الحالية بهذه النسخة. هل تريد المتابعة؟'))return false;
    before=JSON.stringify(db);
+   /* Persist a recoverable pre-restore snapshot before replacing live data. */
+   const safetyKey='bajil_pre_restore_latest_v1';
+   try{
+    localStorage.setItem(safetyKey,JSON.stringify({savedAt:new Date().toISOString(),database:JSON.parse(before)}));
+    if(!localStorage.getItem(safetyKey))throw new Error('لم يتم تأكيد حفظ نسخة الأمان');
+   }catch(storageError){throw new Error('تعذر إنشاء نسخة أمان قبل الاستعادة: '+(storageError.message||storageError));}
    const next={...db,...candidate};
    tableKeys.forEach(key=>{next[key]=Array.isArray(candidate[key])?candidate[key]:(Array.isArray(db[key])?db[key]:[]);});
    next.counters={...(db.counters||{}),...(candidate.counters||{})};
    db=next;
    if(typeof migrateLegacyBeeRecords==='function')migrateLegacyBeeRecords();
-   if(typeof window.save!=='function'||!window.save())throw new Error('لم يتم حفظ البيانات المستعادة في ذاكرة الهاتف.');
+   if(typeof window.save!=='function'||window.save()!==true)throw new Error('لم يتم حفظ البيانات المستعادة في ذاكرة الهاتف.');
    if(currentUser&&Array.isArray(db.users))currentUser=db.users.find(user=>user.username===currentUser.username)||currentUser;
    say('تمت الاستعادة بنجاح. المزارعون: '+db.farmers.length+' | المحاصيل: '+db.crops.length+' | السجلات المالية: '+db.finance.length+' | إجمالي سجلات الجداول: '+recordCount+'.');
    return true;
   }catch(error){
    console.error('Backup restore failed',error);
    if(before){
-    try{db=JSON.parse(before);if(typeof renderAll==='function')renderAll();}
-    catch(rollbackError){console.error('Restore rollback failed',rollbackError);}
+    try{
+     db=JSON.parse(before);
+     localStorage.setItem('bajil_khalfiyah_v8',before);
+     lastSavedSnapshot=before;
+     if(typeof renderAll==='function')renderAll();
+    }catch(rollbackError){console.error('Restore rollback failed',rollbackError);}
    }
    say('تعذرت الاستعادة ولم تُعتمد النسخة: '+(error&&error.message?error.message:String(error)));
    return false;
