@@ -5122,6 +5122,41 @@ input:focus,select:focus,textarea:focus{border-color:#08752f!important;outline-c
 @media print{html,body{background:#fff!important}}
 </style>
 
+
+<style id="bajil-all-inputs-clear-green-outline-v3">
+/* Clear, consistent green rounded outlines for every data-entry control, including prefilled fields. */
+#login input:not([type="checkbox]):not([type="radio]):not([type="range]):not([type="color]),
+#app input:not([type="checkbox]):not([type="radio]):not([type="range]):not([type="color]),
+#modal input:not([type="checkbox]):not([type="radio]):not([type="range]):not([type="color]),
+.modalbox input:not([type="checkbox]):not([type="radio]):not([type="range]):not([type="color]),
+#login select,#app select,#modal select,.modalbox select,
+#login textarea,#app textarea,#modal textarea,.modalbox textarea{
+  border:2px solid #16a34a!important;
+  border-radius:9px!important;
+  background-color:#fff!important;
+  box-shadow:inset 0 1px 3px rgba(8,117,47,.08),0 0 0 1px rgba(22,163,74,.10)!important;
+  outline:none!important;
+  transition:border-color .15s ease,box-shadow .15s ease!important;
+}
+#login input:focus,#app input:focus,#modal input:focus,.modalbox input:focus,
+#login select:focus,#app select:focus,#modal select:focus,.modalbox select:focus,
+#login textarea:focus,#app textarea:focus,#modal textarea:focus,.modalbox textarea:focus{
+  border:2px solid #08752f!important;
+  border-radius:9px!important;
+  box-shadow:0 0 0 3px rgba(22,163,74,.20),inset 0 1px 3px rgba(8,117,47,.08)!important;
+  outline:none!important;
+}
+#login input:disabled,#app input:disabled,#modal input:disabled,.modalbox input:disabled,
+#login select:disabled,#app select:disabled,#modal select:disabled,.modalbox select:disabled,
+#login textarea:disabled,#app textarea:disabled,#modal textarea:disabled,.modalbox textarea:disabled{
+  border:2px solid #83c995!important;
+  background-color:#f3fff6!important;
+}
+#login input[type="file"],#app input[type="file"],#modal input[type="file"],.modalbox input[type="file"]{
+  border:2px dashed #16a34a!important;border-radius:9px!important;padding:8px!important;background:#f5fff7!important;
+}
+</style>
+
 </body>
 </html>
 <!-- Verified Android build trigger: preserve the established professional login and interface. -->
