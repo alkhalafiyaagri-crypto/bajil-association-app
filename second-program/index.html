@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>منظومة جمعية الخلفية الزراعية – الإصدار السابع المتكامل</title>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root{--g:#14532d;--gd:#0b321c;--gold:#d97706;--bg:#f3f7f4;--line:#d5e0d8;--red:#b91c1c}
@@ -2076,13 +2076,55 @@ function downloadCSV(rows,name){
  if(!savePhoneFile(blob,name+'_'+today()+'.csv','text/csv;charset=utf-8'))throw new Error('تعذر تنزيل ملف CSV');
 }
 function exportCropReport(){cropReport();const rows=window.reportRows||[];if(window.XLSX)exportRowsXLSX(rows,'تقرير المحاصيل','crops');else downloadCSV(rows,'تقرير المحاصيل')}
-function backup(){let a=document.createElement('a'),blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='نسخة_جمعية_الخلفية_'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
-function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.farmers)||!Array.isArray(x.finance))throw 0;if(!confirm('سيتم استبدال بيانات البرنامج الحالية. هل تريد المتابعة؟'))return;db={...db,...x,counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,...(x.counters||{})},journal:x.journal||[],cashOps:x.cashOps||[],contracts:x.contracts||[],loans:x.loans||[],livestock:x.livestock||[],beeRecords:x.beeRecords||[],followup:x.followup||[],adminMembers:x.adminMembers||[],incentives:x.incentives||[],auditLog:x.auditLog||[],agServices:x.agServices||[],agConsultations:x.agConsultations||[],milkDeliveries:x.milkDeliveries||[],milkSales:x.milkSales||[],vetRecords:x.vetRecords||[],communityProjects:Array.isArray(x.communityProjects)?x.communityProjects:[]};migrateLegacyBeeRecords();save();alert('تمت الاستعادة')}catch(_){alert('ملف النسخة الاحتياطية غير صالح')}e.target.value=''};r.readAsText(f)}
+function backup(){
+ try{
+  const payload={format:'bajil-association-backup',version:2,createdAt:new Date().toISOString(),database:db};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+  const fileName='نسخة_جمعية_الخلفية_'+today()+'.json';
+  if(!savePhoneFile(blob,fileName,'application/json'))throw new Error('تعذر حفظ الملف في ذاكرة الهاتف');
+  alert('تم إنشاء النسخة الاحتياطية. احتفظ بالملف في مكان آمن.');
+  return true;
+ }catch(error){console.error('Backup failed',error);alert('تعذر إنشاء النسخة الاحتياطية: '+(error.message||'خطأ غير معروف'));return false;}
+}
+function restore(e){
+ const input=e&&e.target,file=input&&input.files&&input.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const parsed=JSON.parse(String(reader.result||''));
+   const x=parsed&&parsed.format==='bajil-association-backup'&&parsed.database?parsed.database:parsed;
+   if(!x||!Array.isArray(x.farmers)||!Array.isArray(x.finance)||!Array.isArray(x.users))throw new Error('بنية النسخة غير مكتملة أو غير معروفة');
+   if(!confirm('سيتم استبدال بيانات البرنامج الحالية. سيتم تنزيل نسخة أمان من البيانات الحالية أولاً. هل تريد المتابعة؟'))return;
+   const safetyBlob=new Blob([JSON.stringify({format:'bajil-association-backup',version:2,createdAt:new Date().toISOString(),database:db},null,2)],{type:'application/json;charset=utf-8'});
+   if(!savePhoneFile(safetyBlob,'نسخة_أمان_قبل_الاستعادة_'+today()+'.json','application/json'))throw new Error('تعذر إنشاء نسخة الأمان؛ أُلغيت الاستعادة لحماية بياناتك');
+   const previous=db;
+   const next={...previous,...x,counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,...(x.counters||{})},
+    journal:Array.isArray(x.journal)?x.journal:[],cashOps:Array.isArray(x.cashOps)?x.cashOps:[],contracts:Array.isArray(x.contracts)?x.contracts:[],loans:Array.isArray(x.loans)?x.loans:[],livestock:Array.isArray(x.livestock)?x.livestock:[],beeRecords:Array.isArray(x.beeRecords)?x.beeRecords:[],followup:Array.isArray(x.followup)?x.followup:[],adminMembers:Array.isArray(x.adminMembers)?x.adminMembers:[],incentives:Array.isArray(x.incentives)?x.incentives:[],auditLog:Array.isArray(x.auditLog)?x.auditLog:[],agServices:Array.isArray(x.agServices)?x.agServices:[],agConsultations:Array.isArray(x.agConsultations)?x.agConsultations:[],milkDeliveries:Array.isArray(x.milkDeliveries)?x.milkDeliveries:[],milkSales:Array.isArray(x.milkSales)?x.milkSales:[],vetRecords:Array.isArray(x.vetRecords)?x.vetRecords:[],communityProjects:Array.isArray(x.communityProjects)?x.communityProjects:[]};
+   db=next;migrateLegacyBeeRecords();
+   if(!save()){db=previous;throw new Error('تعذر حفظ البيانات المستعادة؛ تمت إعادة البيانات السابقة');}
+   alert('تمت استعادة النسخة الاحتياطية بنجاح.');
+  }catch(error){console.error('Restore failed',error);alert('تعذرت الاستعادة: '+(error.message||'ملف غير صالح'));}
+  finally{if(input)input.value='';}
+ };
+ reader.onerror=()=>{alert('تعذر قراءة ملف النسخة الاحتياطية');if(input)input.value='';};
+ reader.readAsText(file);
+}
 function fixedExportSheet(rows,fields,sheetName){
  const safeValue=v=>v===null||v===undefined?'':(typeof v==='object'?JSON.stringify(v):v);
  const aoa=[fields.map(f=>f.label),...(rows||[]).map(row=>fields.map(f=>safeValue(typeof f.get==='function'?f.get(row):row[f.key])))];
  const ws=XLSX.utils.aoa_to_sheet(aoa);
  ws['!cols']=fields.map(f=>({wch:f.width||18}));
+ ws['!rows']=[{hpt:30},...Array(Math.max(0,aoa.length-1)).fill({hpt:23})];
+ ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:Math.max(0,aoa.length-1),c:Math.max(0,fields.length-1)}})};
+ ws['!freeze']={xSplit:0,ySplit:1,topLeftCell:'A2',activePane:'bottomLeft',state:'frozen'};
+ const green={rgb:'17643A'},white={rgb:'FFFFFF'},blue={rgb:'EAF3FF'},line={style:'thin',color:{rgb:'A9B8AD'}};
+ for(let r=0;r<aoa.length;r++)for(let c=0;c<fields.length;c++){
+  const address=XLSX.utils.encode_cell({r,c}),cell=ws[address];if(!cell)continue;
+  cell.s={font:{name:'Arial',sz:r===0?12:11,bold:r===0,color:{rgb:r===0?'FFFFFF':'183326'}},
+   alignment:{horizontal:'center',vertical:'center',wrapText:true},
+   fill:{patternType:'solid',fgColor:r===0?green:(r%2?white:blue)},
+   border:{top:line,bottom:line,left:line,right:line}};
+ }
  XLSX.utils.book_append_sheet(exportWorkbook,ws,sheetName.slice(0,31));
  return ws;
 }
@@ -2113,7 +2155,7 @@ function cropExportFields(){
 }
 function deliverXLSXFile(wb,fileName){
  const mime='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
- const b64=XLSX.write(wb,{bookType:'xlsx',type:'base64'});
+ const b64=XLSX.write(wb,{bookType:'xlsx',type:'base64',cellStyles:true});
  const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
  const blob=new Blob([bytes],{type:mime});
  if(!savePhoneFile(blob,fileName,mime))throw new Error('تعذر إرسال ملف Excel إلى التنزيلات');
