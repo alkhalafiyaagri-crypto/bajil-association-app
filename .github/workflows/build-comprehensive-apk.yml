@@ -1213,7 +1213,7 @@ jobs:
           library=Path("bajil_android_project/app/src/main/assets/xlsx.full.min.js")
           if not library.is_file() or library.stat().st_size < 100000:
               raise SystemExit("The styled Excel library is missing or incomplete.")
-          matches=list(re.finditer(r'<script\\s+src=["\\'][^"\\']*xlsx[^"\\']*["\\']\\s*>\\s*</script>',source,re.I))
+          matches=list(re.finditer(r'<script\s+src=["\'][^"\']*xlsx[^"\']*["\']\s*>\s*</script>',source,re.I))
           if not matches:
               raise SystemExit("The original Excel script reference was not found.")
           match=matches[0]
@@ -1234,7 +1234,7 @@ jobs:
           const XLSX=require(process.cwd()+'/bajil_android_project/app/src/main/assets/xlsx.full.min.js');
           if(!XLSX.utils || typeof XLSX.write!=='function') throw new Error('Excel library did not load');
           const html=fs.readFileSync('second-program/index.html','utf8');
-          const match=html.match(/function setPrintLayout\\(ws\\)\\{[\\s\\S]*?\\n \\}/);
+          const match=html.match(/function setPrintLayout\(ws\)\{[\s\S]*?\n \}/);
           if(!match) throw new Error('Could not locate the app Excel styling function');
           const setPrintLayout=eval('('+match[0]+')');
           const wb=XLSX.utils.book_new();
