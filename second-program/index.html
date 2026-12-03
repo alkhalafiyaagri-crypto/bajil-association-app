@@ -3142,7 +3142,7 @@ function renderExecutiveDashboard(){
   {id:'dashboard-followup',label:'إنجاز المتابعة',value:fuRate+'%',note:'المهام المنجزة: '+fmt(fuDone)+' من '+fmt(fuTotal)}
  ];
  const html=cards.map(function(card){
-  return '<article class="dashboard-card" role="button" tabindex="0" title="فتح قسم '+card.label+'" data-dashboard-card="'+card.id+'" onclick="openDashboardCard(\''+card.id+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openDashboardCard(\''+card.id+'\')}" aria-label="'+card.label+': '+card.value+'. فتح القسم"><span class="dashboard-card-title">'+card.label+'</span><strong class="dashboard-card-value">'+card.value+'</strong><small class="dashboard-card-note">'+card.note+'</small></article>';
+  return '<article class="dashboard-card" style="box-sizing:border-box!important;border:2px solid #064e2b!important;border-radius:11px!important;box-shadow:0 0 0 1px rgba(6,78,43,.12),0 3px 9px rgba(6,78,43,.10)!important" role="button" tabindex="0" title="فتح قسم '+card.label+'" data-dashboard-card="'+card.id+'" onclick="openDashboardCard(\''+card.id+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openDashboardCard(\''+card.id+'\')}" aria-label="'+card.label+': '+card.value+'. فتح القسم"><span class="dashboard-card-title">'+card.label+'</span><strong class="dashboard-card-value">'+card.value+'</strong><small class="dashboard-card-note">'+card.note+'</small></article>';
  }).join('');
  $('executiveDashboardOut').innerHTML='<div class="dashboard-grid" aria-label="لوحة المؤشرات - 15 بطاقة">'+html+'</div>';
 }
@@ -5332,24 +5332,17 @@ body input[type=file] {
 </style>
 
 
-<style id="bajil-dashboard-15-dark-green-frame-v9">
-/* Force the same dark-green rounded outline as the form fields on every dashboard card.
-   The existing fixed card dimensions remain fixed; border-box keeps the outer size unchanged. */
-#executiveDashboardOut .dashboard-grid > .dashboard-card:nth-child(n),
-#executiveDashboardOut#executiveDashboardOut .dashboard-grid > .dashboard-card:nth-child(n),
-.dashboard-grid > .dashboard-card:nth-child(n) {
+<style id="bajil-dashboard-15-dark-green-frame-v10">
+/* Enforce the requested dark-green rounded frame on each of the 15 generated dashboard cards. */
+#executiveDashboardOut .dashboard-card,
+#executiveDashboardOut .dashboard-grid article.dashboard-card,
+.dashboard-grid article.dashboard-card {
   box-sizing:border-box!important;
   border:2px solid #064e2b!important;
-  border-top:2px solid #064e2b!important;
-  border-right:2px solid #064e2b!important;
-  border-bottom:2px solid #064e2b!important;
-  border-left:2px solid #064e2b!important;
-  border-radius:9px!important;
-  box-shadow:0 0 0 1px rgba(6,78,43,.12), 0 3px 9px rgba(6,78,43,.10)!important;
+  border-radius:11px!important;
+  box-shadow:0 0 0 1px rgba(6,78,43,.12),0 3px 9px rgba(6,78,43,.10)!important;
 }
-#executiveDashboardOut .dashboard-grid > .dashboard-card:nth-child(n):focus-visible,
-#executiveDashboardOut#executiveDashboardOut .dashboard-grid > .dashboard-card:nth-child(n):focus-visible,
-.dashboard-grid > .dashboard-card:nth-child(n):focus-visible {
+#executiveDashboardOut .dashboard-card:focus-visible {
   outline:2px solid #064e2b!important;
   outline-offset:2px!important;
 }
