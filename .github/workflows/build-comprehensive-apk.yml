@@ -222,7 +222,7 @@ jobs:
         run: |
           set -e
           APP="bajil_android_project/app/src/main"
-          curl -L --fail --silent --show-error "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" -o "$APP/assets/xlsx.full.min.js"
+          curl -L --fail --silent --show-error "https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js" -o "$APP/assets/xlsx.full.min.js"
           test -s "$APP/assets/xlsx.full.min.js"
           python3 - <<'PY'
           from pathlib import Path
@@ -244,7 +244,7 @@ jobs:
               s=s.replace("</head>",login_css+"\\n</head>",1)
           else:
               s=login_css+"\\n"+s
-          s=s.replace('<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>','<script src="./xlsx.full.min.js"></script>')
+          s=s.replace('<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>','<script src="./xlsx.full.min.js"></script>')
           # Keep Google Identity Services available when the phone has internet, preserving optional Drive backup.
           s=s.replace('function downloadCSV(rows,name){',"""function savePhoneFile(blob,name,mime){
            if(window.AndroidBridge&&window.AndroidBridge.saveBase64){
@@ -1212,7 +1212,7 @@ jobs:
           # Use the committed HTML as the authority. Only point the existing Excel library
           # reference to the locally bundled copy; do not carry any generated UI overrides.
           local_xlsx='<script src="./xlsx.full.min.js"></script>'
-          cdn_xlsx='<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>'
+          cdn_xlsx='<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>'
           if cdn_xlsx not in source:
               raise SystemExit("Expected source Excel script reference not found.")
           final=source.replace(cdn_xlsx,local_xlsx,1)
@@ -1359,7 +1359,7 @@ jobs:
           import re, zipfile
           apk=Path("bajil_android_project/app/build/outputs/apk/debug/app-debug.apk")
           source=Path("second-program/index.html").read_text(encoding="utf-8")
-          cdn='<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>'
+          cdn='<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>'
           local='<script src="./xlsx.full.min.js"></script>'
           if cdn not in source:
               raise SystemExit("Original Excel library reference is missing")
