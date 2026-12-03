@@ -5157,6 +5157,44 @@ input:focus,select:focus,textarea:focus{border-color:#08752f!important;outline-c
 }
 </style>
 
+
+<style id="bajil-universal-rounded-green-fields-v4">
+/* One consistent, visible green rounded outline for fields throughout the app and every popup. */
+body input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+body select,
+body textarea,
+body [contenteditable="true"],
+body [role="textbox"] {
+  box-sizing:border-box!important;
+  border:2px solid #16a34a!important;
+  border-radius:10px!important;
+  background-color:#fff!important;
+  box-shadow:inset 0 1px 3px rgba(8,117,47,.08),0 0 0 1px rgba(22,163,74,.10)!important;
+  outline:none!important;
+}
+body input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):focus,
+body select:focus,
+body textarea:focus,
+body [contenteditable="true"]:focus,
+body [role="textbox"]:focus {
+  border:2px solid #08752f!important;
+  border-radius:10px!important;
+  box-shadow:0 0 0 3px rgba(22,163,74,.22),inset 0 1px 3px rgba(8,117,47,.08)!important;
+  outline:none!important;
+}
+body input:disabled,body select:disabled,body textarea:disabled {
+  border:2px solid #83c995!important;
+  border-radius:10px!important;
+  background-color:#f3fff6!important;
+}
+body input[type="file"] {
+  border:2px dashed #16a34a!important;
+  border-radius:10px!important;
+  padding:8px!important;
+  background:#f5fff7!important;
+}
+</style>
+
 </body>
 </html>
 <!-- Verified Android build trigger: preserve the established professional login and interface. -->
