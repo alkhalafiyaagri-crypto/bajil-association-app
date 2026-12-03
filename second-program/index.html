@@ -4987,6 +4987,64 @@ body>header.association-header:after{display:none!important;content:none!importa
 
 </script>
 
+
+<script id="bajil-staff-access-and-account-v1">
+(function(){
+ 'use strict';
+ const originalRenderUsers=window.renderUsers;
+ function setActiveTab(id){
+  const tab=document.querySelector('#tabs .tab[data-tab="'+id+'"]');
+  if(tab&&!tab.classList.contains('hidden'))tab.click();
+ }
+ window.applyPermissions=function(){
+  if(!currentUser)return;
+  const role=currentUser.role;
+  const isAdmin=role==='admin',isStaff=role==='staff',isViewer=role==='viewer';
+  document.querySelectorAll('#tabs .tab[data-role="admin"]').forEach(tab=>{
+   const section=tab.dataset.tab;
+   const staffAllowed=isStaff&&(section==='imports'||section==='auditLog');
+   tab.classList.toggle('hidden',!isAdmin&&!staffAllowed);
+  });
+  const usersTab=document.querySelector('#tabs .tab[data-tab="users"]');
+  const usersPanel=document.getElementById('users');
+  if(usersTab)usersTab.classList.toggle('hidden',!isAdmin);
+  if(usersPanel)usersPanel.classList.toggle('hidden',!isAdmin);
+  const importsPanel=document.getElementById('imports');
+  const auditPanel=document.getElementById('auditLog');
+  if(importsPanel)importsPanel.classList.toggle('hidden',!(isAdmin||isStaff));
+  if(auditPanel)auditPanel.classList.toggle('hidden',!(isAdmin||isStaff));
+  document.querySelectorAll('#app form').forEach(form=>{
+   const inUsers=form.id==='userForm';
+   form.classList.toggle('hidden',isViewer||(inUsers&&!isAdmin));
+  });
+  setActiveTab('farmers');
+ };
+ if(typeof originalRenderUsers==='function'){
+  window.renderUsers=function(){
+   originalRenderUsers();
+   if(currentUser&&currentUser.role==='admin'){
+    document.querySelectorAll('#userRows tr').forEach(row=>{
+     const roleCell=row.cells&&row.cells[1];
+     if(roleCell&&roleCell.textContent.trim()==='موظف إدخال'){
+      const deleteButton=row.querySelector('button.danger');
+      if(deleteButton)deleteButton.remove();
+     }
+    });
+   }
+  };
+ }
+ document.addEventListener('click',function(event){
+  const tab=event.target&&event.target.closest?event.target.closest('#tabs .tab'):null;
+  if(!tab||!currentUser)return;
+  if(tab.dataset.tab==='users'&&currentUser.role!=='admin'){
+   event.preventDefault();event.stopImmediatePropagation();
+   setActiveTab('farmers');
+  }
+ },true);
+})();
+</script>
+<!-- BAJIL-STAFF-ACCESS-AND-ACCOUNT-V1 -->
+
 </body>
 </html>
 <!-- Verified Android build trigger: preserve the established professional login and interface. -->
