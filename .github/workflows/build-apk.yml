@@ -366,7 +366,7 @@ jobs:
           import re, zipfile
           apk=Path("bajil_android_project/app/build/outputs/apk/debug/app-debug.apk")
           source=Path("second-program/index.html").read_text(encoding="utf-8")
-          cdn='<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.min.js"></script>'
+          cdn='<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>'
           local='<script src="./xlsx.full.min.js"></script>'
           if cdn not in source:
               raise SystemExit("Original Excel library reference is missing")
