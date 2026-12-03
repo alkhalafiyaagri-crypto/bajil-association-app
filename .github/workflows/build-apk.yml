@@ -195,6 +195,7 @@ jobs:
           global.window=global;
           const fs=require('fs');
           const XLSX=require(process.cwd()+'/bajil_android_project/app/src/main/assets/xlsx.full.min.js');
+          global.XLSX=XLSX;
           if(!XLSX.utils || typeof XLSX.write!=='function') throw new Error('Excel library did not load');
           const html=fs.readFileSync('second-program/index.html','utf8');
           const match=html.match(/function setPrintLayout\(ws\)\{[\s\S]*?\n \}/);
