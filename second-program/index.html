@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>منظومة جمعية الخلفية الزراعية – الإصدار السابع المتكامل</title>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root{--g:#14532d;--gd:#0b321c;--gold:#d97706;--bg:#f3f7f4;--line:#d5e0d8;--red:#b91c1c}
@@ -4903,10 +4903,39 @@ body>header.association-header:after{display:none!important;content:none!importa
  function notifySaveFailure(error){console.error('Bajil file operation failed',error);say('تعذرت العملية: '+(error&&error.message?error.message:String(error)));}
  function setPrintLayout(ws){
   if(!ws)return;
+  /* Excel export styling: white/light-blue rows, green header and green vertical grid lines. */
+  if(ws['!ref']&&window.XLSX&&XLSX.utils&&typeof XLSX.utils.decode_range==='function'){
+   const range=XLSX.utils.decode_range(ws['!ref']);
+   const thinBlue={style:'thin',color:{rgb:'B7D7EA'}};
+   const thinGreen={style:'thin',color:{rgb:'70AD47'}};
+   const mediumGreen={style:'medium',color:{rgb:'166534'}};
+   for(let R=range.s.r;R<=range.e.r;R++){
+    for(let C=range.s.c;C<=range.e.c;C++){
+     const address=XLSX.utils.encode_cell({r:R,c:C});
+     const cell=ws[address]||(ws[address]={t:'s',v:''});
+     const isHeader=R===range.s.r;
+     const fillColor=isHeader?'166534':((R-range.s.r)%2===0?'EAF4FF':'FFFFFF');
+     cell.s={
+      font:{name:'Arial',sz:isHeader?11:10,bold:isHeader,color:{rgb:isHeader?'FFFFFF':'243447'}},
+      fill:{patternType:'solid',fgColor:{rgb:fillColor}},
+      alignment:{horizontal:'center',vertical:'center',wrapText:true},
+      border:{
+       top:R===range.s.r?mediumGreen:thinBlue,
+       bottom:R===range.e.r?mediumGreen:thinBlue,
+       left:C===range.s.c?mediumGreen:thinGreen,
+       right:C===range.e.c?mediumGreen:thinGreen
+      }
+     };
+    }
+   }
+   ws['!rows']=ws['!rows']||[];
+   ws['!rows'][range.s.r]={hpt:30};
+   for(let R=range.s.r+1;R<=range.e.r;R++)ws['!rows'][R]=ws['!rows'][R]||{hpt:23};
+   ws['!autofilter']={ref:ws['!ref']};
+  }
   ws['!margins']={left:0.25,right:0.25,top:0.45,bottom:0.45,header:0.2,footer:0.2};
   ws['!pageSetup']={orientation:'landscape',paperSize:9,fitToWidth:1,fitToHeight:0};
-  ws['!printOptions']={horizontalCentered:true,verticalCentered:false,gridLines:true,headings:false};
-  if(ws['!ref'])ws['!autofilter']={ref:ws['!ref']};
+  ws['!printOptions']={horizontalCentered:true,verticalCentered:false,gridLines:false,headings:false};
  }
  function addFullBackupSheet(wb){
   if(!wb||!window.XLSX||!XLSX.utils||wb.SheetNames.indexOf('_BAJIL_BACKUP')!==-1)return;
