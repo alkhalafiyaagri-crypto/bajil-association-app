@@ -5253,6 +5253,84 @@ body input[type="file"] {
 }
 </style>
 
+
+<style id="bajil-every-control-green-border-v6">
+/* Corrected universal field styling: text fields, dropdowns, checkboxes, radios and popup forms. */
+body input:not([type=hidden]),
+body select,
+body textarea,
+body [contenteditable=true],
+body [role=textbox] {
+  box-sizing:border-box!important;
+  border:2px solid #159447!important;
+  border-radius:10px!important;
+  background-color:#fff!important;
+  color:#173b25!important;
+  box-shadow:0 0 0 1px rgba(21,148,71,.12)!important;
+  outline:none!important;
+}
+body input:not([type=hidden]):focus,
+body select:focus,
+body textarea:focus,
+body [contenteditable=true]:focus,
+body [role=textbox]:focus {
+  border:2px solid #08752f!important;
+  border-radius:10px!important;
+  box-shadow:0 0 0 3px rgba(22,163,74,.24)!important;
+  outline:none!important;
+}
+/* Visible green frames for checkbox and radio controls, including card-type option selectors. */
+body input[type=checkbox],
+body input[type=radio] {
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  display:inline-grid!important;
+  place-content:center!important;
+  width:21px!important;
+  height:21px!important;
+  min-width:21px!important;
+  min-height:21px!important;
+  margin:3px 5px!important;
+  padding:0!important;
+  vertical-align:middle!important;
+  border:2px solid #159447!important;
+  background:#fff!important;
+  box-shadow:0 0 0 1px rgba(21,148,71,.12)!important;
+  cursor:pointer!important;
+}
+body input[type=checkbox] {border-radius:6px!important}
+body input[type=radio] {border-radius:50%!important}
+body input[type=checkbox]:checked {
+  background-color:#159447!important;
+  border-color:#08752f!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8 3.2 3.2L13 4.5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;
+  background-position:center!important;
+  background-size:14px 14px!important;
+}
+body input[type=radio]:checked {
+  background:radial-gradient(circle,#159447 0 45%,#fff 48% 100%)!important;
+  border-color:#08752f!important;
+}
+body input[type=checkbox]:focus,
+body input[type=radio]:focus {
+  outline:2px solid rgba(22,163,74,.25)!important;
+  outline-offset:2px!important;
+}
+body input:disabled,
+body select:disabled,
+body textarea:disabled {
+  border:2px solid #83c995!important;
+  background-color:#f3fff6!important;
+}
+body input[type=file] {
+  border:2px solid #159447!important;
+  border-radius:10px!important;
+  padding:7px!important;
+  background:#f5fff7!important;
+}
+</style>
+
 </body>
 </html>
 <!-- Verified Android build trigger: preserve the established professional login and interface. -->
