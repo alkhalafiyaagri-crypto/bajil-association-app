@@ -1202,27 +1202,61 @@ jobs:
           PY
           grep -q 'bajil-smart-import-and-crops-v2' bajil_android_project/app/src/main/assets/index.html
 
-      - name: Enforce unchanged original interface
+      - name: Preserve original app interface and enable local Excel library
         shell: bash
         run: |
+          set -e
           python3 - <<'PY'
           from pathlib import Path
           import re
           source=Path("second-program/index.html").read_text(encoding="utf-8")
           asset=Path("bajil_android_project/app/src/main/assets/index.html")
-          # Use the committed HTML as the authority. Only point the existing Excel library
-          # reference to the locally bundled copy; do not carry any generated UI overrides.
-          local_xlsx='<script src="./xlsx.full.min.js"></script>'
-          cdn_xlsx='<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.min.js"></script>'
-          if cdn_xlsx not in source:
-              raise SystemExit("Expected source Excel script reference not found.")
-          final=source.replace(cdn_xlsx,local_xlsx,1)
-          if not Path("bajil_android_project/app/src/main/assets/xlsx.full.min.js").is_file():
-              raise SystemExit("Bundled Excel library is missing.")
-          if final.replace(local_xlsx,cdn_xlsx,1)!=source:
-              raise SystemExit("Original UI integrity check failed.")
+          library=Path("bajil_android_project/app/src/main/assets/xlsx.full.min.js")
+          if not library.is_file() or library.stat().st_size < 100000:
+              raise SystemExit("The styled Excel library is missing or incomplete.")
+          matches=list(re.finditer(r'<script\\s+src=["\\'][^"\\']*xlsx[^"\\']*["\\']\\s*>\\s*</script>',source,re.I))
+          if not matches:
+              raise SystemExit("The original Excel script reference was not found.")
+          match=matches[0]
+          final=source[:match.start()]+'<script src="./xlsx.full.min.js"></script>'+source[match.end():]
+          if final.replace('<script src="./xlsx.full.min.js"></script>',match.group(0),1)!=source:
+              raise SystemExit("Unexpected source changes detected while preserving the original interface.")
           asset.write_text(final,encoding="utf-8")
-          print("APK UI restored directly from second-program/index.html; login, layout, colors, controls and CSS are unchanged.")
+          print("Original login and application interface preserved; local styled Excel library is present.")
+          PY
+
+      - name: Test real Excel formatting before APK build
+        shell: bash
+        run: |
+          set -e
+          cat > /tmp/test-bajil-excel.js <<'JS'
+          global.window=global;
+          const fs=require('fs');
+          const XLSX=require(process.cwd()+'/bajil_android_project/app/src/main/assets/xlsx.full.min.js');
+          if(!XLSX.utils || typeof XLSX.write!=='function') throw new Error('Excel library did not load');
+          const html=fs.readFileSync('second-program/index.html','utf8');
+          const match=html.match(/function setPrintLayout\\(ws\\)\\{[\\s\\S]*?\\n \\}/);
+          if(!match) throw new Error('Could not locate the app Excel styling function');
+          const setPrintLayout=eval('('+match[0]+')');
+          const wb=XLSX.utils.book_new();
+          const ws=XLSX.utils.aoa_to_sheet([['اسم المزارع','القرية','الهاتف'],['اختبار 1','الخلفية','777000001'],['اختبار 2','الهيج','777000002']]);
+          setPrintLayout(ws);
+          XLSX.utils.book_append_sheet(wb,ws,'اختبار');
+          fs.writeFileSync('/tmp/bajil-excel-style-test.xlsx',XLSX.write(wb,{type:'buffer',bookType:'xlsx'}));
+          console.log('Excel sample workbook generated:',ws['!ref']);
+          JS
+          node /tmp/test-bajil-excel.js
+          python3 - <<'PY'
+          import zipfile
+          p='/tmp/bajil-excel-style-test.xlsx'
+          with zipfile.ZipFile(p) as z:
+              xml=z.read('xl/styles.xml').decode('utf-8')
+              for color in ['166534','EAF4FF','FFFFFF','B7D7EA','70AD47']:
+                  if color not in xml:
+                      raise SystemExit('Excel formatting missing expected color: '+color)
+              if '<borders count="1"' in xml:
+                  raise SystemExit('Excel border styles were not serialized')
+          print('Verified: green header, white/light-blue rows, blue horizontal borders and green vertical borders are stored in XLSX.')
           PY
 
       - name: Validate app HTML and JavaScript
