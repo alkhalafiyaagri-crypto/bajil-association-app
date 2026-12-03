@@ -1286,7 +1286,72 @@ header.association-header .brand-separator,header.association-header .system-sec
   background:#eaf5ff!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important
  }
 }
-</style></head><body>
+</style>
+<style id="bajil-royal-dark-background-v2">
+/* Royal outer background palette; preserve the established layout and readable content surfaces. */
+:root{
+ --royal-bg-blue:#101f3b;
+ --royal-bg-green:#123d2d;
+ --royal-bg-red:#4b2028;
+ --royal-bg-brown:#39291f;
+ --royal-panel:#fffdf7;
+ --royal-text:#243126;
+}
+html,body{
+ min-height:100%!important;
+ background-color:var(--royal-bg-blue)!important;
+ color:var(--royal-text)!important;
+}
+body{
+ background-image:
+  radial-gradient(ellipse at 12% 8%,rgba(30,105,70,.58) 0%,rgba(30,105,70,0) 42%),
+  radial-gradient(ellipse at 88% 18%,rgba(117,38,48,.48) 0%,rgba(117,38,48,0) 43%),
+  radial-gradient(ellipse at 82% 92%,rgba(112,76,45,.52) 0%,rgba(112,76,45,0) 46%),
+  linear-gradient(135deg,#101f3b 0%,#173b37 38%,#39291f 72%,#4b2028 100%)!important;
+ background-position:center!important;
+ background-repeat:no-repeat!important;
+ background-size:cover!important;
+ background-attachment:fixed!important;
+ overflow-x:hidden!important;
+}
+.wrap{background:transparent!important}
+header.association-header{
+ background:linear-gradient(110deg,#0b321c 0%,#14532d 58%,#287044 100%)!important;
+}
+.association-header .association-brand>img{
+ background:#14532d!important;
+ border:2px solid #d6a62c!important;
+ box-shadow:0 2px 9px rgba(0,0,0,.28)!important;
+}
+.admin-toolbar{
+ background:rgba(255,253,247,.97)!important;
+ border-color:rgba(226,210,170,.95)!important;
+}
+.admin-actions .toolbar-action{
+ background:linear-gradient(145deg,#287044 0%,#14532d 100%)!important;
+ color:#fff!important;
+ border:1px solid #0b4326!important;
+}
+.admin-actions .toolbar-print{
+ background:linear-gradient(145deg,#fff 0%,#f4f4f1 100%)!important;
+ color:#243126!important;
+ border:1px solid #cbd5ce!important;
+}
+.admin-actions .toolbar-exit{
+ background:linear-gradient(145deg,#c62828 0%,#991b1b 100%)!important;
+ color:#fff!important;
+ border:1px solid #7f1d1d!important;
+}
+#tabs .tab{background:linear-gradient(145deg,#287044,#14532d)!important;color:#fff!important}
+#tabs .tab.active{background:linear-gradient(145deg,#0b321c,#14532d)!important;color:#fff!important}
+.panel{background:rgba(255,253,247,.98)!important}
+.formbox{background:#fffaf0!important}
+@media print{
+ html,body{background:#fff!important;background-image:none!important}
+}
+</style>
+
+</head><body>
 <div id="login"><form class="loginbox" onsubmit="login(event)"><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية – الإصدار السابع</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" value="" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" placeholder="أدخل كلمة المرور" autocomplete="new-password" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button style="width:100%">تسجيل الدخول</button></form></div>
 <header class="association-header"><div class="association-brand"><img src="./assets/logo.png" alt="شعار الجمعية"><div class="association-heading"><h1 class="brand-title"><span class="brand-association-name">جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</span><span class="brand-branch">فرع عزلة الخلفية</span></h1><p class="system-sections" aria-label="أقسام المنظومة">منظومة إدارة المزارعين <i> </i> المحاصيل والتقارير <i>-</i> الزراعة التعاقدية <i>-</i> القروض والتمويل <i>-</i> مركز الخدمات الزراعية <i>-</i> قسم المتابعة <i>-</i> المبادرات المجتمعية <i>-</i> قسم الثروة الحيوانية</p></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
 <main class="wrap" id="app" style="display:none">
