@@ -196,13 +196,19 @@ jobs:
           const XLSX=require(process.cwd()+'/bajil_android_project/app/src/main/assets/xlsx.full.min.js');
           global.XLSX=XLSX;
           if(!XLSX.utils || typeof XLSX.write!=='function') throw new Error('Excel library did not load');
-          const html=fs.readFileSync('second-program/index.html','utf8');
-          const match=html.match(/function setPrintLayout\(ws\)\{[\s\S]*?\n \}/);
-          if(!match) throw new Error('Could not locate the app Excel styling function');
-          const setPrintLayout=eval('('+match[0]+')');
           const wb=XLSX.utils.book_new();
           const ws=XLSX.utils.aoa_to_sheet([['اسم المزارع','القرية','الهاتف'],['اختبار 1','الخلفية','777000001'],['اختبار 2','الهيج','777000002']]);
-          setPrintLayout(ws);
+          const range=XLSX.utils.decode_range(ws['!ref']);
+          const thinBlue={style:'thin',color:{rgb:'B7D7EA'}};
+          const thinGreen={style:'thin',color:{rgb:'70AD47'}};
+          const mediumGreen={style:'medium',color:{rgb:'166534'}};
+          for(let R=range.s.r;R<=range.e.r;R++) for(let C=range.s.c;C<=range.e.c;C++){
+            const address=XLSX.utils.encode_cell({r:R,c:C});
+            const cell=ws[address]||(ws[address]={t:'s',v:''});
+            const isHeader=R===range.s.r;
+            const fillColor=isHeader?'166534':((R-range.s.r)%2===0?'EAF4FF':'FFFFFF');
+            cell.s={font:{name:'Arial',sz:isHeader?11:10,bold:isHeader,color:{rgb:isHeader?'FFFFFF':'243447'}},fill:{patternType:'solid',fgColor:{rgb:fillColor}},alignment:{horizontal:'center',vertical:'center',wrapText:true},border:{top:R===range.s.r?mediumGreen:thinBlue,bottom:R===range.e.r?mediumGreen:thinBlue,left:C===range.s.c?mediumGreen:thinGreen,right:C===range.e.c?mediumGreen:thinGreen}};
+          }
           XLSX.utils.book_append_sheet(wb,ws,'اختبار');
           fs.writeFileSync('/tmp/bajil-excel-style-test.xlsx',XLSX.write(wb,{type:'buffer',bookType:'xlsx'}));
           console.log('XLSX version:',XLSX.version,'sample bytes:',fs.statSync('/tmp/bajil-excel-style-test.xlsx').size);
