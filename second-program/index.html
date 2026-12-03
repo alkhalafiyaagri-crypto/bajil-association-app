@@ -1356,6 +1356,18 @@ hr{border-color:#d7e3f0!important}
 @media print{html,body{background:#fff!important;background-image:none!important;color:#111!important}}
 </style>
 
+<style id="bajil-reliable-print-tables">
+@media print{
+ html,body{background:#fff!important;color:#172b20!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+ #bajil-print-root table,.panel.active table{width:100%!important;border-collapse:collapse!important;border-spacing:0!important;table-layout:auto!important}
+ #bajil-print-root thead th,.panel.active table thead th{background:#17643a!important;color:#fff!important;font-weight:800!important;border:1px solid #567a62!important;text-align:center!important;vertical-align:middle!important}
+ #bajil-print-root tbody td,.panel.active table tbody td{border:1px solid #8da99a!important;text-align:center!important;vertical-align:middle!important;background:#fff!important;color:#172b20!important}
+ #bajil-print-root tbody tr:nth-child(even) td,.panel.active table tbody tr:nth-child(even) td{background:#eaf3ff!important}
+ #bajil-print-root tbody tr:nth-child(odd) td,.panel.active table tbody tr:nth-child(odd) td{background:#fff!important}
+ #bajil-print-root th,#bajil-print-root td,.panel.active table th,.panel.active table td{padding:6px 5px!important;white-space:normal!important;overflow-wrap:anywhere!important}
+ #bajil-print-root .tablewrap,.panel.active .tablewrap{overflow:visible!important;border:0!important}
+}
+</style>
 </head><body>
 <div id="login"><form class="loginbox" onsubmit="login(event)"><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية – الإصدار السابع</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" value="" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" placeholder="أدخل كلمة المرور" autocomplete="new-password" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button style="width:100%">تسجيل الدخول</button></form></div>
 <header class="association-header"><div class="association-brand"><img src="./assets/logo.png" alt="شعار الجمعية"><div class="association-heading"><h1 class="brand-title"><span class="brand-association-name">جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</span><span class="brand-branch">فرع عزلة الخلفية</span></h1><p class="system-sections" aria-label="أقسام المنظومة">منظومة إدارة المزارعين <i> </i> المحاصيل والتقارير <i>-</i> الزراعة التعاقدية <i>-</i> القروض والتمويل <i>-</i> مركز الخدمات الزراعية <i>-</i> قسم المتابعة <i>-</i> المبادرات المجتمعية <i>-</i> قسم الثروة الحيوانية</p></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
