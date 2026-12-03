@@ -5348,6 +5348,42 @@ body input[type=file] {
 }
 </style>
 
+
+<style id="bajil-all-fields-green-rounded-v1">
+/* Consistent, clearly visible dark-green rounded outlines for every editable field.
+   Styling only: no changes to field values, names, validation, events, layout or data logic. */
+:root{
+  --bajil-field-green:#166534;
+  --bajil-field-green-focus:#064e2b;
+}
+input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]),
+select,
+textarea,
+#app input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]),
+#app select,
+#app textarea,
+#modal input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]),
+#modal select,
+#modal textarea{
+  border:2px solid var(--bajil-field-green)!important;
+  border-radius:10px!important;
+  box-sizing:border-box!important;
+  background-color:#fff!important;
+  background-clip:padding-box!important;
+}
+input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]):focus,
+select:focus,
+textarea:focus{
+  border:2px solid var(--bajil-field-green-focus)!important;
+  outline:2px solid rgba(22,101,52,.22)!important;
+  outline-offset:1px!important;
+  box-shadow:0 0 0 3px rgba(22,101,52,.10)!important;
+}
+input:disabled,select:disabled,textarea:disabled{
+  border-color:#8aaa95!important;
+  opacity:.78;
+}
+</style>
 </body>
 </html>
 <!-- Verified Android build trigger: preserve the established professional login and interface. -->
