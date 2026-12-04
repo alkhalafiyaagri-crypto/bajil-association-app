@@ -267,9 +267,9 @@ jobs:
               Path("/tmp/bajil-inline.js").write_text(code,encoding="utf-8")
               subprocess.run(["node","--check","/tmp/bajil-inline.js"],check=True)
           load_start=source.index("function load()")
-          load_end=source.index("\\nfunction save()",load_start)
+          load_end=source.index("function save()",load_start)
           login_start=source.index("function login(e)")
-          login_end=source.index("\\nfunction logout()",login_start)
+          login_end=source.index("function logout()",login_start)
           load_fn=source[load_start:load_end]
           login_fn=source[login_start:login_end]
           harness=r"""
