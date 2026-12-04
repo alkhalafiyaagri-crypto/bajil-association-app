@@ -2125,18 +2125,22 @@ function fixedExportSheet(rows,fields,sheetName){
  const safeValue=v=>v===null||v===undefined?'':(typeof v==='object'?JSON.stringify(v):v);
  const aoa=[fields.map(f=>f.label),...(rows||[]).map(row=>fields.map(f=>safeValue(typeof f.get==='function'?f.get(row):row[f.key])))];
  const ws=XLSX.utils.aoa_to_sheet(aoa);
- ws['!cols']=fields.map(f=>({wch:f.width||18}));
- ws['!rows']=[{hpt:30},...Array(Math.max(0,aoa.length-1)).fill({hpt:23})];
- ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:Math.max(0,aoa.length-1),c:Math.max(0,fields.length-1)}})};
- ws['!freeze']={xSplit:0,ySplit:1,topLeftCell:'A2',activePane:'bottomLeft',state:'frozen'};
- const green={rgb:'17643A'},white={rgb:'FFFFFF'},blue={rgb:'EAF3FF'},line={style:'thin',color:{rgb:'A9B8AD'}};
- for(let r=0;r<aoa.length;r++)for(let c=0;c<fields.length;c++){
-  const address=XLSX.utils.encode_cell({r,c}),cell=ws[address];if(!cell)continue;
-  cell.s={font:{name:'Arial',sz:r===0?12:11,bold:r===0,color:{rgb:r===0?'FFFFFF':'183326'}},
+ const lastRow=Math.max(0,aoa.length-1),lastCol=Math.max(0,fields.length-1);
+ const range={s:{r:0,c:0},e:{r:lastRow,c:lastCol}};
+ const green={rgb:'17643A'},white={rgb:'FFFFFF'},blue={rgb:'EAF3FF'},line={style:'thin',color:{rgb:'A9B8AD'}},edge={style:'medium',color:{rgb:'17643A'}};
+ for(let r=0;r<=lastRow;r++)for(let c=0;c<=lastCol;c++){
+  const address=XLSX.utils.encode_cell({r,c}),cell=ws[address]||(ws[address]={t:'s',v:''});
+  const header=r===0;
+  cell.s={font:{name:'Arial',sz:header?12:11,bold:header,color:{rgb:header?'FFFFFF':'183326'}},
    alignment:{horizontal:'center',vertical:'center',wrapText:true},
-   fill:{patternType:'solid',fgColor:r===0?green:(r%2?white:blue)},
-   border:{top:line,bottom:line,left:line,right:line}};
+   fill:{patternType:'solid',fgColor:header?green:(r%2?white:blue)},
+   border:{top:r===0?edge:line,bottom:r===lastRow?edge:line,left:c===0?edge:line,right:c===lastCol?edge:line}};
  }
+ ws['!ref']=XLSX.utils.encode_range(range);
+ ws['!cols']=fields.map(f=>({wch:Math.min(40,Math.max(12,f.width||18))}));
+ ws['!rows']=[{hpt:32},...Array(Math.max(0,aoa.length-1)).fill({hpt:24})];
+ ws['!autofilter']={ref:ws['!ref']};
+ ws['!freeze']={xSplit:0,ySplit:1,topLeftCell:'A2',activePane:'bottomLeft',state:'frozen'};
  XLSX.utils.book_append_sheet(exportWorkbook,ws,sheetName.slice(0,31));
  return ws;
 }
