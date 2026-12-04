@@ -285,15 +285,18 @@ jobs:
           function check(label,ok){if(!ok)throw new Error('Login regression failed: '+label);console.log('PASS:',label);}
           const DEFAULT_LOGIN_PASSWORD=String.fromCharCode(110,49,97,50,121,51,102,52,97,108,97,104,100,97,108,110,49,97,50,121,51,102,52);
           reset(null,'الخلفية',DEFAULT_LOGIN_PASSWORD);login({preventDefault(){}});check('fresh install accepts exact requested credentials',currentUser&&currentUser.username==='الخلفية');
-          reset({users:[{username:'الخلفية',password:'1234',role:'admin',active:true}]},'الخلفية',DEFAULT_LOGIN_PASSWORD);login({preventDefault(){}});check('existing default account migrates to requested password',!!currentUser);
-          reset({users:[{username:'الخلفية',password:DEFAULT_LOGIN_PASSWORD,role:'admin',active:true}]},'الخلفية',DEFAULT_LOGIN_PASSWORD);login({preventDefault(){}});check('requested account credentials',!!currentUser);
+          reset({users:[{username:'الخلفية',password:'1234',role:'admin',active:true}]},'الخلفية',DEFAULT_LOGIN_PASSWORD);login({preventDefault(){}});check('old saved password is migrated and login succeeds',!!currentUser);
+          reset({users:[{username:'الخلفية',password:DEFAULT_LOGIN_PASSWORD,role:'admin',active:true}]},' الخلفية ',' '+DEFAULT_LOGIN_PASSWORD+' ');login({preventDefault(){}});check('login tolerates accidental surrounding spaces',!!currentUser);
+          reset(null,'الخلفية',DEFAULT_LOGIN_PASSWORD);store[DBKEY]='{broken-json';login({preventDefault(){}});check('default admin login recovers from corrupt local database',!!currentUser);
+          reset({users:'malformed'},'الخلفية',DEFAULT_LOGIN_PASSWORD);login({preventDefault(){}});check('default admin login recovers from malformed users list',!!currentUser);
           reset({users:[{username:'staff',password:'custom-pass',role:'staff',active:true}]},'staff','custom-pass');login({preventDefault(){}});check('existing custom account remains valid',!!currentUser&&currentUser.username==='staff');
           reset({users:[{username:'disabled',password:'x',role:'staff',active:false}]},'disabled','x');login({preventDefault(){}});check('disabled account is rejected',!currentUser&&dom.loginError.style.display==='block');
+          reset({users:[]},'الخلفية','wrong-password');login({preventDefault(){}});check('wrong password is rejected',!currentUser&&dom.loginError.style.display==='block');
           """
           harness=harness.replace("__LOAD__",load_fn).replace("__LOGIN__",login_fn)
           Path("/tmp/bajil-login-regression.js").write_text(harness,encoding="utf-8")
           subprocess.run(["node","/tmp/bajil-login-regression.js"],check=True)
-          print("Validated",len(parser.parts),"inline JavaScript blocks and five login scenarios.")
+          print("Validated",len(parser.parts),"inline JavaScript blocks and eight login scenarios.")
           PY
 
       - name: Build installable APK
