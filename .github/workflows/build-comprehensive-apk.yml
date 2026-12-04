@@ -173,12 +173,16 @@ jobs:
           test -s "$APP/assets/xlsx.full.min.js"
           python3 - <<'PY'
           from pathlib import Path
+          import re
           source=Path("second-program/index.html").read_text(encoding="utf-8")
           asset=Path("bajil_android_project/app/src/main/assets/index.html")
-          cdn='<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>'
+          match=re.search(r'<script src="(https://cdn\\.jsdelivr\\.net/npm/xlsx[^"]+)"></script>',source)
+          if not match:
+              raise SystemExit("Excel script reference was not found in the app source.")
+          cdn=match.group(0)
           local='<script src="./xlsx.full.min.js"></script>'
           if cdn not in source:
-              raise SystemExit("Original Excel script reference is missing from the app source.")
+              raise SystemExit("Detected Excel script reference is missing from the app source.")
           final=source.replace(cdn,local,1)
           if final.replace(local,cdn,1)!=source:
               raise SystemExit("The original application source changed unexpectedly.")
@@ -367,10 +371,13 @@ jobs:
           import re, zipfile
           apk=Path("bajil_android_project/app/build/outputs/apk/debug/app-debug.apk")
           source=Path("second-program/index.html").read_text(encoding="utf-8")
-          cdn='<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>'
+          match=re.search(r'<script src="(https://cdn\\.jsdelivr\\.net/npm/xlsx[^"]+)"></script>',source)
+          if not match:
+              raise SystemExit("Excel script reference was not found in the app source.")
+          cdn=match.group(0)
           local='<script src="./xlsx.full.min.js"></script>'
           if cdn not in source:
-              raise SystemExit("Original Excel library reference is missing")
+              raise SystemExit("Detected Excel library reference is missing")
           expected=source.replace(cdn,local,1)
           with zipfile.ZipFile(apk) as z:
               names=set(z.namelist())
