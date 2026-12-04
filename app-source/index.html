@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>منظومة جمعية الخلفية الزراعية – الإصدار السابع المتكامل</title>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root{--g:#14532d;--gd:#0b321c;--gold:#d97706;--bg:#f3f7f4;--line:#d5e0d8;--red:#b91c1c}
@@ -640,8 +640,27 @@ function downloadCSV(rows,name){
 function exportCropReport(){cropReport();const rows=window.reportRows||[];if(window.XLSX)exportRowsXLSX(rows,'تقرير المحاصيل');else downloadCSV(rows,'تقرير المحاصيل')}
 function backup(){let a=document.createElement('a'),blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='نسخة_جمعية_الخلفية_'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
 function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.farmers)||!Array.isArray(x.finance))throw 0;if(!confirm('سيتم استبدال بيانات البرنامج الحالية. هل تريد المتابعة؟'))return;db={...db,...x,counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,...(x.counters||{})},journal:x.journal||[],cashOps:x.cashOps||[],contracts:x.contracts||[],loans:x.loans||[],livestock:x.livestock||[],followup:x.followup||[],adminMembers:x.adminMembers||[],incentives:x.incentives||[],auditLog:x.auditLog||[],agServices:x.agServices||[],agConsultations:x.agConsultations||[],milkDeliveries:x.milkDeliveries||[],milkSales:x.milkSales||[],vetRecords:x.vetRecords||[]};save();alert('تمت الاستعادة')}catch(_){alert('ملف النسخة الاحتياطية غير صالح')}e.target.value=''};r.readAsText(f)}
-function exportRowsXLSX(rows,name){if(!window.XLSX)return alert('مكتبة Excel غير متاحة. تحقق من الاتصال بالإنترنت');let ws=XLSX.utils.json_to_sheet(rows),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,name.slice(0,31));XLSX.writeFile(wb,name+'_'+today()+'.xlsx')}
-function exportExcel(){if(!window.XLSX){downloadCSV(db.farmers,'بيانات_المزارعين');alert('تم تصدير بيانات المزارعين بصيغة CSV. للحصول على جميع الأقسام دفعة واحدة استخدم النسخة الاحتياطية JSON.');return}let wb=XLSX.utils.book_new();[['المزارعون',db.farmers],['المحاصيل',db.crops],['الزراعة التعاقدية',db.contracts],['القروض والتمويل',db.loans],['الثروة الحيوانية والنحل',db.livestock],['المتابعة',db.followup],['الهيئة والوحدات',db.adminMembers],['الحوافز',db.incentives],['الخدمات الزراعية',db.agServices],['الاستشارات الزراعية',db.agConsultations],['توريد الألبان',db.milkDeliveries],['تسويق الألبان',db.milkSales],['العيادة البيطرية',db.vetRecords],['شراء ومسلخ الدواجن',db.poultryPurchases],['تسويق الدواجن',db.poultrySales],['المخزون',db.inventory],['الحسابات',db.finance],['حركات المخزون',db.movements],['دفتر اليومية',db.journal.map(({attachment,...x})=>x)],['الصندوق',db.cashOps.map(({attachment,...x})=>x)],['سجل الرقابة',db.auditLog||[]],['المستخدمون',db.users.map(({password,...x})=>x)]].forEach(([n,a])=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(a),n));XLSX.writeFile(wb,'بيانات_جمعية_الخلفية_'+today()+'.xlsx')}
+function styledExcelSheet(rows){
+ const ws=XLSX.utils.json_to_sheet(Array.isArray(rows)?rows:[]);
+ if(!ws['!ref'])return ws;
+ const range=XLSX.utils.decode_range(ws['!ref']);
+ ws['!cols']=Array.from({length:range.e.c+1},(_,i)=>({wch:Math.min(30,Math.max(14,...Array.from({length:range.e.r+1},(_,r)=>{const cell=ws[XLSX.utils.encode_cell({r,c:i})];return cell?String(cell.v??'').length+2:10})))}));
+ ws['!rows']=Array.from({length:range.e.r+1},(_,r)=>({hpt:r===0?30:24}));
+ ws['!autofilter']={ref:ws['!ref']};
+ for(let R=range.s.r;R<=range.e.r;R++)for(let C=range.s.c;C<=range.e.c;C++){
+  const addr=XLSX.utils.encode_cell({r:R,c:C});if(!ws[addr])continue;
+  ws[addr].s={
+   font:{name:'Arial',sz:11,bold:R===0,color:{rgb:R===0?'FFFFFFFF':'203040'}},
+   fill:{patternType:'solid',fgColor:{rgb:R===0?'17643A':(R%2===0?'EAF3FF':'FFFFFFFF')}},
+   alignment:{horizontal:'center',vertical:'center',wrapText:true},
+   border:{top:{style:'thin',color:{rgb:'AAB8C5'}},bottom:{style:'thin',color:{rgb:'AAB8C5'}},left:{style:'thin',color:{rgb:'AAB8C5'}},right:{style:'thin',color:{rgb:'AAB8C5'}}}
+  };
+ }
+ ws['!freeze']={xSplit:0,ySplit:1,topLeftCell:'A2',activePane:'bottomLeft',state:'frozen'};
+ return ws;
+}
+function exportRowsXLSX(rows,name){if(!window.XLSX)return alert('مكتبة Excel غير متاحة. تحقق من الاتصال بالإنترنت');let ws=styledExcelSheet(rows),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,name.slice(0,31));XLSX.writeFile(wb,name+'_'+today()+'.xlsx',{cellStyles:true})}
+function exportExcel(){if(!window.XLSX){downloadCSV(db.farmers,'بيانات_المزارعين');alert('تم تصدير بيانات المزارعين بصيغة CSV. للحصول على جميع الأقسام دفعة واحدة استخدم النسخة الاحتياطية JSON.');return}let wb=XLSX.utils.book_new();[['المزارعون',db.farmers],['المحاصيل',db.crops],['الزراعة التعاقدية',db.contracts],['القروض والتمويل',db.loans],['الثروة الحيوانية والنحل',db.livestock],['المتابعة',db.followup],['الهيئة والوحدات',db.adminMembers],['الحوافز',db.incentives],['الخدمات الزراعية',db.agServices],['الاستشارات الزراعية',db.agConsultations],['توريد الألبان',db.milkDeliveries],['تسويق الألبان',db.milkSales],['العيادة البيطرية',db.vetRecords],['شراء ومسلخ الدواجن',db.poultryPurchases],['تسويق الدواجن',db.poultrySales],['المخزون',db.inventory],['الحسابات',db.finance],['حركات المخزون',db.movements],['دفتر اليومية',db.journal.map(({attachment,...x})=>x)],['الصندوق',db.cashOps.map(({attachment,...x})=>x)],['سجل الرقابة',db.auditLog||[]],['المستخدمون',db.users.map(({password,...x})=>x)]].forEach(([n,a])=>XLSX.utils.book_append_sheet(wb,styledExcelSheet(a),n));XLSX.writeFile(wb,'بيانات_جمعية_الخلفية_'+today()+'.xlsx',{cellStyles:true})}
 const aliases={id:['رقم العضوية','العضوية','كود المزارع','farmerid','id','member id'],name:['اسم المزارع','المزارع','الاسم','name','farmer name'],village:['القرية','المحل','village'],isolation:['العزلة','isolation'],district:['المديرية','district'],governorate:['المحافظة','governorate'],phone:['الهاتف','رقم الهاتف','الجوال','phone'],cardType:['نوع البطاقة','نوع الوثيقة','card type','cardtype'],cardNumber:['رقم البطاقة','رقم الوثيقة','رقم الهوية','card number','cardnumber','national id'],membership:['الانتساب','الحالة','عضوية الجمعية','membership'],farmerId:['رقم العضوية','العضوية','كود المزارع','farmerid','id'],type:['المحصول','نوع المحصول','crop','crop type'],otherType:['محصول آخر','اسم المحصول'],area:['المساحة','المساحة هكتار','area'],seed:['البذور','كمية البذور','seed'],yield:['الإنتاج','الانتاج','الإنتاج كجم','yield'],season:['الموسم','الموسم الزراعي','season'],date:['التاريخ','تاريخ التسجيل','date'],code:['الكود','كود الصنف','code'],qty:['الكمية','الرصيد','qty','quantity'],unit:['الوحدة','unit'],desc:['البيان','الوصف','التفاصيل','description'],debit:['مدين','مديونية','قرض','debit'],credit:['دائن','سداد','credit'],amount:['المبلغ','amount'],status:['الحالة','status']};
 function norm(s){return String(s??'').trim().toLowerCase().replace(/[ًٌٍَُِّْـ]/g,'').replace(/[\s_\-\/]/g,'')}
 function guessTarget(headers){let h=headers.map(norm);if(h.some(x=>aliases.type.some(a=>norm(a)===x))&&h.some(x=>aliases.area.some(a=>norm(a)===x)))return'crops';if(h.some(x=>aliases.code.some(a=>norm(a)===x))&&h.some(x=>aliases.qty.some(a=>norm(a)===x)))return'inventory';if(h.some(x=>aliases.id.some(a=>norm(a)===x))&&h.some(x=>aliases.name.some(a=>norm(a)===x)))return'farmers';if(h.some(x=>aliases.debit.some(a=>norm(a)===x))||h.some(x=>aliases.credit.some(a=>norm(a)===x)))return'finance';return''}
