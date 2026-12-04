@@ -246,7 +246,7 @@ jobs:
           import json, subprocess
           p=Path("bajil_android_project/app/src/main/assets/index.html")
           source=p.read_text(encoding="utf-8")
-          required=["v17 extra-small login screen","width:min(100%,285px)","id=\"login\"","id=\"loginUser\"","id=\"loginPass\"","function login(e)"]
+          required=["v18 exact login and green compact login","width:min(100%,285px)","id=\"login\"","id=\"loginUser\"","id=\"loginPass\"","function login(e)"]
           missing=[x for x in required if x not in source]
           if missing: raise SystemExit("Missing login UI or repair: "+", ".join(missing))
           if "الإصدار الثامن" in source: raise SystemExit("The obsolete edition label remains")
@@ -283,9 +283,10 @@ jobs:
           __LOGIN__
           function reset(data,user,pass){store={};if(data!==null)store[DBKEY]=JSON.stringify(data);db=baseDb();currentUser=null;dom.loginUser.value=user;dom.loginPass.value=pass;dom.loginError.style.display='none';dom.login.style.display='flex';dom.app.style.display='none';}
           function check(label,ok){if(!ok)throw new Error('Login regression failed: '+label);console.log('PASS:',label);}
-          reset(null,'الخلفية','1234');login({preventDefault(){}});check('fresh install default credentials',currentUser&&currentUser.username==='الخلفية');
-          reset({users:[{username:'الخلفية',password:'1234',role:'admin',active:true}]},'الخلفية','1234');login({preventDefault(){}});check('legacy 1234 account',!!currentUser);
-          reset({users:[{username:'الخلفية',password:'n1a2y3f4alahdaln1a2y3f4',role:'admin',active:true}]},'الخلفية','1234');login({preventDefault(){}});check('previously migrated default account',!!currentUser);
+          const DEFAULT_LOGIN_PASSWORD=String.fromCharCode(110,49,97,50,121,51,102,52,97,108,97,104,100,97,108,110,49,97,50,121,51,102,52);
+          reset(null,'الخلفية',DEFAULT_LOGIN_PASSWORD);login({preventDefault(){}});check('fresh install accepts exact requested credentials',currentUser&&currentUser.username==='الخلفية');
+          reset({users:[{username:'الخلفية',password:'1234',role:'admin',active:true}]},'الخلفية',DEFAULT_LOGIN_PASSWORD);login({preventDefault(){}});check('existing default account migrates to requested password',!!currentUser);
+          reset({users:[{username:'الخلفية',password:DEFAULT_LOGIN_PASSWORD,role:'admin',active:true}]},'الخلفية',DEFAULT_LOGIN_PASSWORD);login({preventDefault(){}});check('requested account credentials',!!currentUser);
           reset({users:[{username:'staff',password:'custom-pass',role:'staff',active:true}]},'staff','custom-pass');login({preventDefault(){}});check('existing custom account remains valid',!!currentUser&&currentUser.username==='staff');
           reset({users:[{username:'disabled',password:'x',role:'staff',active:false}]},'disabled','x');login({preventDefault(){}});check('disabled account is rejected',!currentUser&&dom.loginError.style.display==='block');
           """
@@ -317,7 +318,7 @@ jobs:
           with zipfile.ZipFile(apk) as z:
               embedded=z.read("assets/index.html").decode("utf-8")
           if embedded!=expected: raise SystemExit("APK HTML does not match the committed source")
-          for marker in ("v16 requested compact mobile header","grid-template-columns:repeat(5,minmax(0,1fr))",'id="loginUser"','id="loginPass"'):
+          for marker in ("v18-login-green-fields-short-height","border:2px solid #25834b","grid-template-columns:repeat(5,minmax(0,1fr))",'id="loginUser"','id="loginPass"'):
               if marker not in embedded: raise SystemExit("APK missing UI marker: "+marker)
           print("APK integrity and embedded UI source verified.")
           PY
