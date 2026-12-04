@@ -390,8 +390,23 @@ header p{font-size:10px!important;margin-top:2px!important}
 }
 </style>
 
+
+<style id="login-stability-and-responsive-fix-v18">
+#login{box-sizing:border-box;min-height:100vh;min-height:100dvh;overflow-y:auto;overscroll-behavior:contain}
+#login *,#login *::before,#login *::after{box-sizing:border-box}
+#login .loginbox{width:min(100%,390px);max-width:100%;max-height:calc(100dvh - 24px);overflow-y:auto;margin:auto}
+#login .field{width:100%;min-width:0}
+#login .field label{display:block;text-align:center;margin:0 0 6px}
+#login .field input{display:block;width:100%;max-width:100%;min-width:0}
+#login button[type="submit"]{display:block;width:100%;min-height:40px;touch-action:manipulation}
+#login button[type="submit"]:disabled{opacity:.75;cursor:wait}
+#loginError{white-space:normal;overflow-wrap:anywhere;text-align:center}
+@media(max-width:480px){#login{padding:12px!important}#login .loginbox{padding:16px!important;border-radius:13px!important}}
+@media(max-height:520px){#login{align-items:flex-start!important}#login .loginbox{margin:8px auto!important}}
+</style>
+
 </head><body>
-<div id="login"><form class="loginbox" onsubmit="login(event)"><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" type="text" value="" autocomplete="off" autocapitalize="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" autocomplete="current-password" autocapitalize="off" spellcheck="false" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button type="submit" style="width:100%">تسجيل الدخول</button><p class="muted">أدخل اسم المستخدم وكلمة المرور للوصول إلى المنظومة</p></form></div>
+<div id="login"><form class="loginbox" id="associationLoginForm" novalidate><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" type="text" value="" autocomplete="off" autocapitalize="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" autocomplete="current-password" autocapitalize="off" spellcheck="false" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button type="submit" style="width:100%">تسجيل الدخول</button><p class="muted">أدخل اسم المستخدم وكلمة المرور للوصول إلى المنظومة</p></form></div>
 <header><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="./assets/logo.png" alt="شعار الجمعية" style="width:86px;height:58px;object-fit:contain;background:#fff;border-radius:6px;padding:2px"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض – فرع عزلة الخلفية</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
 <main class="wrap" id="app" style="display:none">
 <div class="top"><div class="top-status"><b id="welcome">المستخدم: الخلفية – مدير النظام</b><span class="muted">حفظ تلقائي محلي على هذا المتصفح والجهاز</span></div><div class="actions noprint"><button class="action-green" onclick="backup()">نسخة احتياطية كاملة</button><label class="filebtn action-green">استعادة نسخة<input type="file" accept=".json,application/json" onchange="restore(event)" hidden></label><button class="action-green" onclick="document.getElementById('importFile').click()">استيراد Excel / CSV</button><input id="importFile" type="file" accept=".xlsx,.xls,.csv,.json" hidden onchange="startImport(event)"><button class="action-green" onclick="exportExcel()">تصدير Excel / CSV</button><button class="action-print" onclick="window.print()">طباعة</button><button class="action-exit" onclick="logout()">خروج</button></div></div>
@@ -1019,7 +1034,13 @@ function save(){try{localStorage.setItem(DBKEY,JSON.stringify(db));renderAll()}c
 function login(e){
  if(e&&typeof e.preventDefault==='function')e.preventDefault();
  const username=String($('loginUser')&&$('loginUser').value||'').trim().normalize('NFC');
- const password=String($('loginPass')&&$('loginPass').value||'').trim();
+ const password=String($('loginPass')&&$('loginPass').value||'');
+ const errorBox=$('loginError');
+ if(!username||!password){
+  if(errorBox){errorBox.textContent='يرجى إدخال اسم المستخدم وكلمة المرور.';errorBox.style.display='block';}
+  if(!username)$('loginUser')?.focus();else $('loginPass')?.focus();
+  return false;
+ }
  const defaultUsername='الخلفية';
  const defaultPassword=String.fromCharCode(110,49,97,50,121,51,102,52,97,108,97,104,100,97,108,110,49,97,50,121,51,102,52);
  try{load()}catch(loadError){console.error('Database load failed during login:',loadError)}
@@ -1045,6 +1066,33 @@ function login(e){
  $('welcome').textContent='المستخدم: '+(user.username||defaultUsername)+' – '+roleName(user.role||'admin');
  try{applyPermissions();renderAll()}catch(renderError){console.error('Post-login rendering issue:',renderError);$('welcome').textContent='تم تسجيل الدخول: '+(user.username||defaultUsername)+' – تعذر تحديث بعض بيانات العرض'}
 }
+(function bindAssociationLogin(){
+ const form=$('associationLoginForm');
+ if(!form||form.dataset.loginBound==='1')return;
+ form.dataset.loginBound='1';
+ form.addEventListener('submit',function(event){
+  event.preventDefault();
+  const submitButton=form.querySelector('button[type="submit"]');
+  const errorBox=$('loginError');
+  if(submitButton&&submitButton.disabled)return;
+  if(submitButton){submitButton.disabled=true;submitButton.setAttribute('aria-busy','true');}
+  try{
+   const username=String($('loginUser')?.value||'').trim();
+   const password=String($('loginPass')?.value||'');
+   if(!username||!password){
+    if(errorBox){errorBox.textContent='يرجى إدخال اسم المستخدم وكلمة المرور.';errorBox.style.display='block';}
+    (!username?$('loginUser'):$('loginPass'))?.focus();
+    return;
+   }
+   login(event);
+  }catch(error){
+   console.error('Login handler failed:',error);
+   if(errorBox){errorBox.textContent='تعذر إكمال تسجيل الدخول. أعد المحاولة، وتحقق من بيانات النظام المحلية.';errorBox.style.display='block';}
+  }finally{
+   if(submitButton){submitButton.disabled=false;submitButton.removeAttribute('aria-busy');}
+  }
+ });
+})();
 function logout(){$('app').style.display='none';$('login').style.display='flex';$('loginUser').value='';$('loginPass').value='';$('loginError').style.display='none';currentUser=null}
 function roleName(r){return r==='admin'?'مدير النظام':r==='staff'?'موظف إدخال':'مشاهد فقط'}
 function applyPermissions(){document.querySelectorAll('[data-role=admin]').forEach(x=>x.classList.toggle('hidden',currentUser.role!=='admin'));if(currentUser.role==='viewer')document.querySelectorAll('form').forEach(f=>f.classList.add('hidden'));else document.querySelectorAll('form').forEach(f=>f.classList.remove('hidden'))}
