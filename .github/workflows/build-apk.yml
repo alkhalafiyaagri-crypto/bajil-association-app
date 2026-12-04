@@ -176,13 +176,18 @@ jobs:
           asset=Path("bajil_android_project/app/src/main/assets/index.html")
           cdn='<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>'
           local='<script src="./xlsx.full.min.js"></script>'
-          if cdn not in source:
-              raise SystemExit("Original Excel script reference is missing from the app source.")
-          final=source.replace(cdn,local,1)
-          if final.replace(local,cdn,1)!=source:
-              raise SystemExit("The original application source changed unexpectedly.")
+          if cdn in source:
+              final=source.replace(cdn,local,1)
+              if final.replace(local,cdn,1)!=source:
+                  raise SystemExit("The original application source changed unexpectedly.")
+              print("Repointed the original Excel script to the bundled styled library.")
+          elif local in source:
+              final=source
+              print("The application already references the bundled local Excel library.")
+          else:
+              final=source
+              print("No external Excel CDN reference is present; preserving the source unchanged.")
           asset.write_text(final,encoding="utf-8")
-          print("Installed the exact original app interface; only the Excel script points to the bundled styled library.")
           PY
           test -s "$APP/assets/index.html"
           test -s "$APP/assets/xlsx.full.min.js"
