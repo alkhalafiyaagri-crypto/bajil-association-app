@@ -1,4 +1,5 @@
 # Rebuild requested for zero-top-gap and English-header cleanup v10.
+# Trigger current backup, restore, smart Excel import and print repairs.
 # Trigger rebuild for the verified exported Excel cell-style update.
 # Rebuild current centered one-line association header revision v9
 # CI trigger commit for the verified header build.
