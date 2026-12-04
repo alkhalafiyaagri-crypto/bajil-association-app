@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>منظومة جمعية الخلفية الزراعية – الإصدار الثامن الشامل</title>
+<title>منظومة جمعية الخلفية الزراعية الشاملة</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
@@ -218,8 +218,73 @@ body{
  .top .actions button,.top .actions .filebtn{height:34px!important;min-height:34px!important;max-height:34px!important;padding:0 8px!important;font-size:10px!important}
 }
 </style>
-\n</head><body>
-<div id="login"><form class="loginbox" onsubmit="login(event)"><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية – الإصدار الثامن</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" type="text" value="" autocomplete="off" autocapitalize="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" autocomplete="new-password" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button style="width:100%">تسجيل الدخول</button><p class="muted">أدخل اسم المستخدم وكلمة المرور للوصول إلى المنظومة</p></form></div>
+\n
+<style id="association-mobile-login-header-dashboard-v16">
+/* تقليل الفراغ العلوي وضبط شريط الجمعية دون تغيير أبعاد الشعار */
+header{
+ width:min(100%,820px)!important;
+ margin:0 auto!important;
+ padding:7px 12px!important;
+ border-radius:0 0 13px 13px!important;
+}
+header>div{gap:10px!important;align-items:center!important}
+header h1{font-size:15px!important;line-height:1.35!important}
+header p{font-size:10px!important;margin-top:2px!important}
+.wrap{margin:5px auto 12px!important;padding-left:7px!important;padding-right:7px!important}
+/* بطاقة دخول مختصرة ومتوازنة مع بقاء صورة الشعار بمقاسها الأصلي */
+#login{padding:8px!important;overflow-y:auto!important}
+.loginbox{
+ width:350px!important;max-width:100%!important;
+ padding:13px 16px!important;border-radius:12px!important;
+ max-height:calc(100dvh - 16px)!important;overflow-y:auto!important;
+}
+.loginbox .brand-logo{
+ width:min(190px,52vw)!important;max-height:116px!important;
+ margin:0 auto 5px!important;
+}
+.loginbox h2{font-size:14px!important;line-height:1.4!important;margin:4px 0!important}
+.loginbox>p:first-of-type{font-size:11px!important;margin:2px 0 7px!important}
+.loginbox .field{margin:7px 0!important;text-align:center!important}
+.loginbox .field>label{
+ display:block!important;text-align:center!important;
+ margin:0 0 4px!important;font-size:12px!important;
+}
+.loginbox .field>input{
+ height:36px!important;min-height:36px!important;
+ padding:5px 9px!important;text-align:center!important;
+}
+.loginbox>button{height:38px!important;margin-top:3px!important}
+.loginbox .muted{font-size:10px!important;margin:6px 0 0!important}
+@media(max-width:560px){
+ header{width:100%!important;padding:6px 9px!important}
+ header h1{font-size:12px!important}
+ header p{font-size:9px!important}
+ header>div>img{flex:0 0 86px!important;width:86px!important;height:58px!important}
+ .wrap{margin-top:3px!important}
+ .kpis{
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:4px!important;margin:5px 0!important;
+ }
+ .kpis>.kpi{
+  height:45px!important;min-height:45px!important;max-height:45px!important;
+  padding:3px 2px!important;border-width:1px!important;border-radius:8px!important;
+ }
+ .kpis>.kpi small{
+  font-size:7px!important;line-height:1.12!important;
+  min-height:2.2em!important;-webkit-line-clamp:2!important;
+ }
+ .kpis>.kpi strong{font-size:10px!important;line-height:1.1!important}
+}
+@media(max-width:360px){
+ .kpis{gap:3px!important}
+ .kpis>.kpi{height:42px!important;min-height:42px!important;max-height:42px!important}
+ .kpis>.kpi small{font-size:6.5px!important}
+ .kpis>.kpi strong{font-size:9px!important}
+}
+</style>
+
+</head><body>
+<div id="login"><form class="loginbox" onsubmit="login(event)"><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" type="text" value="" autocomplete="off" autocapitalize="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" autocomplete="new-password" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button style="width:100%">تسجيل الدخول</button><p class="muted">أدخل اسم المستخدم وكلمة المرور للوصول إلى المنظومة</p></form></div>
 <header><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="./assets/logo.png" alt="شعار الجمعية" style="width:86px;height:58px;object-fit:contain;background:#fff;border-radius:6px;padding:2px"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض – فرع عزلة الخلفية</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
 <main class="wrap" id="app" style="display:none">
 <div class="top"><div class="top-status"><b id="welcome">المستخدم: الخلفية – مدير النظام</b><span class="muted">حفظ تلقائي محلي على هذا المتصفح والجهاز</span></div><div class="actions noprint"><button class="action-green" onclick="backup()">نسخة احتياطية كاملة</button><label class="filebtn action-green">استعادة نسخة<input type="file" accept=".json,application/json" onchange="restore(event)" hidden></label><button class="action-green" onclick="document.getElementById('importFile').click()">استيراد Excel / CSV</button><input id="importFile" type="file" accept=".xlsx,.xls,.csv,.json" hidden onchange="startImport(event)"><button class="action-green" onclick="exportExcel()">تصدير Excel / CSV</button><button class="action-print" onclick="window.print()">طباعة</button><button class="action-exit" onclick="logout()">خروج</button></div></div>
