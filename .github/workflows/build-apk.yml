@@ -276,7 +276,7 @@ jobs:
           const DBKEY='bajil_khalfiyah_v11',OLDKEY='bajil_khalfiyah_v10',OLDERKEY='bajil_khalfiyah_v9';
           let db=baseDb(),currentUser=null,store={};
           const dom={loginUser:{value:''},loginPass:{value:''},loginError:{style:{},textContent:''},login:{style:{}},app:{style:{}},welcome:{textContent:''}};
-          const localStorage={getItem:k=>Object.prototype.hasOwnProperty.call(store,k)?store[k]:null};
+          const localStorage={getItem:k=>Object.prototype.hasOwnProperty.call(store,k)?store[k]:null,setItem:(k,v)=>{store[k]=v}};
           const $=id=>dom[id],today=()=> '2026-12-04',uid=()=> 'test-id',alert=()=>{},roleName=r=>r==='admin'?'مدير النظام':'موظف',applyPermissions=()=>{},renderAll=()=>{};
           function baseDb(){return {farmers:[],crops:[],inventory:[],finance:[],movements:[],users:[],counters:{},journal:[],cashOps:[],contracts:[],loans:[],livestock:[],followup:[],adminMembers:[],incentives:[],auditLog:[],agServices:[],agConsultations:[],milkDeliveries:[],milkSales:[],vetRecords:[],poultryPurchases:[],poultrySales:[],beeHives:[],beeOperations:[],seedBankMoves:[],dieselMoves:[],mechOps:[]};}
           __LOAD__
@@ -285,6 +285,7 @@ jobs:
           function check(label,ok){if(!ok)throw new Error('Login regression failed: '+label);console.log('PASS:',label);}
           const DEFAULT_LOGIN_PASSWORD=String.fromCharCode(110,49,97,50,121,51,102,52,97,108,97,104,100,97,108,110,49,97,50,121,51,102,52);
           reset(null,'الخلفية',DEFAULT_LOGIN_PASSWORD);login({preventDefault(){}});check('fresh install accepts exact requested credentials',currentUser&&currentUser.username==='الخلفية');
+          check('default login migration is persisted locally',!!store[DBKEY]&&JSON.parse(store[DBKEY]).users.some(x=>x.username==='الخلفية'&&x.password===DEFAULT_LOGIN_PASSWORD));
           reset({users:[{username:'الخلفية',password:'1234',role:'admin',active:true}]},'الخلفية',DEFAULT_LOGIN_PASSWORD);login({preventDefault(){}});check('old saved password is migrated and login succeeds',!!currentUser);
           reset({users:[{username:'الخلفية',password:DEFAULT_LOGIN_PASSWORD,role:'admin',active:true}]},' الخلفية ',' '+DEFAULT_LOGIN_PASSWORD+' ');login({preventDefault(){}});check('login tolerates accidental surrounding spaces',!!currentUser);
           reset(null,'الخلفية',DEFAULT_LOGIN_PASSWORD);store[DBKEY]='{broken-json';login({preventDefault(){}});check('default admin login recovers from corrupt local database',!!currentUser);
@@ -296,7 +297,7 @@ jobs:
           harness=harness.replace("__LOAD__",load_fn).replace("__LOGIN__",login_fn)
           Path("/tmp/bajil-login-regression.js").write_text(harness,encoding="utf-8")
           subprocess.run(["node","/tmp/bajil-login-regression.js"],check=True)
-          print("Validated",len(parser.parts),"inline JavaScript blocks and eight login scenarios.")
+          print("Validated",len(parser.parts),"inline JavaScript blocks and nine login scenarios.")
           PY
 
       - name: Build installable APK
