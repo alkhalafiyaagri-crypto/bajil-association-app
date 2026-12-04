@@ -146,6 +146,18 @@ body{
 }
 </style>
 
+
+<style id="aqua-mint-background-v13">
+html{background:#c8fff1}
+body{
+ background-color:#c8fff1!important;
+ background-image:
+  radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.88) 0,rgba(255,255,255,0) 36%),
+  radial-gradient(ellipse at 88% 82%,rgba(48,220,181,.30) 0,rgba(48,220,181,0) 38%),
+  linear-gradient(135deg,#dffff7 0%,#baf5e8 48%,#e8fff9 100%)!important;
+ background-attachment:fixed;
+}
+</style>
 </head><body>
 <div id="login"><form class="loginbox" onsubmit="login(event)"><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية – الإصدار الثامن</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" type="text" value="" autocomplete="off" autocapitalize="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" autocomplete="new-password" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button style="width:100%">تسجيل الدخول</button><p class="muted">أدخل اسم المستخدم وكلمة المرور للوصول إلى المنظومة</p></form></div>
 <header><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="./assets/logo.png" alt="شعار الجمعية" style="width:86px;height:58px;object-fit:contain;background:#fff;border-radius:6px;padding:2px"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض – فرع عزلة الخلفية</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
