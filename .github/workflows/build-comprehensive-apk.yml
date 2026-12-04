@@ -176,7 +176,7 @@ jobs:
           import re
           source=Path("second-program/index.html").read_text(encoding="utf-8")
           asset=Path("bajil_android_project/app/src/main/assets/index.html")
-          match=re.search(r'<script src="(https://cdn\\.jsdelivr\\.net/npm/xlsx[^"]+)"></script>',source)
+          match=re.search(r'<script src="(https://cdn\.jsdelivr\.net/npm/xlsx[^"]+)"></script>',source)
           if not match:
               raise SystemExit("Excel script reference was not found in the app source.")
           cdn=match.group(0)
@@ -371,7 +371,7 @@ jobs:
           import re, zipfile
           apk=Path("bajil_android_project/app/build/outputs/apk/debug/app-debug.apk")
           source=Path("second-program/index.html").read_text(encoding="utf-8")
-          match=re.search(r'<script src="(https://cdn\\.jsdelivr\\.net/npm/xlsx[^"]+)"></script>',source)
+          match=re.search(r'<script src="(https://cdn\.jsdelivr\.net/npm/xlsx[^"]+)"></script>',source)
           if not match:
               raise SystemExit("Excel script reference was not found in the app source.")
           cdn=match.group(0)
