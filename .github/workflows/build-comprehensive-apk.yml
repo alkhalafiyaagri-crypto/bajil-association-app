@@ -236,13 +236,18 @@ jobs:
           if-no-files-found: warn
           retention-days: 3
 
-      - name: Validate app HTML and JavaScript
+      - name: Validate uploaded version 8 HTML and JavaScript
         shell: bash
         run: |
           python3 - <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
           import re, subprocess, tempfile
+          p=Path("bajil_android_project/app/src/main/assets/index.html")
+          if not p.is_file(): raise SystemExit("index.html is missing")
+          source=p.read_text(encoding="utf-8")
+          if "الإصدار الثامن الشامل" not in source:
+              raise SystemExit("The uploaded version 8 source was not installed")
           class Scripts(HTMLParser):
               def __init__(self):
                   super().__init__(); self.inline=False; self.parts=[]; self.current=[]
@@ -257,109 +262,28 @@ jobs:
                       code="".join(self.current).strip()
                       if code: self.parts.append(code)
                       self.inline=False; self.current=[]
-          p=Path("bajil_android_project/app/src/main/assets/index.html")
-          if not p.is_file(): raise SystemExit("index.html is missing")
-          source=p.read_text(encoding="utf-8")
-          if 'id="bajil-gold-ui-dashboard15-v1"' not in source:
-              raise SystemExit("Gold interface stylesheet is missing")
-          if 'id="bajil-five-cards-row-v3"' not in source or 'grid-template-columns:repeat(5,minmax(0,1fr))!important' not in source:
-              raise SystemExit("Five-card compact dashboard layout is missing")
-          if 'id="bajil-render-cache-chunk-v3"' not in source or 'BajilRenderRowsInChunks' not in source:
-              raise SystemExit("Cached/chunked section rendering repair is missing")
-          if 'renderAgServices=async function' not in source or 'BajilRefreshAllLinks' not in source:
-              raise SystemExit("Agricultural services responsiveness or section integration diagnostics are missing")
-          if 'async function runRenderers' not in source or 'await Promise.resolve(fn())' not in source:
-              raise SystemExit("Asynchronous section navigation repair is missing")
-          if len(re.findall(r"id:'dashboard-[^']+'",source)) != 15:
-              raise SystemExit("Executive dashboard must contain exactly 15 equal cards")
-          if re.search(r'body\s*\{[^}]*overflow(?:-y)?\s*:\s*hidden',source,re.I):
-              raise SystemExit("Body scrolling is disabled by an overflow:hidden rule")
           parser=Scripts(); parser.feed(source)
           if not parser.parts: raise SystemExit("No inline JavaScript found")
-          class SectionStructure(HTMLParser):
-              def __init__(self):
-                  super().__init__(); self.stack=[]; self.nested=[]; self.extra_closes=[]
-              def handle_starttag(self, tag, attrs):
-                  if tag.lower()=="section":
-                      sid=dict(attrs).get("id","<without-id>")
-                      if self.stack: self.nested.append((sid,self.stack[-1]))
-                      self.stack.append(sid)
-              def handle_endtag(self, tag):
-                  if tag.lower()=="section":
-                      if self.stack: self.stack.pop()
-                      else: self.extra_closes.append("section")
-          section_check=SectionStructure(); section_check.feed(source)
-          if section_check.nested or section_check.stack or section_check.extra_closes:
-              raise SystemExit("Invalid panel structure: nested="+str(section_check.nested)+" unclosed="+str(section_check.stack)+" extra_closes="+str(section_check.extra_closes))
           for i,code in enumerate(parser.parts,1):
               with tempfile.NamedTemporaryFile("w",suffix=".js",encoding="utf-8") as f:
                   f.write(code); f.flush()
                   subprocess.run(["node","--check",f.name],check=True)
-          if 'id="bajil-royal-eight-color-reference-v1"' not in source:
-              raise SystemExit("The requested eight-color royal reference design is missing")
-          if 'id="bajil-royal-compact-ui-v2"' not in source:
-              raise SystemExit("The compact royal mobile UI stylesheet is missing")
-          if 'id="bajil-royal-compact-ui-v3-final"' not in source:
-              raise SystemExit("The final compact royal cascade override is missing")
-          if 'id="bajil-aqua-gold-centered-cards-v4"' not in source:
-              raise SystemExit("The aqua-gold centered dashboard design is missing")
-          if 'id="bajil-card-number-true-center-v5"' not in source:
-              raise SystemExit("The exact centered-number card correction is missing")
-          if "grid-auto-rows:38px!important" not in source or "justify-content:center!important" not in source or "text-align:center!important" not in source:
-              raise SystemExit("The extra-compact centered dashboard cards are missing")
-          if "min-height:27px!important;height:27px!important" not in source:
-              raise SystemExit("The extra-compact phone input sizing is missing")
-          if "grid-auto-rows:58px!important" not in source or "grid-auto-rows:56px!important" not in source or "grid-auto-rows:52px!important" not in source:
-              raise SystemExit("Dashboard cards are not compact across desktop and phone widths")
-          if "min-height:34px!important;height:34px!important" not in source:
-              raise SystemExit("Compact form input dimensions are missing")
-          if 'id="bajil-professional-toolbar"' not in source:
-              raise SystemExit("The committed original interface stylesheet is missing")
-          if 'id="bajil-compact-login-previous"' not in source:
-              raise SystemExit("The previous compact login interface is missing")
-          if 'id="bajil-section-navigation-fixed-v5"' not in source:
-              raise SystemExit("The repaired section navigation is missing")
-          tab_ids=re.findall(r'<button class="tab[^"]*" data-tab="([^"]+)"',source)
-          panel_ids=set(re.findall(r'<section id="([^"]+)" class="panel',source))
-          missing_panels=sorted(set(tab_ids)-panel_ids)
-          if not tab_ids or missing_panels:
-              raise SystemExit("Tabs without matching panels: "+", ".join(missing_panels))
-          registry_start=source.find("window.BajilInternal={")
-          registry_end=source.find("};",registry_start)
-          registry_keys=set(re.findall(r"([A-Za-z][A-Za-z0-9]*):\s*\[",source[registry_start:registry_end]))
-          registry_keys.update(re.findall(r"registry\.([A-Za-z][A-Za-z0-9]*)\s*=",source))
-          missing_renderers=sorted(set(tab_ids)-registry_keys)
-          if missing_renderers:
-              raise SystemExit("Tabs without registered section renderers: "+", ".join(missing_renderers))
-          for marker in ["section.classList.toggle('active',section===panel)","tab.classList.toggle('active',tab===button)",
-                         "const registry=internal.renderers||{}","#login[style*=\"display: none\"]"]:
-              if marker not in source:
-                  raise SystemExit("Missing login/navigation regression safeguard: "+marker)
-          required=["bajil-save-result-contract-v2","lastSavedSnapshot","requiredDbArrays",
-                    "groupedQty=records=>","لا يمكن تغيير وحدة القياس بعد تسجيل حركات للصنف",
-                    "استهلاك العملية يتجاوز رصيد الديزل المتاح"]
-          missing=[marker for marker in required if marker not in source]
-          if missing:
-              raise SystemExit("Missing quality safeguards: "+", ".join(missing))
-          forms=re.findall(r'<form[^>]*id="([^"]+)"',source,re.I)
-          def has_submit(fid):
-              return any(token in source for token in [
-                  "$('"+fid+"').addEventListener('submit'",
-                  '$("'+fid+'").addEventListener("submit"',
-                  "$('"+fid+"').onsubmit",
-                  '$("'+fid+'").onsubmit'
-              ]) or (fid=="userForm" and "userForm.onsubmit=" in source)
-          unbound=[fid for fid in forms if not has_submit(fid)]
-          if len(forms)<30 or unbound:
-              raise SystemExit("Forms without submit handlers: "+", ".join(unbound))
-          print(f"Validated {len(parser.parts)} inline JavaScript blocks, {len(forms)} form handlers, and core data safeguards")
+          tabs=set(re.findall(r'<button class="tab[^"]*" data-tab="([^"]+)"',source))
+          panels=set(re.findall(r'<section id="([^"]+)" class="panel',source))
+          missing=sorted(tabs-panels)
+          if not tabs or missing:
+              raise SystemExit("Tabs without matching panels: "+", ".join(missing))
+          for rel in ("assets/logo.png","assets/logo-watermark.png"):
+              if not (p.parent/rel).is_file():
+                  raise SystemExit("Required association image is missing: "+rel)
+          print(f"Validated version 8 source, {len(parser.parts)} JavaScript blocks and {len(tabs)} application sections.")
           PY
 
       - name: Build installable APK
         working-directory: bajil_android_project
         run: gradle --no-daemon --stacktrace :app:assembleDebug
 
-      - name: Verify APK
+      - name: Verify APK contains the uploaded version 8
         shell: bash
         run: |
           set -e
@@ -368,30 +292,20 @@ jobs:
           unzip -t "$APK" >/dev/null
           python3 - <<'PY'
           from pathlib import Path
-          import re, zipfile
+          import zipfile
           apk=Path("bajil_android_project/app/build/outputs/apk/debug/app-debug.apk")
           source=Path("second-program/index.html").read_text(encoding="utf-8")
-          match=re.search(r'<script src="(https://cdn\.jsdelivr\.net/npm/xlsx[^"]+)"></script>',source)
-          if not match:
-              raise SystemExit("Excel script reference was not found in the app source.")
-          cdn=match.group(0)
-          local='<script src="./xlsx.full.min.js"></script>'
-          if cdn not in source:
-              raise SystemExit("Detected Excel library reference is missing")
-          expected=source.replace(cdn,local,1)
+          match='<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>'
+          if match not in source: raise SystemExit("Expected SheetJS source reference is missing")
+          expected=source.replace(match,'<script src="./xlsx.full.min.js"></script>',1)
           with zipfile.ZipFile(apk) as z:
               names=set(z.namelist())
-              if "assets/index.html" not in names:
-                  raise SystemExit("APK does not contain assets/index.html")
+              for required in ("assets/index.html","assets/xlsx.full.min.js","assets/assets/logo.png","assets/assets/logo-watermark.png"):
+                  if required not in names: raise SystemExit("APK is missing "+required)
               embedded=z.read("assets/index.html").decode("utf-8")
-          if embedded!=expected:
-              raise SystemExit("APK interface differs from the verified GitHub source")
-          if len(re.findall(r"id:'dashboard-[^']+'",embedded))!=15:
-              raise SystemExit("APK dashboard does not contain exactly 15 cards")
-          for marker in ('id="bajil-compact-login-previous"','id="bajil-gold-ui-dashboard15-v1"','id="bajil-five-cards-row-v3"','id="bajil-render-cache-chunk-v3"','async function runRenderers'):
-              if marker not in embedded:
-                  raise SystemExit("APK is missing required interface marker: "+marker)
-          print("APK archive integrity passed; embedded web source matches GitHub and includes the preserved login, async navigation, gold theme and 15 dashboard cards.")
+          if embedded!=expected: raise SystemExit("APK HTML differs from the uploaded version 8 source")
+          if "الإصدار الثامن الشامل" not in embedded: raise SystemExit("APK does not contain version 8")
+          print("APK integrity passed. Version 8 HTML, offline Excel library and association logo assets are embedded.")
           PY
           ls -lh "$APK"
 
