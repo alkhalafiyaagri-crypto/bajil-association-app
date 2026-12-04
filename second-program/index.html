@@ -5059,6 +5059,31 @@ body>header.association-header:after{display:none!important;content:none!importa
    return true;
   }catch(error){notifySaveFailure(error);return false;}
  };
+ /* Await the native/browser save operation and report completion for every export button. */
+ const exportExcelOriginal=window.exportExcel;
+ window.exportExcel=async function(){
+  window.__lastFileSavePromise=null;
+  try{
+   if(typeof exportExcelOriginal!=='function')throw new Error('وظيفة تصدير Excel غير متاحة');
+   exportExcelOriginal();
+   if(!window.__lastFileSavePromise)return false;
+   await window.__lastFileSavePromise;
+   say('تم إنشاء ملف Excel وإرساله إلى مجلد التنزيلات.');
+   return true;
+  }catch(error){notifySaveFailure(error);return false;}
+ };
+ const backupExcelOriginal=window.backupExcel;
+ window.backupExcel=async function(){
+  window.__lastFileSavePromise=null;
+  try{
+   if(typeof backupExcelOriginal!=='function')throw new Error('وظيفة النسخة الاحتياطية Excel غير متاحة');
+   const result=backupExcelOriginal();
+   if(result===false||!window.__lastFileSavePromise)return false;
+   await window.__lastFileSavePromise;
+   say('تم إنشاء ملف النسخة الاحتياطية Excel وحفظه في التنزيلات.');
+   return true;
+  }catch(error){notifySaveFailure(error);return false;}
+ };
  async function readBackupFile(file){
   const ext=String(file.name||'').toLowerCase().split('.').pop();
   if(ext==='json')return JSON.parse(await file.text());
@@ -5149,7 +5174,7 @@ body>header.association-header:after{display:none!important;content:none!importa
  const labels={farmers:'المزارعون',crops:'المحاصيل',inventory:'المخزون',finance:'الحسابات',dieselMoves:'صرف الديزل'};
  const nonempty=r=>Array.isArray(r)&&r.some(v=>String(v??'').trim()!=='');
  const batch=(t,rows,meta)=>{const valid=rows.filter(x=>t==='farmers'?x.id&&x.name:t==='inventory'?x.name&&(x.code||x.qty!==undefined):t==='crops'?x.type&&(x.farmerId||x.area||x.seed||x.yield):t==='dieselMoves'?Number(x.liters)>0&&(x.farmerId||x.party):x.farmerId&&(Number(x.debit)||Number(x.credit)||Number(x.amount)));return {target:t,rows:valid,raw:rows.length,skipped:rows.length-valid.length,meta:meta||''}};
- function scanSheet(grid,name,requested){let best=null;for(let ri=0;ri<Math.min(grid.length,40);ri++){const hs=grid[ri]||[];for(const t of requested==='auto'?targets:[requested]){const m=buildColumnMap(hs,t);if(!m.valid)continue;const count=grid.slice(ri+1,ri+9).filter(nonempty).length,rank=m.score+Math.min(count,6)*.12;if(!best||rank>best.rank)best={t,ri,m,rank}}}if(!best)return null;const raw=grid.slice(best.ri+1).filter(nonempty),rows=raw.map(row=>mapCellRow(row,best.m.map,best.t));const b=batch(best.t,rows,'ورقة '+name+'، صف العناوين '+(best.ri+1));return b.rows.length?b:null}
+ function scanSheet(grid,name,requested){let best=null;for(let ri=0;ri<Math.min(grid.length,200);ri++){const hs=grid[ri]||[];for(const t of requested==='auto'?targets:[requested]){const m=buildColumnMap(hs,t);if(!m.valid)continue;const count=grid.slice(ri+1,ri+13).filter(nonempty).length,rank=m.score+Math.min(count,10)*.18;if(!best||rank>best.rank)best={t,ri,m,rank}}}if(!best)return null;const raw=grid.slice(best.ri+1).filter(nonempty),rows=raw.map(row=>mapCellRow(row,best.m.map,best.t));const b=batch(best.t,rows,'ورقة '+name+'، صف العناوين '+(best.ri+1));return b.rows.length?b:null}
  function preview(batches){const total=batches.reduce((n,b)=>n+b.rows.length,0);const summary=batches.map(b=>'<tr><td>'+esc(labels[b.target])+'</td><td>'+esc(b.meta)+'</td><td>'+b.raw+'</td><td>'+b.rows.length+'</td><td>'+b.skipped+'</td></tr>').join('');const samples=batches.map(b=>{const keys=Object.keys(b.rows[0]||{});return '<h4>'+esc(labels[b.target])+'</h4><div class="tablewrap"><table><thead><tr>'+keys.map(k=>'<th>'+esc(k)+'</th>').join('')+'</tr></thead><tbody>'+b.rows.slice(0,3).map(x=>'<tr>'+keys.map(k=>'<td>'+esc(x[k]??'')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}).join('');$('importPreview').innerHTML='<p><span class="badge">التحليل الذكي متعدد الأقسام</span> إجمالي السجلات الجاهزة: <b>'+total+'</b></p><div class="tablewrap"><table><thead><tr><th>القسم</th><th>مصدر البيانات</th><th>المكتشفة</th><th>الصالحة</th><th>المستبعدة</th></tr></thead><tbody>'+summary+'</tbody></table></div>'+samples+'<p class="notice">لن تُحفظ البيانات إلا بعد اعتمادك. سيُوزّع كل جدول على قسمه الصحيح.</p><button class="gold" onclick="commitImport()">اعتماد التوزيع وحفظ البيانات</button>'}
  window.previewImport=async function(fileOverride=null){const f=fileOverride||$('smartFile')?.files?.[0];if(!f)return alert('اختر ملفاً أولاً');try{const requested=$('importTarget')?.value||'auto',ext=f.name.toLowerCase().split('.').pop();let batches=[];
   if(ext==='json'){const parsed=JSON.parse(await f.text()),root=parsed?.database||parsed;if(requested==='auto'){targets.forEach(t=>{if(Array.isArray(root[t])){const b=batch(t,root[t].map(x=>mapRow(x,t)),'ملف JSON');if(b.rows.length)batches.push(b)}})}else{if(!Array.isArray(root[requested]))throw Error('لا توجد بيانات للقسم المحدد');batches=[batch(requested,root[requested].map(x=>mapRow(x,requested)),'ملف JSON')]}}
