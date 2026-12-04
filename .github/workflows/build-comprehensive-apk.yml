@@ -100,20 +100,15 @@ jobs:
           s=p.read_text(encoding="utf-8")
           if "applicationId" not in s:
               raise SystemExit("No applicationId property in Gradle configuration")
-          prefix,rest=s.split("applicationId",1)
-          rest=rest.lstrip()
-          quote=rest[0]
-          if quote not in ("'", '"'):
-              raise SystemExit("Unexpected applicationId syntax")
-          end=rest.find(quote,1)
-          if end<0:
-              raise SystemExit("Malformed applicationId value")
-          current_id=rest[1:end]
+          match=re.search(r'(applicationId\s*=?\s*)(["\'])([^"\']+)(["\'])',s)
+          if not match or match.group(2)!=match.group(4):
+              raise SystemExit("Could not parse applicationId in Gradle configuration")
+          current_id=match.group(3)
           if current_id.endswith(".comprehensive"):
               current_id += ".v2"
           elif not current_id.endswith(".comprehensive.v2"):
               current_id += ".comprehensive.v2"
-          s=prefix+"applicationId "+quote+current_id+quote+rest[end+1:]
+          s=s[:match.start()]+match.group(1)+match.group(2)+current_id+match.group(4)+s[match.end():]
           if ".comprehensive" not in s:
               raise SystemExit("Could not assign a unique applicationId")
           p.write_text(s,encoding="utf-8")
@@ -176,16 +171,10 @@ jobs:
           import re
           source=Path("second-program/index.html").read_text(encoding="utf-8")
           asset=Path("bajil_android_project/app/src/main/assets/index.html")
-          match=re.search(r'<script src="(https://cdn\.jsdelivr\.net/npm/xlsx[^"]+)"></script>',source)
-          if not match:
-              raise SystemExit("Excel script reference was not found in the app source.")
-          cdn=match.group(0)
-          local='<script src="./xlsx.full.min.js"></script>'
-          if cdn not in source:
-              raise SystemExit("Detected Excel script reference is missing from the app source.")
-          final=source.replace(cdn,local,1)
-          if final.replace(local,cdn,1)!=source:
-              raise SystemExit("The original application source changed unexpectedly.")
+          pattern=r'<script src="https://cdn\.jsdelivr\.net/npm/xlsx[^"]+"></script>'
+          final,count=re.subn(pattern,'<script src="./xlsx.full.min.js"></script>',source,count=1)
+          if count!=1:
+              raise SystemExit("Expected one external Excel library reference in the app source.")
           asset.write_text(final,encoding="utf-8")
           print("Installed the exact original app interface; only the Excel script points to the bundled styled library.")
           PY
@@ -246,8 +235,8 @@ jobs:
           p=Path("bajil_android_project/app/src/main/assets/index.html")
           if not p.is_file(): raise SystemExit("index.html is missing")
           source=p.read_text(encoding="utf-8")
-          if "الإصدار الثامن الشامل" not in source:
-              raise SystemExit("The uploaded version 8 source was not installed")
+          if 'id="associationLoginForm"' not in source or "function login(e)" not in source:
+              raise SystemExit("The expected association login interface was not installed")
           class Scripts(HTMLParser):
               def __init__(self):
                   super().__init__(); self.inline=False; self.parts=[]; self.current=[]
@@ -276,7 +265,7 @@ jobs:
           for rel in ("assets/logo.png","assets/logo-watermark.png"):
               if not (p.parent/rel).is_file():
                   raise SystemExit("Required association image is missing: "+rel)
-          print(f"Validated version 8 source, {len(parser.parts)} JavaScript blocks and {len(tabs)} application sections.")
+          print(f"Validated association login source, {len(parser.parts)} JavaScript blocks and {len(tabs)} application sections.")
           PY
 
       - name: Build installable APK
@@ -304,8 +293,8 @@ jobs:
                   if required not in names: raise SystemExit("APK is missing "+required)
               embedded=z.read("assets/index.html").decode("utf-8")
           if embedded!=expected: raise SystemExit("APK HTML differs from the uploaded version 8 source")
-          if "الإصدار الثامن الشامل" not in embedded: raise SystemExit("APK does not contain version 8")
-          print("APK integrity passed. Version 8 HTML, offline Excel library and association logo assets are embedded.")
+          if 'id="associationLoginForm"' not in embedded or "function login(e)" not in embedded: raise SystemExit("APK does not contain the expected login interface")
+          print("APK integrity passed. Association HTML, offline Excel library and logo assets are embedded.")
           PY
           ls -lh "$APK"
 
