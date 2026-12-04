@@ -185,7 +185,40 @@ body{
 }
 @media(max-width:360px){.top-status{gap:5px;font-size:10px}.top-status .muted{font-size:9px}}
 </style>
-</head><body>
+
+<style id="dashboard-cards-uniform-green-frame-v15">
+/* توحيد بطاقات المؤشرات العشرين وإبرازها بإطار أخضر دائري */
+.kpis{align-items:stretch!important;gap:9px!important}
+.kpis>.kpi{
+ box-sizing:border-box!important;height:82px!important;min-height:82px!important;max-height:82px!important;
+ width:100%;min-width:0;padding:8px 7px!important;margin:0!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ border:2px solid #25834b!important;border-radius:17px!important;
+ background:linear-gradient(145deg,#ffffff 0%,#effaf0 100%)!important;
+ box-shadow:0 2px 8px rgba(28,105,57,.10),inset 0 0 0 2px rgba(37,131,75,.055)!important;
+ overflow:hidden;
+}
+.kpis>.kpi small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;width:100%;min-height:2.45em;line-height:1.22!important;text-align:center!important;font-size:10px!important;color:#315c3e!important}
+.kpis>.kpi strong{display:block;width:100%;line-height:1.25!important;text-align:center!important;font-size:16px!important;color:#155b35!important;overflow-wrap:anywhere}
+.kpis>.kpi.kpi-total-records{border-color:#16713c!important;background:linear-gradient(145deg,#dcfce7,#ffffff)!important;box-shadow:0 3px 10px rgba(22,113,60,.14),inset 0 0 0 2px rgba(22,113,60,.08)!important}
+/* أزرار الإجراءات الستة بارتفاع موحد ومحاذاة متوازنة */
+.top .actions{align-items:stretch!important;gap:7px!important}
+.top .actions button,.top .actions .filebtn{
+ box-sizing:border-box!important;height:34px!important;min-height:34px!important;max-height:34px!important;
+ min-width:0;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ padding:0 11px!important;margin:0!important;line-height:1!important;vertical-align:middle;
+}
+.top .actions .filebtn{white-space:nowrap!important;cursor:pointer}
+@media(max-width:700px){
+ .kpis{gap:6px!important}
+ .kpis>.kpi{height:76px!important;min-height:76px!important;max-height:76px!important;padding:6px 4px!important;border-radius:15px!important}
+ .kpis>.kpi small{font-size:9px!important;min-height:2.35em}
+ .kpis>.kpi strong{font-size:14px!important}
+ .top .actions{gap:5px!important}
+ .top .actions button,.top .actions .filebtn{height:34px!important;min-height:34px!important;max-height:34px!important;padding:0 8px!important;font-size:10px!important}
+}
+</style>
+\n</head><body>
 <div id="login"><form class="loginbox" onsubmit="login(event)"><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية – الإصدار الثامن</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" type="text" value="" autocomplete="off" autocapitalize="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" autocomplete="new-password" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button style="width:100%">تسجيل الدخول</button><p class="muted">أدخل اسم المستخدم وكلمة المرور للوصول إلى المنظومة</p></form></div>
 <header><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="./assets/logo.png" alt="شعار الجمعية" style="width:86px;height:58px;object-fit:contain;background:#fff;border-radius:6px;padding:2px"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض – فرع عزلة الخلفية</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
 <main class="wrap" id="app" style="display:none">
