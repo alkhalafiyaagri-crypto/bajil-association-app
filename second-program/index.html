@@ -1034,7 +1034,7 @@ function save(){try{localStorage.setItem(DBKEY,JSON.stringify(db));renderAll()}c
 function login(e){
  if(e&&typeof e.preventDefault==='function')e.preventDefault();
  const username=String($('loginUser')&&$('loginUser').value||'').trim().normalize('NFC');
- const password=String($('loginPass')&&$('loginPass').value||'');
+ const password=String($('loginPass')&&$('loginPass').value||'').trim();
  const errorBox=$('loginError');
  if(!username||!password){
   if(errorBox){errorBox.textContent='يرجى إدخال اسم المستخدم وكلمة المرور.';errorBox.style.display='block';}
