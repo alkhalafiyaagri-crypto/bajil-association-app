@@ -236,19 +236,19 @@ jobs:
           if-no-files-found: warn
           retention-days: 3
 
-      - name: Validate app HTML and JavaScript
+      - name: Validate app HTML and JavaScript and test login
         shell: bash
         run: |
           set -e
           python3 - <<'PY'
           from pathlib import Path
           from html.parser import HTMLParser
-          import re, subprocess, tempfile
+          import json, subprocess
           p=Path("bajil_android_project/app/src/main/assets/index.html")
           source=p.read_text(encoding="utf-8")
-          required=["v16 requested compact mobile header","grid-template-columns:repeat(5,minmax(0,1fr))","id=\"login\"","id=\"loginUser\"","id=\"loginPass\""]
+          required=["v17 extra-small login screen","width:min(100%,285px)","id=\"login\"","id=\"loginUser\"","id=\"loginPass\"","function login(e)"]
           missing=[x for x in required if x not in source]
-          if missing: raise SystemExit("Missing requested UI elements: "+", ".join(missing))
+          if missing: raise SystemExit("Missing login UI or repair: "+", ".join(missing))
           if "الإصدار الثامن" in source: raise SystemExit("The obsolete edition label remains")
           class Scripts(HTMLParser):
               def __init__(self): super().__init__(); self.inline=False; self.buf=[]; self.parts=[]
@@ -264,9 +264,35 @@ jobs:
           parser=Scripts();parser.feed(source)
           if not parser.parts: raise SystemExit("No inline JavaScript found")
           for code in parser.parts:
-              with tempfile.NamedTemporaryFile("w",suffix=".js",encoding="utf-8") as f:
-                  f.write(code);f.flush();subprocess.run(["node","--check",f.name],check=True)
-          print("Validated compact mobile UI, login form and",len(parser.parts),"inline JavaScript blocks.")
+              Path("/tmp/bajil-inline.js").write_text(code,encoding="utf-8")
+              subprocess.run(["node","--check","/tmp/bajil-inline.js"],check=True)
+          load_start=source.index("function load()")
+          load_end=source.index("\\nfunction save()",load_start)
+          login_start=source.index("function login(e)")
+          login_end=source.index("\\nfunction logout()",login_start)
+          load_fn=source[load_start:load_end]
+          login_fn=source[login_start:login_end]
+          harness=r"""
+          const DBKEY='bajil_khalfiyah_v11',OLDKEY='bajil_khalfiyah_v10',OLDERKEY='bajil_khalfiyah_v9';
+          let db=baseDb(),currentUser=null,store={};
+          const dom={loginUser:{value:''},loginPass:{value:''},loginError:{style:{},textContent:''},login:{style:{}},app:{style:{}},welcome:{textContent:''}};
+          const localStorage={getItem:k=>Object.prototype.hasOwnProperty.call(store,k)?store[k]:null};
+          const $=id=>dom[id],today=()=> '2026-12-04',uid=()=> 'test-id',alert=()=>{},roleName=r=>r==='admin'?'مدير النظام':'موظف',applyPermissions=()=>{},renderAll=()=>{};
+          function baseDb(){return {farmers:[],crops:[],inventory:[],finance:[],movements:[],users:[],counters:{},journal:[],cashOps:[],contracts:[],loans:[],livestock:[],followup:[],adminMembers:[],incentives:[],auditLog:[],agServices:[],agConsultations:[],milkDeliveries:[],milkSales:[],vetRecords:[],poultryPurchases:[],poultrySales:[],beeHives:[],beeOperations:[],seedBankMoves:[],dieselMoves:[],mechOps:[]};}
+          __LOAD__
+          __LOGIN__
+          function reset(data,user,pass){store={};if(data!==null)store[DBKEY]=JSON.stringify(data);db=baseDb();currentUser=null;dom.loginUser.value=user;dom.loginPass.value=pass;dom.loginError.style.display='none';dom.login.style.display='flex';dom.app.style.display='none';}
+          function check(label,ok){if(!ok)throw new Error('Login regression failed: '+label);console.log('PASS:',label);}
+          reset(null,'الخلفية','1234');login({preventDefault(){}});check('fresh install default credentials',currentUser&&currentUser.username==='الخلفية');
+          reset({users:[{username:'الخلفية',password:'1234',role:'admin',active:true}]},'الخلفية','1234');login({preventDefault(){}});check('legacy 1234 account',!!currentUser);
+          reset({users:[{username:'الخلفية',password:'n1a2y3f4alahdaln1a2y3f4',role:'admin',active:true}]},'الخلفية','1234');login({preventDefault(){}});check('previously migrated default account',!!currentUser);
+          reset({users:[{username:'staff',password:'custom-pass',role:'staff',active:true}]},'staff','custom-pass');login({preventDefault(){}});check('existing custom account remains valid',!!currentUser&&currentUser.username==='staff');
+          reset({users:[{username:'disabled',password:'x',role:'staff',active:false}]},'disabled','x');login({preventDefault(){}});check('disabled account is rejected',!currentUser&&dom.loginError.style.display==='block');
+          """
+          harness=harness.replace("__LOAD__",load_fn).replace("__LOGIN__",login_fn)
+          Path("/tmp/bajil-login-regression.js").write_text(harness,encoding="utf-8")
+          subprocess.run(["node","/tmp/bajil-login-regression.js"],check=True)
+          print("Validated",len(parser.parts),"inline JavaScript blocks and five login scenarios.")
           PY
 
       - name: Build installable APK
