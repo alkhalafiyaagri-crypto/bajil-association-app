@@ -1,0 +1,29 @@
+{
+  "id": "./",
+  "name": "منظومة جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية",
+  "short_name": "جمعية الخلفية",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f7f4",
+  "theme_color": "#14532d",
+  "description": "الإصدار الرابع: إدارة المزارعين والمحاصيل والمخزون والحسابات والتقارير، مع دعم العمل دون اتصال بعد التثبيت الأول",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "version": "4.0.0"
+}
