@@ -2064,21 +2064,35 @@ function editUser(u){let x=db.users.find(z=>z.username===u),f=$('userForm');Obje
 function deleteUser(u){if(u===currentUser.username)return alert('لا يمكن حذف المستخدم الحالي');if(!confirm('حذف المستخدم؟'))return;db.users=db.users.filter(x=>x.username!==u);save()}
 function cropReport(){let type=$('reportCrop').value,season=$('reportSeason').value,a=db.crops.filter(x=>(!type||x.type===type)&&(!season||x.season===season));let area=a.reduce((s,x)=>s+(+x.area||0),0),seed=a.reduce((s,x)=>s+(+x.seed||0),0),yieldKg=a.reduce((s,x)=>s+(+x.yield||0),0);$('cropReportOut').innerHTML=`<p>عدد سجلات الزراعة: <b>${a.length}</b> | إجمالي المساحة: <b>${area.toFixed(2)} هكتار</b> | إجمالي البذور: <b>${seed.toLocaleString('en-US')} كجم</b> | إجمالي الإنتاج: <b>${yieldKg.toLocaleString('en-US')} كجم</b></p>`;window.reportRows=a}
 function savePhoneFile(blob,name,mime){
- const type=mime||blob.type||'application/octet-stream';
- if(window.AndroidBridge&&typeof window.AndroidBridge.saveBase64==='function'){
-  const reader=new FileReader();
-  reader.onerror=()=>alert('تعذر تجهيز الملف للحفظ على الهاتف');
-  reader.onload=()=>{try{const result=String(reader.result||'');const b64=result.includes(',')?result.split(',')[1]:'';if(!b64)throw new Error('ملف فارغ');window.AndroidBridge.saveBase64(String(name||'download.bin'),type,b64);}catch(error){alert('تعذر حفظ الملف: '+error.message);}};
-  reader.readAsDataURL(blob);
-  return true;
- }
- try{
+ const type=mime||blob.type||'application/octet-stream',fileName=String(name||'download.bin');
+ const browserDownload=()=>{
   const url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;a.download=String(name||'download.bin');a.style.display='none';
-  document.body.appendChild(a);a.click();
-  setTimeout(()=>{a.remove();URL.revokeObjectURL(url);},5000);
+  a.href=url;a.download=fileName;a.style.display='none';document.body.appendChild(a);a.click();
+  setTimeout(()=>{a.remove();URL.revokeObjectURL(url);},60000);
   return true;
- }catch(error){console.error('File download failed',error);alert('تعذر تنزيل الملف: '+error.message);return false;}
+ };
+ window.__lastFileSavePromise=new Promise((resolve,reject)=>{
+  const native=window.AndroidBridge&&typeof window.AndroidBridge.saveBase64==='function';
+  if(native){
+   const reader=new FileReader();
+   reader.onerror=()=>{try{browserDownload();resolve(true)}catch(e){reject(e)}};
+   reader.onload=async()=>{
+    try{
+     const result=String(reader.result||''),b64=result.includes(',')?result.split(',')[1]:'';
+     if(!b64)throw new Error('تعذر تجهيز الملف أو أن الملف فارغ');
+     const nativeResult=window.AndroidBridge.saveBase64(fileName,type,b64);
+     if(nativeResult===false)throw new Error('رفض نظام Android حفظ الملف');
+     if(nativeResult&&typeof nativeResult.then==='function'){const settled=await nativeResult;if(settled===false)throw new Error('فشل حفظ الملف في Android')}
+     resolve(true);
+    }catch(error){try{browserDownload();resolve(true)}catch(fallbackError){reject(fallbackError)}}
+   };
+   reader.readAsDataURL(blob);
+  }else{
+   try{browserDownload();resolve(true)}catch(error){reject(error)}
+  }
+ });
+ window.__lastFileSavePromise.catch(error=>{console.error('File download failed',error);alert('تعذر حفظ الملف: '+(error.message||error));});
+ return true;
 }
 function downloadCSV(rows,name){
  if(!rows||!rows.length)return alert('لا توجد بيانات للتصدير');
@@ -2355,7 +2369,7 @@ async function previewImport(fileOverride=null){
    const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});
    let best=null;
    for(const sn of wb.SheetNames){const grid=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:'',raw:true});
-    for(let ri=0;ri<Math.min(grid.length,40);ri++){
+    for(let ri=0;ri<Math.min(grid.length,200);ri++){
      const hs=grid[ri]||[];const targets=target==='auto'?['farmers','crops','inventory','finance','dieselMoves']:[target];
      for(const t of targets){const m=buildColumnMap(hs,t);if(!m.valid)continue;const filled=(grid.slice(ri+1,Math.min(grid.length,ri+8))).filter(row=>row&&row.some(v=>String(v??'').trim()!=='')).length;const rank=m.score+Math.min(filled,5)*0.15;
       if(!best||rank>best.rank)best={sh:wb.Sheets[sn],grid,sn,ri,t,m,rank};
@@ -5017,12 +5031,14 @@ body>header.association-header:after{display:none!important;content:none!importa
    return originalDeliver(wb,fileName);
   };
  }
- window.backup=function(){
+ window.backup=async function(){
   try{
    if(!db||typeof db!=='object')throw new Error('قاعدة البيانات غير متاحة');
    const payload={format:'bajil-association-backup',version:4,exportedAt:new Date().toISOString(),application:'جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض - فرع عزلة الخلفية',database:db};
    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
    if(typeof savePhoneFile!=='function'||!savePhoneFile(blob,'نسخة_احتياطية_جمعية_الخلفية_'+today()+'.json','application/json'))throw new Error('تعذر إرسال ملف JSON إلى التنزيلات');
+   await window.__lastFileSavePromise;
+   say('تم تجهيز النسخة الاحتياطية وحفظها. تحقق من مجلد التنزيلات في الهاتف.');
    return true;
   }catch(error){notifySaveFailure(error);return false;}
  };
@@ -5046,18 +5062,24 @@ body>header.association-header:after{display:none!important;content:none!importa
  async function readBackupFile(file){
   const ext=String(file.name||'').toLowerCase().split('.').pop();
   if(ext==='json')return JSON.parse(await file.text());
-  if(ext!=='xlsx'&&ext!=='xls')throw new Error('اختر ملف JSON أو Excel بصيغة XLSX أو XLS');
-  if(!window.XLSX||!XLSX.read||!XLSX.utils)throw new Error('مكتبة Excel غير محملة. افتح التطبيق مع اتصال بالإنترنت ثم أعد المحاولة.');
+  if(!['xlsx','xls','xlsm'].includes(ext))throw new Error('اختر نسخة احتياطية بصيغة JSON أو Excel XLSX/XLS/XLSM');
+  if(!window.XLSX||!XLSX.read||!XLSX.utils)throw new Error('مكتبة Excel غير محملة داخل التطبيق. أعد فتح التطبيق ثم حاول مجدداً.');
   const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:false});
-  const sheet=wb.Sheets['_BAJIL_BACKUP'];
-  if(!sheet)throw new Error('هذا ملف Excel عادي وليس نسخة احتياطية كاملة صادرة من المنظومة. استخدم زر «استيراد Excel» لاستيراد جدول محدد.');
-  const rows=XLSX.utils.sheet_to_json(sheet,{header:1,raw:false,defval:''});
-  if(!rows.length||rows[0][0]!==BACKUP_MARKER)throw new Error('تعذر التعرف على علامة النسخة الاحتياطية داخل ملف Excel.');
-  const chunks=rows.slice(2).filter(row=>row&&row[2]!==undefined&&String(row[2])!=='').sort((a,b)=>(+a[0])-(+b[0]));
-  if(!chunks.length)throw new Error('ملف Excel لا يحتوي على بيانات النسخة الاحتياطية.');
+  let backupRows=null,backupSheet='';
+  for(const name of wb.SheetNames||[]){
+   const sheet=wb.Sheets[name];if(!sheet)continue;
+   const rows=XLSX.utils.sheet_to_json(sheet,{header:1,raw:false,defval:''});
+   const markerRow=rows.findIndex(row=>row&&String(row[0]??'').trim()===String(BACKUP_MARKER));
+   if(markerRow>=0){backupRows=rows.slice(markerRow);backupSheet=name;break;}
+  }
+  if(!backupRows)throw new Error('لم أجد بيانات النسخة الاحتياطية الكاملة داخل الملف. إذا كان الملف جدول Excel عادي استخدم «استيراد Excel» ليتم تحليل أعمدته وتوزيع سجلاته.');
+  const chunks=backupRows.slice(2).filter(row=>row&&row[2]!==undefined&&String(row[2])!=='').sort((a,b)=>(+a[0])-(+b[0]));
+  if(!chunks.length)throw new Error('ورقة النسخة الاحتياطية '+backupSheet+' لا تحتوي على بيانات.');
   const total=+chunks[0][1]||0;
-  if(chunks.length!==total||chunks.some((row,index)=>(+row[0])!==index+1||(+row[1])!==total))throw new Error('ملف النسخة الاحتياطية غير مكتمل أو أن بعض أجزائه مفقودة.');
-  return JSON.parse(chunks.map(row=>String(row[2])).join(''));
+  if(total<1||chunks.length!==total||chunks.some((row,index)=>(+row[0])!==index+1||(+row[1])!==total))throw new Error('ملف النسخة الاحتياطية غير مكتمل أو أن بعض أجزائه مفقودة.');
+  const parsed=JSON.parse(chunks.map(row=>String(row[2])).join(''));
+  if(!parsed||typeof parsed!=='object')throw new Error('محتوى النسخة الاحتياطية غير صالح.');
+  return parsed;
  }
  window.restore=async function(event){
   const input=event&&event.target,file=input&&input.files&&input.files[0];if(!file)return false;
@@ -5149,7 +5171,20 @@ body>header.association-header:after{display:none!important;content:none!importa
  };
 
  window.printHtml=function(html,title){const old=document.getElementById('bajil-print-root');if(old)old.remove();const root=document.createElement('section');root.id='bajil-print-root';root.dir='rtl';root.innerHTML='<div class="bajil-print-sheet"><div class="bajil-print-brand"><img src="./assets/logo.png" alt="شعار الجمعية"><div><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية</p></div></div><h3 class="bajil-print-title">'+esc(title||'تقرير البيانات')+'</h3><div class="bajil-print-data">'+html+'</div></div>';document.body.appendChild(root);document.body.classList.add('bajil-print-document');let done=false;const cleanup=()=>{if(done)return;done=true;root.remove();document.body.classList.remove('bajil-print-document');window.removeEventListener('afterprint',cleanup)};window.addEventListener('afterprint',cleanup,{once:true});if(window.AndroidBridge?.printPage){AndroidBridge.printPage(title||'طباعة البيانات');setTimeout(cleanup,300000)}else if(window.print){window.print();setTimeout(cleanup,30000)}else{cleanup();alert('خدمة الطباعة غير متاحة')}};
- window.printCurrentView=function(){const active=document.querySelector('#app .panel.active');if(!active)return alert('افتح القسم المطلوب أولاً');const clone=active.cloneNode(true);clone.querySelectorAll('button,.noprint,.search,input,select,textarea,form,.formbox,.kpis,.kpi,.notice,.muted,.badge,.actions,.admin-toolbar,.tabs,.dashboard-grid,.dashboard-card,.top').forEach(x=>x.remove());const h=clone.querySelector('h1,h2');if(h)h.remove();clone.querySelectorAll('table').forEach(t=>{if(!t.querySelector('tbody tr'))t.remove()});if(!clone.querySelector('table'))return alert('لا توجد جداول بيانات في هذا القسم');window.printHtml(clone.innerHTML,active.querySelector('h1,h2,h3')?.textContent||'تقرير البيانات')};
+ window.printCurrentView=function(){
+  const active=document.querySelector('#app .panel.active');
+  if(!active){say('افتح القسم أو التقرير الذي تريد طباعته أولاً.');return false;}
+  const clone=active.cloneNode(true);
+  clone.querySelectorAll('button,.noprint,.search,input,select,textarea,form,.formbox,.kpis,.kpi,.notice,.muted,.badge,.actions,.admin-toolbar,.tabs,.dashboard-grid,.dashboard-card,.top').forEach(x=>x.remove());
+  clone.querySelectorAll('table').forEach(table=>{
+   table.style.width='100%';table.style.borderCollapse='collapse';table.style.direction='rtl';
+   table.querySelectorAll('th,td').forEach(cell=>{cell.style.border='1px solid #555';cell.style.padding='5px';cell.style.textAlign='center';cell.style.verticalAlign='middle';});
+   table.querySelectorAll('thead th').forEach(cell=>{cell.style.background='#17643A';cell.style.color='#fff';});
+  });
+  const title=active.querySelector('h1,h2,h3')?.textContent||'تقرير البيانات';
+  if(!clone.querySelector('table')){say('لا توجد جداول بيانات في هذا القسم للطباعة.');return false;}
+  window.printHtml(clone.innerHTML,title);return true;
+ };
 })();
 
 </script>
