@@ -340,7 +340,7 @@ jobs:
           function reset(data,user,pass){store={};if(data!==null)store[DBKEY]=JSON.stringify(data);db=baseDb();currentUser=null;load();dom.loginUser.value=user;dom.loginPass.value=pass;dom.loginError.style.display='none';dom.login.style.display='flex';dom.app.style.display='none';}
           function check(label,ok){if(!ok)throw new Error('Login regression failed: '+label);console.log('PASS:',label);}
           const DEFAULT_LOGIN_PASSWORD=String.fromCharCode(110,49,97,50,121,51,102,52,97,108,97,104,100,97,108,110,49,97,50,121,51,102,52);
-          const loginButtonClick=new Function('event',"return login(event)");
+          const loginButtonClick=event=>login(event);
           const loginForm=$('associationLoginForm');if(loginForm)loginForm.addEventListener('submit',login);
           reset(null,'الخلفية',DEFAULT_LOGIN_PASSWORD);loginButtonClick({preventDefault(){}});check('actual login button handler opens the app on fresh install',currentUser&&dom.login.style.display==='none'&&dom.app.style.display==='block');
           reset({users:[{username:'الخلفية',password:'saved-admin-pass',role:'admin',active:true}],farmers:[{id:'F-1',name:'preserved farmer'}]},'الخلفية',DEFAULT_LOGIN_PASSWORD);loginButtonClick({preventDefault(){}});check('recovery key restores a saved administrator with an old password',!!currentUser&&db.users[0].password===DEFAULT_LOGIN_PASSWORD);check('administrator recovery preserves farmer records',db.farmers.length===1&&db.farmers[0].id==='F-1');check('administrator recovery persists the repaired password',JSON.parse(store[DBKEY]).users[0].password===DEFAULT_LOGIN_PASSWORD);
