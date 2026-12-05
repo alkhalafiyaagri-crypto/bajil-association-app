@@ -10,15 +10,16 @@ const DBKEY='bajil_khalfiyah_v11', OLDKEY='bajil_khalfiyah_v10';
  const browser=await chromium.launch({headless:true});
  try{
   const page=await browser.newPage();
-  const pageErrors=[];
+  const pageErrors=[]; const consoleErrors=[];
   page.on('pageerror',e=>pageErrors.push(String(e)));
+  page.on('console',m=>{if(m.type()==='error')consoleErrors.push(m.text());});
   await page.route('https://**',route=>route.abort());
   await page.goto('http://127.0.0.1:8765/index.html',{waitUntil:'domcontentloaded'});
   await page.locator('#loginUser').fill('الخلفية');
   await page.locator('#loginPass').fill(recoveryPassword);
   await page.locator('#loginSubmitButton').click();
   await page.locator('#app').waitFor({state:'visible',timeout:8000});
-  if(await page.locator('#login').isVisible())throw new Error('Fresh-install login left the login panel visible');
+  if(await page.locator('#login').isVisible())throw new Error('Fresh-install login left the login panel visible; error='+await page.locator('#loginError').innerText()+'; loginDisplay='+await page.locator('#login').evaluate(e=>getComputedStyle(e).display)+'; appDisplay='+await page.locator('#app').evaluate(e=>getComputedStyle(e).display)+'; user='+await page.locator('#loginUser').inputValue()+'; passLength='+(await page.locator('#loginPass').inputValue()).length+'; console='+consoleErrors.join(' | ')+'; pageErrors='+pageErrors.join(' | '));
   console.log('PASS: real rendered login button click opens the app on a fresh install');
   const enter=await browser.newPage();
   await enter.route('https://**',route=>route.abort());
