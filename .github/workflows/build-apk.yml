@@ -81,6 +81,64 @@ jobs:
       - name: Extract Android project
         run: unzip -q source-project.zip
 
+
+      - name: Hide Android status bar icons while preserving the app navigation and login
+        shell: bash
+        run: |
+          set -e
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          app = Path("bajil_android_project/app/src/main")
+          manifest = app / "AndroidManifest.xml"
+          if not manifest.is_file():
+              raise SystemExit("AndroidManifest.xml not found in the Android source archive.")
+
+          ET.register_namespace("android", "http://schemas.android.com/apk/res/android")
+          tree = ET.parse(manifest)
+          root = tree.getroot()
+          application = root.find("application")
+          if application is None:
+              raise SystemExit("Android manifest has no application element.")
+
+          ns = "{http://schemas.android.com/apk/res/android}"
+          launch_activity = None
+          for activity in list(application.findall("activity")) + list(application.findall("activity-alias")):
+              for intent in activity.findall("intent-filter"):
+                  actions = [x.get(ns + "name") for x in intent.findall("action")]
+                  categories = [x.get(ns + "name") for x in intent.findall("category")]
+                  if "android.intent.action.MAIN" in actions and "android.intent.category.LAUNCHER" in categories:
+                      launch_activity = activity
+                      break
+              if launch_activity is not None:
+                  break
+
+          if launch_activity is None:
+              raise SystemExit("Could not identify the Android launcher activity.")
+
+          parent_theme = launch_activity.get(ns + "theme") or application.get(ns + "theme")
+          if not parent_theme:
+              raise SystemExit("The launcher/app theme is missing; refusing to replace the native theme blindly.")
+
+          values = app / "res" / "values"
+          values.mkdir(parents=True, exist_ok=True)
+          theme_file = values / "bajil_fullscreen_theme.xml"
+          theme_file.write_text(
+              '<?xml version="1.0" encoding="utf-8"?>\\n'
+              '<resources>\\n'
+              '  <style name="BajilFullscreenTheme" parent="' + parent_theme + '">\\n'
+              '    <item name="android:windowFullscreen">true</item>\\n'
+              '  </style>\\n'
+              '</resources>\\n',
+              encoding="utf-8"
+          )
+          launch_activity.set(ns + "theme", "@style/BajilFullscreenTheme")
+          tree.write(manifest, encoding="utf-8", xml_declaration=True)
+          print("Enabled Android fullscreen status-bar hiding on the launcher activity only.")
+          print("Inherited native theme:", parent_theme)
+          PY
+
       - name: Install the confirmed second-program HTML source
         shell: bash
         run: |
