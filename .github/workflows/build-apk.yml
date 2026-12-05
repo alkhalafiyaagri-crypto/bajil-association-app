@@ -122,15 +122,15 @@ jobs:
 
           values = app / "res" / "values"
           values.mkdir(parents=True, exist_ok=True)
-          (values / "bajil_fullscreen_theme.xml").write_text(
-              '<?xml version="1.0" encoding="utf-8"?>\\n'
-              '<resources>\\n'
-              '  <style name="BajilFullscreenTheme" parent="' + parent_theme + '">\\n'
-              '    <item name="android:windowFullscreen">true</item>\\n'
-              '  </style>\\n'
-              '</resources>\\n',
-              encoding="utf-8"
-          )
+          theme_xml = "\n".join([
+              '<?xml version="1.0" encoding="utf-8"?>',
+              '<resources>',
+              '  <style name="BajilFullscreenTheme" parent="' + parent_theme + '">',
+              '    <item name="android:windowFullscreen">true</item>',
+              '  </style>',
+              '</resources>'
+          ])
+          (values / "bajil_fullscreen_theme.xml").write_text(theme_xml + "\n", encoding="utf-8")
           launcher.set(ns + "theme", "@style/BajilFullscreenTheme")
           tree.write(manifest, encoding="utf-8", xml_declaration=True)
           print("Android status bar hidden; launcher retains its original inherited theme.")
