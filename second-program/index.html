@@ -2699,6 +2699,7 @@ window.renderAll=function(){
  window.addEventListener('pageshow',clearLoginFields);
 })();
 
+const loginForm=$('associationLoginForm');if(loginForm)loginForm.addEventListener('submit',login);
 load(); if($('reportYear'))$('reportYear').value=new Date().getFullYear(); // تجهيز قاعدة البيانات المحلية قبل تسجيل الدخول
 function updateNetworkStatus(){}
 </script>
