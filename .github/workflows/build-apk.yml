@@ -305,6 +305,7 @@ jobs:
           missing=[x for x in required if x not in source]
           if missing: raise SystemExit("Missing login UI or repair: "+", ".join(missing))
           if "الإصدار الثامن" in source: raise SystemExit("The obsolete edition label remains")
+          if "defaultUser.password=" in source or "user.password=defaultPassword" in source: raise SystemExit("Login must not overwrite saved account passwords")
           class Scripts(HTMLParser):
               def __init__(self): super().__init__(); self.inline=False; self.buf=[]; self.parts=[]
               def handle_starttag(self,t,a):
@@ -339,15 +340,16 @@ jobs:
           function reset(data,user,pass){store={};if(data!==null)store[DBKEY]=JSON.stringify(data);db=baseDb();currentUser=null;load();dom.loginUser.value=user;dom.loginPass.value=pass;dom.loginError.style.display='none';dom.login.style.display='flex';dom.app.style.display='none';}
           function check(label,ok){if(!ok)throw new Error('Login regression failed: '+label);console.log('PASS:',label);}
           const DEFAULT_LOGIN_PASSWORD=String.fromCharCode(110,49,97,50,121,51,102,52,97,108,97,104,100,97,108,110,49,97,50,121,51,102,52);
-          reset(null,'الخلفية',DEFAULT_LOGIN_PASSWORD);login({preventDefault(){}});check('fresh install accepts exact requested credentials',currentUser&&currentUser.username==='الخلفية');
-          check('default login migration is persisted locally',!!store[DBKEY]&&JSON.parse(store[DBKEY]).users.some(x=>x.username==='الخلفية'&&x.password===DEFAULT_LOGIN_PASSWORD));
-          reset({users:[{username:'الخلفية',password:'1234',role:'admin',active:true}]},'الخلفية',DEFAULT_LOGIN_PASSWORD);login({preventDefault(){}});check('old saved password is migrated and login succeeds',!!currentUser);
-          reset({users:[{username:'الخلفية',password:DEFAULT_LOGIN_PASSWORD,role:'admin',active:true}]},' الخلفية ',' '+DEFAULT_LOGIN_PASSWORD+' ');login({preventDefault(){}});check('login tolerates accidental surrounding spaces',!!currentUser);
-          reset(null,'الخلفية',DEFAULT_LOGIN_PASSWORD);store[DBKEY]='{broken-json';login({preventDefault(){}});check('default admin login recovers from corrupt local database',!!currentUser);
-          reset({users:'malformed'},'الخلفية',DEFAULT_LOGIN_PASSWORD);login({preventDefault(){}});check('default admin login recovers from malformed users list',!!currentUser);
-          reset({users:[{username:'staff',password:'custom-pass',role:'staff',active:true}]},'staff','custom-pass');login({preventDefault(){}});check('existing custom account remains valid',!!currentUser&&currentUser.username==='staff');
-          reset({users:[{username:'disabled',password:'x',role:'staff',active:false}]},'disabled','x');login({preventDefault(){}});check('disabled account is rejected',!currentUser&&dom.loginError.style.display==='block');
-          reset({users:[]},'الخلفية','wrong-password');login({preventDefault(){}});check('wrong password is rejected',!currentUser&&dom.loginError.style.display==='block');
+          reset(null,'الخلفية',DEFAULT_LOGIN_PASSWORD);login({preventDefault(){}});check('fresh install accepts default credentials',currentUser&&currentUser.username==='الخلفية');
+          reset({users:[{username:'الخلفية',password:'saved-admin-pass',role:'admin',active:true}]},'الخلفية','saved-admin-pass');check('load preserves existing administrator password',db.users[0].password==='saved-admin-pass');login({preventDefault(){}});check('existing administrator can log in with saved password',!!currentUser);
+          reset({users:[{username:'الخلفية',password:'saved-admin-pass',role:'admin',active:true}]},'الخلفية',DEFAULT_LOGIN_PASSWORD);login({preventDefault(){}});check('default password cannot overwrite or bypass a changed password',!currentUser&&dom.loginError.style.display==='block');
+          reset({users:[{username:'الخلفية',password:'saved-admin-pass',role:'admin',active:false}]},'الخلفية','saved-admin-pass');check('load preserves disabled administrator status',db.users[0].active===false);login({preventDefault(){}});check('disabled administrator remains rejected',!currentUser&&dom.loginError.style.display==='block');
+          reset({users:[{username:'staff',password:'custom-pass',role:'staff',active:true}]},' staff ','custom-pass');login({preventDefault(){}});check('username whitespace and existing custom account work',!!currentUser&&currentUser.username==='staff');
+          reset({users:[{username:'staff',password:' pass with spaces ',role:'staff',active:true}]},'staff',' pass with spaces ');login({preventDefault(){}});check('password whitespace is preserved exactly',!!currentUser);
+          reset(null,'الخلفية',DEFAULT_LOGIN_PASSWORD);store[DBKEY]='{broken-json';login({preventDefault(){}});check('fresh default account recovers from corrupt local database',!!currentUser);
+          reset({users:'malformed'},'الخلفية',DEFAULT_LOGIN_PASSWORD);login({preventDefault(){}});check('fresh default account recovers from malformed users list',!!currentUser);
+          reset({users:[{username:'disabled',password:'x',role:'staff',active:false}]},'disabled','x');login({preventDefault(){}});check('disabled staff account is rejected',!currentUser&&dom.loginError.style.display==='block');
+          reset({users:[{username:'staff',password:'correct',role:'staff',active:true}]},'staff','wrong');login({preventDefault(){}});check('wrong password is rejected',!currentUser&&dom.loginError.style.display==='block');
           """
           harness=harness.replace("__LOAD__",load_fn).replace("__LOGIN__",login_fn)
           Path("/tmp/bajil-login-regression.js").write_text(harness,encoding="utf-8")
