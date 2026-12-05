@@ -515,6 +515,61 @@ header{width:100%!important;margin:0!important;padding-top:2px!important;border-
 }
 </style>
 
+
+<style id="v21-phone-tiles-fullscreen-topbar">
+/* المطلوب: إخفاء الفراغ العلوي وتصغير بطاقات المؤشرات العشرين فقط */
+html,body{margin:0!important;padding:0!important}
+header{margin:0!important;padding-top:0!important}
+.wrap{margin-top:0!important}
+#app>.kpis:nth-of-type(2),
+#app>.kpis:nth-of-type(3),
+#app>.kpis:nth-of-type(4){
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:3px!important;
+  margin:3px 0!important;
+}
+#app>.kpis:nth-of-type(2)>.kpi,
+#app>.kpis:nth-of-type(3)>.kpi,
+#app>.kpis:nth-of-type(4)>.kpi{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  height:34px!important;min-height:34px!important;max-height:34px!important;
+  margin:0!important;padding:2px 2px!important;
+  border:1px solid #25834b!important;border-radius:5px!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  overflow:hidden!important;
+}
+#app>.kpis:nth-of-type(2)>.kpi small,
+#app>.kpis:nth-of-type(3)>.kpi small,
+#app>.kpis:nth-of-type(4)>.kpi small{
+  width:100%!important;min-height:1.8em!important;
+  font-size:7px!important;line-height:1.02!important;
+  display:-webkit-box!important;-webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;overflow:hidden!important;text-align:center!important;
+}
+#app>.kpis:nth-of-type(2)>.kpi strong,
+#app>.kpis:nth-of-type(3)>.kpi strong,
+#app>.kpis:nth-of-type(4)>.kpi strong{
+  width:100%!important;font-size:9px!important;line-height:1.02!important;
+  text-align:center!important;overflow-wrap:anywhere!important;
+}
+@media(max-width:380px){
+ #app>.kpis:nth-of-type(2)>.kpi,
+ #app>.kpis:nth-of-type(3)>.kpi,
+ #app>.kpis:nth-of-type(4)>.kpi{
+   height:31px!important;min-height:31px!important;max-height:31px!important;
+   padding:1px!important;
+ }
+ #app>.kpis:nth-of-type(2)>.kpi small,
+ #app>.kpis:nth-of-type(3)>.kpi small,
+ #app>.kpis:nth-of-type(4)>.kpi small{font-size:6px!important}
+ #app>.kpis:nth-of-type(2)>.kpi strong,
+ #app>.kpis:nth-of-type(3)>.kpi strong,
+ #app>.kpis:nth-of-type(4)>.kpi strong{font-size:8px!important}
+}
+</style>
+
 </head><body>
 <div id="login"><form class="loginbox" id="associationLoginForm" novalidate><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" type="text" value="" autocomplete="off" autocapitalize="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" autocomplete="current-password" autocapitalize="off" spellcheck="false" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button type="submit" style="width:100%">تسجيل الدخول</button><p class="muted">أدخل اسم المستخدم وكلمة المرور للوصول إلى المنظومة</p></form></div>
 <header><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="./assets/logo.png" alt="شعار الجمعية" style="width:86px;height:58px;object-fit:contain;background:#fff;border-radius:6px;padding:2px"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض – فرع عزلة الخلفية</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
