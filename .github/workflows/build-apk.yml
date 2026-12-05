@@ -301,7 +301,7 @@ jobs:
           import json, subprocess
           p=Path("bajil_android_project/app/src/main/assets/index.html")
           source=p.read_text(encoding="utf-8")
-          required=["v18 exact login and green compact login","width:min(100%,285px)","id=\"login\"","id=\"loginUser\"","id=\"loginPass\"","id=\"associationLoginForm\"","id=\"loginSubmitButton\"","type=\"button\"","onclick=\"return login(event)\"","function login(e)","loginForm.addEventListener('submit',login)","تمت استعادة الحساب"]
+          required=["v18 exact login and green compact login","width:min(100%,285px)","id=\"login\"","id=\"loginUser\"","id=\"loginPass\"","id=\"associationLoginForm\"","id=\"loginSubmitButton\"","type=\"button\"","loginButton.addEventListener('click',function(event)","function login(e)","loginForm.addEventListener('submit',login)","تمت استعادة الحساب"]
           missing=[x for x in required if x not in source]
           if missing: raise SystemExit("Missing login UI or repair: "+", ".join(missing))
           if "الإصدار الثامن" in source: raise SystemExit("The obsolete edition label remains")
