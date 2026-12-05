@@ -301,7 +301,7 @@ jobs:
           import json, subprocess
           p=Path("bajil_android_project/app/src/main/assets/index.html")
           source=p.read_text(encoding="utf-8")
-          required=["v18 exact login and green compact login","width:min(100%,285px)","id=\"login\"","id=\"loginUser\"","id=\"loginPass\"","id=\"associationLoginForm\"","function login(e)","loginForm.addEventListener('submit',login)"]
+          required=["v18 exact login and green compact login","width:min(100%,285px)","id=\"login\"","id=\"loginUser\"","id=\"loginPass\"","id=\"associationLoginForm\"","id=\"loginSubmitButton\"","type=\"button\"","onclick=\"return login(event)\"","function login(e)","loginForm.addEventListener('submit',login)","تمت استعادة الحساب"]
           missing=[x for x in required if x not in source]
           if missing: raise SystemExit("Missing login UI or repair: "+", ".join(missing))
           if "الإصدار الثامن" in source: raise SystemExit("The obsolete edition label remains")
@@ -331,7 +331,7 @@ jobs:
           harness=r"""
           const DBKEY='bajil_khalfiyah_v11',OLDKEY='bajil_khalfiyah_v10',OLDERKEY='bajil_khalfiyah_v9';
           let db=baseDb(),currentUser=null,store={};
-          const dom={loginUser:{value:''},loginPass:{value:''},loginError:{style:{},textContent:''},login:{style:{}},app:{style:{}},welcome:{textContent:''}};
+          const formHandlers={};const dom={loginUser:{value:''},loginPass:{value:''},loginError:{style:{},textContent:''},login:{style:{}},app:{style:{}},welcome:{textContent:''},associationLoginForm:{addEventListener:(type,handler)=>{formHandlers[type]=handler;}}};
           const localStorage={getItem:k=>Object.prototype.hasOwnProperty.call(store,k)?store[k]:null,setItem:(k,v)=>{store[k]=v}};
           const $=id=>dom[id],today=()=> '2026-12-04',uid=()=> 'test-id',alert=()=>{},roleName=r=>r==='admin'?'مدير النظام':'موظف',applyPermissions=()=>{},renderAll=()=>{};
           function baseDb(){return {farmers:[],crops:[],inventory:[],finance:[],movements:[],users:[],counters:{},journal:[],cashOps:[],contracts:[],loans:[],livestock:[],followup:[],adminMembers:[],incentives:[],auditLog:[],agServices:[],agConsultations:[],milkDeliveries:[],milkSales:[],vetRecords:[],poultryPurchases:[],poultrySales:[],beeHives:[],beeOperations:[],seedBankMoves:[],dieselMoves:[],mechOps:[]};}
