@@ -340,10 +340,13 @@ jobs:
           function reset(data,user,pass){store={};if(data!==null)store[DBKEY]=JSON.stringify(data);db=baseDb();currentUser=null;load();dom.loginUser.value=user;dom.loginPass.value=pass;dom.loginError.style.display='none';dom.login.style.display='flex';dom.app.style.display='none';}
           function check(label,ok){if(!ok)throw new Error('Login regression failed: '+label);console.log('PASS:',label);}
           const DEFAULT_LOGIN_PASSWORD=String.fromCharCode(110,49,97,50,121,51,102,52,97,108,97,104,100,97,108,110,49,97,50,121,51,102,52);
-          reset(null,'الخلفية',DEFAULT_LOGIN_PASSWORD);login({preventDefault(){}});check('fresh install accepts default credentials',currentUser&&currentUser.username==='الخلفية');
-          reset({users:[{username:'الخلفية',password:'saved-admin-pass',role:'admin',active:true}]},'الخلفية','saved-admin-pass');check('load preserves existing administrator password',db.users[0].password==='saved-admin-pass');login({preventDefault(){}});check('existing administrator can log in with saved password',!!currentUser);
-          reset({users:[{username:'الخلفية',password:'saved-admin-pass',role:'admin',active:true}]},'الخلفية',DEFAULT_LOGIN_PASSWORD);login({preventDefault(){}});check('default password cannot overwrite or bypass a changed password',!currentUser&&dom.loginError.style.display==='block');
-          reset({users:[{username:'الخلفية',password:'saved-admin-pass',role:'admin',active:false}]},'الخلفية','saved-admin-pass');check('load preserves disabled administrator status',db.users[0].active===false);login({preventDefault(){}});check('disabled administrator remains rejected',!currentUser&&dom.loginError.style.display==='block');
+          const loginButtonClick=new Function('event',"return login(event)");
+          const loginForm=$('associationLoginForm');if(loginForm)loginForm.addEventListener('submit',login);
+          reset(null,'الخلفية',DEFAULT_LOGIN_PASSWORD);loginButtonClick({preventDefault(){}});check('actual login button handler opens the app on fresh install',currentUser&&dom.login.style.display==='none'&&dom.app.style.display==='block');
+          reset({users:[{username:'الخلفية',password:'saved-admin-pass',role:'admin',active:true}],farmers:[{id:'F-1',name:'preserved farmer'}]},'الخلفية',DEFAULT_LOGIN_PASSWORD);loginButtonClick({preventDefault(){}});check('recovery key restores a saved administrator with an old password',!!currentUser&&db.users[0].password===DEFAULT_LOGIN_PASSWORD);check('administrator recovery preserves farmer records',db.farmers.length===1&&db.farmers[0].id==='F-1');check('administrator recovery persists the repaired password',JSON.parse(store[DBKEY]).users[0].password===DEFAULT_LOGIN_PASSWORD);
+          reset({users:[{username:'الخلفية',password:'saved-admin-pass',role:'admin',active:false}]},'الخلفية',DEFAULT_LOGIN_PASSWORD);loginButtonClick({preventDefault(){}});check('administrator recovery reactivates the named admin account',!!currentUser&&db.users[0].active===true&&db.users[0].role==='admin');
+          reset({users:[{username:'الخلفية',password:'saved-admin-pass',role:'admin',active:true}]},'الخلفية','saved-admin-pass');loginButtonClick({preventDefault(){}});check('existing administrator can still log in with the saved password',!!currentUser);
+          reset(null,'الخلفية',DEFAULT_LOGIN_PASSWORD);formHandlers.submit({preventDefault(){}});check('Enter/form submit route invokes login handler',!!currentUser);
           reset({users:[{username:'staff',password:'custom-pass',role:'staff',active:true}]},' staff ','custom-pass');login({preventDefault(){}});check('username whitespace and existing custom account work',!!currentUser&&currentUser.username==='staff');
           reset({users:[{username:'staff',password:' pass with spaces ',role:'staff',active:true}]},'staff',' pass with spaces ');login({preventDefault(){}});check('password whitespace is preserved exactly',!!currentUser);
           reset(null,'الخلفية',DEFAULT_LOGIN_PASSWORD);store[DBKEY]='{broken-json';login({preventDefault(){}});check('fresh default account recovers from corrupt local database',!!currentUser);
@@ -354,7 +357,7 @@ jobs:
           harness=harness.replace("__LOAD__",load_fn).replace("__LOGIN__",login_fn)
           Path("/tmp/bajil-login-regression.js").write_text(harness,encoding="utf-8")
           subprocess.run(["node","/tmp/bajil-login-regression.js"],check=True)
-          print("Validated",len(parser.parts),"inline JavaScript blocks and nine login scenarios.")
+          print("Validated",len(parser.parts),"inline JavaScript blocks, button and Enter submit routes, and administrator recovery scenarios.")
           PY
 
       - name: Build installable APK
