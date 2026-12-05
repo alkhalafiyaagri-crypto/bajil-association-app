@@ -281,7 +281,7 @@ jobs:
           function baseDb(){return {farmers:[],crops:[],inventory:[],finance:[],movements:[],users:[],counters:{},journal:[],cashOps:[],contracts:[],loans:[],livestock:[],followup:[],adminMembers:[],incentives:[],auditLog:[],agServices:[],agConsultations:[],milkDeliveries:[],milkSales:[],vetRecords:[],poultryPurchases:[],poultrySales:[],beeHives:[],beeOperations:[],seedBankMoves:[],dieselMoves:[],mechOps:[]};}
           __LOAD__
           __LOGIN__
-          function reset(data,user,pass){store={};if(data!==null)store[DBKEY]=JSON.stringify(data);db=baseDb();currentUser=null;dom.loginUser.value=user;dom.loginPass.value=pass;dom.loginError.style.display='none';dom.login.style.display='flex';dom.app.style.display='none';}
+          function reset(data,user,pass){store={};if(data!==null)store[DBKEY]=JSON.stringify(data);db=baseDb();currentUser=null;load();dom.loginUser.value=user;dom.loginPass.value=pass;dom.loginError.style.display='none';dom.login.style.display='flex';dom.app.style.display='none';}
           function check(label,ok){if(!ok)throw new Error('Login regression failed: '+label);console.log('PASS:',label);}
           const DEFAULT_LOGIN_PASSWORD=String.fromCharCode(110,49,97,50,121,51,102,52,97,108,97,104,100,97,108,110,49,97,50,121,51,102,52);
           reset(null,'الخلفية',DEFAULT_LOGIN_PASSWORD);login({preventDefault(){}});check('fresh install accepts exact requested credentials',currentUser&&currentUser.username==='الخلفية');
