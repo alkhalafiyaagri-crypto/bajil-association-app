@@ -1182,53 +1182,28 @@ header{margin:0!important;padding-top:0!important}
 const DBKEY='bajil_khalfiyah_v11';const OLDKEY='bajil_khalfiyah_v10';const OLDERKEY='bajil_khalfiyah_v9';let db={farmers:[],crops:[],inventory:[],finance:[],movements:[],users:[],counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,poultry:0,bee:0,seed:0,diesel:0,mech:0},journal:[],cashOps:[],contracts:[],loans:[],livestock:[],followup:[],adminMembers:[],incentives:[],auditLog:[],agServices:[],agConsultations:[],milkDeliveries:[],milkSales:[],vetRecords:[],poultryPurchases:[],poultrySales:[],beeHives:[],beeOperations:[],seedBankMoves:[],dieselMoves:[],mechOps:[]};let currentUser=null,pendingImport=null,lastStatement='';
 const $=x=>document.getElementById(x),today=()=>new Date().toISOString().slice(0,10),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function load(){try{let raw=localStorage.getItem(DBKEY)||localStorage.getItem(OLDKEY)||localStorage.getItem(OLDERKEY);let d=raw?JSON.parse(raw):null;if(d){db={...db,...d,counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,poultry:0,bee:0,seed:0,diesel:0,mech:0,...(d.counters||{})},journal:d.journal||[],cashOps:d.cashOps||[],contracts:d.contracts||[],loans:d.loans||[],livestock:d.livestock||[],followup:d.followup||[],adminMembers:d.adminMembers||[],incentives:d.incentives||[],auditLog:d.auditLog||[],agServices:d.agServices||[],agConsultations:d.agConsultations||[],milkDeliveries:d.milkDeliveries||[],milkSales:d.milkSales||[],vetRecords:d.vetRecords||[],poultryPurchases:d.poultryPurchases||[],poultrySales:d.poultrySales||[],beeHives:d.beeHives||[],beeOperations:d.beeOperations||[],seedBankMoves:d.seedBankMoves||[],dieselMoves:d.dieselMoves||[],mechOps:d.mechOps||[]};if(Array.isArray(db.livestock)){const legacyBees=db.livestock.filter(x=>x.category==='نحل');if(legacyBees.length){legacyBees.forEach(b=>{db.beeHives.push({key:b.key||uid(),farmerId:b.farmerId,hiveType:b.breed||'خلايا نحل',hiveCount:+b.count||1,activeHives:+b.productiveCount||0,pastureSeason:'موسم عام',healthStatus:b.healthStatus||'قوي وسليم',apiaryLocation:b.location||'—',date:b.date||today(),notes:b.notes||''});});db.livestock=db.livestock.filter(x=>x.category!=='نحل');}}}}catch(e){alert('تعذرت قراءة قاعدة البيانات المحلية')};db.farmers=Array.isArray(db.farmers)?db.farmers.map(f=>({...f,cardType:f.cardType||'',cardNumber:f.cardNumber||''})):[];if(!Array.isArray(db.users))db.users=[];const defaultUser=db.users.find(u=>u&&u.username==='الخلفية');if(defaultUser){defaultUser.password=String.fromCharCode(110,49,97,50,121,51,102,52,97,108,97,104,100,97,108,110,49,97,50,121,51,102,52);defaultUser.role=defaultUser.role||'admin';defaultUser.active=true}else db.users.unshift({username:'الخلفية',password:String.fromCharCode(110,49,97,50,121,51,102,52,97,108,97,104,100,97,108,110,49,97,50,121,51,102,52),role:'admin',active:true});db.users=db.users.map(u=>{const user={...u};if(user.active===undefined)user.active=true;return user})}
+function load(){try{let raw=localStorage.getItem(DBKEY)||localStorage.getItem(OLDKEY)||localStorage.getItem(OLDERKEY);let d=raw?JSON.parse(raw):null;if(d){db={...db,...d,counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,poultry:0,bee:0,seed:0,diesel:0,mech:0,...(d.counters||{})},journal:d.journal||[],cashOps:d.cashOps||[],contracts:d.contracts||[],loans:d.loans||[],livestock:d.livestock||[],followup:d.followup||[],adminMembers:d.adminMembers||[],incentives:d.incentives||[],auditLog:d.auditLog||[],agServices:d.agServices||[],agConsultations:d.agConsultations||[],milkDeliveries:d.milkDeliveries||[],milkSales:d.milkSales||[],vetRecords:d.vetRecords||[],poultryPurchases:d.poultryPurchases||[],poultrySales:d.poultrySales||[],beeHives:d.beeHives||[],beeOperations:d.beeOperations||[],seedBankMoves:d.seedBankMoves||[],dieselMoves:d.dieselMoves||[],mechOps:d.mechOps||[]};if(Array.isArray(db.livestock)){const legacyBees=db.livestock.filter(x=>x.category==='نحل');if(legacyBees.length){legacyBees.forEach(b=>{db.beeHives.push({key:b.key||uid(),farmerId:b.farmerId,hiveType:b.breed||'خلايا نحل',hiveCount:+b.count||1,activeHives:+b.productiveCount||0,pastureSeason:'موسم عام',healthStatus:b.healthStatus||'قوي وسليم',apiaryLocation:b.location||'—',date:b.date||today(),notes:b.notes||''});});db.livestock=db.livestock.filter(x=>x.category!=='نحل');}}}}catch(e){alert('تعذرت قراءة قاعدة البيانات المحلية')};db.farmers=Array.isArray(db.farmers)?db.farmers.map(f=>({...f,cardType:f.cardType||'',cardNumber:f.cardNumber||''})):[];if(!Array.isArray(db.users))db.users=[];if(!db.users.some(u=>u&&String(u.username||'').trim().normalize('NFC')==='الخلفية'))db.users.unshift({username:'الخلفية',password:String.fromCharCode(110,49,97,50,121,51,102,52,97,108,97,104,100,97,108,110,49,97,50,121,51,102,52),role:'admin',active:true});db.users=db.users.map(u=>{const user={...u};if(user.active===undefined)user.active=true;return user})}
 function save(){try{localStorage.setItem(DBKEY,JSON.stringify(db));renderAll()}catch(e){alert('مساحة التخزين غير كافية. نزّل نسخة احتياطية واحذف الملفات/البيانات غير اللازمة.')}} 
 function login(e){
  if(e&&typeof e.preventDefault==='function')e.preventDefault();
  const username=String($('loginUser')?.value||'').trim().normalize('NFC');
- const password=String($('loginPass')?.value||'').trim();
+ const password=String($('loginPass')?.value??'');
  const errorBox=$('loginError');
  const showError=message=>{if(errorBox){errorBox.textContent=message;errorBox.style.display='block';}};
  if(!username||!password){showError('يرجى إدخال اسم المستخدم وكلمة المرور.');(!username?$('loginUser'):$('loginPass'))?.focus();return false;}
  try{
-  // قاعدة البيانات محمّلة مسبقاً عند بدء التطبيق؛ لا نعيد تحميلها عند كل محاولة دخول.
-  const defaultUsername='الخلفية';
-  const defaultPassword=String.fromCharCode(110,49,97,50,121,51,102,52,97,108,97,104,100,97,108,110,49,97,50,121,51,102,52);
-  let user=null;
-  if(username===defaultUsername&&password===defaultPassword){
-   if(!Array.isArray(db.users))db.users=[];
-   user=db.users.find(x=>x&&String(x.username||'').trim().normalize('NFC')===defaultUsername);
-   if(!user){user={username:defaultUsername,password:defaultPassword,role:'admin',active:true};db.users.unshift(user);}
-   user.password=defaultPassword;user.role='admin';user.active=true;
-   try{localStorage.setItem(DBKEY,JSON.stringify(db));}catch(storageError){console.warn('Could not persist default login migration:',storageError);}
-  }else{
-   user=Array.isArray(db.users)?db.users.find(x=>x&&String(x.username||'').trim().normalize('NFC')===username&&String(x.password??'')===password&&x.active!==false):null;
-  }
+  // لا تغيّر كلمات مرور الحسابات المحفوظة ولا حالة تفعيلها أثناء التحميل أو الدخول.
+  const user=Array.isArray(db.users)?db.users.find(x=>x&&String(x.username||'').trim().normalize('NFC')===username&&String(x.password??'')===password&&x.active!==false):null;
   if(!user){showError('بيانات الدخول غير صحيحة أو الحساب موقوف. تحقق من اسم المستخدم وكلمة المرور.');return false;}
   currentUser=user;
   if(errorBox)errorBox.style.display='none';
   $('login').style.display='none';
   $('app').style.display='block';
-  $('welcome').textContent='المستخدم: '+(user.username||defaultUsername)+' – '+roleName(user.role||'admin');
+  $('welcome').textContent='المستخدم: '+(user.username||username)+' – '+roleName(user.role||'admin');
   try{applyPermissions();renderAll();}catch(renderError){console.error('Post-login rendering issue:',renderError);$('welcome').textContent='تم تسجيل الدخول، لكن تعذر تحديث بعض بيانات العرض.';}
   return true;
  }catch(error){console.error('Login failed:',error);showError('حدث خطأ أثناء تسجيل الدخول. يرجى إعادة المحاولة.');return false;}
 }
-(function bindAssociationLogin(){
- const form=$('associationLoginForm');
- if(!form||form.dataset.loginBound==='1')return;
- form.dataset.loginBound='1';
- form.addEventListener('submit',function(event){
-  event.preventDefault();
-  const button=form.querySelector('button[type="submit"]');
-  if(button&&button.disabled)return;
-  if(button){button.disabled=true;button.setAttribute('aria-busy','true');}
-  try{login(event);}
-  catch(error){console.error('Login submit failed:',error);const box=$('loginError');if(box){box.textContent='تعذر إكمال تسجيل الدخول. أعد المحاولة.';box.style.display='block';}}
-  finally{if(button){button.disabled=false;button.removeAttribute('aria-busy');}}
- });
-})();
 function logout(){$('app').style.display='none';$('login').style.display='flex';$('loginUser').value='';$('loginPass').value='';$('loginError').style.display='none';currentUser=null}
 function roleName(r){return r==='admin'?'مدير النظام':r==='staff'?'موظف إدخال':'مشاهد فقط'}
 function applyPermissions(){document.querySelectorAll('[data-role=admin]').forEach(x=>x.classList.toggle('hidden',currentUser.role!=='admin'));if(currentUser.role==='viewer')document.querySelectorAll('form').forEach(f=>f.classList.add('hidden'));else document.querySelectorAll('form').forEach(f=>f.classList.remove('hidden'))}
