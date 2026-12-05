@@ -360,7 +360,7 @@ jobs:
           print("Validated",len(parser.parts),"inline JavaScript blocks, button and Enter submit routes, and administrator recovery scenarios.")
           PY
 
-      # Chromium browser test must pass before the APK is packaged.
+      # Chromium browser test must pass before the APK is packaged and diagnose the rendered login state.
       - name: Test real login UI in Chromium
         shell: bash
         run: |
