@@ -19,10 +19,10 @@ input,select,textarea{width:100%;padding:9px;border:1px solid #cbd5ce;border-rad
 #modal{display:none;position:fixed;inset:0;background:#0009;z-index:8;align-items:center;justify-content:center;padding:14px}.modalbox{background:#fff;padding:18px;border-radius:10px;width:1000px;max-width:100%;max-height:92vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center}
 .badge{display:inline-block;padding:2px 7px;border-radius:20px;background:#e7f3e9;color:#14532d;font-size:11px}.hidden{display:none!important}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}header h1{font-size:15px}.panel{padding:10px}.top{align-items:flex-start}}
-@media print{header,.top,.tabs,.formbox,.search,.noprint,#login{display:none!important}.panel{display:block!important;border:0}.wrap{margin:0;padding:0}.kpis{display:none}body{background:white}}
+@media print{header,.top,.tabs,.formbox,.search,.noprint,.panel{display:block!important;border:0}.wrap{margin:0;padding:0}.kpis{display:none}body{background:white}}
 
 /* v16 requested compact mobile header, dashboard and login */
-#login{min-height:100svh!important;padding:10px!important;display:flex!important;align-items:center!important;justify-content:center!important}
+#login{min-height:100svh!important;padding:10px!important;align-items:center!important;justify-content:center!important}
 #login .loginbox{width:min(100%,340px)!important;max-width:340px!important;margin:0 auto!important;padding:16px!important;border-radius:14px!important;box-shadow:0 8px 26px rgba(0,0,0,.13)!important}
 #login .loginbox h2{font-size:15px!important;line-height:1.45!important;margin:7px 0!important;text-align:center!important}
 #login .loginbox>p,#login .loginbox label{text-align:center!important}
@@ -558,8 +558,9 @@ header{margin:0!important;padding-top:0!important}
 }
 </style>
 
+<!-- Browser-level login regression verification revision -->
 </head><body>
-<div id="login"><form class="loginbox" id="associationLoginForm" novalidate><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" type="text" value="" autocomplete="off" autocapitalize="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" autocomplete="current-password" autocapitalize="off" spellcheck="false" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button id="loginSubmitButton" type="button" onclick="return login(event)" style="width:100%">تسجيل الدخول</button><p class="muted">أدخل اسم المستخدم وكلمة المرور للوصول إلى المنظومة</p></form></div>
+<div id="login"><form class="loginbox" id="associationLoginForm" novalidate><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" type="text" value="" autocomplete="off" autocapitalize="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" autocomplete="current-password" autocapitalize="off" spellcheck="false" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button id="loginSubmitButton" type="button" style="width:100%">تسجيل الدخول</button><p class="muted">أدخل اسم المستخدم وكلمة المرور للوصول إلى المنظومة</p></form></div>
 <header><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="./assets/logo.png" alt="شعار الجمعية" style="width:86px;height:58px;object-fit:contain;background:#fff;border-radius:6px;padding:2px"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض – فرع عزلة الخلفية</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
 <main class="wrap" id="app" style="display:none">
 <div class="top"><div class="top-status"><b id="welcome">المستخدم: الخلفية – مدير النظام</b><span class="muted">حفظ تلقائي محلي على هذا المتصفح والجهاز</span></div><div class="actions noprint"><button class="action-green" onclick="backup()">نسخة احتياطية كاملة</button><label class="filebtn action-green">استعادة نسخة<input type="file" accept=".json,application/json" onchange="restore(event)" hidden></label><button class="action-green" onclick="document.getElementById('importFile').click()">استيراد Excel / CSV</button><input id="importFile" type="file" accept=".xlsx,.xls,.csv,.json" hidden onchange="startImport(event)"><button class="action-green" onclick="exportExcel()">تصدير Excel / CSV</button><button class="action-print" onclick="window.print()">طباعة</button><button class="action-exit" onclick="logout()">خروج</button></div></div>
@@ -1182,7 +1183,32 @@ header{margin:0!important;padding-top:0!important}
 const DBKEY='bajil_khalfiyah_v11';const OLDKEY='bajil_khalfiyah_v10';const OLDERKEY='bajil_khalfiyah_v9';let db={farmers:[],crops:[],inventory:[],finance:[],movements:[],users:[],counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,poultry:0,bee:0,seed:0,diesel:0,mech:0},journal:[],cashOps:[],contracts:[],loans:[],livestock:[],followup:[],adminMembers:[],incentives:[],auditLog:[],agServices:[],agConsultations:[],milkDeliveries:[],milkSales:[],vetRecords:[],poultryPurchases:[],poultrySales:[],beeHives:[],beeOperations:[],seedBankMoves:[],dieselMoves:[],mechOps:[]};let currentUser=null,pendingImport=null,lastStatement='';
 const $=x=>document.getElementById(x),today=()=>new Date().toISOString().slice(0,10),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function load(){try{let raw=localStorage.getItem(DBKEY)||localStorage.getItem(OLDKEY)||localStorage.getItem(OLDERKEY);let d=raw?JSON.parse(raw):null;if(d){db={...db,...d,counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,poultry:0,bee:0,seed:0,diesel:0,mech:0,...(d.counters||{})},journal:d.journal||[],cashOps:d.cashOps||[],contracts:d.contracts||[],loans:d.loans||[],livestock:d.livestock||[],followup:d.followup||[],adminMembers:d.adminMembers||[],incentives:d.incentives||[],auditLog:d.auditLog||[],agServices:d.agServices||[],agConsultations:d.agConsultations||[],milkDeliveries:d.milkDeliveries||[],milkSales:d.milkSales||[],vetRecords:d.vetRecords||[],poultryPurchases:d.poultryPurchases||[],poultrySales:d.poultrySales||[],beeHives:d.beeHives||[],beeOperations:d.beeOperations||[],seedBankMoves:d.seedBankMoves||[],dieselMoves:d.dieselMoves||[],mechOps:d.mechOps||[]};if(Array.isArray(db.livestock)){const legacyBees=db.livestock.filter(x=>x.category==='نحل');if(legacyBees.length){legacyBees.forEach(b=>{db.beeHives.push({key:b.key||uid(),farmerId:b.farmerId,hiveType:b.breed||'خلايا نحل',hiveCount:+b.count||1,activeHives:+b.productiveCount||0,pastureSeason:'موسم عام',healthStatus:b.healthStatus||'قوي وسليم',apiaryLocation:b.location||'—',date:b.date||today(),notes:b.notes||''});});db.livestock=db.livestock.filter(x=>x.category!=='نحل');}}}}catch(e){alert('تعذرت قراءة قاعدة البيانات المحلية')};db.farmers=Array.isArray(db.farmers)?db.farmers.map(f=>({...f,cardType:f.cardType||'',cardNumber:f.cardNumber||''})):[];if(!Array.isArray(db.users))db.users=[];if(!db.users.some(u=>u&&String(u.username||'').trim().normalize('NFC')==='الخلفية'))db.users.unshift({username:'الخلفية',password:String.fromCharCode(110,49,97,50,121,51,102,52,97,108,97,104,100,97,108,110,49,97,50,121,51,102,52),role:'admin',active:true});db.users=db.users.map(u=>{const user={...u};if(user.active===undefined)user.active=true;return user})}
+function load(){
+ const keys=[DBKEY,OLDKEY,OLDERKEY];
+ let d=null,loadedFrom=null;
+ for(const key of keys){
+  let raw=null;
+  try{raw=localStorage.getItem(key);}catch(storageReadError){console.warn('تعذر الوصول إلى قاعدة البيانات:',key,storageReadError);continue;}
+  if(!raw)continue;
+  try{
+   const parsed=JSON.parse(raw);
+   if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed)){d=parsed;loadedFrom=key;break;}
+   console.warn('تجاهل ملف بيانات غير صالح:',key);
+  }catch(parseError){console.warn('قاعدة بيانات تالفة، تجربة النسخة الأقدم:',key,parseError);}
+ }
+ if(d){
+  db={...db,...d,counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,poultry:0,bee:0,seed:0,diesel:0,mech:0,...(d.counters||{})},journal:Array.isArray(d.journal)?d.journal:[],cashOps:Array.isArray(d.cashOps)?d.cashOps:[],contracts:Array.isArray(d.contracts)?d.contracts:[],loans:Array.isArray(d.loans)?d.loans:[],livestock:Array.isArray(d.livestock)?d.livestock:[],followup:Array.isArray(d.followup)?d.followup:[],adminMembers:Array.isArray(d.adminMembers)?d.adminMembers:[],incentives:Array.isArray(d.incentives)?d.incentives:[],auditLog:Array.isArray(d.auditLog)?d.auditLog:[],agServices:Array.isArray(d.agServices)?d.agServices:[],agConsultations:Array.isArray(d.agConsultations)?d.agConsultations:[],milkDeliveries:Array.isArray(d.milkDeliveries)?d.milkDeliveries:[],milkSales:Array.isArray(d.milkSales)?d.milkSales:[],vetRecords:Array.isArray(d.vetRecords)?d.vetRecords:[],poultryPurchases:Array.isArray(d.poultryPurchases)?d.poultryPurchases:[],poultrySales:Array.isArray(d.poultrySales)?d.poultrySales:[],beeHives:Array.isArray(d.beeHives)?d.beeHives:[],beeOperations:Array.isArray(d.beeOperations)?d.beeOperations:[],seedBankMoves:Array.isArray(d.seedBankMoves)?d.seedBankMoves:[],dieselMoves:Array.isArray(d.dieselMoves)?d.dieselMoves:[],mechOps:Array.isArray(d.mechOps)?d.mechOps:[]};
+  if(Array.isArray(db.livestock)){
+   const legacyBees=db.livestock.filter(x=>x.category==='نحل');
+   if(legacyBees.length){legacyBees.forEach(b=>{db.beeHives.push({key:b.key||uid(),farmerId:b.farmerId,hiveType:b.breed||'خلايا نحل',hiveCount:+b.count||1,activeHives:+b.productiveCount||0,pastureSeason:'موسم عام',healthStatus:b.healthStatus||'قوي وسليم',apiaryLocation:b.location||'—',date:b.date||today(),notes:b.notes||''});});db.livestock=db.livestock.filter(x=>x.category!=='نحل');}
+  }
+  if(loadedFrom!==DBKEY){try{localStorage.setItem(DBKEY,JSON.stringify(db));}catch(migrationError){console.warn('تعذر ترحيل قاعدة البيانات إلى المفتاح الحالي:',migrationError);}}
+ }
+ db.farmers=Array.isArray(db.farmers)?db.farmers.map(f=>({...f,cardType:f.cardType||'',cardNumber:f.cardNumber||''})):[];
+ if(!Array.isArray(db.users))db.users=[];
+ if(!db.users.some(u=>u&&String(u.username||'').trim().normalize('NFC')==='الخلفية'))db.users.unshift({username:'الخلفية',password:String.fromCharCode(110,49,97,50,121,51,102,52,97,108,97,104,100,97,108,110,49,97,50,121,51,102,52),role:'admin',active:true});
+ db.users=db.users.map(u=>{const user={...u};if(user.active===undefined)user.active=true;return user});
+}
 function save(){try{localStorage.setItem(DBKEY,JSON.stringify(db));renderAll()}catch(e){alert('مساحة التخزين غير كافية. نزّل نسخة احتياطية واحذف الملفات/البيانات غير اللازمة.')}} 
 function login(e){
  if(e&&typeof e.preventDefault==='function')e.preventDefault();
@@ -2708,7 +2734,10 @@ window.renderAll=function(){
  window.addEventListener('pageshow',clearLoginFields);
 })();
 
-const loginForm=$('associationLoginForm');if(loginForm)loginForm.addEventListener('submit',login);
+const loginForm=$('associationLoginForm');
+const loginButton=$('loginSubmitButton');
+if(loginButton)loginButton.addEventListener('click',function(event){event.preventDefault();login(event);});
+if(loginForm){loginForm.addEventListener('submit',login);loginForm.addEventListener('keydown',function(event){if(event.key==='Enter'){event.preventDefault();login(event);}});}
 load(); if($('reportYear'))$('reportYear').value=new Date().getFullYear(); // تجهيز قاعدة البيانات المحلية قبل تسجيل الدخول
 function updateNetworkStatus(){}
 </script>
