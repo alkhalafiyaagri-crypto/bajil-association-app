@@ -461,6 +461,60 @@ header{width:100%!important;margin:0!important;padding-top:2px!important;border-
 }
 </style>
 
+
+<!-- v20 visual-only login styling adapted from the supplied interface; login markup and authentication logic remain unchanged -->
+<style id="v20-supplied-interface-login-visual-only">
+#login{
+  min-height:100vh!important;min-height:100dvh!important;
+  padding:10px!important;overflow-y:auto!important;
+  background:linear-gradient(135deg,rgba(7,34,19,.94),rgba(20,83,45,.92)),url('./assets/logo.png') center/min(92vw,900px) auto no-repeat!important;
+}
+#login .loginbox{
+  box-sizing:border-box!important;width:min(100%,340px)!important;max-width:340px!important;
+  max-height:calc(100dvh - 20px)!important;overflow-y:auto!important;
+  margin:auto!important;padding:16px!important;border-radius:14px!important;
+  border-top:4px solid #b87932!important;
+  background:#fff!important;box-shadow:0 8px 26px rgba(0,0,0,.18)!important;
+}
+#login .brand-logo{
+  display:block!important;width:min(110px,34vw)!important;max-width:110px!important;
+  height:auto!important;max-height:76px!important;object-fit:contain!important;
+  margin:0 auto 8px!important;background:#fff!important;
+}
+#login .loginbox h2{
+  font-size:15px!important;line-height:1.4!important;margin:6px 0!important;
+  color:#174b2b!important;text-align:center!important;
+}
+#login .loginbox>p{font-size:11px!important;line-height:1.35!important;margin:5px 0!important;text-align:center!important}
+#login .loginbox .field{width:100%!important;min-width:0!important;margin:8px 0!important;text-align:center!important}
+#login .loginbox .field>label{display:block!important;font-size:12px!important;margin:0 0 4px!important;text-align:center!important}
+#login .loginbox .field>input{
+  display:block!important;width:100%!important;min-width:0!important;height:38px!important;min-height:38px!important;
+  padding:7px 10px!important;font-size:13px!important;text-align:center!important;
+  border:1px solid #cbdcc8!important;border-radius:8px!important;background:#fbfdf8!important;
+}
+#login .loginbox button[type="submit"]{
+  display:block!important;width:100%!important;height:38px!important;min-height:38px!important;
+  margin-top:5px!important;border-radius:8px!important;background:#347b43!important;
+  color:#fff!important;font-size:13px!important;touch-action:manipulation!important;
+}
+#login #loginError{font-size:11px!important;line-height:1.35!important;margin:5px 0!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:center!important}
+@media(max-width:360px){
+  #login{padding:7px!important}
+  #login .loginbox{width:min(100%,310px)!important;max-width:310px!important;padding:12px!important}
+  #login .brand-logo{max-width:96px!important;max-height:64px!important}
+  #login .loginbox h2{font-size:13px!important}
+}
+@media(max-height:520px){
+  #login{align-items:flex-start!important;padding:6px!important}
+  #login .loginbox{margin:0 auto!important;padding:9px 13px!important}
+  #login .brand-logo{max-height:48px!important;margin-bottom:3px!important}
+  #login .loginbox h2{font-size:12px!important;margin:2px 0!important}
+  #login .loginbox>p{margin:2px 0!important}
+  #login .loginbox .field{margin:4px 0!important}
+}
+</style>
+
 </head><body>
 <div id="login"><form class="loginbox" id="associationLoginForm" novalidate><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" type="text" value="" autocomplete="off" autocapitalize="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" autocomplete="current-password" autocapitalize="off" spellcheck="false" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button type="submit" style="width:100%">تسجيل الدخول</button><p class="muted">أدخل اسم المستخدم وكلمة المرور للوصول إلى المنظومة</p></form></div>
 <header><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="./assets/logo.png" alt="شعار الجمعية" style="width:86px;height:58px;object-fit:contain;background:#fff;border-radius:6px;padding:2px"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض – فرع عزلة الخلفية</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
