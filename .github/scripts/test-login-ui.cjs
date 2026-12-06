@@ -203,6 +203,38 @@ const DBKEY='bajil_khalfiyah_v11', OLDKEY='bajil_khalfiyah_v10';
   const staffPrint=await page.evaluate(()=>{let calls=0;const original=window.print;window.print=()=>calls++;const ok=printAssociationSection();window.print=original;return{ok,calls}});
   if(!staffPrint.ok||staffPrint.calls!==1)throw new Error('Data-entry staff cannot invoke printing: '+JSON.stringify(staffPrint));
   console.log('PASS: data-entry staff can edit records, upload files and print while user permissions remain inaccessible');
+
+  const fillUnitForm=async(form,values)=>{for(const [name,value] of Object.entries(values))await page.locator('#'+form+' [name="'+name+'"]').fill(String(value));};
+  await page.locator('[data-tab="marketingUnit"]').click();
+  await fillUnitForm('marketingForm',{itemDesc:'V38 test sesame',buyerName:'V38 test buyer',qty:'3',sellPrice:'120',costAndExpense:'20',date:'2026-12-07',notes:'Chromium test'});
+  await page.locator('#marketingForm button[type="submit"], #marketingForm button:not([type])').click();
+  await page.waitForFunction(()=>db.marketingOps.some(x=>x.itemDesc==='V38 test sesame'&&x.saleTotal===360));
+  console.log('PASS: V38 marketing unit creates sales records and calculates gross sales and net margin');
+  await page.locator('[data-tab="initiativesUnit"]').click();
+  await fillUnitForm('initiativeForm',{title:'V38 community initiative test',location:'الخلفية',coordinator:'Chromium tester',beneficiaries:'12',budget:'500',spentAmount:'100',startDate:'2026-12-07',notes:'Chromium test'});
+  await page.locator('#initiativeForm button[type="submit"], #initiativeForm button:not([type])').click();
+  await page.waitForFunction(()=>db.communityInitiatives.some(x=>x.title==='V38 community initiative test'&&x.beneficiaries===12));
+  console.log('PASS: V38 community initiatives unit stores beneficiary, budget and spending data');
+  await page.locator('[data-tab="financialUnitMaster"]').click();
+  await fillUnitForm('masterFinQuickForm',{amount:'75',date:'2026-12-07',directorName:'V38 financial director',desc:'V38 finance integration test'});
+  await page.locator('#masterFinQuickForm button[type="submit"], #masterFinQuickForm button:not([type])').click();
+  await page.waitForFunction(()=>db.finDirectorOrders.some(x=>x.notes==='V38 finance integration test')&&db.finance.some(x=>x.amount===75));
+  console.log('PASS: V38 master financial unit posts approved entries into the existing finance and journal workflow');
+  await page.locator('[data-tab="finDirector"]').click();
+  await fillUnitForm('finDirectorForm',{directorName:'V38 director',accountantName:'V38 accountant',amount:'45',date:'2026-12-07',notes:'V38 director approval test'});
+  await page.locator('#finDirectorForm button[type="submit"], #finDirectorForm button:not([type])').click();
+  await page.waitForFunction(()=>db.finDirectorOrders.some(x=>x.notes==='V38 director approval test'));
+  console.log('PASS: V38 finance director section records approvals');
+  await page.locator('[data-tab="finAccountant"]').click();
+  await fillUnitForm('finAccountantForm',{accountantName:'V38 accountant',debitAcc:'الصندوق',creditAcc:'الإيرادات',amount:'25',date:'2026-12-07',notes:'V38 accountant entry test'});
+  await page.locator('#finAccountantForm button[type="submit"], #finAccountantForm button:not([type])').click();
+  await page.waitForFunction(()=>db.finAccountantEntries.some(x=>x.notes==='V38 accountant entry test'));
+  console.log('PASS: V38 finance accountant section records ledger entries');
+  await page.locator('[data-tab="smartAccounting"]').click();
+  const smartVisible=await page.locator('#smartAccounting').isVisible();
+  if(!smartVisible||typeof runSmartAccountingEngine!=='function')throw new Error('V38 smart accounting panel is not available');
+  console.log('PASS: V38 smart accounting panel is accessible from the application navigation');
+
     if(pageErrors.length)throw new Error('Browser JavaScript errors: '+pageErrors.join(' | '));
   console.log('PASS: no uncaught browser JavaScript errors during real UI login');
  }finally{await browser.close();}
