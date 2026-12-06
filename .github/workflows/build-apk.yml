@@ -360,6 +360,12 @@ jobs:
           print("Validated",len(parser.parts),"inline JavaScript blocks, button and Enter submit routes, and administrator recovery scenarios.")
           PY
 
+      - name: Test backup, restore, CSV, smart file storage and print
+        shell: bash
+        run: |
+          set -e
+          node .github/scripts/test-data-tools.cjs
+
       # Chromium browser test must pass before the APK is packaged and diagnose the rendered login state.
       - name: Test real login UI in Chromium
         shell: bash
