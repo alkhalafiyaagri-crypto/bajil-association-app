@@ -11,6 +11,7 @@ on:
     paths:
       - 'second-program/**'
       - 'source-uploads/**'
+      - '.github/scripts/**'
       - '.github/workflows/build-comprehensive-apk.yml'
       - '.github/workflows/build-apk.yml'
   pull_request:
@@ -404,7 +405,7 @@ jobs:
           with zipfile.ZipFile(apk) as z:
               embedded=z.read("assets/index.html").decode("utf-8")
           if embedded!=expected: raise SystemExit("APK HTML does not match the committed source")
-          for marker in ("v18-login-green-fields-short-height","border:2px solid #25834b","grid-template-columns:repeat(5,minmax(0,1fr))",'id="loginUser"','id="loginPass"'):
+          for marker in ("strict-zero-top-login-v23","viewport-fit=cover","replaceStoredFiles(bundle.files)","printAssociationSection()","border:2px solid #25834b","grid-template-columns:repeat(5,minmax(0,1fr))",'id="loginUser"','id="loginPass"'):
               if marker not in embedded: raise SystemExit("APK missing UI marker: "+marker)
           print("APK integrity and embedded UI source verified.")
           PY
