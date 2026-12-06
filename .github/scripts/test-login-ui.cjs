@@ -40,7 +40,7 @@ const DBKEY='bajil_khalfiyah_v11', OLDKEY='bajil_khalfiyah_v10';
   await page.locator('#fileCategory').selectOption('farmers');
   await page.locator('#associationFiles').setInputFiles({name:'تقرير سنوي.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4 manual category test')});
   await page.locator('button[onclick="uploadAssociationFiles()"]').click();
-  await page.waitForFunction(()=>document.querySelector('#fileUploadStatus')?.textContent.includes('تم حفظ 1'));
+  await page.waitForFunction(()=>document.querySelector('#associationFileRows')?.innerText.includes('تقرير سنوي.pdf'));
   await page.locator('button[onclick="redistributeFiles()"]').click();
   const manualCategory=await page.evaluate(()=>db.fileLibrary.find(x=>x.name==='تقرير سنوي.pdf')?.category);
   if(manualCategory!=='farmers')throw new Error('Smart redistribution overwrote a manually assigned file category');
