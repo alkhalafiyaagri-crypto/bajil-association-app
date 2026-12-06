@@ -1449,6 +1449,9 @@ async function uploadAssociationFiles(){
   save();renderFileLibrary();
   $('fileUploadStatus').textContent='تم حفظ '+done+' ملف/ملفات وتصنيفها حسب الاسم ومحتوى جداول Excel/CSV'+(distributed.length?'؛ الأقسام المكتشفة: '+distributed.join(' | '):'')+(failed.length?'؛ تعذر حفظ: '+failed.join(' | '):'')+'.';
   input.value='';
+  const spreadsheets=files.filter(f=>/\\.(xlsx?|csv)$/i.test(f.name));
+  if(spreadsheets.length===1){$('importTarget').value='auto';document.querySelector('[data-tab=imports]')?.click();await previewImport(spreadsheets[0]);$('fileUploadStatus').textContent+=' — تم تجهيز معاينة الاستيراد الذكي؛ اضغط اعتماد الاستيراد لحفظ السجلات في الأقسام المكتشفة.'}
+  else if(spreadsheets.length>1){$('fileUploadStatus').textContent+=' — رُفعت الملفات وصُنفت؛ لاستيراد بيانات كل جدول افتح «استيراد Excel / CSV» واعتمد كل ملف بعد معاينته.'}
  }catch(err){$('fileUploadStatus').textContent='تعذر رفع الملفات: '+err.message}
 }
 function redistributeFiles(){if(!Array.isArray(db.fileLibrary)||!db.fileLibrary.length)return alert('لا توجد ملفات لإعادة تصنيفها');let changed=0,manual=0;db.fileLibrary.forEach(f=>{if(f.classificationMode==='manual'){manual++;return}const next=classifyAssociationFile(f.name,f.type);if(f.category!==next){f.category=next;changed++}f.classificationMode='auto'});save();renderFileLibrary();alert('اكتمل التصنيف الذكي للملفات التلقائية: '+changed+' تغييراً. تم الحفاظ على '+manual+' تصنيفاً يدوياً.')}
