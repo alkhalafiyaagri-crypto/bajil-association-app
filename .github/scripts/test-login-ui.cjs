@@ -69,7 +69,7 @@ const DBKEY='bajil_khalfiyah_v11', OLDKEY='bajil_khalfiyah_v10';
   if(restored.farmer!=='مزارع النسخة الاحتياطية'||restored.files.length!==2||restored.files.includes('STALE-ONLY'))throw new Error('Full restore did not replace the complete data and file snapshot: '+JSON.stringify(restored));
   console.log('PASS: full restore restores database and files and removes stale files absent from backup');
   await page.locator('[data-tab="imports"]').click();
-  await page.evaluate(()=>{db.farmers=[{id:'CSV-TEST-1',name:'مزارع اختبار CSV'}]});
+  await page.evaluate(()=>{db.farmers.push({id:'CSV-TEST-1',name:'مزارع اختبار CSV'})});
   await page.locator('#csvTarget').selectOption('farmers');
   const csvPromise=page.waitForEvent('download');
   await page.locator('button[onclick="exportCSVSelected()"]').click();
