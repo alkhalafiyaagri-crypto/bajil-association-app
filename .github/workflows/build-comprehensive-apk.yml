@@ -279,7 +279,7 @@ jobs:
         working-directory: bajil_android_project
         run: gradle --no-daemon --stacktrace :app:assembleDebug
 
-      - name: Verify APK contains the uploaded version 8
+      - name: Verify APK contains the full data-tools release
         shell: bash
         run: |
           set -e
@@ -291,17 +291,18 @@ jobs:
           import zipfile
           apk=Path("bajil_android_project/app/build/outputs/apk/debug/app-debug.apk")
           source=Path("second-program/index.html").read_text(encoding="utf-8")
-          match='<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>'
-          if match not in source: raise SystemExit("Expected SheetJS source reference is missing")
-          expected=source.replace(match,'<script src="./xlsx.full.min.js"></script>',1)
+          if '<script src="./xlsx.full.min.js"></script>' not in source:
+              raise SystemExit("Offline Excel library reference is missing from the app source")
           with zipfile.ZipFile(apk) as z:
               names=set(z.namelist())
               for required in ("assets/index.html","assets/xlsx.full.min.js","assets/assets/logo.png","assets/assets/logo-watermark.png"):
                   if required not in names: raise SystemExit("APK is missing "+required)
               embedded=z.read("assets/index.html").decode("utf-8")
-          if embedded!=expected: raise SystemExit("APK HTML differs from the uploaded version 8 source")
-          if 'id="associationLoginForm"' not in embedded or "function login(e)" not in embedded: raise SystemExit("APK does not contain the expected login interface")
-          print("APK integrity passed. Association HTML, offline Excel library and logo assets are embedded.")
+          if embedded!=source: raise SystemExit("APK HTML differs from the current full data-tools source")
+          required=("id=\"associationLoginForm\"","function login(e)","backupChecksum","function uploadAssociationFiles()","function redistributeFiles()","function exportCSVSelected()","sheetMap={farmers:['المزارعون']}", "full-data-tools-and-zero-top-gap-v22")
+          missing=[marker for marker in required if marker not in embedded]
+          if missing: raise SystemExit("APK is missing required features: "+", ".join(missing))
+          print("APK integrity passed. Login, full backup, restore, offline Excel, CSV, smart files, zero top gap and logo assets are embedded.")
           PY
           ls -lh "$APK"
 
