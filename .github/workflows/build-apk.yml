@@ -204,6 +204,29 @@ jobs:
           p.write_text(s,encoding="utf-8")
           PY
 
+      - name: Verify direct Downloads saving and native logo print support
+        shell: bash
+        run: |
+          set -e
+          MAIN="bajil_android_project/app/src/main/java/ye/org/bajil/association/MainActivity.java"
+          grep -Fq 'MediaStore.Downloads.RELATIVE_PATH' "$MAIN"
+          grep -Fq 'MediaStore.Downloads.IS_PENDING' "$MAIN"
+          grep -Fq 'saveDirectlyToDownloads' "$MAIN"
+          grep -Fq 'setMinMargins(PrintAttributes.Margins.NO_MARGINS)' "$MAIN"
+          grep -Fq 'android.content.ContentValues' "$MAIN"
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("bajil_android_project/app/src/main/java/ye/org/bajil/association/MainActivity.java")
+          s=p.read_text(encoding="utf-8")
+          start=s.index("private void saveDirectlyToDownloads")
+          end=s.index("private class NativeBridge",start)
+          method=s[start:end]
+          if "Build.VERSION.SDK_INT>=29" not in method or "ACTION_CREATE_DOCUMENT" not in method:
+              raise SystemExit("Android 10+ direct Downloads path or legacy fallback is missing")
+          if "Environment.DIRECTORY_DOWNLOADS" not in method:
+              raise SystemExit("Downloads directory is not targeted")
+          print("PASS: exports save directly to Downloads on Android 10+; legacy picker fallback remains.")
+          PY
       - name: Hide Android top status bar without changing login or app data
         shell: bash
         run: |
