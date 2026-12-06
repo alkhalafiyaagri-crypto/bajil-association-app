@@ -376,7 +376,7 @@ jobs:
                   if required not in names: raise SystemExit("APK is missing "+required)
               embedded=z.read("assets/index.html").decode("utf-8")
           if embedded!=source: raise SystemExit("APK HTML differs from the current full data-tools source")
-          required=("id=\"associationLoginForm\"","function login(e)","backupChecksum","function uploadAssociationFiles()","function redistributeFiles()","function exportCSVSelected()","const sheetMap={farmers:['المزارعون']}", "full-data-tools-and-zero-top-gap-v22","strict-zero-top-login-v23","replaceStoredFiles(bundle.files)","printAssociationSection()")
+          required=("id=\"associationLoginForm\"","function login(e)","backupChecksum","function uploadAssociationFiles()","function redistributeFiles()","function exportCSVSelected()","const sheetMap={farmers:['المزارعون','farmers']}", "full-data-tools-and-zero-top-gap-v22","strict-zero-top-login-v23","replaceStoredFiles(bundle.files)","printAssociationSection()")
           missing=[marker for marker in required if marker not in embedded]
           if missing: raise SystemExit("APK is missing required features: "+", ".join(missing))
           print("APK integrity passed. Login, full backup, restore, offline Excel, CSV, smart files, zero top gap and logo assets are embedded.")
