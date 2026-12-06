@@ -1418,9 +1418,10 @@ $('userForm').onsubmit=e=>{e.preventDefault();if(currentUser.role!=='admin')retu
 function editUser(u){let x=db.users.find(z=>z.username===u),f=$('userForm');Object.keys(x).forEach(k=>{if(f.elements[k])f.elements[k].value=String(x[k])});f.elements.oldUsername.value=u}
 function deleteUser(u){if(u===currentUser.username)return alert('لا يمكن حذف المستخدم الحالي');if(!confirm('حذف المستخدم؟'))return;db.users=db.users.filter(x=>x.username!==u);save()}
 function cropReport(){let type=$('reportCrop').value,season=$('reportSeason').value,a=db.crops.filter(x=>(!type||x.type===type)&&(!season||x.season===season));let area=a.reduce((s,x)=>s+(+x.area||0),0),seed=a.reduce((s,x)=>s+(+x.seed||0),0),yieldKg=a.reduce((s,x)=>s+(+x.yield||0),0);$('cropReportOut').innerHTML=`<p>عدد سجلات الزراعة: <b>${a.length}</b> | إجمالي المساحة: <b>${area.toFixed(2)} هكتار</b> | إجمالي البذور: <b>${seed.toLocaleString('en-US')} كجم</b> | إجمالي الإنتاج: <b>${yieldKg.toLocaleString('en-US')} كجم</b></p>`;window.reportRows=a}
-function downloadCSV(rows,name){
+function downloadCSV(rows,name,key=''){
  if(!rows||!rows.length)return alert('لا توجد بيانات للتصدير');
- const keys=[...new Set([...farmerExportFields,...rows.flatMap(x=>Object.keys(x||{}))])].filter(k=>k!=='password');
+ const identityColumns=key==='farmers'?farmerExportFields.filter(k=>k!=='farmerName'):farmerExportFields;
+ const keys=[...new Set([...identityColumns,...rows.flatMap(x=>Object.keys(x||{}))])].filter(k=>k!=='password');
  const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
  const csv='\uFEFF'+[keys.map(k=>cell(exportHeader(k))).join(','),...rows.map(r=>keys.map(k=>cell(r[k])).join(','))].join('\r\n');
  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'_'+today()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
@@ -1444,7 +1445,7 @@ function exportEnrichRow(key,item){
  const farmerId=key==='farmers'?(row.id||row.farmerId):(row.farmerId||row.memberId||row.farmer_id||row.member_id);
  let farmer=(db.farmers||[]).find(f=>farmerId!=null&&String(f.id)===String(farmerId));
  const possibleName=row.farmerName||(typeof row.farmer==='string'?row.farmer:'')||(typeof row.member==='string'?row.member:'');
- if(!farmer&&possibleName)farmer=(db.farmers||[]).find(f=>String(f.name||'').trim()===String(possibleName).trim());
+ if(!farmer&&possibleName)farmer=(db.farmers||[]).find(f=>String(f.id)===String(possibleName))||(db.farmers||[]).find(f=>String(f.name||'').trim()===String(possibleName).trim());
  if(key==='farmers'){row.farmerId=row.farmerId||row.id;row.farmerName=row.farmerName||row.name;farmer=row}
  if(farmer){
   if(key!=='farmers'){row.farmerId=row.farmerId||farmer.id;row.farmerName=row.farmerName||farmer.name}
@@ -1460,7 +1461,8 @@ function exportRowsXLSX(rows,name,key=''){
  if(!window.XLSX)return alert('مكتبة Excel غير متاحة');
  if(!rows||!rows.length)return alert('لا توجد بيانات للتصدير');
  const enriched=rows.map(r=>exportEnrichRow(key,r));
- const keys=[...new Set([...farmerExportFields,...enriched.flatMap(x=>Object.keys(x||{}))])].filter(k=>k!=='password');
+ const identityColumns=key==='farmers'?farmerExportFields.filter(k=>k!=='farmerName'):farmerExportFields;
+ const keys=[...new Set([...identityColumns,...enriched.flatMap(x=>Object.keys(x||{}))])].filter(k=>k!=='password');
  const data=[keys.map(exportHeader),...enriched.map(r=>keys.map(k=>r?.[k]??''))];
  const ws=XLSX.utils.aoa_to_sheet(data),wb=XLSX.utils.book_new();styleExportSheet(ws);
  XLSX.utils.book_append_sheet(wb,ws,name.slice(0,31));XLSX.writeFile(wb,name+'_'+today()+'.xlsx');
@@ -1474,7 +1476,8 @@ function exportExcel(){
   const keys=[...priority.filter(k=>Array.isArray(db[k])),...Object.keys(db).filter(k=>Array.isArray(db[k])&&!priority.includes(k))],wb=XLSX.utils.book_new();
   for(const key of keys){
    const rows=(db[key]||[]).map(item=>exportEnrichRow(key,item));
-   const columns=[...new Set([...farmerExportFields,...rows.flatMap(r=>Object.keys(r))])].filter(k=>k!=='password');
+   const identityColumns=key==='farmers'?farmerExportFields.filter(k=>k!=='farmerName'):farmerExportFields;
+   const columns=[...new Set([...identityColumns,...rows.flatMap(r=>Object.keys(r))])].filter(k=>k!=='password');
    const data=[columns.map(exportHeader),...rows.map(r=>columns.map(k=>r[k]??''))],ws=XLSX.utils.aoa_to_sheet(data);
    styleExportSheet(ws);XLSX.utils.book_append_sheet(wb,ws,(labels[key]||key).slice(0,31));
   }
@@ -1541,7 +1544,7 @@ async function previewImport(fileOverride=null){
   $('importPreview').innerHTML='<p><span class="badge">اكتشاف ذكي متعدد الأقسام</span> عدد السجلات الجاهزة: <b>'+total+'</b></p>'+plans.map(p=>'<p>• '+esc(targetLabel(p.target))+' — الورقة: '+esc(p.sourceSheet)+' — صالح: <b>'+p.rows.length+'</b> من '+p.sourceCount+'</p>').join('')+'<div class="tablewrap"><table><thead><tr>'+Object.keys(plans[0].rows[0]).map(k=>'<th>'+esc(k)+'</th>').join('')+'</tr></thead><tbody>'+plans[0].rows.slice(0,5).map(r=>'<tr>'+Object.values(r).map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><button class="gold" onclick="commitImport()">اعتماد الاستيراد وحفظ جميع الأقسام المكتشفة</button>';
  }catch(err){pendingImport=null;$('importPreview').textContent='تعذر تحليل الملف: '+err.message;alert('تعذر تحليل الملف: '+err.message)}
 }
-function exportCSVSelected(){const target=$('csvTarget')?.value,rows=db[target];if(!Array.isArray(rows))return alert('القسم غير متاح للتصدير');const safe=rows.map(x=>exportEnrichRow(target,x));downloadCSV(safe,'بيانات_'+target)}
+function exportCSVSelected(){const target=$('csvTarget')?.value,rows=db[target];if(!Array.isArray(rows))return alert('القسم غير متاح للتصدير');const safe=rows.map(x=>exportEnrichRow(target,x));downloadCSV(safe,'بيانات_'+target,target)}
 function classifyAssociationFile(name,type){const n=String(name||'').toLowerCase();const rules=[['seedBank',/بذور|seed|حبوب|غربال/],['farmers',/مزارع|منتسب|عضو|farmer|member/],['crops',/محصول|زراعة|حقل|crop|farm/],['contracts',/عقد|تعاقد|توريد|contract/],['loans',/قرض|تمويل|سداد|loan/],['livestock',/ثروة|مواشي|ماشية|حيوان|livestock/],['vetClinic',/بيطري|عيادة|لقاح|دواء|vet/],['milkDept',/حليب|لبن|ألبان|milk/],['poultryDept',/دواجن|مسلخ|دجاج|poultry/],['dieselMech',/ديزل|وقود|ميكنة|جرار|diesel/],['agServices',/خدمات|مستلزمات|إرشاد|استشارة|service/],['inventory',/مخزون|مستودع|صنف|inventory/],['finance',/حساب|مالية|سند|قبض|صرف|finance/],['reports',/تقرير|كشف|محضر|report/]];for(const [target,re] of rules)if(re.test(n))return target;if((type||'').includes('spreadsheet')||/\.xlsx?$|\.csv$/i.test(n))return'reports';if((type||'').includes('pdf'))return'reports';return'files'}
 async function classifyAssociationFileContent(file){
  const fallback=classifyAssociationFile(file.name,file.type),extension=String(file.name||'').toLowerCase();
