@@ -1422,7 +1422,7 @@ function downloadCSV(rows,name){
  if(!rows||!rows.length)return alert('لا توجد بيانات للتصدير');
  const keys=[...new Set([...farmerExportFields,...rows.flatMap(x=>Object.keys(x||{}))])].filter(k=>k!=='password');
  const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
- const csv='\\uFEFF'+[keys.map(k=>cell(exportHeader(k))).join(','),...rows.map(r=>keys.map(k=>cell(r[k])).join(','))].join('\\r\\n');
+ const csv='\uFEFF'+[keys.map(k=>cell(exportHeader(k))).join(','),...rows.map(r=>keys.map(k=>cell(r[k])).join(','))].join('\r\n');
  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'_'+today()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 function exportCropReport(){cropReport();const rows=window.reportRows||[];if(window.XLSX)exportRowsXLSX(rows,'تقرير المحاصيل');else downloadCSV(rows,'تقرير المحاصيل')}
