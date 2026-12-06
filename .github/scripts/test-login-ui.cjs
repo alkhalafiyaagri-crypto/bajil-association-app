@@ -78,7 +78,7 @@ const DBKEY='bajil_khalfiyah_v11', OLDKEY='bajil_khalfiyah_v10';
   const csvPath='/tmp/bajil-export-test.csv';await csvDownload.saveAs(csvPath);
   if(!fs.readFileSync(csvPath,'utf8').includes('مزارع النسخة الاحتياطية'))throw new Error('CSV export content is missing the farmer record');
   console.log('PASS: section CSV export includes the expected Arabic data');
-  await page.locator('#smartFile').setInputFiles({name:'farmers-import.csv',mimeType:'text/csv',buffer:Buffer.from('رقم العضوية,اسم المزارع,القرية,الهاتف\\nCSV-IMPORTED,مزارع مستورد,الخلفية,777000001','utf8')});
+  await page.locator('#smartFile').setInputFiles({name:'farmers-import.csv',mimeType:'text/csv',buffer:Buffer.from('رقم العضوية,اسم المزارع,القرية,الهاتف\nCSV-IMPORTED,مزارع مستورد,الخلفية,777000001','utf8')});
   await page.locator('button[onclick="previewImport()"]').click();
   await page.locator('#importPreview button').filter({hasText:'اعتماد الاستيراد'}).click();
   await page.waitForFunction(()=>db.farmers.some(x=>x.id==='CSV-IMPORTED'));
