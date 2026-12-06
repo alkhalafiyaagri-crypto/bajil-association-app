@@ -29,4 +29,23 @@ const checksumStart=source.indexOf('function backupChecksum('),checksumEnd=sourc
 check('Backup checksum helper exists',checksumStart>=0&&checksumEnd>checksumStart);
 const checksum=vm.runInNewContext(source.slice(checksumStart,checksumEnd)+';backupChecksum');
 check('Backup checksum is deterministic',checksum('bajil')===checksum('bajil')&&checksum('bajil')!==checksum('other'));
+
+// Verify bilingual, single-cell headings and automatic farmer identity enrichment in every section export.
+const exportStart=source.indexOf('const exportFieldLabels=');
+const exportEnd=source.indexOf('\\nfunction styleExportSheet',exportStart);
+check('Bilingual export helper block exists',exportStart>=0&&exportEnd>exportStart);
+const exportHelpers=vm.runInNewContext(source.slice(exportStart,exportEnd)+';({exportHeader,exportEnrichRow,farmerExportFields})',{
+ db:{farmers:[{id:'F-100',name:'مزارع الاختبار',cardType:'بطاقة شخصية',cardNumber:'123456',village:'قرية الاختبار',isolation:'الخلفية',district:'باجل',governorate:'الحديدة',phone:'777123456'}]}
+});
+check('Arabic and English headings share one cell without line break',exportHelpers.exportHeader('farmerName')==='اسم المزارع Farmer Name'&&!exportHelpers.exportHeader('farmerName').includes('\\n'));
+const linked=exportHelpers.exportEnrichRow('crops',{farmerId:'F-100',type:'ذرة بيضاء',area:2});
+check('Section rows automatically receive all linked farmer identity fields',linked.farmerName==='مزارع الاختبار'&&linked.cardType==='بطاقة شخصية'&&linked.cardNumber==='123456'&&linked.village==='قرية الاختبار'&&linked.isolation==='الخلفية'&&linked.district==='باجل'&&linked.governorate==='الحديدة'&&linked.phone==='777123456');
+const farmerRow=exportHelpers.exportEnrichRow('farmers',{id:'F-100',name:'مزارع الاختبار'});
+check('Farmer export resolves its own identity and contact fields',farmerRow.farmerName==='مزارع الاختبار'&&farmerRow.phone==='777123456'&&farmerRow.cardNumber==='123456');
+const unmatched=exportHelpers.exportEnrichRow('loans',{farmerId:'UNKNOWN'});
+check('Missing farmer link stays blank instead of inventing locality or identity',unmatched.farmerName===''&&unmatched.village===''&&unmatched.isolation===''&&unmatched.district===''&&unmatched.governorate===''&&unmatched.phone==='');
+check('All mandatory farmer columns are included in every export',JSON.stringify(exportHelpers.farmerExportFields)===JSON.stringify(['farmerName','cardType','cardNumber','village','isolation','district','governorate','phone']));
+check('CSV and Excel selected-section exporters use enriched bilingual rows',source.includes("keys.map(k=>cell(exportHeader(k)))")&&source.includes("rows.map(x=>exportEnrichRow(target,x))")&&source.includes("...farmerExportFields"));
+check('Landscape print uses zero page margins and fills page row groups',source.includes('@page{size:A4 landscape;margin:0}')&&source.includes('min-height:196mm')&&source.includes('const extra=Math.max(0,g.capacity-g.used)/g.rows.length'));
+
 console.log('All data management regression checks passed.');
