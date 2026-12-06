@@ -82,6 +82,61 @@ jobs:
       - name: Extract Android project
         run: unzip -q source-project.zip
 
+      - name: Hide Android top status bar without changing login or app data
+        shell: bash
+        run: |
+          set -e
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          app = Path("bajil_android_project/app/src/main")
+          manifest = app / "AndroidManifest.xml"
+          if not manifest.is_file():
+              raise SystemExit("AndroidManifest.xml not found.")
+
+          ET.register_namespace("android", "http://schemas.android.com/apk/res/android")
+          tree = ET.parse(manifest)
+          root = tree.getroot()
+          application = root.find("application")
+          if application is None:
+              raise SystemExit("Android application element not found.")
+
+          ns = "{http://schemas.android.com/apk/res/android}"
+          launcher = None
+          for activity in list(application.findall("activity")) + list(application.findall("activity-alias")):
+              for intent in activity.findall("intent-filter"):
+                  actions = [node.get(ns + "name") for node in intent.findall("action")]
+                  categories = [node.get(ns + "name") for node in intent.findall("category")]
+                  if "android.intent.action.MAIN" in actions and "android.intent.category.LAUNCHER" in categories:
+                      launcher = activity
+                      break
+              if launcher is not None:
+                  break
+
+          if launcher is None:
+              raise SystemExit("Android launcher activity not found.")
+
+          parent_theme = launcher.get(ns + "theme") or application.get(ns + "theme")
+          if not parent_theme:
+              raise SystemExit("No existing app theme found; refusing to replace it.")
+
+          values = app / "res" / "values"
+          values.mkdir(parents=True, exist_ok=True)
+          theme_xml = "\n".join([
+              '<?xml version="1.0" encoding="utf-8"?>',
+              '<resources>',
+              '  <style name="BajilFullscreenTheme" parent="' + parent_theme + '">',
+              '    <item name="android:windowFullscreen">true</item>',
+              '  </style>',
+              '</resources>'
+          ])
+          (values / "bajil_fullscreen_theme.xml").write_text(theme_xml + "\n", encoding="utf-8")
+          launcher.set(ns + "theme", "@style/BajilFullscreenTheme")
+          tree.write(manifest, encoding="utf-8", xml_declaration=True)
+          print("Android status bar hidden; launcher retains its original inherited theme.")
+          PY
+
       - name: Install the confirmed second-program HTML source
         shell: bash
         run: |
@@ -274,6 +329,27 @@ jobs:
                   raise SystemExit("Required association image is missing: "+rel)
           print(f"Validated association login source, {len(parser.parts)} JavaScript blocks and {len(tabs)} application sections.")
           PY
+
+      - name: Run full data management regression checks
+        shell: bash
+        run: |
+          set -e
+          node .github/scripts/test-data-tools.cjs
+
+      - name: Test rendered mobile UI and all user actions in Chromium
+        shell: bash
+        run: |
+          set -e
+          npm install --no-save playwright
+          npx playwright install chromium
+          python3 -m http.server 8765 --directory bajil_android_project/app/src/main/assets >/tmp/bajil-http.log 2>&1 &
+          echo $! >/tmp/bajil-http.pid
+          for i in $(seq 1 20); do
+            if curl --silent --fail http://127.0.0.1:8765/index.html >/dev/null; then break; fi
+            sleep 1
+          done
+          node .github/scripts/test-login-ui.cjs
+          kill "$(cat /tmp/bajil-http.pid)" || true
 
       - name: Build installable APK
         working-directory: bajil_android_project
