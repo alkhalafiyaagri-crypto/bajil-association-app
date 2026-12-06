@@ -32,12 +32,12 @@ check('Backup checksum is deterministic',checksum('bajil')===checksum('bajil')&&
 
 // Verify bilingual, single-cell headings and automatic farmer identity enrichment in every section export.
 const exportStart=source.indexOf('const exportFieldLabels=');
-const exportEnd=source.indexOf('\\nfunction styleExportSheet',exportStart);
+const exportEnd=source.indexOf('\nfunction styleExportSheet',exportStart);
 check('Bilingual export helper block exists',exportStart>=0&&exportEnd>exportStart);
 const exportHelpers=vm.runInNewContext(source.slice(exportStart,exportEnd)+';({exportHeader,exportEnrichRow,farmerExportFields})',{
  db:{farmers:[{id:'F-100',name:'مزارع الاختبار',cardType:'بطاقة شخصية',cardNumber:'123456',village:'قرية الاختبار',isolation:'الخلفية',district:'باجل',governorate:'الحديدة',phone:'777123456'}]}
 });
-check('Arabic and English headings share one cell without line break',exportHelpers.exportHeader('farmerName')==='اسم المزارع Farmer Name'&&!exportHelpers.exportHeader('farmerName').includes('\\n'));
+check('Arabic and English headings share one cell without line break',exportHelpers.exportHeader('farmerName')==='اسم المزارع Farmer Name'&&!exportHelpers.exportHeader('farmerName').includes('\n'));
 const linked=exportHelpers.exportEnrichRow('crops',{farmerId:'F-100',type:'ذرة بيضاء',area:2});
 check('Section rows automatically receive all linked farmer identity fields',linked.farmerName==='مزارع الاختبار'&&linked.cardType==='بطاقة شخصية'&&linked.cardNumber==='123456'&&linked.village==='قرية الاختبار'&&linked.isolation==='الخلفية'&&linked.district==='باجل'&&linked.governorate==='الحديدة'&&linked.phone==='777123456');
 const farmerRow=exportHelpers.exportEnrichRow('farmers',{id:'F-100',name:'مزارع الاختبار'});
