@@ -1398,16 +1398,28 @@ function printAssociationSection(){
  setTimeout(resetPrintRows,120000);
  return true;
 }
-function printHtml(html,title){
+function printHtml(html,title,options={}){
   const old=document.getElementById('bajil-invoice-print-root');if(old)old.remove();
   const oldStyle=document.getElementById('bajil-invoice-print-style');if(oldStyle)oldStyle.remove();
   const logo=document.querySelector('body>header img')?.src||'./assets/logo.png';
+  const holder=document.createElement('template');holder.innerHTML=String(html||'');
+  // Do not carry dashboard summary cards into invoices or printouts; keep all transaction details and tables.
+  holder.content.querySelectorAll('.kpis,.kpi,.dashboard-kpis,.dashboard-card,.stat-card,[data-print-exclude]').forEach(el=>el.remove());
+  const cleanHtml=holder.innerHTML;
   const style=document.createElement('style');style.id='bajil-invoice-print-style';
-  style.textContent='@page{size:A4 landscape;margin:0}#bajil-invoice-print-root{position:fixed;inset:0;z-index:2147483647;overflow:auto;background:#fff;color:#111;font-family:Tahoma,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}#bajil-invoice-print-root .bajil-print-brand{display:flex;align-items:center;gap:12px;width:100%;min-height:22mm;padding:2mm 5mm;box-sizing:border-box;background:#14532d;color:#fff;border-bottom:2px solid #d6a12a}#bajil-invoice-print-root .bajil-print-brand img{width:86px;height:58px;object-fit:contain;background:#fff;border-radius:6px;padding:2px;box-sizing:border-box}#bajil-invoice-print-root .bajil-print-brand div{flex:1;text-align:center}#bajil-invoice-print-root .bajil-print-brand h1{margin:0;font-size:16px;white-space:nowrap}#bajil-invoice-print-root .bajil-print-brand p{margin:3px 0 0;font-size:10px}#bajil-invoice-print-root .bajil-print-content{padding:4mm;box-sizing:border-box}#bajil-invoice-print-root .bajil-print-save-note{margin:8px;padding:10px;background:#e8f5e9;color:#14532d;border-radius:8px;font-weight:bold}#bajil-invoice-print-root .bajil-print-close{position:sticky;top:4px;float:left;z-index:2;padding:9px 16px;border:0;border-radius:8px;background:#14532d;color:white;font-weight:bold}@media print{html,body{margin:0!important;padding:0!important;width:100%!important;height:auto!important}body>*:not(#bajil-invoice-print-root){display:none!important}#bajil-invoice-print-root{position:static!important;inset:auto!important;overflow:visible!important;width:100%!important;height:auto!important}#bajil-invoice-print-root .bajil-print-close,#bajil-invoice-print-root .bajil-print-save-note{display:none!important}}';
+  style.textContent='@page{size:A4 landscape;margin:0}#bajil-invoice-print-root{position:fixed;inset:0;z-index:2147483647;overflow:auto;background:#fff;color:#111;font-family:Tahoma,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}#bajil-invoice-print-root .bajil-print-brand{display:flex;align-items:center;gap:12px;width:100%;min-height:22mm;padding:2mm 5mm;box-sizing:border-box;background:#14532d;color:#fff;border-bottom:2px solid #d6a12a}#bajil-invoice-print-root .bajil-print-brand img{width:86px;height:58px;object-fit:contain;background:#fff;border-radius:6px;padding:2px;box-sizing:border-box}#bajil-invoice-print-root .bajil-print-brand div{flex:1;text-align:center}#bajil-invoice-print-root .bajil-print-brand h1{margin:0;font-size:16px;white-space:nowrap}#bajil-invoice-print-root .bajil-print-brand p{margin:3px 0 0;font-size:10px}#bajil-invoice-print-root .bajil-print-content{padding:4mm;box-sizing:border-box}#bajil-invoice-print-root .bajil-print-content .kpis,#bajil-invoice-print-root .bajil-print-content .kpi,#bajil-invoice-print-root .bajil-print-content .dashboard-kpis,#bajil-invoice-print-root .bajil-print-content .dashboard-card,#bajil-invoice-print-root .bajil-print-content .stat-card{display:none!important}#bajil-invoice-print-root .bajil-print-content table{max-width:100%;border-collapse:collapse}#bajil-invoice-print-root .bajil-print-save-note{margin:8px;padding:10px;background:#e8f5e9;color:#14532d;border-radius:8px;font-weight:bold}#bajil-invoice-print-root .bajil-print-close{position:sticky;top:4px;float:left;z-index:2;padding:9px 16px;border:0;border-radius:8px;background:#14532d;color:white;font-weight:bold}@media print{html,body{margin:0!important;padding:0!important;width:100%!important;height:auto!important}body>*:not(#bajil-invoice-print-root){display:none!important}#bajil-invoice-print-root{position:static!important;inset:auto!important;overflow:visible!important;width:100%!important;height:auto!important}#bajil-invoice-print-root .bajil-print-close,#bajil-invoice-print-root .bajil-print-save-note{display:none!important}#bajil-invoice-print-root.bajil-one-page .bajil-print-content{zoom:var(--bajil-print-zoom,1)!important;padding:2mm!important}#bajil-invoice-print-root.bajil-one-page .bajil-print-content h1,#bajil-invoice-print-root.bajil-one-page .bajil-print-content h2,#bajil-invoice-print-root.bajil-one-page .bajil-print-content h3,#bajil-invoice-print-root.bajil-one-page .bajil-print-content p{margin-top:2mm!important;margin-bottom:2mm!important}#bajil-invoice-print-root.bajil-one-page .bajil-print-content table{font-size:8pt!important}#bajil-invoice-print-root.bajil-one-page .bajil-print-content th,#bajil-invoice-print-root.bajil-one-page .bajil-print-content td{padding:2px!important;line-height:1.1!important}}';
   document.head.appendChild(style);
   const root=document.createElement('div');root.id='bajil-invoice-print-root';
-  root.innerHTML='<button type="button" class="bajil-print-close" onclick="window.__closeBajilPrint()">إغلاق معاينة الفاتورة</button><p class="bajil-print-save-note">للحفظ في الهاتف: اختر «حفظ كملف PDF» من شاشة الطباعة ثم اختر مجلد التنزيلات.</p><header class="bajil-print-brand"><img src="'+logo+'" alt="شعار الجمعية"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض – فرع عزلة الخلفية</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div></header><main class="bajil-print-content">'+html+'</main>';
+  if(options.onePage)root.classList.add('bajil-one-page');
+  root.innerHTML='<button type="button" class="bajil-print-close" onclick="window.__closeBajilPrint()">إغلاق معاينة الفاتورة</button><p class="bajil-print-save-note">للحفظ في الهاتف: اختر «حفظ كملف PDF» من شاشة الطباعة ثم اختر مجلد التنزيلات.</p><header class="bajil-print-brand"><img src="'+logo+'" alt="شعار الجمعية"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض – فرع عزلة الخلفية</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div></header><main class="bajil-print-content">'+cleanHtml+'</main>';
   document.body.appendChild(root);document.title=title+' - جمعية باجل';
+  if(options.onePage){
+   const content=root.querySelector('.bajil-print-content');
+   const availableHeight=185*(96/25.4),measuredHeight=Math.max(content?.scrollHeight||0,1);
+   const zoom=Math.min(1,availableHeight/measuredHeight);
+   root.style.setProperty('--bajil-print-zoom',String(zoom));
+   if(content)content.style.zoom=String(zoom);
+  }
   window.__closeBajilPrint=function(){document.getElementById('bajil-invoice-print-root')?.remove();document.getElementById('bajil-invoice-print-style')?.remove();delete window.__closeBajilPrint;};
   if(window.BajilAndroid&&typeof window.BajilAndroid.printPage==='function'){window.BajilAndroid.printPage();}
   else{window.print();}
@@ -2081,7 +2093,7 @@ function printAgServiceNotice(k){
  <p><b>نظام الصرف:</b> ${esc(x.paymentMode)} ${x.dueDate?'| <b>تاريخ الاستحقاق:</b> '+esc(x.dueDate):''}</p>
  <p>${esc(x.notes||'')}</p><br>
  <p>توقيع المستلم: .......................... &nbsp;&nbsp; مسؤول المركز: ..........................</p>`;
- printHtml(html,'إشعار صرف خدمات زراعية');
+ printHtml(html,'إشعار صرف خدمات زراعية',{onePage:true});
 }
 function deleteAgService(k){
  if(currentUser?.role==='viewer')return;if(!confirm('حذف عملية الصرف الزراعي؟'))return;
