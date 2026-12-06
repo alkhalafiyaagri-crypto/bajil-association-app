@@ -192,7 +192,7 @@ const DBKEY='bajil_khalfiyah_v11', OLDKEY='bajil_khalfiyah_v10';
   await page.waitForFunction(()=>db.users.find(x=>x.username==='staff-privacy-test')?.password==='Temporary-Staff-43');
   console.log('PASS: data-entry staff can change only their own login credentials');
   await page.locator('[data-tab="imports"]').click();
-  await page.locator('#smartFile').setInputFiles({name:'staff-import.csv',mimeType:'text/csv',buffer:Buffer.from('رقم العضوية,اسم المزارع,القرية\\nSTAFF-IMPORT,مزارع مدخل,الخلفية','utf8')});
+  await page.locator('#smartFile').setInputFiles({name:'staff-import.csv',mimeType:'text/csv',buffer:Buffer.from('رقم العضوية,اسم المزارع,القرية\nSTAFF-IMPORT,مزارع مدخل,الخلفية','utf8')});
   await page.locator('button[onclick="previewImport()"]').click();
   await page.locator('#importPreview button').filter({hasText:'اعتماد الاستيراد'}).click();
   await page.waitForFunction(()=>db.farmers.some(x=>x.id==='STAFF-IMPORT'));
