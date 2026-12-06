@@ -94,7 +94,7 @@ const DBKEY='bajil_khalfiyah_v11', OLDKEY='bajil_khalfiyah_v10';
   const excelDownload=await excelPromise,excelPath='/tmp/bajil-export-test.xlsx';await excelDownload.saveAs(excelPath);
   const excelBase64=fs.readFileSync(excelPath).toString('base64');
   const excelCheck=await page.evaluate(b64=>{const wb=XLSX.read(b64,{type:'base64'});const ws=wb.Sheets['المزارعون'];return{sheetNames:wb.SheetNames,rows:ws?XLSX.utils.sheet_to_json(ws,{defval:''}):[]}},excelBase64);
-  if(!excelCheck.sheetNames.includes('المزارعون')||!excelCheck.rows.some(x=>x.id==='XLSX-IMPORTED'&&x.name==='مزارع Excel'))throw new Error('Excel export workbook did not preserve sheet names and imported data: '+JSON.stringify(excelCheck));
+  if(!excelCheck.sheetNames.includes('المزارعون')||!excelCheck.rows.some(x=>x['رقم العضوية\nMember ID']==='XLSX-IMPORTED'&&x['اسم المزارع\nFarmer Name']==='مزارع Excel'))throw new Error('Excel export workbook did not preserve sheet names and imported data: '+JSON.stringify(excelCheck));
   console.log('PASS: Excel export creates a readable multi-sheet workbook containing imported records');
   await page.locator('#printAppButton').click();
   const printCalls=await page.evaluate(()=>window.__printCalls);
