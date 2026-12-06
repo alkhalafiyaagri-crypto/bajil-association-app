@@ -133,6 +133,10 @@ jobs:
           import android.print.PrintAttributes;
           import android.print.PrintManager;
           import android.content.Context;
+          import android.content.ContentValues;
+          import android.provider.MediaStore;
+          import android.os.Environment;
+          import android.widget.Toast;
           import androidx.webkit.WebViewAssetLoader;
           import java.io.OutputStream;
           import java.io.InputStream;
@@ -173,10 +177,30 @@ jobs:
             });
             web.loadUrl("https://appassets.androidplatform.net/assets/index.html");
            }
+           private void saveDirectlyToDownloads(String name,String mime,byte[] bytes) throws IOException{
+            if(Build.VERSION.SDK_INT>=29){
+             ContentValues values=new ContentValues();
+             values.put(MediaStore.Downloads.DISPLAY_NAME,name);
+             values.put(MediaStore.Downloads.MIME_TYPE,mime);
+             values.put(MediaStore.Downloads.RELATIVE_PATH,Environment.DIRECTORY_DOWNLOADS+"/Bajil Association");
+             values.put(MediaStore.Downloads.IS_PENDING,1);
+             Uri uri=getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI,values);
+             if(uri==null)throw new IOException("تعذر إنشاء ملف داخل مجلد التنزيلات");
+             try(OutputStream out=getContentResolver().openOutputStream(uri)){
+              if(out==null)throw new IOException("تعذر فتح ملف التنزيل");
+              out.write(bytes);out.flush();
+             }catch(Exception e){getContentResolver().delete(uri,null,null);if(e instanceof IOException)throw (IOException)e;throw new IOException(e);}
+             ContentValues ready=new ContentValues();ready.put(MediaStore.Downloads.IS_PENDING,0);
+             getContentResolver().update(uri,ready,null,null);
+             Toast.makeText(this,"تم حفظ الملف في التنزيلات / Bajil Association",Toast.LENGTH_LONG).show();
+            }else{
+             pendingBytes=bytes;Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT);i.addCategory(Intent.CATEGORY_OPENABLE);i.setType(mime);i.putExtra(Intent.EXTRA_TITLE,name);startActivityForResult(i,CREATE_FILE);
+            }
+           }
            private class NativeBridge{
             @JavascriptInterface public void saveFile(String name,String mime,String encoded){
-             try{pendingName=(name==null||name.trim().isEmpty())?"association-export.bin":name.replaceAll("[\\\\/:*?\"<>|]","_");pendingMime=(mime==null||mime.isEmpty())?"application/octet-stream":mime;pendingBytes=Base64.decode(encoded,Base64.DEFAULT);
-              runOnUiThread(()->{Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT);i.addCategory(Intent.CATEGORY_OPENABLE);i.setType(pendingMime);i.putExtra(Intent.EXTRA_TITLE,pendingName);try{startActivityForResult(i,CREATE_FILE);}catch(ActivityNotFoundException e){pendingBytes=null;}});
+             try{String safeName=(name==null||name.trim().isEmpty())?"association-export.bin":name.replaceAll("[\\\\/:*?\"<>|]","_");String safeMime=(mime==null||mime.isEmpty())?"application/octet-stream":mime;byte[] bytes=Base64.decode(encoded,Base64.DEFAULT);
+              runOnUiThread(()->{try{saveDirectlyToDownloads(safeName,safeMime,bytes);}catch(Exception e){new AlertDialog.Builder(MainActivity.this).setMessage("تعذر حفظ الملف في التنزيلات: "+e.getMessage()).setPositiveButton("حسناً",null).show();}finally{pendingBytes=null;}});
              }catch(Exception e){runOnUiThread(()->new AlertDialog.Builder(MainActivity.this).setMessage("تعذر تجهيز الملف: "+e.getMessage()).setPositiveButton("حسناً",null).show());}
             }
             @JavascriptInterface public void printPage(){runOnUiThread(()->{try{PrintManager pm=(PrintManager)getSystemService(Context.PRINT_SERVICE);pm.print("جمعية_باجل",web.createPrintDocumentAdapter("جمعية باجل"),new PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).setColorMode(PrintAttributes.COLOR_MODE_COLOR).setResolution(new PrintAttributes.Resolution("bajil","Default",300,300)).setMinMargins(PrintAttributes.Margins.NO_MARGINS).build());}catch(Exception e){new AlertDialog.Builder(MainActivity.this).setMessage("تعذرت تهيئة الطباعة: "+e.getMessage()).setPositiveButton("حسناً",null).show();}});}
@@ -198,6 +222,29 @@ jobs:
           if 'android:hardwareAccelerated="true"' not in s:
               s=s.replace('<application ', '<application android:hardwareAccelerated="true" ')
           p.write_text(s,encoding="utf-8")
+          PY
+      - name: Verify direct Downloads saving and native logo print support
+        shell: bash
+        run: |
+          set -e
+          MAIN="bajil_android_project/app/src/main/java/ye/org/bajil/association/MainActivity.java"
+          grep -Fq 'MediaStore.Downloads.RELATIVE_PATH' "$MAIN"
+          grep -Fq 'MediaStore.Downloads.IS_PENDING' "$MAIN"
+          grep -Fq 'saveDirectlyToDownloads' "$MAIN"
+          grep -Fq 'setMinMargins(PrintAttributes.Margins.NO_MARGINS)' "$MAIN"
+          grep -Fq 'android.content.ContentValues' "$MAIN"
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("bajil_android_project/app/src/main/java/ye/org/bajil/association/MainActivity.java")
+          s=p.read_text(encoding="utf-8")
+          start=s.index("private void saveDirectlyToDownloads")
+          end=s.index("private class NativeBridge",start)
+          method=s[start:end]
+          if "Build.VERSION.SDK_INT>=29" not in method or "ACTION_CREATE_DOCUMENT" not in method:
+              raise SystemExit("Android 10+ direct Downloads path or legacy fallback is missing")
+          if "Environment.DIRECTORY_DOWNLOADS" not in method:
+              raise SystemExit("Downloads directory is not targeted")
+          print("PASS: exports save directly to Downloads on Android 10+; legacy picker fallback remains.")
           PY
       - name: Hide Android top status bar without changing login or app data
         shell: bash
