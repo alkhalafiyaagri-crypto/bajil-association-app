@@ -229,20 +229,20 @@ jobs:
           from pathlib import Path
           source=Path("second-program/index.html").read_text(encoding="utf-8")
           asset=Path("bajil_android_project/app/src/main/assets/index.html")
-          cdn='<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>'
           local='<script src="./xlsx.full.min.js"></script>'
-          if cdn in source:
-              final=source.replace(cdn,local,1)
-              if final.replace(local,cdn,1)!=source:
-                  raise SystemExit("The original application source changed unexpectedly.")
-              print("Repointed the original Excel script to the bundled styled library.")
-          elif local in source:
+          if local in source:
               final=source
-              print("The application already references the bundled local Excel library.")
+              print("The application already uses the bundled offline Excel library.")
           else:
-              final=source
-              print("No external Excel CDN reference is present; preserving the source unchanged.")
+              import re
+              final,count=re.subn(r'<script src="https://cdn\\.jsdelivr\\.net/npm/xlsx[^"]+"></script>',local,source,count=1)
+              if count!=1:
+                  raise SystemExit("Expected one supported Excel library reference (local or CDN).")
           asset.write_text(final,encoding="utf-8")
+          print("Installed the application with the bundled local Excel library.")
+          test_marker=local in asset.read_text(encoding="utf-8")
+          if not test_marker:
+              raise SystemExit("Local Excel script reference was not installed.")
           PY
           test -s "$APP/assets/index.html"
           test -s "$APP/assets/xlsx.full.min.js"
@@ -359,6 +359,12 @@ jobs:
           subprocess.run(["node","/tmp/bajil-login-regression.js"],check=True)
           print("Validated",len(parser.parts),"inline JavaScript blocks, button and Enter submit routes, and administrator recovery scenarios.")
           PY
+
+      - name: Test backup, restore, CSV, smart file storage and print
+        shell: bash
+        run: |
+          set -e
+          node .github/scripts/test-data-tools.cjs
 
       # Chromium browser test must pass before the APK is packaged and diagnose the rendered login state.
       - name: Test real login UI in Chromium
