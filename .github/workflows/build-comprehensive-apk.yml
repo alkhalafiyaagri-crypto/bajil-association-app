@@ -20,6 +20,7 @@ on:
     paths:
       - 'second-program/**'
       - 'source-uploads/**'
+      - '.github/scripts/**'
       - '.github/workflows/build-comprehensive-apk.yml'
 
 permissions:
