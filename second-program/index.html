@@ -586,6 +586,14 @@ body{overflow-x:hidden;padding-top:0!important}
 @media(max-width:600px){#login{padding:0!important}#login .loginbox{max-width:min(285px,calc(100vw - 20px))!important}}
 @media print{html,body{height:auto!important;min-height:0!important}#login{display:none!important}body>header{display:block!important}#app{display:block!important;margin:0!important;padding:0!important}.top,.tabs,.noprint,.formbox,.search,button,.filebtn,.install-action{display:none!important}#app .panel{display:none!important;border:0!important;box-shadow:none!important;background:#fff!important;padding:0!important;margin:0!important}#app .panel.active{display:block!important}.tablewrap{overflow:visible!important;border:0!important}table{width:100%!important;min-width:0!important;font-size:9pt!important}tr{break-inside:avoid!important}th,td{border:1px solid #555!important;color:#000!important}}
 </style>
+<style id="strict-edge-to-edge-header-v24">
+/* إزالة أي فراغ أعلى شريط الجمعية دون تغيير شاشة الدخول أو محتواها */
+html,body{margin:0!important;padding:0!important}
+body{padding-top:0!important}
+body>header{display:block;margin:0!important;padding-top:0!important;top:0!important}
+#app,.wrap{margin-top:0!important;padding-top:0!important}
+@media(max-width:600px){body>header{padding-top:0!important}.wrap{margin-top:0!important}}
+</style>
 </head><body>
 <div id="login"><form class="loginbox" id="associationLoginForm" novalidate><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" type="text" value="" autocomplete="off" autocapitalize="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" autocomplete="current-password" autocapitalize="off" spellcheck="false" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button id="loginSubmitButton" type="button" style="width:100%">تسجيل الدخول</button><p class="muted">أدخل اسم المستخدم وكلمة المرور للوصول إلى المنظومة</p></form></div>
 <header><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="./assets/logo.png" alt="شعار الجمعية" style="width:86px;height:58px;object-fit:contain;background:#fff;border-radius:6px;padding:2px"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض – فرع عزلة الخلفية</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
@@ -1345,19 +1353,135 @@ if(target==='finance'){out.farmerId=String(out.farmerId??'').trim();out.desc=Str
 return out}
 function excelDate(v){if(!v)return'';if(typeof v==='number'&&window.XLSX){let d=XLSX.SSF.parse_date_code(v);if(d)return `${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`}let s=String(v);if(/^\d{4}-\d\d-\d\d/.test(s))return s.slice(0,10);return s}
 function startImport(e){let f=e.target.files[0];if(!f)return;document.querySelector('[data-tab=imports]').click();previewImport(f);e.target.value=''}
-async function previewImport(fileOverride=null){let f=fileOverride||$('smartFile').files[0];if(!f)return alert('اختر ملفاً أولاً');try{let rows;const fileName=f.name.toLowerCase();if(fileName.endsWith('.json')){let x=JSON.parse(await f.text());let target=$('importTarget').value;if(target==='auto')target=['farmers','crops','inventory','finance'].find(k=>Array.isArray(x[k]))||'';if(!target||!Array.isArray(x[target]))throw Error('لم يتم تحديد جدول بيانات معروف');rows=x[target]}else if(fileName.endsWith('.csv')){rows=parseCSV(await f.text())}else if(window.XLSX){const data=await f.arrayBuffer(),wb=XLSX.read(data,{type:'array',cellDates:true});const sheetMap={farmers:['المزارعون','farmers'],crops:['المحاصيل','crops'],inventory:['المخزون','inventory'],finance:['الحسابات','finance']},chosen=$('importTarget').value;let sheetName=chosen!=='auto'?wb.SheetNames.find(n=>(sheetMap[chosen]||[]).some(a=>norm(n)===norm(a))):wb.SheetNames.find(n=>Object.values(sheetMap).flat().some(a=>norm(n)===norm(a)));sheetName=sheetName||wb.SheetNames[0];if(!sheetName)throw Error('مصنف Excel لا يحتوي على أوراق بيانات');rows=XLSX.utils.sheet_to_json(wb.Sheets[sheetName],{defval:''})}else throw Error('مكتبة قراءة Excel غير متاحة. استخدم CSV أو اتصل بالإنترنت لتحميل مكتبة Excel')
-if(!rows.length)throw Error('الملف لا يحتوي على صفوف بيانات');let target=$('importTarget').value==='auto'?guessTarget(Object.keys(rows[0])):$('importTarget').value;if(!target)throw Error('تعذر التعرف على نوع البيانات؛ اختر القسم يدوياً');let mapped=rows.map(r=>mapRow(r,target)).filter(r=>target==='farmers'?r.id&&r.name:target==='inventory'?r.code&&r.name:target==='crops'?r.farmerId&&r.type: r.farmerId&&(r.debit||r.credit));pendingImport={target,rows:mapped};$('importPreview').innerHTML=`<p><span class="badge">تم التعرف على: ${targetLabel(target)}</span> عدد السجلات القابلة للاستيراد: <b>${mapped.length}</b> من ${rows.length}</p><div class="tablewrap"><table><thead><tr>${Object.keys(mapped[0]||{}).map(k=>'<th>'+esc(k)+'</th>').join('')}</tr></thead><tbody>${mapped.slice(0,5).map(r=>'<tr>'+Object.values(r).map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')}</tbody></table></div><button class="gold" onclick="commitImport()">اعتماد الاستيراد وحفظ البيانات</button>`;if(!mapped.length)throw Error('لم يتم العثور على سجلات صالحة أو عناوين أعمدة معروفة')}catch(err){alert('تعذر تحليل الملف: '+err.message)}}
+function prepareImportRows(rows,target){
+ const mapped=(rows||[]).map(r=>mapRow(r,target)).filter(r=>target==='farmers'?r.id&&r.name:target==='inventory'?r.code&&r.name:target==='crops'?r.farmerId&&r.type:target==='finance'?r.farmerId&&(r.debit||r.credit):false);
+ return mapped;
+}
+function targetFromSheetName(name){
+ const map={farmers:['المزارعون','المزارعين','farmers'],crops:['المحاصيل','المحاصيل الزراعية','crops'],inventory:['المخزون','المستودع','inventory'],finance:['الحسابات','الحسابات المالية','finance']};
+ return Object.keys(map).find(k=>map[k].some(n=>norm(n)===norm(name)))||'';
+}
+function buildWorkbookImportPlans(wb,chosen='auto'){
+ const plans=[],seen=new Set(),names=chosen==='auto'?wb.SheetNames:[wb.SheetNames.find(n=>targetFromSheetName(n)===chosen)||wb.SheetNames[0]].filter(Boolean);
+ for(const sheetName of names){
+  const rows=XLSX.utils.sheet_to_json(wb.Sheets[sheetName],{defval:''});
+  if(!rows.length)continue;
+  const target=chosen==='auto'?(targetFromSheetName(sheetName)||guessTarget(Object.keys(rows[0]))):chosen;
+  if(!target||!['farmers','crops','inventory','finance'].includes(target)||seen.has(target))continue;
+  const mapped=prepareImportRows(rows,target);
+  if(mapped.length){plans.push({target,rows:mapped,sourceSheet:sheetName,sourceCount:rows.length});seen.add(target)}
+ }
+ const priority={farmers:0,crops:1,inventory:2,finance:3};
+ plans.sort((a,b)=>priority[a.target]-priority[b.target]);
+ return plans;
+}
+async function previewImport(fileOverride=null){
+ const f=fileOverride||$('smartFile').files[0];
+ if(!f)return alert('اختر ملفاً أولاً');
+ try{
+  const fileName=f.name.toLowerCase(),chosen=$('importTarget').value;
+  let plans=[];
+  if(fileName.endsWith('.json')){
+   const parsed=JSON.parse(await f.text()),data=parsed?.format==='bajil-association-full-backup'?parsed.data:parsed;
+   if(!data||typeof data!=='object')throw Error('ملف JSON غير صالح');
+   const targets=chosen==='auto'?['farmers','crops','inventory','finance'].filter(k=>Array.isArray(data[k])):[chosen];
+   for(const target of targets){if(!Array.isArray(data[target]))continue;const mapped=prepareImportRows(data[target],target);if(mapped.length)plans.push({target,rows:mapped,sourceSheet:target,sourceCount:data[target].length})}
+  }else if(fileName.endsWith('.csv')){
+   const rows=parseCSV(await f.text()),target=chosen==='auto'?(rows.length?guessTarget(Object.keys(rows[0])):''):chosen;
+   if(!target)throw Error('تعذر تحديد القسم من عناوين CSV؛ اختر القسم يدوياً');
+   const mapped=prepareImportRows(rows,target);if(mapped.length)plans=[{target,rows:mapped,sourceSheet:f.name,sourceCount:rows.length}];
+  }else if(window.XLSX){
+   const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});
+   plans=buildWorkbookImportPlans(wb,chosen);
+  }else throw Error('مكتبة Excel غير متاحة. استخدم CSV أو تأكد من وجود المكتبة المحلية');
+  if(!plans.length)throw Error('لم يتم العثور على أوراق أو صفوف تطابق جداول الجمعية وعناوينها المعروفة');
+  pendingImport={batch:plans};
+  const total=plans.reduce((n,p)=>n+p.rows.length,0);
+  $('importPreview').innerHTML='<p><span class="badge">اكتشاف ذكي متعدد الأقسام</span> عدد السجلات الجاهزة: <b>'+total+'</b></p>'+plans.map(p=>'<p>• '+esc(targetLabel(p.target))+' — الورقة: '+esc(p.sourceSheet)+' — صالح: <b>'+p.rows.length+'</b> من '+p.sourceCount+'</p>').join('')+'<div class="tablewrap"><table><thead><tr>'+Object.keys(plans[0].rows[0]).map(k=>'<th>'+esc(k)+'</th>').join('')+'</tr></thead><tbody>'+plans[0].rows.slice(0,5).map(r=>'<tr>'+Object.values(r).map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><button class="gold" onclick="commitImport()">اعتماد الاستيراد وحفظ جميع الأقسام المكتشفة</button>';
+ }catch(err){pendingImport=null;$('importPreview').textContent='تعذر تحليل الملف: '+err.message;alert('تعذر تحليل الملف: '+err.message)}
+}
 function exportCSVSelected(){const target=$('csvTarget')?.value,rows=db[target];if(!Array.isArray(rows))return alert('القسم غير متاح للتصدير');const safe=rows.map(x=>{if(!x||typeof x!=='object')return x;const y={...x};delete y.password;return y});downloadCSV(safe,'بيانات_'+target)}
 function classifyAssociationFile(name,type){const n=String(name||'').toLowerCase();const rules=[['seedBank',/بذور|seed|حبوب|غربال/],['farmers',/مزارع|منتسب|عضو|farmer|member/],['crops',/محصول|زراعة|حقل|crop|farm/],['contracts',/عقد|تعاقد|توريد|contract/],['loans',/قرض|تمويل|سداد|loan/],['livestock',/ثروة|مواشي|ماشية|حيوان|livestock/],['vetClinic',/بيطري|عيادة|لقاح|دواء|vet/],['milkDept',/حليب|لبن|ألبان|milk/],['poultryDept',/دواجن|مسلخ|دجاج|poultry/],['dieselMech',/ديزل|وقود|ميكنة|جرار|diesel/],['agServices',/خدمات|مستلزمات|إرشاد|استشارة|service/],['inventory',/مخزون|مستودع|صنف|inventory/],['finance',/حساب|مالية|سند|قبض|صرف|finance/],['reports',/تقرير|كشف|محضر|report/]];for(const [target,re] of rules)if(re.test(n))return target;if((type||'').includes('spreadsheet')||/\.xlsx?$|\.csv$/i.test(n))return'reports';if((type||'').includes('pdf'))return'reports';return'files'}
-async function uploadAssociationFiles(){const input=$('associationFiles'),files=Array.from(input?.files||[]);if(!files.length)return alert('اختر ملفاً واحداً على الأقل');const chosen=$('fileCategory').value;let done=0,failed=[];try{for(const file of files){if(file.size>15*1024*1024){failed.push(file.name+': أكبر من 15 ميجابايت');continue}const id=uid(),automatic=chosen==='auto',category=automatic?classifyAssociationFile(file.name,file.type):chosen;try{await putStoredFile({id,name:file.name,type:file.type||'application/octet-stream',size:file.size,lastModified:file.lastModified||Date.now(),data:await file.arrayBuffer()});db.fileLibrary=Array.isArray(db.fileLibrary)?db.fileLibrary:[];db.fileLibrary.push({id,name:file.name,type:file.type||'application/octet-stream',size:file.size,category,classificationMode:automatic?'auto':'manual',uploadedAt:new Date().toISOString()});done++}catch(err){failed.push(file.name+': '+err.message)}}save();renderFileLibrary();$('fileUploadStatus').textContent='تم حفظ '+done+' ملف/ملفات'+(failed.length?'؛ تعذر حفظ: '+failed.join(' | '):'')+'.';input.value=''}catch(err){$('fileUploadStatus').textContent='تعذر رفع الملفات: '+err.message}}
+async function classifyAssociationFileContent(file){
+ const fallback=classifyAssociationFile(file.name,file.type),extension=String(file.name||'').toLowerCase();
+ try{
+  let detected=[];
+  if(/\.xlsx?$/.test(extension)&&window.XLSX){
+   const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true});
+   detected=buildWorkbookImportPlans(wb,'auto').map(p=>p.target);
+   if(!detected.length)detected=wb.SheetNames.map(targetFromSheetName).filter(Boolean);
+  }else if(/\.csv$/.test(extension)){
+   const rows=parseCSV(await file.text());if(rows.length){const target=guessTarget(Object.keys(rows[0]));if(target)detected=[target]}
+  }
+  detected=[...new Set(detected)];
+  const category=detected.length===1?detected[0]:detected.length>1?'reports':fallback;
+  return{category,detectedTables:detected};
+ }catch(e){return{category:fallback,detectedTables:[],analysisWarning:e.message}}
+}
+async function uploadAssociationFiles(){
+ const input=$('associationFiles'),files=Array.from(input?.files||[]);
+ if(!files.length)return alert('اختر ملفاً واحداً على الأقل');
+ const chosen=$('fileCategory').value;let done=0,failed=[],distributed=[];
+ try{
+  for(const file of files){
+   if(file.size>15*1024*1024){failed.push(file.name+': أكبر من 15 ميجابايت');continue}
+   const id=uid(),automatic=chosen==='auto';
+   try{
+    const analysis=automatic?await classifyAssociationFileContent(file):{category:chosen,detectedTables:[]};
+    await putStoredFile({id,name:file.name,type:file.type||'application/octet-stream',size:file.size,lastModified:file.lastModified||Date.now(),data:await file.arrayBuffer()});
+    db.fileLibrary=Array.isArray(db.fileLibrary)?db.fileLibrary:[];
+    db.fileLibrary.push({id,name:file.name,type:file.type||'application/octet-stream',size:file.size,category:analysis.category,detectedTables:analysis.detectedTables,classificationMode:automatic?'auto':'manual',uploadedAt:new Date().toISOString()});
+    if(analysis.detectedTables?.length)distributed.push(file.name+' ← '+analysis.detectedTables.map(targetLabel).join('، '));
+    done++;
+   }catch(err){failed.push(file.name+': '+err.message)}
+  }
+  save();renderFileLibrary();
+  $('fileUploadStatus').textContent='تم حفظ '+done+' ملف/ملفات وتصنيفها حسب الاسم ومحتوى جداول Excel/CSV'+(distributed.length?'؛ الأقسام المكتشفة: '+distributed.join(' | '):'')+(failed.length?'؛ تعذر حفظ: '+failed.join(' | '):'')+'.';
+  input.value='';
+ }catch(err){$('fileUploadStatus').textContent='تعذر رفع الملفات: '+err.message}
+}
 function redistributeFiles(){if(!Array.isArray(db.fileLibrary)||!db.fileLibrary.length)return alert('لا توجد ملفات لإعادة تصنيفها');let changed=0,manual=0;db.fileLibrary.forEach(f=>{if(f.classificationMode==='manual'){manual++;return}const next=classifyAssociationFile(f.name,f.type);if(f.category!==next){f.category=next;changed++}f.classificationMode='auto'});save();renderFileLibrary();alert('اكتمل التصنيف الذكي للملفات التلقائية: '+changed+' تغييراً. تم الحفاظ على '+manual+' تصنيفاً يدوياً.')}
 function renderFileLibrary(){const body=$('associationFileRows');if(!body)return;const q=String($('fileSearch')?.value||'').trim().toLowerCase(),items=(db.fileLibrary||[]).filter(f=>!q||(f.name+' '+f.category+' '+f.type).toLowerCase().includes(q));body.innerHTML=items.slice().reverse().map(f=>'<tr><td>'+esc(f.name)+'</td><td>'+esc(f.type)+'</td><td>'+fmt(f.size/1024)+' كيلوبايت</td><td>'+esc(targetLabel(f.category)||f.category)+'</td><td>'+esc((f.uploadedAt||'').slice(0,10))+'</td><td><button class="small light" onclick="downloadAssociationFile(\''+f.id+'\')">تنزيل</button> <button class="small danger" onclick="deleteAssociationFile(\''+f.id+'\')">حذف</button></td></tr>').join('')||'<tr><td colspan="6">لا توجد ملفات مطابقة</td></tr>'}
 async function downloadAssociationFile(id){try{const d=await openFileStore(),f=await new Promise((resolve,reject)=>{const q=d.transaction('files','readonly').objectStore('files').get(id);q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)});d.close();if(!f)throw Error('الملف غير موجود في مخزن الجهاز');const url=URL.createObjectURL(new Blob([f.data],{type:f.type})),a=document.createElement('a');a.href=url;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}catch(e){alert('تعذر تنزيل الملف: '+e.message)}}
 async function deleteAssociationFile(id){if(!confirm('حذف الملف المحدد نهائياً؟'))return;try{const d=await openFileStore();await new Promise((resolve,reject)=>{const tx=d.transaction('files','readwrite');tx.objectStore('files').delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});d.close();db.fileLibrary=(db.fileLibrary||[]).filter(f=>f.id!==id);save();renderFileLibrary()}catch(e){alert('تعذر حذف الملف: '+e.message)}}
 function targetLabel(t){return{farmers:'المزارعون',crops:'المحاصيل',inventory:'المخزون',finance:'الحسابات',contracts:'الزراعة التعاقدية',loans:'القروض',livestock:'الثروة الحيوانية',followup:'المتابعة',cashOps:'الصندوق',journal:'دفتر اليومية',seedBankMoves:'بنك البذور',dieselMoves:'الديزل',mechOps:'الميكنة',agServices:'الخدمات الزراعية',vetClinic:'العيادة البيطرية',milkDept:'الألبان',poultryDept:'الدواجن',reports:'التقارير',files:'الملفات'}[t]||t}
 function parseCSV(text){const input=String(text||'').replace(/^\uFEFF/,'');const first=input.split(/\r?\n/,1)[0]||'';const candidates=[',',';','\\t'];const delimiter=candidates.sort((a,b)=>first.split(b).length-first.split(a).length)[0];const rows=[];let row=[],value='',quoted=false;for(let i=0;i<input.length;i++){const ch=input[i];if(ch==='"'){if(quoted&&input[i+1]==='"'){value+='"';i++}else quoted=!quoted}else if(ch===delimiter&&!quoted){row.push(value);value=''}else if((ch==='\n'||ch==='\r')&&!quoted){if(ch==='\r'&&input[i+1]==='\n')i++;row.push(value);if(row.some(v=>String(v).trim()!==''))rows.push(row);row=[];value=''}else value+=ch}row.push(value);if(row.some(v=>String(v).trim()!==''))rows.push(row);if(!rows.length)return[];const headers=rows.shift().map((h,i)=>String(h||'').trim()||'column_'+(i+1));return rows.map(cells=>Object.fromEntries(headers.map((h,i)=>[h,cells[i]??''])))}
-function commitImport(){if(!pendingImport)return;const {target,rows}=pendingImport,replaceMode=$('importMode').value==='replace';if(!Array.isArray(db[target]))return alert('القسم المستهدف غير متاح');if(replaceMode&&!confirm('سيتم استبدال بيانات قسم '+targetLabel(target)+' بعد التحقق من جميع السجلات. متابعة؟'))return;const next=replaceMode?[]:db[target].slice(),seen=new Set(next.map(x=>target==='farmers'?x.id:target==='inventory'?x.code:x.key).filter(Boolean)),farmerIds=new Set((db.farmers||[]).map(x=>String(x.id))),valid=[];let skipped=0;for(const item of rows){const x={...item};if(target==='farmers'&&(!x.id||!x.name)){skipped++;continue}if(target==='inventory'&&(!x.code||!x.name)){skipped++;continue}if((target==='crops'||target==='finance')&&!farmerIds.has(String(x.farmerId))){skipped++;continue}const key=target==='farmers'?x.id:target==='inventory'?x.code:x.key;if(key&&seen.has(key)){skipped++;continue}if(key)seen.add(key);if(target==='finance'&&!x.voucher)x.voucher='مستورد-'+uid().slice(-5);valid.push(x)}if(!valid.length)return alert('لم يتم استيراد أي سجل صالح؛ لم تتغير البيانات الحالية');next.push(...valid);db[target]=next;save();pendingImport=null;$('importPreview').innerHTML='';alert('اكتمل الاستيراد بنجاح. السجلات المضافة: '+valid.length+'؛ السجلات المتجاوزة: '+skipped)}
-
+function commitImport(){
+ if(!pendingImport)return;
+ const batch=Array.isArray(pendingImport.batch)?pendingImport.batch:[{target:pendingImport.target,rows:pendingImport.rows}];
+ const replaceMode=$('importMode').value==='replace';
+ if(replaceMode&&!confirm('سيتم استبدال بيانات الأقسام المكتشفة فقط بعد التحقق من جميع السجلات. هل تريد المتابعة؟'))return;
+ const targets=new Set(batch.map(p=>p.target));
+ const nextTables={},stats=[];
+ for(const target of targets){if(!Array.isArray(db[target]))return alert('القسم المستهدف غير متاح: '+target);nextTables[target]=replaceMode?[]:db[target].slice()}
+ const farmerBase=targets.has('farmers')?nextTables.farmers:(db.farmers||[]);
+ const farmerIds=new Set(farmerBase.map(x=>String(x.id)));
+ let addedTotal=0,skippedTotal=0;
+ for(const plan of batch){
+  const {target,rows}=plan,next=nextTables[target],seen=new Set(next.map(x=>target==='farmers'?String(x.id):target==='inventory'?String(x.code):String(x.key)).filter(Boolean));
+  let added=0,skipped=0;
+  for(const item of rows){
+   const x={...item};
+   if(target==='farmers'&&(!x.id||!x.name)){skipped++;continue}
+   if(target==='inventory'&&(!x.code||!x.name)){skipped++;continue}
+   if((target==='crops'||target==='finance')&&!farmerIds.has(String(x.farmerId))){skipped++;continue}
+   const key=target==='farmers'?String(x.id):target==='inventory'?String(x.code):String(x.key);
+   if(key&&seen.has(key)){skipped++;continue}
+   if(key)seen.add(key);
+   if(target==='finance'&&!x.voucher)x.voucher='مستورد-'+uid().slice(-5);
+   next.push(x);added++;
+   if(target==='farmers')farmerIds.add(String(x.id));
+  }
+  stats.push({target,added,skipped});addedTotal+=added;skippedTotal+=skipped;
+ }
+ if(!addedTotal)return alert('لم يتم استيراد أي سجل صالح؛ لم تتغير البيانات الحالية');
+ const previous={};for(const target of targets)previous[target]=db[target];
+ try{for(const target of targets)db[target]=nextTables[target];save()}
+ catch(err){for(const target of targets)db[target]=previous[target];return alert('تعذر حفظ الاستيراد، أُعيدت البيانات السابقة: '+err.message)}
+ pendingImport=null;$('importPreview').innerHTML='';
+ alert('اكتمل الاستيراد الذكي. '+stats.map(x=>targetLabel(x.target)+': '+x.added+' مضاف، '+x.skipped+' متجاوز').join('؛ ')+'؛ الإجمالي المضاف: '+addedTotal);
+}
+ 
 // === المنظومة المتكاملة وإصلاحات الخبير (الإصدار السابع) ===
 const fmt=n=>(+n||0).toLocaleString('en-US',{maximumFractionDigits:2});
 function nextVoucher(prefix,counterKey){
