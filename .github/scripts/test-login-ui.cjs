@@ -232,7 +232,7 @@ const DBKEY='bajil_khalfiyah_v11', OLDKEY='bajil_khalfiyah_v10';
   console.log('PASS: V38 finance accountant section records ledger entries');
   await page.locator('[data-tab="smartAccounting"]').click();
   const smartVisible=await page.locator('#smartAccounting').isVisible();
-  if(!smartVisible||typeof runSmartAccountingEngine!=='function')throw new Error('V38 smart accounting panel is not available');
+  if(!smartVisible||!(await page.evaluate(()=>typeof window.runSmartAccountingEngine==='function')))throw new Error('V38 smart accounting panel is not available');
   console.log('PASS: V38 smart accounting panel is accessible from the application navigation');
 
     if(pageErrors.length)throw new Error('Browser JavaScript errors: '+pageErrors.join(' | '));
