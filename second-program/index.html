@@ -1449,7 +1449,7 @@ async function uploadAssociationFiles(){
   save();renderFileLibrary();
   $('fileUploadStatus').textContent='تم حفظ '+done+' ملف/ملفات وتصنيفها حسب الاسم ومحتوى جداول Excel/CSV'+(distributed.length?'؛ الأقسام المكتشفة: '+distributed.join(' | '):'')+(failed.length?'؛ تعذر حفظ: '+failed.join(' | '):'')+'.';
   input.value='';
-  const spreadsheets=files.filter(f=>/\\.(xlsx?|csv)$/i.test(f.name));
+  const spreadsheets=files.filter(f=>/\.(xlsx?|csv)$/i.test(f.name));
   if(spreadsheets.length===1){$('importTarget').value='auto';document.querySelector('[data-tab=imports]')?.click();await previewImport(spreadsheets[0]);$('fileUploadStatus').textContent+=' — تم تجهيز معاينة الاستيراد الذكي؛ اضغط اعتماد الاستيراد لحفظ السجلات في الأقسام المكتشفة.'}
   else if(spreadsheets.length>1){$('fileUploadStatus').textContent+=' — رُفعت الملفات وصُنفت؛ لاستيراد بيانات كل جدول افتح «استيراد Excel / CSV» واعتمد كل ملف بعد معاينته.'}
  }catch(err){$('fileUploadStatus').textContent='تعذر رفع الملفات: '+err.message}
