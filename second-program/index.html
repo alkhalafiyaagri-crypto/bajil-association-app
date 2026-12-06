@@ -1361,6 +1361,8 @@ function printAssociationSection(){
   style.textContent='@page{size:A4 landscape;margin:0} @media print{html,body{width:100%!important;height:auto!important;min-height:210mm!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}body>header{display:block!important;position:static!important;width:100%!important;max-width:none!important;min-height:20mm!important;margin:0!important;padding:1mm 5mm!important;break-after:avoid!important}body>header img{width:86px!important;height:58px!important;max-width:86px!important;max-height:58px!important;object-fit:contain!important}body>header .bajil-brand-copy{text-align:center!important}body>header .bajil-brand-copy h1,body>header .bajil-brand-copy p{text-align:center!important}#login,.top,.tabs,.noprint,.formbox,.search,button,.filebtn,.install-action,.kpis{display:none!important}#app.wrap{display:block!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important}#app .panel{display:none!important}#app .panel.active{display:block!important;width:100%!important;max-width:none!important;min-height:196mm!important;height:auto!important;max-height:none!important;box-sizing:border-box!important;margin:0!important;padding:2mm 3mm!important;overflow:visible!important;break-inside:auto!important;background:#fff!important;border:0!important;box-shadow:none!important}#app .panel.active .tablewrap{display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;border:0!important}#app .panel.active table{width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;table-layout:auto!important;border-collapse:collapse!important;font-size:8pt!important}#app .panel.active thead{display:table-header-group!important}#app .panel.active tfoot{display:table-footer-group!important}#app .panel.active tr{break-inside:avoid!important;page-break-inside:avoid!important}#app .panel.active td,#app .panel.active th{padding:3px!important;line-height:1.2!important;text-align:center!important;vertical-align:middle!important;white-space:normal!important;overflow-wrap:anywhere!important}#app .panel.active th{background:#176b3a!important;color:#fff!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}}';
   document.head.appendChild(style);
  }
+ const financeDashboardCards=active.id==='finance'?Array.from(document.querySelectorAll('#app > .kpis')).map(el=>({el,display:el.style.getPropertyValue('display'),priority:el.style.getPropertyPriority('display')})):[];
+ const restoreFinanceDashboardCards=()=>financeDashboardCards.forEach(({el,display,priority})=>{if(display)el.style.setProperty('display',display,priority);else el.style.removeProperty('display')});
  const resetPrintRows=()=>{
   active.querySelectorAll('[data-bajil-print-row]').forEach(row=>{row.style.removeProperty('height');row.style.removeProperty('break-before');row.style.removeProperty('page-break-before');row.removeAttribute('data-bajil-print-row')});
  };
@@ -1393,9 +1395,12 @@ function printAssociationSection(){
   });
  };
  preparePrintRows();
- window.addEventListener('afterprint',resetPrintRows,{once:true});
+ // The finance print action prints vouchers/account statements. Hide only the global dashboard cards for this print job.
+ financeDashboardCards.forEach(({el})=>el.style.setProperty('display','none','important'));
+ const finishPrint=()=>{resetPrintRows();restoreFinanceDashboardCards()};
+ window.addEventListener('afterprint',finishPrint,{once:true});
  window.print();
- setTimeout(resetPrintRows,120000);
+ setTimeout(finishPrint,120000);
  return true;
 }
 function printHtml(html,title,options={}){
