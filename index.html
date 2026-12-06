@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>منظومة جمعية الخلفية الزراعية الشاملة</title>
+<title>منظومة جمعية الخلفية الزراعية – الإصدار الثالث عشر – الوحدة المالية الشاملة</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
@@ -11,60 +11,15 @@
 header{background:linear-gradient(120deg,var(--gd),var(--g));color:#fff;padding:17px 4%;border-bottom:4px solid #e9a321}header h1{font-size:19px;margin:0}header p{margin:4px 0 0;color:#d9f2df;font-size:12px}
 .wrap{max-width:1500px;margin:18px auto;padding:0 13px}.top,.actions,.tabs,.buttons{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.top{justify-content:space-between;margin-bottom:12px}
 button,.filebtn{border:0;border-radius:7px;padding:9px 12px;background:var(--g);color:#fff;font-weight:bold;cursor:pointer;font-size:13px}button:hover,.filebtn:hover{filter:brightness(1.08)}.gold{background:var(--gold)}.danger{background:var(--red)}.light{background:white;color:var(--gd);border:1px solid var(--line)}.small{padding:5px 8px;font-size:11px}
-input,select,textarea{width:100%;padding:9px;border:1px solid #cbd5ce;border-radius:7px;background:#fff;font:inherit;font-size:13px}label{font-size:12px;font-weight:bold;display:block;margin-bottom:4px}.field{min-width:0}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:11px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:9px;margin:13px 0}.kpi{background:white;padding:12px;border:1px solid var(--line);border-right:4px solid var(--g);border-radius:9px}.kpi small{color:#65756b}.kpi strong{display:block;font-size:21px;color:var(--gd)}
-.tabs{border-bottom:3px solid var(--gold);padding-bottom:9px;margin:16px 0}.tab.active{background:var(--gd)}.panel{display:none;background:white;border:1px solid var(--line);border-radius:10px;padding:15px;margin-bottom:17px}.panel.active{display:block}.panel h2{font-size:17px;color:var(--gd);margin:0 0 12px}
+input,select,textarea{width:100%;padding:9px;border:1px solid #cbd5ce;border-radius:7px;background:#fff;font:inherit;font-size:13px}label{font-size:12px;font-weight:bold;display:block;margin-bottom:4px}.field{min-width:0}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:11px;align-items:end}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:13px 0}.kpis:has(> :nth-child(6)){grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.kpis:has(> :nth-child(11)){grid-template-columns:repeat(auto-fit,minmax(105px,1fr))}.kpi{background:white;padding:11px 12px;border:1px solid var(--line);border-right:4px solid var(--g);border-radius:8px;min-width:0}.kpi small{color:#65756b;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kpi strong{display:block;font-size:20px;color:var(--gd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#fff;border:1px solid var(--line);border-bottom:3px solid var(--gold);border-radius:8px;padding:8px;margin:16px 0}.tabs .tab{border-radius:4px;white-space:nowrap;flex:0 0 auto}.tabs .tab.active{background:var(--gd);box-shadow:inset 0 -3px 0 var(--gold)}.panel{display:none;background:white;border:1px solid var(--line);border-radius:10px;padding:15px;margin-bottom:17px}.panel.active{display:block}.panel h2{font-size:17px;color:var(--gd);margin:0 0 12px}
 .formbox{background:#f8faf9;border:1px solid var(--line);border-right:4px solid var(--gold);padding:13px;border-radius:8px;margin-bottom:14px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:8px;margin:10px 0}table{width:100%;border-collapse:collapse;min-width:700px;font-size:12px}th{background:var(--gd);color:white;text-align:right;padding:9px;white-space:nowrap}td{padding:8px;border-bottom:1px solid #e5ebe7}tr:nth-child(even){background:#f8faf9}.search{max-width:360px;margin:4px 0}.muted{color:#65756b;font-size:11px}.notice{padding:10px;background:#fff7e6;border:1px solid #f2d18d;border-radius:7px;margin:9px 0;font-size:12px}
 #login{position:fixed;inset:0;background:linear-gradient(135deg,#072213,#14532d);display:flex;align-items:center;justify-content:center;padding:15px;z-index:10}.loginbox{background:#fff;padding:25px;border-radius:13px;width:390px;max-width:100%;border-top:5px solid var(--gold);text-align:center}.loginbox h2{font-size:17px;color:var(--gd)}.loginbox .field{text-align:right;margin:11px 0}
 #modal{display:none;position:fixed;inset:0;background:#0009;z-index:8;align-items:center;justify-content:center;padding:14px}.modalbox{background:#fff;padding:18px;border-radius:10px;width:1000px;max-width:100%;max-height:92vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center}
 .badge{display:inline-block;padding:2px 7px;border-radius:20px;background:#e7f3e9;color:#14532d;font-size:11px}.hidden{display:none!important}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}header h1{font-size:15px}.panel{padding:10px}.top{align-items:flex-start}}
-@media print{header,.top,.tabs,.formbox,.search,.noprint,.panel{display:block!important;border:0}.wrap{margin:0;padding:0}.kpis{display:none}body{background:white}}
-
-/* v16 requested compact mobile header, dashboard and login */
-#login{min-height:100svh!important;padding:10px!important;align-items:center!important;justify-content:center!important}
-#login .loginbox{width:min(100%,340px)!important;max-width:340px!important;margin:0 auto!important;padding:16px!important;border-radius:14px!important;box-shadow:0 8px 26px rgba(0,0,0,.13)!important}
-#login .loginbox h2{font-size:15px!important;line-height:1.45!important;margin:7px 0!important;text-align:center!important}
-#login .loginbox>p,#login .loginbox label{text-align:center!important}
-#login .loginbox .field{margin:8px 0!important}
-#login .loginbox input{height:38px!important;padding:7px 10px!important;text-align:center!important}
-#login .loginbox button{height:38px!important;padding:6px 10px!important}
-#login .brand-logo{max-height:76px!important;max-width:110px!important;object-fit:contain!important;display:block!important;margin:0 auto 8px!important}
-header{padding:5px 10px!important;border-bottom-width:2px!important}
-header>div{gap:7px!important;flex-wrap:nowrap!important;align-items:center!important}
-header h1{font-size:clamp(11px,2.8vw,16px)!important;line-height:1.35!important;margin:0!important}
-header p{font-size:9px!important;margin:2px 0 0!important}
-header img{flex:0 0 auto!important}
-.wrap{margin:6px auto!important;padding:0 6px!important}
-.kpis{gap:4px!important}
-.kpis>.kpi{min-width:0!important;height:38px!important;min-height:38px!important;max-height:38px!important;padding:3px 2px!important;border:1px solid #23834b!important;border-radius:7px!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;text-align:center!important}
-.kpis>.kpi small{font-size:7px!important;line-height:1.05!important;max-height:15px!important;overflow:hidden!important}
-.kpis>.kpi strong{font-size:10px!important;line-height:1.05!important}
-@media(max-width:600px){
- body{padding-top:0!important}
- header{padding:4px 7px!important}
- .wrap{padding:0 4px!important}
- .kpis{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important}
- .kpis>.kpi{height:34px!important;min-height:34px!important;max-height:34px!important}
- .kpis>.kpi small{font-size:6.5px!important}
- .kpis>.kpi strong{font-size:9px!important}
- #login .loginbox{max-width:310px!important;padding:13px!important}
-}
-@media(max-width:360px){.kpis{gap:2px!important}.kpis>.kpi{height:31px!important;min-height:31px!important;max-height:31px!important}.kpis>.kpi small{font-size:6px!important}}
-
-
-/* v17 extra-small login screen */
-#login .loginbox{width:min(100%,285px)!important;max-width:285px!important;padding:10px 12px!important;border-top-width:3px!important;border-radius:11px!important;box-shadow:0 6px 20px rgba(0,0,0,.14)!important}
-#login .brand-logo{max-height:48px!important;max-width:82px!important;margin:0 auto 4px!important}
-#login .loginbox h2{font-size:12px!important;line-height:1.35!important;margin:3px 0!important}
-#login .loginbox>p{font-size:9px!important;line-height:1.35!important;margin:4px 0!important}
-#login .loginbox .field{margin:5px 0!important}
-#login .loginbox label{font-size:10px!important;margin-bottom:2px!important}
-#login .loginbox input{height:32px!important;padding:4px 8px!important;font-size:12px!important;border-radius:6px!important}
-#login .loginbox button{height:33px!important;padding:4px 8px!important;font-size:11px!important;border-radius:6px!important}
-#login #loginError{font-size:10px!important;line-height:1.35!important;margin:4px 0!important}
-@media(max-width:360px){#login .loginbox{width:min(100%,265px)!important;max-width:265px!important;padding:9px 10px!important}#login .brand-logo{max-height:42px!important}}
-
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis,.kpis:has(> :nth-child(6)),.kpis:has(> :nth-child(11)){grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.grid{grid-template-columns:1fr}.kpis,.kpis:has(> :nth-child(6)),.kpis:has(> :nth-child(11)){grid-template-columns:repeat(2,minmax(0,1fr))}header h1{font-size:15px}.panel{padding:10px}.top{align-items:flex-start}}
+@media print{header,.top,.tabs,.formbox,.search,.noprint,#login{display:none!important}.panel{display:block!important;border:0}.wrap{margin:0;padding:0}.kpis{display:none}body{background:white}}
 </style>
 <meta name="theme-color" content="#14532d"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -78,472 +33,36 @@ body{background-image:url('./assets/logo-watermark.png');background-position:cen
 @media(max-width:560px){body{background-size:94vw auto;background-position:center 62%}}
 </style>
 
-
-<style id="agri-compact-layout-v11">
-:root{--g:#287443;--gd:#174b2b;--gold:#b87932;--bg:#f1f6ec;--line:#cbdcc8;--red:#a94336}
-body{background-color:#f1f6ec;color:#203326}
-header{background:linear-gradient(115deg,#174b2b,#347b43);border-bottom-color:#c99a4b}
-button,.filebtn{background:#347b43}
-button.gold,.gold{background:#b87932}
-button.danger,.danger{background:#a94336}
-.light{background:#f8fbf4;color:#174b2b;border-color:#cbdcc8}
-.panel{background:rgba(255,255,250,.97);border-color:#cfddc8}
-.formbox{background:#f5f8ef;border-color:#d4e1cd;border-right-color:#b87932}
-.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0}
-.kpi{min-width:0;padding:5px 6px;border:1px solid #d5e2d0;border-right:3px solid #347b43;border-radius:7px;background:#fbfdf8;min-height:54px;display:flex;flex-direction:column;justify-content:center}
-.kpi small{font-size:9px;line-height:1.25;color:#536b55}
-.kpi strong{font-size:14px;line-height:1.3;color:#174b2b;overflow-wrap:anywhere}
-#tabs.tabs{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:7px 2px 10px;margin:12px 0;border-bottom:3px solid #b87932;scrollbar-width:thin;scrollbar-color:#8ba982 #e8efe3}
-#tabs .tab{flex:0 0 142px;width:142px;min-width:142px;height:40px;padding:5px 7px;border-radius:7px;font-size:11px;line-height:1.25;white-space:nowrap;background:#347b43;color:#fff;border:1px solid #2b6b3a}
-#tabs .tab:nth-child(5n+2){background:#6c8742;border-color:#60783b}
-#tabs .tab:nth-child(5n+3){background:#b87932;border-color:#a66d2d}
-#tabs .tab:nth-child(5n+4){background:#8b6240;border-color:#795538}
-#tabs .tab:nth-child(5n){background:#477d67;border-color:#3b6d59}
-#tabs .tab.active{background:#174b2b!important;border:2px solid #d7b66d;color:#fff}
-.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-.grid .field{min-width:0}
-.grid label{font-size:10px;line-height:1.3;margin-bottom:3px}
-.grid input,.grid select,.grid textarea{min-width:0;padding:7px 6px;font-size:11px;border-color:#c6d7c2;border-radius:6px}
-@media(max-width:900px){
- .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
- .kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
-}
-@media(max-width:560px){
- .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
- .grid label{font-size:9px}
- .grid input,.grid select,.grid textarea{font-size:10px;padding:6px 4px}
- .kpis{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
- .kpi{padding:4px 3px;min-height:48px}
- .kpi small{font-size:8px}
- .kpi strong{font-size:12px}
- header h1{font-size:14px}
- .panel{padding:8px}
- .wrap{padding:0 7px}
-}
-@media print{
- #tabs.tabs{display:none!important}
- .kpis{display:none!important}
-}
-</style>
-
-<style id="agri-visual-polish-v12">
-:root{--agri-leaf:#2d8a45;--agri-deep:#16542f;--agri-lime:#e8f5d9;--agri-gold:#d6a84b;--agri-ink:#193b27}
-html{background:#eaf4df}
-body{
- color:var(--agri-ink);
- background-color:#eaf4df;
- background-image:
-  radial-gradient(ellipse at 8% 12%,rgba(120,180,75,.22) 0,rgba(120,180,75,0) 34%),
-  radial-gradient(ellipse at 92% 78%,rgba(210,174,76,.19) 0,rgba(210,174,76,0) 32%),
-  linear-gradient(135deg,rgba(247,252,237,.96),rgba(224,241,210,.96) 48%,rgba(244,248,225,.97));
- background-attachment:fixed;
-}
-.wrap{position:relative}
-.panel{
- background:rgba(255,255,250,.97);
- border:1px solid #b8d4ae;
- box-shadow:0 5px 18px rgba(31,91,48,.09);
-}
-.panel h2{text-align:center;color:#16542f;font-weight:800;padding:5px 0 9px;border-bottom:1px solid #dcebd4}
-.kpi{
- text-align:center;align-items:center;justify-content:center;
- background:linear-gradient(145deg,#ffffff,#f0f8e9);
- border:1px solid #c4ddb9;border-right:3px solid #2d8a45;
- box-shadow:0 2px 7px rgba(32,90,45,.07);
-}
-.kpi small,.kpi strong{text-align:center;width:100%}
-#tabs .tab{display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700}
-.formbox{
- background:linear-gradient(145deg,rgba(249,253,244,.98),rgba(235,246,226,.98));
- border:1px solid #c7dfbd;border-right:4px solid #d6a84b;
- box-shadow:0 3px 12px rgba(36,92,48,.06);
-}
-.grid{align-items:start}
-.grid .field{display:flex;flex-direction:column;min-width:0;width:100%}
-.grid .field>label,.grid label{
- display:block;width:100%;min-height:25px;margin:0 0 5px;
- text-align:center;align-content:center;color:#205b35;font-weight:800;
- font-size:11px;line-height:1.35;
-}
-.grid .field>input,.grid .field>select,.grid .field>textarea,
-.grid input,.grid select,.grid textarea{
- display:block;width:100%;min-width:0;height:40px;min-height:40px;max-height:40px;
- padding:7px 10px;margin:0;box-sizing:border-box;
- border:2px solid #398b4e!important;border-radius:13px!important;
- background:rgba(255,255,255,.98);color:#193b27;
- box-shadow:inset 0 1px 2px rgba(20,70,35,.05),0 1px 3px rgba(20,70,35,.06);
- text-align:center;font-size:12px;line-height:1.3;
-}
-.grid textarea{resize:vertical;overflow:auto}
-.grid input:focus,.grid select:focus,.grid textarea:focus{
- outline:none;border-color:#176332!important;
- box-shadow:0 0 0 3px rgba(45,138,69,.17),0 2px 6px rgba(20,80,40,.1);
-}
-.grid input::placeholder,.grid textarea::placeholder{color:#829787;text-align:center}
-.grid select{text-align-last:center}
-.grid .field{min-height:72px}
-@media(max-width:560px){
- .grid .field>label,.grid label{font-size:9px;min-height:26px;margin-bottom:4px}
- .grid .field>input,.grid .field>select,.grid .field>textarea,
- .grid input,.grid select,.grid textarea{height:38px;min-height:38px;max-height:38px;padding:5px 4px;font-size:10px;border-radius:11px!important}
- .panel h2{font-size:15px}
- .kpi{align-items:center;text-align:center}
-}
-</style>
-
-
-<style id="aqua-mint-background-v13">
-html{background:#c8fff1}
-body{
- background-color:#c8fff1!important;
- background-image:
-  radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.88) 0,rgba(255,255,255,0) 36%),
-  radial-gradient(ellipse at 88% 82%,rgba(48,220,181,.30) 0,rgba(48,220,181,0) 38%),
-  linear-gradient(135deg,#dffff7 0%,#baf5e8 48%,#e8fff9 100%)!important;
- background-attachment:fixed;
-}
-</style>
-
-<style id="association-dashboard-actions-v14">
-.top{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center}
-.top-status{width:100%;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:nowrap;white-space:nowrap;text-align:center;line-height:1.35}
-.top-status #welcome{font-weight:800;color:#155b3b}
-.top-status .muted{font-size:12px}
-.top .actions{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
-.top .actions button,.top .actions .filebtn{box-sizing:border-box;height:32px;min-height:32px;max-height:32px;padding:0 12px!important;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:9px;font-size:12px;font-weight:700;line-height:1.1;cursor:pointer;white-space:nowrap}
-.top .actions .action-green{background:#16834b!important;color:#fff!important;border-color:#116d3e!important}
-.top .actions .action-green:hover{background:#106d3e!important}
-.top .actions .action-print{background:#fff!important;color:#24543d!important;border:1px solid #b8cfc2!important}
-.top .actions .action-exit{background:#d92d35!important;color:#fff!important;border-color:#b91f29!important}
-.top .actions input[type=file]{display:none}
-.kpis{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px!important}
-.kpi{min-width:0;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 7px!important;border:1px solid rgba(22,131,75,.22);border-radius:13px;background:rgba(255,255,255,.88);box-shadow:0 3px 10px rgba(21,91,59,.07)}
-.kpi small{line-height:1.4;text-align:center}
-.kpi strong{text-align:center}
-.kpi-total-records{background:linear-gradient(145deg,#e2fff2,#ffffff)!important;border:1.5px solid #39a875!important}
-@media(max-width:700px){
- .top-status{gap:7px;font-size:11px}
- .top-status .muted{font-size:10px}
- .top .actions{gap:5px}
- .top .actions button,.top .actions .filebtn{height:32px;min-height:32px;max-height:32px;padding:0 8px!important;font-size:10px}
- .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:360px){.top-status{gap:5px;font-size:10px}.top-status .muted{font-size:9px}}
-</style>
-
-<style id="dashboard-cards-uniform-green-frame-v15">
-/* توحيد بطاقات المؤشرات العشرين وإبرازها بإطار أخضر دائري */
-.kpis{align-items:stretch!important;gap:9px!important}
-.kpis>.kpi{
- box-sizing:border-box!important;height:82px!important;min-height:82px!important;max-height:82px!important;
- width:100%;min-width:0;padding:8px 7px!important;margin:0!important;
- display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
- border:2px solid #25834b!important;border-radius:17px!important;
- background:linear-gradient(145deg,#ffffff 0%,#effaf0 100%)!important;
- box-shadow:0 2px 8px rgba(28,105,57,.10),inset 0 0 0 2px rgba(37,131,75,.055)!important;
- overflow:hidden;
-}
-.kpis>.kpi small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;width:100%;min-height:2.45em;line-height:1.22!important;text-align:center!important;font-size:10px!important;color:#315c3e!important}
-.kpis>.kpi strong{display:block;width:100%;line-height:1.25!important;text-align:center!important;font-size:16px!important;color:#155b35!important;overflow-wrap:anywhere}
-.kpis>.kpi.kpi-total-records{border-color:#16713c!important;background:linear-gradient(145deg,#dcfce7,#ffffff)!important;box-shadow:0 3px 10px rgba(22,113,60,.14),inset 0 0 0 2px rgba(22,113,60,.08)!important}
-/* أزرار الإجراءات الستة بارتفاع موحد ومحاذاة متوازنة */
-.top .actions{align-items:stretch!important;gap:7px!important}
-.top .actions button,.top .actions .filebtn{
- box-sizing:border-box!important;height:34px!important;min-height:34px!important;max-height:34px!important;
- min-width:0;display:inline-flex!important;align-items:center!important;justify-content:center!important;
- padding:0 11px!important;margin:0!important;line-height:1!important;vertical-align:middle;
-}
-.top .actions .filebtn{white-space:nowrap!important;cursor:pointer}
-@media(max-width:700px){
- .kpis{gap:6px!important}
- .kpis>.kpi{height:76px!important;min-height:76px!important;max-height:76px!important;padding:6px 4px!important;border-radius:15px!important}
- .kpis>.kpi small{font-size:9px!important;min-height:2.35em}
- .kpis>.kpi strong{font-size:14px!important}
- .top .actions{gap:5px!important}
- .top .actions button,.top .actions .filebtn{height:34px!important;min-height:34px!important;max-height:34px!important;padding:0 8px!important;font-size:10px!important}
-}
-</style>
-\n
-<style id="association-mobile-login-header-dashboard-v16">
-/* تقليل الفراغ العلوي وضبط شريط الجمعية دون تغيير أبعاد الشعار */
-header{
- width:min(100%,820px)!important;
- margin:0 auto!important;
- padding:7px 12px!important;
- border-radius:0 0 13px 13px!important;
-}
-header>div{gap:10px!important;align-items:center!important}
-header h1{font-size:15px!important;line-height:1.35!important}
-header p{font-size:10px!important;margin-top:2px!important}
-.wrap{margin:5px auto 12px!important;padding-left:7px!important;padding-right:7px!important}
-/* بطاقة دخول مختصرة ومتوازنة مع بقاء صورة الشعار بمقاسها الأصلي */
-#login{padding:8px!important;overflow-y:auto!important}
-.loginbox{
- width:350px!important;max-width:100%!important;
- padding:13px 16px!important;border-radius:12px!important;
- max-height:calc(100dvh - 16px)!important;overflow-y:auto!important;
-}
-.loginbox .brand-logo{
- width:min(190px,52vw)!important;max-height:116px!important;
- margin:0 auto 5px!important;
-}
-.loginbox h2{font-size:14px!important;line-height:1.4!important;margin:4px 0!important}
-.loginbox>p:first-of-type{font-size:11px!important;margin:2px 0 7px!important}
-.loginbox .field{margin:7px 0!important;text-align:center!important}
-.loginbox .field>label{
- display:block!important;text-align:center!important;
- margin:0 0 4px!important;font-size:12px!important;
-}
-.loginbox .field>input{
- height:36px!important;min-height:36px!important;
- padding:5px 9px!important;text-align:center!important;
-}
-.loginbox>button{height:38px!important;margin-top:3px!important}
-.loginbox .muted{font-size:10px!important;margin:6px 0 0!important}
-@media(max-width:560px){
- header{width:100%!important;padding:6px 9px!important}
- header h1{font-size:12px!important}
- header p{font-size:9px!important}
- header>div>img{flex:0 0 86px!important;width:86px!important;height:58px!important}
- .wrap{margin-top:3px!important}
- .kpis{
-  grid-template-columns:repeat(5,minmax(0,1fr))!important;
-  gap:4px!important;margin:5px 0!important;
- }
- .kpis>.kpi{
-  height:45px!important;min-height:45px!important;max-height:45px!important;
-  padding:3px 2px!important;border-width:1px!important;border-radius:8px!important;
- }
- .kpis>.kpi small{
-  font-size:7px!important;line-height:1.12!important;
-  min-height:2.2em!important;-webkit-line-clamp:2!important;
- }
- .kpis>.kpi strong{font-size:10px!important;line-height:1.1!important}
-}
-@media(max-width:360px){
- .kpis{gap:3px!important}
- .kpis>.kpi{height:42px!important;min-height:42px!important;max-height:42px!important}
- .kpis>.kpi small{font-size:6.5px!important}
- .kpis>.kpi strong{font-size:9px!important}
-}
-</style>
-
-<!-- v19 direct-login regression trigger -->
-<style id="v18-login-green-fields-short-height">
-/* v18 exact login and green compact login */
-
-#login{padding:5px!important}
-#login .loginbox{width:min(100%,270px)!important;max-width:270px!important;padding:8px 11px!important;border-top:3px solid #23834b!important;border-radius:10px!important;box-shadow:0 5px 16px rgba(0,0,0,.13)!important}
-#login .brand-logo{max-height:38px!important;max-width:72px!important;margin:0 auto 3px!important}
-#login .loginbox h2{font-size:11px!important;line-height:1.25!important;margin:2px 0!important}
-#login .loginbox>p{font-size:8px!important;line-height:1.2!important;margin:3px 0!important}
-#login .loginbox .field{margin:4px 0!important}
-#login .loginbox label{font-size:9px!important;margin-bottom:1px!important}
-#login .loginbox input{height:29px!important;min-height:29px!important;padding:3px 8px!important;font-size:11px!important;border:2px solid #25834b!important;border-radius:7px!important;background:#fbfffb!important}
-#login .loginbox input:focus{outline:none!important;border-color:#14532d!important;box-shadow:0 0 0 2px rgba(37,131,75,.18)!important}
-#login .loginbox button{height:30px!important;min-height:30px!important;padding:3px 8px!important;font-size:10px!important;margin-top:2px!important}
-#login #loginError{font-size:9px!important;line-height:1.2!important;margin:3px 0!important}
-@media(max-width:360px){#login .loginbox{width:min(100%,255px)!important;max-width:255px!important;padding:7px 9px!important}#login .brand-logo{max-height:34px!important}}
-</style>
-
-<style id="dashboard-kpis-compact-uniform-v17">
-/* بطاقات المؤشرات: عرض أصغر وارتفاع موحد ومتقارب في جميع الشاشات */
-.kpis{
- display:grid!important;
- grid-template-columns:repeat(5,minmax(0,1fr))!important;
- align-items:stretch!important;
- gap:6px!important;
- margin:7px 0!important;
-}
-.kpis>.kpi{
- box-sizing:border-box!important;
- width:100%!important;min-width:0!important;
- height:62px!important;min-height:62px!important;max-height:62px!important;
- margin:0!important;padding:5px 4px!important;
- display:flex!important;flex-direction:column!important;
- align-items:center!important;justify-content:center!important;
- border:1.5px solid #25834b!important;border-radius:11px!important;
- overflow:hidden!important;
-}
-.kpis>.kpi small{
- width:100%!important;min-height:2.25em!important;
- display:-webkit-box!important;-webkit-box-orient:vertical!important;
- -webkit-line-clamp:2!important;overflow:hidden!important;
- font-size:9px!important;line-height:1.13!important;text-align:center!important;
-}
-.kpis>.kpi strong{
- width:100%!important;display:block!important;
- font-size:13px!important;line-height:1.15!important;
- text-align:center!important;overflow-wrap:anywhere!important;
-}
-@media(max-width:700px){
- .kpis{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;margin:5px 0!important}
- .kpis>.kpi{height:48px!important;min-height:48px!important;max-height:48px!important;padding:3px 2px!important;border-radius:8px!important;border-width:1px!important}
- .kpis>.kpi small{font-size:7px!important;line-height:1.08!important;min-height:2.15em!important}
- .kpis>.kpi strong{font-size:10px!important;line-height:1.1!important}
-}
-@media(max-width:380px){
- .kpis{gap:3px!important}
- .kpis>.kpi{height:45px!important;min-height:45px!important;max-height:45px!important;padding:2px 1px!important}
- .kpis>.kpi small{font-size:6.5px!important}
- .kpis>.kpi strong{font-size:9px!important}
-}
-</style>
-
-
-<style id="login-stability-and-responsive-fix-v18">
-#login{box-sizing:border-box;min-height:100vh;min-height:100dvh;overflow-y:auto;overscroll-behavior:contain}
-#login *,#login *::before,#login *::after{box-sizing:border-box}
-#login .loginbox{width:min(100%,390px);max-width:100%;max-height:calc(100dvh - 24px);overflow-y:auto;margin:auto}
-#login .field{width:100%;min-width:0}
-#login .field label{display:block;text-align:center;margin:0 0 6px}
-#login .field input{display:block;width:100%;max-width:100%;min-width:0}
-#login button[type="submit"]{display:block;width:100%;min-height:40px;touch-action:manipulation}
-#login button[type="submit"]:disabled{opacity:.75;cursor:wait}
-#loginError{white-space:normal;overflow-wrap:anywhere;text-align:center}
-@media(max-width:480px){#login{padding:12px!important}#login .loginbox{padding:16px!important;border-radius:13px!important}}
-@media(max-height:520px){#login{align-items:flex-start!important}#login .loginbox{margin:8px auto!important}}
-</style>
-
-
-
-<style id="dashboard-twenty-tiles-and-zero-top-gap-v19">
-/* بطاقات المؤشرات العشرون: مستطيلات صغيرة ومنتظمة لتظهر في شاشة الهاتف */
-#app>.kpis:nth-of-type(2),
-#app>.kpis:nth-of-type(3),
-#app>.kpis:nth-of-type(4){
-  display:grid!important;
-  grid-template-columns:repeat(5,minmax(0,1fr))!important;
-  gap:4px!important;
-  margin:4px 0!important;
-}
-#app>.kpis:nth-of-type(2)>.kpi,
-#app>.kpis:nth-of-type(3)>.kpi,
-#app>.kpis:nth-of-type(4)>.kpi{
-  width:100%!important;min-width:0!important;
-  height:44px!important;min-height:44px!important;max-height:44px!important;
-  padding:3px 3px!important;margin:0!important;
-  border:1px solid #25834b!important;border-radius:7px!important;
-  display:flex!important;flex-direction:column!important;
-  align-items:center!important;justify-content:center!important;
-  overflow:hidden!important;
-}
-#app>.kpis:nth-of-type(2)>.kpi small,
-#app>.kpis:nth-of-type(3)>.kpi small,
-#app>.kpis:nth-of-type(4)>.kpi small{
-  width:100%!important;min-height:2em!important;
-  font-size:8px!important;line-height:1.08!important;
-  display:-webkit-box!important;-webkit-box-orient:vertical!important;
-  -webkit-line-clamp:2!important;overflow:hidden!important;text-align:center!important;
-}
-#app>.kpis:nth-of-type(2)>.kpi strong,
-#app>.kpis:nth-of-type(3)>.kpi strong,
-#app>.kpis:nth-of-type(4)>.kpi strong{
-  width:100%!important;font-size:11px!important;line-height:1.08!important;
-  text-align:center!important;overflow-wrap:anywhere!important;
-}
-/* إلغاء الفراغ العلوي غير الضروري */
-html,body{margin:0!important;padding:0!important}
-body{padding-top:0!important}
-header{width:100%!important;margin:0!important;padding-top:2px!important;border-radius:0!important}
-.wrap{margin-top:2px!important}
-@media(max-width:700px){
- #app>.kpis:nth-of-type(2),#app>.kpis:nth-of-type(3),#app>.kpis:nth-of-type(4){gap:3px!important;margin:3px 0!important}
- #app>.kpis:nth-of-type(2)>.kpi,#app>.kpis:nth-of-type(3)>.kpi,#app>.kpis:nth-of-type(4)>.kpi{height:38px!important;min-height:38px!important;max-height:38px!important;padding:2px 2px!important;border-radius:6px!important}
- #app>.kpis:nth-of-type(2)>.kpi small,#app>.kpis:nth-of-type(3)>.kpi small,#app>.kpis:nth-of-type(4)>.kpi small{font-size:7px!important;line-height:1.02!important;min-height:2em!important}
- #app>.kpis:nth-of-type(2)>.kpi strong,#app>.kpis:nth-of-type(3)>.kpi strong,#app>.kpis:nth-of-type(4)>.kpi strong{font-size:10px!important;line-height:1.05!important}
- header{padding-left:7px!important;padding-right:7px!important}
-}
-@media(max-width:380px){
- #app>.kpis:nth-of-type(2)>.kpi,#app>.kpis:nth-of-type(3)>.kpi,#app>.kpis:nth-of-type(4)>.kpi{height:35px!important;min-height:35px!important;max-height:35px!important;padding:1px!important}
- #app>.kpis:nth-of-type(2)>.kpi small,#app>.kpis:nth-of-type(3)>.kpi small,#app>.kpis:nth-of-type(4)>.kpi small{font-size:6.5px!important}
- #app>.kpis:nth-of-type(2)>.kpi strong,#app>.kpis:nth-of-type(3)>.kpi strong,#app>.kpis:nth-of-type(4)>.kpi strong{font-size:9px!important}
-}
-</style>
-
-
-<!-- v20 visual-only login styling adapted from the supplied interface; login markup and authentication logic remain unchanged -->
-<style id="v20-supplied-interface-login-visual-only">
-#login{
-  min-height:100vh!important;min-height:100dvh!important;
-  padding:10px!important;overflow-y:auto!important;
-  background:linear-gradient(135deg,rgba(7,34,19,.94),rgba(20,83,45,.92)),url('./assets/logo.png') center/min(92vw,900px) auto no-repeat!important;
-}
-#login .loginbox{
-  box-sizing:border-box!important;width:min(100%,340px)!important;max-width:340px!important;
-  max-height:calc(100dvh - 20px)!important;overflow-y:auto!important;
-  margin:auto!important;padding:16px!important;border-radius:14px!important;
-  border-top:4px solid #b87932!important;
-  background:#fff!important;box-shadow:0 8px 26px rgba(0,0,0,.18)!important;
-}
-#login .brand-logo{
-  display:block!important;width:min(110px,34vw)!important;max-width:110px!important;
-  height:auto!important;max-height:76px!important;object-fit:contain!important;
-  margin:0 auto 8px!important;background:#fff!important;
-}
-#login .loginbox h2{
-  font-size:15px!important;line-height:1.4!important;margin:6px 0!important;
-  color:#174b2b!important;text-align:center!important;
-}
-#login .loginbox>p{font-size:11px!important;line-height:1.35!important;margin:5px 0!important;text-align:center!important}
-#login .loginbox .field{width:100%!important;min-width:0!important;margin:8px 0!important;text-align:center!important}
-#login .loginbox .field>label{display:block!important;font-size:12px!important;margin:0 0 4px!important;text-align:center!important}
-#login .loginbox .field>input{
-  display:block!important;width:100%!important;min-width:0!important;height:38px!important;min-height:38px!important;
-  padding:7px 10px!important;font-size:13px!important;text-align:center!important;
-  border:1px solid #cbdcc8!important;border-radius:8px!important;background:#fbfdf8!important;
-}
-#login .loginbox button[type="submit"]{
-  display:block!important;width:100%!important;height:38px!important;min-height:38px!important;
-  margin-top:5px!important;border-radius:8px!important;background:#347b43!important;
-  color:#fff!important;font-size:13px!important;touch-action:manipulation!important;
-}
-#login #loginError{font-size:11px!important;line-height:1.35!important;margin:5px 0!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:center!important}
-@media(max-width:360px){
-  #login{padding:7px!important}
-  #login .loginbox{width:min(100%,310px)!important;max-width:310px!important;padding:12px!important}
-  #login .brand-logo{max-width:96px!important;max-height:64px!important}
-  #login .loginbox h2{font-size:13px!important}
-}
-@media(max-height:520px){
-  #login{align-items:flex-start!important;padding:6px!important}
-  #login .loginbox{margin:0 auto!important;padding:9px 13px!important}
-  #login .brand-logo{max-height:48px!important;margin-bottom:3px!important}
-  #login .loginbox h2{font-size:12px!important;margin:2px 0!important}
-  #login .loginbox>p{margin:2px 0!important}
-  #login .loginbox .field{margin:4px 0!important}
-}
-</style>
-
 </head><body>
-<div id="login"><form class="loginbox" id="associationLoginForm" novalidate><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" type="text" value="" autocomplete="off" autocapitalize="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" autocomplete="current-password" autocapitalize="off" spellcheck="false" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button id="loginSubmitButton" type="button" onclick="return login(event)" style="width:100%">تسجيل الدخول</button><p class="muted">أدخل اسم المستخدم وكلمة المرور للوصول إلى المنظومة</p></form></div>
+<div id="login"><form class="loginbox" onsubmit="login(event)"><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية – الإصدار الثالث عشر</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" type="text" value="" autocomplete="off" autocapitalize="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" autocomplete="new-password" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button style="width:100%">تسجيل الدخول</button><p class="muted">أدخل اسم المستخدم وكلمة المرور للوصول إلى المنظومة</p></form></div>
 <header><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="./assets/logo.png" alt="شعار الجمعية" style="width:86px;height:58px;object-fit:contain;background:#fff;border-radius:6px;padding:2px"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض – فرع عزلة الخلفية</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
 <main class="wrap" id="app" style="display:none">
-<div class="top"><div class="top-status"><b id="welcome">المستخدم: الخلفية – مدير النظام</b><span class="muted">حفظ تلقائي محلي على هذا المتصفح والجهاز</span></div><div class="actions noprint"><button class="action-green" onclick="backup()">نسخة احتياطية كاملة</button><label class="filebtn action-green">استعادة نسخة<input type="file" accept=".json,application/json" onchange="restore(event)" hidden></label><button class="action-green" onclick="document.getElementById('importFile').click()">استيراد Excel / CSV</button><input id="importFile" type="file" accept=".xlsx,.xls,.csv,.json" hidden onchange="startImport(event)"><button class="action-green" onclick="exportExcel()">تصدير Excel / CSV</button><button class="action-print" onclick="window.print()">طباعة</button><button class="action-exit" onclick="logout()">خروج</button></div></div>
+<div class="top"><div><b id="welcome"></b><div class="muted">حفظ تلقائي محلي على هذا المتصفح والجهاز</div></div><div class="actions noprint"><button class="gold" onclick="backup()">نسخة احتياطية كاملة</button><label class="filebtn light">استعادة نسخة<input type="file" accept=".json,application/json" onchange="restore(event)" hidden></label><button class="light" onclick="document.getElementById('importFile').click()">استيراد Excel / CSV</button><input id="importFile" type="file" accept=".xlsx,.xls,.csv,.json" hidden onchange="startImport(event)"><button class="light" onclick="exportExcel()">تصدير Excel / CSV</button><button class="light" onclick="window.print()">طباعة</button><button class="danger" onclick="logout()">خروج</button></div></div>
 <div class="kpis"><div class="kpi"><small>المزارعون</small><strong id="kFarm">0</strong></div><div class="kpi"><small>المنتسبون للجمعية</small><strong id="kMember">0</strong></div><div class="kpi"><small>المساحات (هكتار)</small><strong id="kArea">0</strong></div><div class="kpi"><small>الإنتاج (كجم)</small><strong id="kYield">0</strong></div><div class="kpi"><small>صافي المديونية</small><strong id="kDebt">0</strong></div></div>
 <div class="kpis"><div class="kpi"><small>عقود الزراعة التعاقدية</small><strong id="kContracts">0</strong></div><div class="kpi"><small>رصيد القروض القائمة</small><strong id="kLoans">0</strong></div><div class="kpi"><small>الثروة الحيوانية (رأس)</small><strong id="kLivestock">0</strong></div><div class="kpi"><small>المتابعات قيد التنفيذ</small><strong id="kFollowUp">0</strong></div><div class="kpi"><small>حوافز الهيئة والوحدات</small><strong id="kIncentives">0</strong></div></div>
-<div class="kpis"><div class="kpi"><small>صرف الخدمات الزراعية</small><strong id="kAgSvc">0</strong></div><div class="kpi"><small>صافي الحليب المستلم (لتر)</small><strong id="kMilkNet">0</strong></div><div class="kpi"><small>صافي هامش الألبان</small><strong id="kMilkMargin">0</strong></div><div class="kpi"><small>حالات العيادة البيطرية</small><strong id="kVetCases">0</strong></div><div class="kpi"><small>الاستشارات والإرشاد</small><strong id="kConsults">0</strong></div><div class="kpi"><small>هامش الدواجن والمسلخ</small><strong id="kPoultryMargin">0</strong></div><div class="kpi"><small>خلايا النحل (وحدة النحل)</small><strong id="kBeeHives">0</strong></div><div class="kpi"><small>مخزون بنك البذور (كجم)</small><strong id="kSeedBank">0</strong></div><div class="kpi"><small>رصيد الديزل وساعات الميكنة</small><strong id="kDieselMech">0</strong></div><div class="kpi kpi-total-records"><small>إجمالي السجلات المسجلة</small><strong id="kTotalRecords">0</strong></div></div>
+<div class="kpis"><div class="kpi"><small>صرف الخدمات الزراعية</small><strong id="kAgSvc">0</strong></div><div class="kpi"><small>صافي الحليب المستلم (لتر)</small><strong id="kMilkNet">0</strong></div><div class="kpi"><small>صافي هامش الألبان</small><strong id="kMilkMargin">0</strong></div><div class="kpi"><small>حالات العيادة البيطرية</small><strong id="kVetCases">0</strong></div><div class="kpi"><small>الاستشارات والإرشاد</small><strong id="kConsults">0</strong></div><div class="kpi"><small>هامش الدواجن والمسلخ</small><strong id="kPoultryMargin">0</strong></div><div class="kpi"><small>خلايا النحل (وحدة النحل)</small><strong id="kBeeHives">0</strong></div><div class="kpi"><small>مخزون بنك البذور (كجم)</small><strong id="kSeedBank">0</strong></div><div class="kpi"><small>رصيد الديزل وساعات الميكنة</small><strong id="kDieselMech">0</strong></div><div class="kpi"><small>المبادرات المجتمعية</small><strong id="kInitiatives">0</strong></div><div class="kpi"><small>مبيعات وصافي التسويق</small><strong id="kMarketingNet">0</strong></div></div>
 <nav class="tabs noprint" id="tabs">
 <button class="tab active" data-tab="farmers">المزارعون</button>
 <button class="tab" data-tab="crops">المحاصيل والتقارير</button>
-<button class="tab" data-tab="dashboard">لوحة المؤشرات والملخص</button>
-<button class="tab" data-tab="reports">التقارير الشهرية والسنوية</button>
-<button class="tab" data-tab="alerts">التنبيهات والمتأخرات</button>
-<button class="tab" data-tab="followup">قسم المتابعة</button>
-<button class="tab" data-tab="contracts">الزراعة التعاقدية</button>
-<button class="tab" data-tab="loans">القروض والتمويل</button>
-<button class="tab" data-tab="finance">حسابات المزارعين والسندات</button>
-<button class="tab" data-tab="cash">الصندوق والإيرادات والمصروفات</button>
-<button class="tab" data-tab="journal">اليومية والأستاذ العام</button>
-<button class="tab" data-tab="inventory">المخزون</button>
 <button class="tab" data-tab="seedBank">بنك البذور</button>
 <button class="tab" data-tab="agServices">مركز الخدمات الزراعية</button>
+<button class="tab" data-tab="contracts">الزراعة التعاقدية</button>
 <button class="tab" data-tab="livestock">الثروة الحيوانية</button>
-<button class="tab" data-tab="vetClinic">العيادة البيطرية</button>
-<button class="tab" data-tab="milkDept">تجميع وتسويق الألبان</button>
-<button class="tab" data-tab="poultryDept">الدواجن ومسلخ الدواجن</button>
 <button class="tab" data-tab="beeUnit">وحدة النحل وإنتاج العسل</button>
-<button class="tab" data-tab="dieselMech">وحدة الديزل والميكنة</button>
+<button class="tab" data-tab="milkDept">تجميع وتسويق الألبان</button>
+<button class="tab" data-tab="vetClinic">العيادة البيطرية</button>
+<button class="tab" data-tab="poultryDept">الدواجن ومسلخ الدواجن</button>
+<button class="tab" data-tab="financialUnitMaster">الوحدة المالية (المركز المالي الشامل)</button>
+<button class="tab" data-tab="finance">حسابات المزارعين والسندات</button>
+<button class="tab" data-tab="loans">القروض والتمويل</button>
+<button class="tab" data-tab="cash">الصندوق والإيرادات والمصروفات</button>
+<button class="tab" data-tab="journal">اليومية والأستاذ العام</button><button class="tab" data-tab="smartAccounting">النظام المحاسبي الذكي</button><button class="tab" data-tab="finDirector">الوحدة المالية: قسم المدير المالي</button><button class="tab" data-tab="finAccountant">الوحدة المالية: قسم المحاسب المالي</button>
+<button class="tab" data-tab="inventory">المخزون</button>
+<button class="tab" data-tab="dieselMech">وحدة الديزل والميكنة</button><button class="tab" data-tab="marketingUnit">وحدة التسويق بالجمعية</button><button class="tab" data-tab="initiativesUnit">وحدة المبادرات المجتمعية</button>
+<button class="tab" data-tab="dashboard">لوحة المؤشرات والملخص</button>
+<button class="tab" data-tab="alerts">التنبيهات والمتأخرات</button>
+<button class="tab" data-tab="reports">التقارير الشهرية والسنوية</button>
+<button class="tab" data-tab="followup">قسم المتابعة</button>
 <button class="tab" data-tab="adminUnits">الهيئة الإدارية والوحدات</button>
 <button class="tab" data-tab="users" data-role="admin">المستخدمون والصلاحيات</button>
 <button class="tab" data-tab="imports" data-role="admin">استيراد الملفات</button>
@@ -741,7 +260,7 @@ header{width:100%!important;margin:0!important;padding-top:2px!important;border-
 <div class="formbox"><form id="adminMemberForm"><input type="hidden" name="key"><b>إضافة / تعديل عضو هيئة إدارية أو وحدة</b><div class="grid" style="margin-top:8px">
 <div class="field"><label>الاسم الكامل *</label><input name="name" required></div>
 <div class="field"><label>الصفة / المنصب *</label><input name="roleTitle" required placeholder="رئيس، أمين عام، مسؤول وحدة، عضو..."></div>
-<div class="field"><label>الوحدة / اللجنة *</label><select name="unitName" required><option>الهيئة الإدارية</option><option>وحدة الإرشاد والزراعة التعاقدية</option><option>وحدة القروض والتمويل</option><option>وحدة الثروة الحيوانية</option><option>وحدة النحل وإنتاج العسل</option><option>بنك البذور</option><option>وحدة الديزل والميكنة</option><option>مركز الخدمات الزراعية</option><option>قسم تجميع وتسويق الألبان</option><option>العيادة البيطرية</option><option>وحدة المتابعة والتقييم</option><option>الوحدة المالية والمحاسبية</option><option>وحدة المخزون والإمداد</option></select></div>
+<div class="field"><label>الوحدة / اللجنة *</label><select name="unitName" required><option>الهيئة الإدارية</option><option>وحدة الإرشاد والزراعة التعاقدية</option><option>وحدة القروض والتمويل</option><option>وحدة الثروة الحيوانية</option><option>وحدة النحل وإنتاج العسل</option><option>بنك البذور</option><option>وحدة الديزل والميكنة</option><option>وحدة التسويق بالجمعية</option><option>وحدة المبادرات المجتمعية</option><option>مدير الوحدة المالية</option><option>المحاسب المالي</option><option>مركز الخدمات الزراعية</option><option>قسم تجميع وتسويق الألبان</option><option>العيادة البيطرية</option><option>وحدة المتابعة والتقييم</option><option>الوحدة المالية والمحاسبية</option><option>وحدة المخزون والإمداد</option></select></div>
 <div class="field"><label>الحافز الشهري المقرر (اختياري)</label><input name="monthlyAllowance" type="number" min="0" step=".01" value="0"></div>
 <div class="field"><label>رقم الهاتف</label><input name="phone" inputmode="tel"></div>
 <div class="field"><label>تاريخ المباشرة</label><input name="joinDate" type="date"></div>
@@ -1071,6 +590,83 @@ header{width:100%!important;margin:0!important;padding-top:2px!important;border-
 <h3>سجل تشغيل آليات الميكنة الزراعية</h3>
 <div class="tablewrap"><table><thead><tr><th>رقم السند</th><th>التاريخ</th><th>المزارع</th><th>الآلية</th><th>العمل</th><th>الساعات</th><th>الإجمالي</th><th>التسوية</th><th>السائق</th><th>إجراء</th></tr></thead><tbody id="mechRows"></tbody></table></div>
 </section>
+<section id="marketingUnit" class="panel">
+<h2>وحدة التسويق بالجمعية (المنافذ – الحملات والصفقات – المبيعات وصافي الهامش)</h2>
+<div class="notice">إدارة تسويق منتجات ومشاريع الجمعية والمزارعين (المحاصيل، الألبان، الدواجن، العسل، البذور)، ومتابعة قنوات التوزيع والعملاء والصفقات التسويقية، مع الربط المباشر بالصندوق ودفتر اليومية وحسابات المزارعين واحتساب صافي الهامش بدقة.</div>
+
+<div class="formbox"><form id="marketingForm"><input type="hidden" name="key"><b>تسجيل عملية تسويق / صفقة بيع بالجمعية</b><div class="grid" style="margin-top:8px">
+<div class="field"><label>رقم العملية / الفاتورة</label><input name="code" placeholder="تلقائي عند تركه فارغاً"></div>
+<div class="field"><label>المنتج / النشاط المسوّق *</label><select name="productCategory" required><option value="محاصيل وحبوب">محاصيل وحبوب</option><option value="ألبان ومشتقاتها">ألبان ومشتقاتها</option><option value="دواجن ومنتجات مسلخ">دواجن ومنتجات مسلخ</option><option value="عسل ومنتجات النحل">عسل ومنتجات النحل</option><option value="بذور ومستلزمات زراعية">بذور ومستلزمات زراعية</option><option value="منتجات أخرى">منتجات أخرى</option></select></div>
+<div class="field"><label>اسم الصنف / وصف العرض *</label><input name="itemDesc" required placeholder="مثال: سمسم، ذرة، ألبان مبردة، عسل سدر..."></div>
+<div class="field"><label>العميل / الجهة المشترية / المنفذ *</label><input name="buyerName" required placeholder="اسم التاجر، السوق، المنفذ، أو الجهة المشترية"></div>
+<div class="field"><label>المزارع / المنتج المرتبط (اختياري)</label><select name="farmerId" class="farmerOpts"><option value="">تسويق عام للجمعية / اختر مزارعاً</option></select></div>
+<div class="field"><label>قناة التسويق *</label><select name="channel" required><option value="منفذ الجمعية المباشر">منفذ الجمعية المباشر</option><option value="سوق الجملة / التجزئة">سوق الجملة / التجزئة</option><option value="تعاقد / توريد مؤسسي">تعاقد / توريد مؤسسي</option><option value="معرض / موسم تسويقي">معرض / موسم تسويقي</option></select></div>
+<div class="field"><label>الكمية المسوّقة *</label><input name="qty" type="number" min=".01" step=".01" required></div>
+<div class="field"><label>سعر البيع للوحدة *</label><input name="sellPrice" type="number" min="0" step=".01" required></div>
+<div class="field"><label>تكلفة المنتج والمصاريف التسويقية *</label><input name="costAndExpense" type="number" min="0" step=".01" value="0" required></div>
+<div class="field"><label>طريقة التحصيل / السداد *</label><select name="payMethod" required><option value="نقداً">نقداً إلى الصندوق</option><option value="آجل">آجل / ذمم تسويقية</option><option value="تحويل">تحويل بنكي / حوالة</option></select></div>
+<div class="field"><label>تاريخ العملية *</label><input name="date" type="date" required></div>
+<div class="field"><label>ملاحظات التسويق والترويج</label><input name="notes"></div>
+</div><div class="buttons">
+<button>حفظ عملية التسويق وترحيلها</button>
+<button type="button" class="light" onclick="resetForm('marketingForm')">تفريغ الحقول</button>
+</div></form></div>
+
+<div class="kpis">
+<div class="kpi"><small>عدد العمليات التسويقية</small><strong id="mktCount">0</strong></div>
+<div class="kpi"><small>إجمالي المبيعات التسويقية</small><strong id="mktSalesTotal">0</strong></div>
+<div class="kpi"><small>التكاليف والمصاريف التسويقية</small><strong id="mktCostTotal">0</strong></div>
+<div class="kpi"><small>صافي هامش التسويق</small><strong id="mktNetMargin">0</strong></div>
+<div class="kpi"><small>مبيعات التسويق النقدية</small><strong id="mktCashTotal">0</strong></div>
+</div>
+
+<div class="actions noprint" style="margin-bottom:10px">
+<button type="button" class="light" onclick="printMarketingReport()">طباعة تقرير وحدة التسويق بالجمعية</button>
+</div>
+
+<h3>سجل عمليات التسويق والمبيعات</h3>
+<input class="search" placeholder="بحث برقم الفاتورة أو الصنف أو العميل أو القناة..." oninput="renderMarketing(this.value)">
+<div class="tablewrap"><table><thead><tr><th>الرقم</th><th>التاريخ</th><th>القطاع</th><th>الصنف</th><th>العميل / المنفذ</th><th>القناة</th><th>الكمية</th><th>إجمالي البيع</th><th>التكاليف</th><th>صافي الهامش</th><th>التحصيل</th><th>إجراء</th></tr></thead><tbody id="marketingRows"></tbody></table></div>
+</section>
+<section id="initiativesUnit" class="panel">
+<h2>وحدة المبادرات المجتمعية بالجمعية (المبادرات – المستفيدون – التمويل والشراكات)</h2>
+<div class="notice">إدارة المبادرات والأنشطة المجتمعية والتنموية والخدمية للجمعية في عزلة الخلفية والمناطق المستهدفة، ومتابعة الجهات الداعمة أو التطوعية، وعدد المستفيدين، والميزانية والمصروفات مع الربط بالصندوق واليومية وسجل الرقابة.</div>
+
+<div class="formbox"><form id="initiativeForm"><input type="hidden" name="key"><b>تسجيل / تحديث مبادرة مجتمعية</b><div class="grid" style="margin-top:8px">
+<div class="field"><label>رقم / كود المبادرة</label><input name="code" placeholder="تلقائي عند تركه فارغاً"></div>
+<div class="field"><label>عنوان المبادرة المجتمعية *</label><input name="title" required placeholder="مثال: صيانة قنوات الري، دعم أسر المزارعين، تشجير..."></div>
+<div class="field"><label>مجال المبادرة *</label><select name="category" required><option value="تنمية مجتمعية وزراعية">تنمية مجتمعية وزراعية</option><option value="إغاثة ودعم تكافلي">إغاثة ودعم تكافلي</option><option value="إصحاح بيئي ومياه وري">إصحاح بيئي ومياه وري</option><option value="توعية وإرشاد وتدريب">توعية وإرشاد وتدريب</option><option value="عمل تطوعي ومشترك">عمل تطوعي ومشترك</option></select></div>
+<div class="field"><label>الموقع / القرية / العزلة *</label><input name="location" required placeholder="مثال: عزلة الخلفية – قرية..."></div>
+<div class="field"><label>منسق / مسؤول المبادرة *</label><input name="coordinator" required placeholder="اسم المسؤول أو فريق التنفيذ"></div>
+<div class="field"><label>الجهة الداعمة / الشريكة</label><input name="partner" placeholder="الجمعية، متطوعون، جهة داعمة، مجتمع محلي..."></div>
+<div class="field"><label>عدد المستفيدين التقديري / الفعلي</label><input name="beneficiaries" type="number" min="0" step="1" value="0"></div>
+<div class="field"><label>الميزانية / التكلفة المعتمدة *</label><input name="budget" type="number" min="0" step=".01" value="0" required></div>
+<div class="field"><label>المصروف الفعلي حتى تاريخه *</label><input name="spentAmount" type="number" min="0" step=".01" value="0" required></div>
+<div class="field"><label>طريقة الصرف المالي</label><select name="payMethod"><option value="نقداً">نقداً من الصندوق</option><option value="دعم عيني / تطوعي">دعم عيني / تطوعي (بدون قيد صندوق)</option><option value="تحويل">تحويل</option></select></div>
+<div class="field"><label>تاريخ البدء *</label><input name="startDate" type="date" required></div>
+<div class="field"><label>حالة المبادرة *</label><select name="status" required><option value="قيد التنفيذ">قيد التنفيذ</option><option value="مكتملة">مكتملة</option><option value="مخططة">مخططة</option><option value="متوقفة">متوقفة</option></select></div>
+<div class="field"><label>ملخص الأثر والملاحظات</label><input name="notes"></div>
+</div><div class="buttons">
+<button>حفظ المبادرة وترحيلها</button>
+<button type="button" class="light" onclick="resetForm('initiativeForm')">تفريغ الحقول</button>
+</div></form></div>
+
+<div class="kpis">
+<div class="kpi"><small>إجمالي المبادرات</small><strong id="initTotalCount">0</strong></div>
+<div class="kpi"><small>المبادرات قيد التنفيذ</small><strong id="initActiveCount">0</strong></div>
+<div class="kpi"><small>إجمالي المستفيدين</small><strong id="initBeneficiaries">0</strong></div>
+<div class="kpi"><small>إجمالي الميزانيات المعتمدة</small><strong id="initBudgetTotal">0</strong></div>
+<div class="kpi"><small>إجمالي المصروف الفعلي</small><strong id="initSpentTotal">0</strong></div>
+</div>
+
+<div class="actions noprint" style="margin-bottom:10px">
+<button type="button" class="light" onclick="printInitiativesReport()">طباعة تقرير وحدة المبادرات المجتمعية</button>
+</div>
+
+<h3>سجل المبادرات المجتمعية</h3>
+<input class="search" placeholder="بحث بعنوان المبادرة أو الموقع أو المنسق أو الشريك أو الحالة..." oninput="renderInitiatives(this.value)">
+<div class="tablewrap"><table><thead><tr><th>الكود</th><th>المبادرة</th><th>المجال</th><th>الموقع</th><th>المنسق</th><th>المستفيدون</th><th>الميزانية</th><th>المصروف</th><th>الحالة</th><th>الإجراءات</th></tr></thead><tbody id="initiativeRows"></tbody></table></div>
+</section>
 <section id="dashboard" class="panel">
 <h2>لوحة المؤشرات والملخص التنفيذي الشامل</h2>
 <div class="notice">ملخص شامل لجميع أقسام المنظومة (المزارعون، المحاصيل، الزراعة التعاقدية، القروض، الثروة الحيوانية والنحل، المتابعة، الهيئة الإدارية والحوافز، مركز الخدمات الزراعية، تجميع وتسويق الألبان، العيادة البيطرية، المخزون، والصندوق).</div>
@@ -1099,6 +695,55 @@ header{width:100%!important;margin:0!important;padding-top:2px!important;border-
 <div class="tablewrap"><table><thead><tr><th>التاريخ والوقت</th><th>المستخدم</th><th>الصلاحية</th><th>نوع العملية</th><th>التفاصيل</th></tr></thead><tbody id="auditRows"></tbody></table></div>
 </section>
 <section id="inventory" class="panel"><h2>المخزون</h2><div class="formbox"><form id="stockForm"><input type="hidden" name="oldCode"><div class="grid"><div class="field"><label>كود الصنف *</label><input name="code" required></div><div class="field"><label>اسم الصنف *</label><input name="name" required></div><div class="field"><label>الكمية الافتتاحية</label><input name="qty" type="number" min="0" step=".01" value="0"></div><div class="field"><label>الوحدة</label><select name="unit"><option>كيس</option><option>كيلوجرام</option><option>طن</option><option>لتر</option><option>عبوة</option><option>حبة</option></select></div></div><button>حفظ الصنف</button></form></div><div class="formbox"><form id="moveForm"><b>حركة إضافة أو صرف</b><div class="grid" style="margin-top:8px"><div class="field"><label>الصنف</label><select name="code" id="stockSelect" class="stockOpts" required></select></div><div class="field"><label>نوع الحركة</label><select name="kind"><option value="in">إضافة</option><option value="out">صرف</option></select></div><div class="field"><label>الكمية</label><input name="qty" type="number" min=".01" step=".01" required></div><div class="field"><label>التاريخ</label><input name="date" type="date" required></div><div class="field"><label>البيان</label><input name="desc"></div></div><button>تسجيل الحركة</button></form></div><div class="tablewrap"><table><thead><tr><th>الكود</th><th>الصنف</th><th>الرصيد</th><th>الوحدة</th><th>إجراءات</th></tr></thead><tbody id="stockRows"></tbody></table></div><h3>سجل الحركات</h3><div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>الصنف</th><th>الحركة</th><th>الكمية</th><th>البيان</th></tr></thead><tbody id="moveRows"></tbody></table></div></section>
+<section id="financialUnitMaster" class="panel">
+<h2>الوحدة المالية بالجمعية (المرجعية المركزية لكافة الأمور المالية والمحاسبية والرقابية)</h2>
+<div class="notice">تُعد «الوحدة المالية» المظلة المركزية المسؤولة عن كافة الأمور المالية في الجمعية: تضم (قسم المدير المالي) و(قسم المحاسب المالي التابع له)، وترتبط آلياً بـ (الصندوق والإيرادات والمصروفات، حسابات المزارعين والسندات، القروض والتمويل، اليومية والأستاذ العام، النظام المحاسبي الذكي، وكافة أقسام ووحدات الجمعية).</div>
+
+<div class="actions noprint" style="margin-bottom:12px">
+<button type="button" onclick="goToFinTab('finDirector')">قسم المدير المالي</button>
+<button type="button" onclick="goToFinTab('finAccountant')">قسم المحاسب المالي</button>
+<button type="button" class="light" onclick="goToFinTab('cash')">الصندوق والإيرادات والمصروفات</button>
+<button type="button" class="light" onclick="goToFinTab('finance')">حسابات المزارعين والسندات</button>
+<button type="button" class="light" onclick="goToFinTab('loans')">القروض والتمويل</button>
+<button type="button" class="light" onclick="goToFinTab('journal')">اليومية والأستاذ العام</button>
+<button type="button" class="light" onclick="goToFinTab('smartAccounting')">النظام المحاسبي الذكي</button>
+<button type="button" class="gold" onclick="printMasterFinancialUnitReport()">طباعة التقرير المالي الشامل للوحدة المالية</button>
+</div>
+
+<div class="kpis">
+<div class="kpi"><small>إجمالي إيرادات الصندوق</small><strong id="mfuCashIn">0</strong></div>
+<div class="kpi"><small>إجمالي مصروفات الصندوق</small><strong id="mfuCashOut">0</strong></div>
+<div class="kpi"><small>صافي رصيد الصندوق الفعلي</small><strong id="mfuCashNet">0</strong></div>
+<div class="kpi"><small>إجمالي المقبوضات / السندات</small><strong id="mfuReceipts">0</strong></div>
+<div class="kpi"><small>إجمالي المدفوعات / السندات</small><strong id="mfuPayments">0</strong></div>
+<div class="kpi"><small>محفظة القروض البيضاء</small><strong id="mfuLoansPrincipal">0</strong></div>
+<div class="kpi"><small>المسدد من القروض</small><strong id="mfuLoansPaid">0</strong></div>
+<div class="kpi"><small>المتبقي من القروض</small><strong id="mfuLoansRem">0</strong></div>
+<div class="kpi"><small>اعتمادات المدير المالي</small><strong id="mfuDirectorTotal">0</strong></div>
+<div class="kpi"><small>قيود المحاسب المالي</small><strong id="mfuAccountantTotal">0</strong></div>
+</div>
+
+<div class="formbox"><form id="masterFinQuickForm"><b>قيد / سند مالي موحد عبر الوحدة المالية (يرحّل تلقائياً للصندوق والسندات واليومية والرقابة)</b><div class="grid" style="margin-top:8px">
+<div class="field"><label>نوع الحركة المالية *</label><select name="kind" required><option value="receipt">سند قبض / إيراد إلى الوحدة المالية (+)</option><option value="payment">سند صرف / مصروف من الوحدة المالية (-)</option></select></div>
+<div class="field"><label>القسم / الوحدة المصدرة *</label><select name="dept" required><option>الوحدة المالية (عام)</option><option>حسابات المزارعين والسندات</option><option>القروض والتمويل</option><option>مركز الخدمات الزراعية</option><option>تجميع وتسويق الألبان</option><option>العيادة البيطرية</option><option>الدواجن ومسلخ الدواجن</option><option>وحدة النحل وإنتاج العسل</option><option>بنك البذور</option><option>وحدة الديزل والميكنة</option><option>وحدة التسويق بالجمعية</option><option>وحدة المبادرات المجتمعية</option><option>الهيئة الإدارية والحوافز</option></select></div>
+<div class="field"><label>المزارع / المستفيد (اختياري)</label><select name="farmerId" class="farmerOpts"><option value="">بدون تحديد مزارع / جهة عامة</option></select></div>
+<div class="field"><label>طريقة التنفيذ *</label><select name="method" required><option value="نقداً">نقداً (الصندوق)</option><option value="تحويل">تحويل / بنكي</option><option value="آجل">آجل / قيد حساب</option></select></div>
+<div class="field"><label>المبلغ *</label><input name="amount" type="number" min="0.01" step="0.01" required></div>
+<div class="field"><label>التاريخ *</label><input name="date" type="date" required></div>
+<div class="field"><label>المدير المالي المعتمد *</label><input name="directorName" required placeholder="اسم المدير المالي"></div>
+<div class="field"><label>البيان المالي والتفاصيل *</label><input name="desc" required placeholder="شرح الحركة المالية والمستند"></div>
+</div><div class="buttons">
+<button>اعتماد وترحيل الحركة المالية الشاملة</button>
+<button type="button" class="light" onclick="resetForm('masterFinQuickForm')">تفريغ الحقول</button>
+</div></form></div>
+
+<h3>1) الموقف المالي الموحد لجميع أقسام ووحدات الجمعية</h3>
+<div class="tablewrap"><table><thead><tr><th>القسم / الوحدة</th><th>عدد العمليات</th><th>الإيرادات / المقبوضات</th><th>المصروفات / المدفوعات</th><th>الصافي المالي</th><th>حالة الربط بالوحدة المالية</th></tr></thead><tbody id="mfuAllDeptsRows"></tbody></table></div>
+
+<h3>2) آخر الحركات المالية والقيود الموحدة عبر النظام</h3>
+<input class="search" placeholder="بحث برقم السند أو البيان أو القسم أو الطريقة..." oninput="renderMasterFinancialUnit(this.value)">
+<div class="tablewrap"><table><thead><tr><th>رقم السند</th><th>التاريخ</th><th>النوع</th><th>المزارع / الجهة</th><th>الطريقة</th><th>المبلغ</th><th>البيان</th></tr></thead><tbody id="mfuRecentLedgerRows"></tbody></table></div>
+</section>
 <section id="finance" class="panel"><h2>الحسابات وسندات القبض والصرف</h2><div class="formbox"><form id="financeForm"><div class="grid"><div class="field"><label>المزارع *</label><select name="farmerId" class="farmerOpts" required></select></div><div class="field"><label>نوع السند</label><select name="kind"><option value="receipt">سند قبض (سداد/توريد)</option><option value="payment">سند صرف (قرض/مستحق)</option></select></div><div class="field"><label>المبلغ *</label><input name="amount" type="number" min=".01" step=".01" required></div><div class="field"><label>التاريخ</label><input name="date" type="date" required></div><div class="field"><label>البيان *</label><input name="desc" required></div><div class="field"><label>طريقة الدفع</label><select name="method"><option>نقداً</option><option>تحويل</option><option>أخرى</option></select></div><div class="field"><label>صورة المستند / الفاتورة (اختياري)</label><input name="attachment" type="file" accept="image/*"></div></div><button>إصدار السند وتسجيل الحركة</button></form></div><div class="notice">سند القبض يُسجل دائنًا ويخفض المديونية، وسند الصرف يُسجل مدينًا ويزيد المستحقات. أرقام السندات تتولد تلقائياً ومتسلسلة.</div><input class="search" placeholder="بحث..." oninput="renderFinance(this.value)"><div class="tablewrap"><table><thead><tr><th>رقم السند</th><th>التاريخ</th><th>المزارع</th><th>النوع</th><th>البيان</th><th>مدين</th><th>دائن</th><th>الرصيد</th><th>إجراء</th></tr></thead><tbody id="financeRows"></tbody></table></div><div class="formbox"><b>كشف حساب تفصيلي</b><div class="grid" style="margin-top:8px"><div class="field"><label>اختر المزارع</label><select id="statementFarmer" class="farmerOpts"></select></div><div class="field"><label>من تاريخ</label><input id="fromDate" type="date"></div><div class="field"><label>إلى تاريخ</label><input id="toDate" type="date"></div></div><button onclick="showStatement()">عرض كشف الحساب</button><button class="light" onclick="printStatement()">طباعة الكشف</button><div id="statementOut"></div></div></section>
 <section id="cash" class="panel"><h2>الصندوق النقدي والإيرادات والمصروفات</h2>
 <div class="kpis"><div class="kpi"><small>رصيد الصندوق</small><strong id="cashBalance">0</strong></div><div class="kpi"><small>إجمالي الإيرادات</small><strong id="cashIncome">0</strong></div><div class="kpi"><small>إجمالي المصروفات</small><strong id="cashExpense">0</strong></div></div>
@@ -1110,6 +755,131 @@ header{width:100%!important;margin:0!important;padding-top:2px!important;border-
 <div class="grid"><div class="field"><label>تصفية الأستاذ حسب الحساب</label><input id="ledgerAccount" placeholder="اكتب اسم الحساب"></div></div>
 <div class="tablewrap"><table><thead><tr><th>رقم القيد</th><th>التاريخ</th><th>الحساب المدين</th><th>الحساب الدائن</th><th>البيان</th><th>مدين</th><th>دائن</th><th>مرفق</th></tr></thead><tbody id="journalRows"></tbody></table></div>
 <div class="formbox"><b>الأستاذ العام – حركة ورصيد الحساب</b><button class="light" onclick="renderLedger()">عرض الأستاذ</button><div id="ledgerOut"></div></div></section>
+<section id="smartAccounting" class="panel">
+<h2>النظام المحاسبي الذكي والتوجيه التلقائي للأقسام</h2>
+<div class="notice">يعمل تلقائياً دون تدخل بشري لترحيل وتصنيف القيود المزدوجة من كافة الأقسام (القروض البيضاء، الخدمات الزراعية، الألبان، العيادة البيطرية، الدواجن والمسلخ، النحل، بنك البذور، الديزل والميكنة، التسويق، والمبادرات المجتمعية)، مع فحص التوازن المحاسبي، وكشف الاستثناءات التي تتطلب مراجعة أو اعتماداً بشرياً فقط.</div>
+
+<div class="kpis">
+<div class="kpi"><small>إجمالي المدين (اليومية)</small><strong id="saTotalDebit">0</strong></div>
+<div class="kpi"><small>إجمالي الدائن (اليومية)</small><strong id="saTotalCredit">0</strong></div>
+<div class="kpi"><small>فرق التوازن المحاسبي</small><strong id="saBalanceDiff">0</strong></div>
+<div class="kpi"><small>القيود التلقائية الذكية</small><strong id="saAutoCount">0</strong></div>
+<div class="kpi"><small>بنود تتطلب تدخلاً بشرياً</small><strong id="saExceptionsCount">0</strong></div><div class="kpi"><small>الاعتمادات المالية (المدير)</small><strong id="kFinApprovals">0</strong></div><div class="kpi"><small>القيود والدفاتر (المحاسب)</small><strong id="kFinAccountantEntries">0</strong></div>
+</div>
+
+<div class="actions noprint" style="margin-bottom:10px">
+<button type="button" onclick="runSmartAccountingEngine(true)">تشغيل وتدقيق المحرك الذكي الآن</button>
+<button type="button" class="light" onclick="printSmartAccountingReport()">طباعة التقرير المحاسبي الذكي وميزان الأقسام</button>
+</div>
+
+<h3>1) قائمة الاستثناءات والمراجعات التي تتطلب تدخلاً بشرياً فقط</h3>
+<div class="notice">لا يُزعجك النظام في العمليات السليمة؛ يظهر هنا فقط ما يحتاج قراراً أو تدخلاً بشرياً (مثل: رصيد صندوق سالب، أو فجوة في الموازنة، أو قرض متأخر، أو صنف نفد/قارب على النفاد).</div>
+<div id="smartExceptionsOut"></div>
+
+<h3>2) ملخص الترحيل التلقائي وميزان الأقسام والوحدات</h3>
+<div class="tablewrap"><table><thead><tr><th>القسم / الوحدة</th><th>عدد السجلات</th><th>الإيرادات / التحصيلات</th><th>المصروفات / الصرف</th><th>صافي الأثر</th><th>حالة الترحيل الذكي</th></tr></thead><tbody id="smartDeptLedgerRows"></tbody></table></div>
+
+<h3>3) ميزان المراجعة للحسابات (الأستاذ العام التلقائي)</h3>
+<div class="tablewrap"><table><thead><tr><th>اسم الحساب</th><th>إجمالي مدين</th><th>إجمالي دائن</th><th>الرصيد الصافي</th><th>طبيعة الرصيد</th></tr></thead><tbody id="smartTrialBalanceRows"></tbody></table></div>
+</section>
+<section id="finDirector" class="panel">
+<h2>الوحدة المالية بالجمعية – أولاً: قسم المدير المالي (الاعتمادات والتوجيه المالي والرقابة)</h2><div class="actions noprint" style="margin-bottom:10px"><button type="button" id="btnShowFinDirectorView" onclick="switchFinUnitSubView('director')">المدير المالي (الاعتمادات والتوجيهات)</button><button type="button" class="light" id="btnShowFinAccountantView" onclick="switchFinUnitSubView('accountant')">المحاسب المالي (القيود والمطابقة – تابع للمدير المالي)</button><button type="button" class="gold" onclick="printUnifiedFinUnitReport()">طباعة التقرير الموحد للوحدة المالية</button></div>
+<div class="notice">يتولى مدير الوحدة المالية الإشراف العام على السياسات المالية واعتماد الصرف والموازنات ومراجعة الاستثناءات وتوجيه المحاسب المالي التابع له مع الترحيل المباشر للصندوق واليومية وسجل الرقابة.</div>
+
+<div class="formbox"><form id="finDirectorForm"><input type="hidden" name="key"><b>إصدار قرار / اعتماد مالي أو توجيه للمحاسب المالي</b><div class="grid" style="margin-top:8px">
+<div class="field"><label>رقم القرار / الاعتماد</label><input name="code" placeholder="تلقائي عند تركه فارغاً"></div>
+<div class="field"><label>اسم مدير الوحدة المالية *</label><input name="directorName" required placeholder="اسم مدير الوحدة المالية"></div>
+<div class="field"><label>المحاسب المالي التابع *</label><input name="accountantName" required placeholder="اسم المحاسب المالي المنفّذ"></div>
+<div class="field"><label>نوع الإجراء *</label><select name="actionType" required><option value="اعتماد صرف مالي">اعتماد صرف مالي</option><option value="اعتماد إيراد / تسوية">اعتماد إيراد / تسوية</option><option value="اعتماد ميزانية قسم">اعتماد ميزانية قسم</option><option value="توجيه محاسبي للمحاسب">توجيه محاسبي للمحاسب</option><option value="معالجة استثناء مالي">معالجة استثناء مالي</option></select></div>
+<div class="field"><label>القسم / الوحدة المعنية *</label><select name="dept" required><option>مركز الخدمات الزراعية</option><option>تجميع وتسويق الألبان</option><option>العيادة البيطرية</option><option>الدواجن ومسلخ الدواجن</option><option>وحدة النحل وإنتاج العسل</option><option>بنك البذور</option><option>وحدة الديزل والميكنة</option><option>وحدة التسويق بالجمعية</option><option>وحدة المبادرات المجتمعية</option><option>القروض والتمويل</option><option>عام الجمعية</option></select></div>
+<div class="field"><label>المبلغ المعتمد / الموجه *</label><input name="amount" type="number" min="0" step=".01" value="0" required></div>
+<div class="field"><label>طريقة الصرف / التنفيذ</label><select name="payMethod"><option value="نقداً">نقداً من الصندوق</option><option value="تحويل">تحويل / تسوية</option><option value="متابعة فقط">توجيه / اعتماد بدون قيد نقدي</option></select></div>
+<div class="field"><label>حالة الاعتماد *</label><select name="status" required><option value="معتمد للتنفيذ">معتمد للتنفيذ</option><option value="قيد المراجعة">قيد المراجعة</option><option value="منفّذ">منفّذ</option></select></div>
+<div class="field"><label>التاريخ *</label><input name="date" type="date" required></div>
+<div class="field"><label>تفاصيل القرار والتوجيه للمحاسب المالي</label><input name="notes" required placeholder="بيان الاعتماد أو التعليمات المحاسبية"></div>
+</div><div class="buttons">
+<button>حفظ الاعتماد وترحيله</button>
+<button type="button" class="light" onclick="resetForm('finDirectorForm')">تفريغ الحقول</button>
+</div></form></div>
+
+<div class="kpis">
+<div class="kpi"><small>اعتمادات المدير المالي</small><strong id="fdCount">0</strong></div>
+<div class="kpi"><small>قيمة الاعتمادات المالية</small><strong id="fdAmountTotal">0</strong></div>
+<div class="kpi"><small>الاعتمادات المعتمدة / المنفذة</small><strong id="fdApprovedCount">0</strong></div>
+<div class="kpi"><small>رصيد الصندوق الحالي</small><strong id="fdCashBalance">0</strong></div>
+<div class="kpi"><small>الاستثناءات المفتوحة</small><strong id="fdOpenExceptions">0</strong></div>
+</div>
+
+<div class="actions noprint" style="margin-bottom:10px">
+<button type="button" class="light" onclick="printFinDirectorReport()">طباعة تقرير مدير الوحدة المالية</button>
+</div>
+
+
+<div id="unifiedAccountantBlock" class="formbox" style="margin-top:14px;border-right-color:var(--g)">
+<b>تنفيذ قيود ومطابقات المحاسب المالي (تابع للمدير المالي)</b>
+<div class="grid" style="margin-top:8px">
+<div class="field"><label>اسم المحاسب المالي *</label><input id="uAccName" placeholder="اسم المحاسب المالي"></div>
+<div class="field"><label>اعتماد المدير المالي المرجعي</label><select id="uAccDirectorRef"><option value="">بدون ربط بقرار محدد</option></select></div>
+<div class="field"><label>الحساب المدين *</label><input id="uAccDebit" placeholder="مثال: الصندوق أو ذمم التسويق"></div>
+<div class="field"><label>الحساب الدائن *</label><input id="uAccCredit" placeholder="مثال: إيرادات الجمعية أو حساب المزارع"></div>
+<div class="field"><label>المبلغ المحاسبي *</label><input id="uAccAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></div>
+<div class="field"><label>الأثر على الصندوق</label><select id="uAccCashEffect"><option value="none">قيد تسوية / قيد دفتري</option><option value="receipt">مقبوضات إلى الصندوق (+)</option><option value="payment">مدفوعات من الصندوق (-)</option></select></div>
+<div class="field"><label>حالة الاعتماد والمطابقة</label><select id="uAccStatus"><option value="مطابق ومعتمد">مطابق ومعتمد</option><option value="بانتظار مراجعة المدير المالي">بانتظار مراجعة المدير المالي</option></select></div>
+<div class="field"><label>البيان المحاسبي *</label><input id="uAccNotes" placeholder="تفاصيل القيد والمطابقة"></div>
+</div>
+<div class="buttons">
+<button type="button" onclick="submitUnifiedAccountantEntry()">ترحيل قيد المحاسب المالي</button>
+<button type="button" class="light" onclick="goToFinTab('finAccountant')">الانتقال إلى قسم المحاسب المالي</button>
+</div>
+<div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>الرقم</th><th>التاريخ</th><th>المحاسب المالي</th><th>من حساب</th><th>إلى حساب</th><th>المبلغ</th><th>الحالة</th></tr></thead><tbody id="unifiedAccountantRows"></tbody></table></div>
+</div>
+<h3>سجل اعتمادات وتوجيهات مدير الوحدة المالية</h3>
+<input class="search" placeholder="بحث برقم القرار أو المدير أو المحاسب أو القسم أو الحالة..." oninput="renderFinDirector(this.value)">
+<div class="tablewrap"><table><thead><tr><th>الرقم</th><th>التاريخ</th><th>مدير الوحدة المالية</th><th>المحاسب التابع</th><th>نوع الإجراء</th><th>القسم</th><th>المبلغ</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="finDirectorRows"></tbody></table></div>
+
+<h3>الربط المالي المباشر للوحدة المالية مع أقسام ووحدات الجمعية</h3>
+<div class="actions noprint" style="margin-bottom:8px">
+<button type="button" onclick="syncAllDeptsToFinUnit(true)">تحديث ومطابقة الربط المالي لكافة الأقسام</button>
+</div>
+<div class="tablewrap"><table><thead><tr><th>القسم / الوحدة المرتبطة</th><th>عدد العمليات</th><th>إجمالي المقبوضات / الإيرادات</th><th>إجمالي المدفوعات / التكاليف</th><th>الصافي المرحّل للوحدة المالية</th><th>حالة الربط</th></tr></thead><tbody id="finUnitDeptBridgeRows"></tbody></table></div>
+</section>
+<section id="finAccountant" class="panel">
+<h2>الوحدة المالية بالجمعية – ثانياً: قسم المحاسب المالي (يتبع المدير المالي – القيود والمطابقة والربط المالي)</h2><div class="actions noprint" style="margin-bottom:10px"><button type="button" class="light" onclick="goToFinTab('finDirector')">العودة إلى قسم المدير المالي</button><button type="button" onclick="syncAllDeptsToFinUnit(true)">مزامنة وربط كافة أقسام الجمعية بالوحدة المالية</button><button type="button" class="gold" onclick="printUnifiedFinUnitReport()">طباعة التقرير الموحد للوحدة المالية</button></div>
+<div class="notice">يعمل المحاسب المالي تحت إشراف وتوجيه مدير الوحدة المالية لتنفيذ القيود المحاسبية والمطابقات وتسويات الذمم وإعداد الكشوفات اليومية والشهرية، مع الربط المباشر بالصندوق واليومية وسجل الرقابة.</div>
+
+<div class="formbox"><form id="finAccountantForm"><input type="hidden" name="key"><b>إدراج حركة / تسوية محاسبية (تحت إشراف مدير الوحدة المالية)</b><div class="grid" style="margin-top:8px">
+<div class="field"><label>رقم القيد / المستند</label><input name="code" placeholder="تلقائي عند تركه فارغاً"></div>
+<div class="field"><label>اسم المحاسب المالي *</label><input name="accountantName" required placeholder="اسم المحاسب المالي"></div>
+<div class="field"><label>المرجع / اعتماد مدير الوحدة المالية</label><select name="directorRefId" id="accDirectorRefOpts"><option value="">بدون ربط بقرار محدد (حركة تشغيلية)</option></select></div>
+<div class="field"><label>نوع الحركة المحاسبية *</label><select name="entryType" required><option value="قيد تسوية ومطابقة">قيد تسوية ومطابقة</option><option value="تحصيل مستحقات وذمم">تحصيل مستحقات وذمم</option><option value="صرف مستحقات معتمدة">صرف مستحقات معتمدة</option><option value="إقفال ومراجعة فترة">إقفال ومراجعة فترة</option></select></div>
+<div class="field"><label>الحساب المدين *</label><input name="debitAcc" required placeholder="مثال: الصندوق أو ذمم التسويق"></div>
+<div class="field"><label>الحساب الدائن *</label><input name="creditAcc" required placeholder="مثال: إيرادات الجمعية أو حساب المزارع"></div>
+<div class="field"><label>المبلغ المحاسبي *</label><input name="amount" type="number" min=".01" step=".01" required></div>
+<div class="field"><label>الأثر النقدي على الصندوق *</label><select name="cashEffect" required><option value="none">قيد تسوية / قيود دفترية فقط</option><option value="receipt">مقبوضات إلى الصندوق (+)</option><option value="payment">مدفوعات من الصندوق (-)</option></select></div>
+<div class="field"><label>حالة المطابقة والمراجعة *</label><select name="auditStatus" required><option value="مطابق ومعتمد">مطابق ومعتمد</option><option value="بانتظار مراجعة المدير المالي">بانتظار مراجعة المدير المالي</option></select></div>
+<div class="field"><label>التاريخ *</label><input name="date" type="date" required></div>
+<div class="field"><label>البيان والتوضيح المحاسبي *</label><input name="notes" required placeholder="شرح القيد والمطابقة"></div>
+</div><div class="buttons">
+<button>حفظ القيد وترحيله</button>
+<button type="button" class="light" onclick="resetForm('finAccountantForm')">تفريغ الحقول</button>
+</div></form></div>
+
+<div class="kpis">
+<div class="kpi"><small>عدد قيود المحاسب المالي</small><strong id="faCount">0</strong></div>
+<div class="kpi"><small>إجمالي مبالغ القيود</small><strong id="faAmountTotal">0</strong></div>
+<div class="kpi"><small>القيود المطابقة والمعتمدة</small><strong id="faMatchedCount">0</strong></div>
+<div class="kpi"><small>بانتظار مراجعة المدير</small><strong id="faPendingCount">0</strong></div>
+<div class="kpi"><small>إجمالي قيود اليومية العامة</small><strong id="faJournalTotal">0</strong></div>
+</div>
+
+<div class="actions noprint" style="margin-bottom:10px">
+<button type="button" class="light" onclick="printFinAccountantReport()">طباعة كشف أعمال المحاسب المالي</button>
+</div>
+
+<h3>سجل أعمال وقيود المحاسب المالي</h3>
+<input class="search" placeholder="بحث برقم القيد أو المحاسب أو الحساب أو البيان أو الحالة..." oninput="renderFinAccountant(this.value)">
+<div class="tablewrap"><table><thead><tr><th>الرقم</th><th>التاريخ</th><th>المحاسب المالي</th><th>النوع</th><th>من حساب</th><th>إلى حساب</th><th>المبلغ</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="finAccountantRows"></tbody></table></div>
+</section>
 <section id="reports" class="panel"><h2>التقارير المالية الشهرية والسنوية</h2><div class="formbox"><div class="grid"><div class="field"><label>السنة</label><input id="reportYear" type="number" min="2000" max="2100"></div><div class="field"><label>الشهر (اختياري)</label><select id="reportMonth"><option value="">السنة كاملة</option><option value="01">يناير</option><option value="02">فبراير</option><option value="03">مارس</option><option value="04">أبريل</option><option value="05">مايو</option><option value="06">يونيو</option><option value="07">يوليو</option><option value="08">أغسطس</option><option value="09">سبتمبر</option><option value="10">أكتوبر</option><option value="11">نوفمبر</option><option value="12">ديسمبر</option></select></div></div><button onclick="runFinancialReport()">إنشاء التقرير</button><button class="light" onclick="window.print()">طباعة التقرير</button><div id="financialReportOut"></div></div></section>
 <section id="settings" class="panel"><h2>إعدادات الحساب وتغيير بيانات الدخول</h2><div class="formbox"><form id="credentialsForm"><div class="grid"><div class="field"><label>اسم المستخدم الجديد</label><input name="username" required></div><div class="field"><label>كلمة المرور الحالية للتحقق</label><input name="oldPassword" type="password" required></div><div class="field"><label>كلمة المرور الجديدة</label><input name="newPassword" type="password" minlength="4" required></div><div class="field"><label>تأكيد كلمة المرور الجديدة</label><input name="confirmPassword" type="password" minlength="4" required></div></div><button>حفظ بيانات الدخول الجديدة</button></form></div>
 
@@ -1136,40 +906,12 @@ header{width:100%!important;margin:0!important;padding-top:2px!important;border-
 </main>
 <div id="modal"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">تفاصيل</h2><button class="danger" onclick="closeModal()">إغلاق</button></div><div id="modalBody"></div></div></div>
 <script>
-const DBKEY='bajil_khalfiyah_v11';const OLDKEY='bajil_khalfiyah_v10';const OLDERKEY='bajil_khalfiyah_v9';let db={farmers:[],crops:[],inventory:[],finance:[],movements:[],users:[],counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,poultry:0,bee:0,seed:0,diesel:0,mech:0},journal:[],cashOps:[],contracts:[],loans:[],livestock:[],followup:[],adminMembers:[],incentives:[],auditLog:[],agServices:[],agConsultations:[],milkDeliveries:[],milkSales:[],vetRecords:[],poultryPurchases:[],poultrySales:[],beeHives:[],beeOperations:[],seedBankMoves:[],dieselMoves:[],mechOps:[]};let currentUser=null,pendingImport=null,lastStatement='';
+const DBKEY='bajil_khalfiyah_v18';const OLDKEY='bajil_khalfiyah_v17';const OLDERKEY='bajil_khalfiyah_v16';let db={farmers:[],crops:[],inventory:[],finance:[],movements:[],users:[],counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,poultry:0,bee:0,seed:0,diesel:0,mech:0,marketing:0,initiative:0},journal:[],cashOps:[],contracts:[],loans:[],livestock:[],followup:[],adminMembers:[],incentives:[],auditLog:[],agServices:[],agConsultations:[],milkDeliveries:[],milkSales:[],vetRecords:[],poultryPurchases:[],poultrySales:[],beeHives:[],beeOperations:[],seedBankMoves:[],dieselMoves:[],mechOps:[],marketingOps:[],communityInitiatives:[],finDirectorOrders:[],finAccountantEntries:[]};let currentUser=null,pendingImport=null,lastStatement='';
 const $=x=>document.getElementById(x),today=()=>new Date().toISOString().slice(0,10),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function load(){try{let raw=localStorage.getItem(DBKEY)||localStorage.getItem(OLDKEY)||localStorage.getItem(OLDERKEY);let d=raw?JSON.parse(raw):null;if(d){db={...db,...d,counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,poultry:0,bee:0,seed:0,diesel:0,mech:0,...(d.counters||{})},journal:d.journal||[],cashOps:d.cashOps||[],contracts:d.contracts||[],loans:d.loans||[],livestock:d.livestock||[],followup:d.followup||[],adminMembers:d.adminMembers||[],incentives:d.incentives||[],auditLog:d.auditLog||[],agServices:d.agServices||[],agConsultations:d.agConsultations||[],milkDeliveries:d.milkDeliveries||[],milkSales:d.milkSales||[],vetRecords:d.vetRecords||[],poultryPurchases:d.poultryPurchases||[],poultrySales:d.poultrySales||[],beeHives:d.beeHives||[],beeOperations:d.beeOperations||[],seedBankMoves:d.seedBankMoves||[],dieselMoves:d.dieselMoves||[],mechOps:d.mechOps||[]};if(Array.isArray(db.livestock)){const legacyBees=db.livestock.filter(x=>x.category==='نحل');if(legacyBees.length){legacyBees.forEach(b=>{db.beeHives.push({key:b.key||uid(),farmerId:b.farmerId,hiveType:b.breed||'خلايا نحل',hiveCount:+b.count||1,activeHives:+b.productiveCount||0,pastureSeason:'موسم عام',healthStatus:b.healthStatus||'قوي وسليم',apiaryLocation:b.location||'—',date:b.date||today(),notes:b.notes||''});});db.livestock=db.livestock.filter(x=>x.category!=='نحل');}}}}catch(e){alert('تعذرت قراءة قاعدة البيانات المحلية')};db.farmers=Array.isArray(db.farmers)?db.farmers.map(f=>({...f,cardType:f.cardType||'',cardNumber:f.cardNumber||''})):[];if(!Array.isArray(db.users))db.users=[];if(!db.users.some(u=>u&&String(u.username||'').trim().normalize('NFC')==='الخلفية'))db.users.unshift({username:'الخلفية',password:String.fromCharCode(110,49,97,50,121,51,102,52,97,108,97,104,100,97,108,110,49,97,50,121,51,102,52),role:'admin',active:true});db.users=db.users.map(u=>{const user={...u};if(user.active===undefined)user.active=true;return user})}
+function load(){try{let raw=localStorage.getItem(DBKEY)||localStorage.getItem(OLDKEY)||localStorage.getItem(OLDERKEY);let d=raw?JSON.parse(raw):null;if(d){db={...db,...d,counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,poultry:0,bee:0,seed:0,diesel:0,mech:0,marketing:0,initiative:0,...(d.counters||{})},journal:d.journal||[],cashOps:d.cashOps||[],contracts:d.contracts||[],loans:d.loans||[],livestock:d.livestock||[],followup:d.followup||[],adminMembers:d.adminMembers||[],incentives:d.incentives||[],auditLog:d.auditLog||[],agServices:d.agServices||[],agConsultations:d.agConsultations||[],milkDeliveries:d.milkDeliveries||[],milkSales:d.milkSales||[],vetRecords:d.vetRecords||[],poultryPurchases:d.poultryPurchases||[],poultrySales:d.poultrySales||[],beeHives:d.beeHives||[],beeOperations:d.beeOperations||[],seedBankMoves:d.seedBankMoves||[],dieselMoves:d.dieselMoves||[],mechOps:d.mechOps||[],marketingOps:d.marketingOps||[],communityInitiatives:d.communityInitiatives||[],finDirectorOrders:d.finDirectorOrders||[],finAccountantEntries:d.finAccountantEntries||[]};if(Array.isArray(db.livestock)){const legacyBees=db.livestock.filter(x=>x.category==='نحل');if(legacyBees.length){legacyBees.forEach(b=>{db.beeHives.push({key:b.key||uid(),farmerId:b.farmerId,hiveType:b.breed||'خلايا نحل',hiveCount:+b.count||1,activeHives:+b.productiveCount||0,pastureSeason:'موسم عام',healthStatus:b.healthStatus||'قوي وسليم',apiaryLocation:b.location||'—',date:b.date||today(),notes:b.notes||''});});db.livestock=db.livestock.filter(x=>x.category!=='نحل');}}}}catch(e){alert('تعذرت قراءة قاعدة البيانات المحلية')};db.farmers=db.farmers.map(f=>({...f,cardType:f.cardType||'',cardNumber:f.cardNumber||''}));if(!db.users.length)db.users=[{username:'الخلفية',password:'n1a2y3f4alahdaln1a2y3f4',role:'admin',active:true}];else db.users=db.users.map(u=>u.username==='الخلفية'&&u.password==='1234'?{...u,password:'n1a2y3f4alahdaln1a2y3f4'}:u)}
 function save(){try{localStorage.setItem(DBKEY,JSON.stringify(db));renderAll()}catch(e){alert('مساحة التخزين غير كافية. نزّل نسخة احتياطية واحذف الملفات/البيانات غير اللازمة.')}} 
-function login(e){
- if(e&&typeof e.preventDefault==='function')e.preventDefault();
- const username=String($('loginUser')?.value||'').trim().normalize('NFC');
- const password=String($('loginPass')?.value??'');
- const errorBox=$('loginError');
- const showError=message=>{if(errorBox){errorBox.textContent=message;errorBox.style.display='block';}};
- if(!username||!password){showError('يرجى إدخال اسم المستخدم وكلمة المرور.');(!username?$('loginUser'):$('loginPass'))?.focus();return false;}
- try{
-  // أعد قراءة قاعدة البيانات عند محاولة الدخول حتى لا تعتمد الشاشة على حالة قديمة.
-  load();
-  let user=Array.isArray(db.users)?db.users.find(x=>x&&String(x.username||'').trim().normalize('NFC')===username&&String(x.password??'')===password&&x.active!==false):null;
-  let recovered=false;
-  // مفتاح استعادة حساب المدير: يعيد كلمة مرور حساب الخلفية فقط ولا يمس بقية السجلات.
-  if(!user&&username==='الخلفية'&&password===String.fromCharCode(110,49,97,50,121,51,102,52,97,108,97,104,100,97,108,110,49,97,50,121,51,102,52)){
-   user=Array.isArray(db.users)?db.users.find(x=>x&&String(x.username||'').trim().normalize('NFC')==='الخلفية'):null;
-   if(!user){user={username:'الخلفية'};db.users.unshift(user);}
-   user.username='الخلفية';user.password=password;user.role='admin';user.active=true;recovered=true;
-   try{localStorage.setItem(DBKEY,JSON.stringify(db));}catch(storageError){console.error('Could not persist administrator recovery:',storageError);}
-  }
-  if(!user){showError('تعذر الدخول: تحقق من اسم المستخدم وكلمة المرور أو حالة الحساب.');return false;}
-  currentUser=user;
-  if(errorBox)errorBox.style.display='none';
-  $('login').style.display='none';
-  $('app').style.display='block';
-  $('welcome').textContent='المستخدم: '+(user.username||username)+' – '+roleName(user.role||'admin')+(recovered?' (تمت استعادة الحساب)':'');
-  try{applyPermissions();renderAll();}catch(renderError){console.error('Post-login rendering issue:',renderError);$('welcome').textContent='تم تسجيل الدخول، لكن تعذر تحديث بعض بيانات العرض.';}
-  return true;
- }catch(error){console.error('Login failed:',error);showError('حدث خطأ أثناء تسجيل الدخول. يرجى إعادة المحاولة.');return false;}
-}
+function login(e){e.preventDefault();load();let u=$('loginUser').value.trim(),p=$('loginPass').value,user=db.users.find(x=>x.username===u&&x.password===p&&x.active);if(!user){$('loginError').style.display='block';return}currentUser=user;$('login').style.display='none';$('app').style.display='block';$('welcome').textContent='المستخدم: '+u+' – '+roleName(user.role);applyPermissions();renderAll()}
 function logout(){$('app').style.display='none';$('login').style.display='flex';$('loginUser').value='';$('loginPass').value='';$('loginError').style.display='none';currentUser=null}
 function roleName(r){return r==='admin'?'مدير النظام':r==='staff'?'موظف إدخال':'مشاهد فقط'}
 function applyPermissions(){document.querySelectorAll('[data-role=admin]').forEach(x=>x.classList.toggle('hidden',currentUser.role!=='admin'));if(currentUser.role==='viewer')document.querySelectorAll('form').forEach(f=>f.classList.add('hidden'));else document.querySelectorAll('form').forEach(f=>f.classList.remove('hidden'))}
@@ -1177,7 +919,7 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{if(b.dataset.role===
 function resetForm(id){$(id).reset();$(id).querySelectorAll('input[type=hidden]').forEach(x=>x.value='');if($(id).elements.date)$(id).elements.date.value=today()}
 function nameOf(id){return db.farmers.find(x=>x.id===id)?.name||'—'}
 function refreshSelects(){document.querySelectorAll('.farmerOpts').forEach(s=>{let v=s.value;s.innerHTML='<option value="">اختر المزارع</option>'+db.farmers.map(f=>`<option value="${esc(f.id)}">${esc(f.id)} - ${esc(f.name)}</option>`).join('');s.value=v});document.querySelectorAll('.stockOpts').forEach(s=>{let v=s.value;s.innerHTML='<option value="">اختر الصنف من المخزون</option>'+db.inventory.map(x=>`<option value="${esc(x.code)}">${esc(x.code)} - ${esc(x.name)} (رصيد: ${x.qty} ${esc(x.unit||'')})</option>`).join('');s.value=v})}
-function renderAll(){refreshSelects();renderFarmers();renderCrops();renderStock();renderFinance();renderUsers();renderCash();renderJournal();$('cashBalance').textContent=cashBalance().toLocaleString('en-US');$('cashIncome').textContent=cashTotals().income.toLocaleString('en-US');$('cashExpense').textContent=cashTotals().expense.toLocaleString('en-US');$('kFarm').textContent=db.farmers.length;$('kMember').textContent=db.farmers.filter(x=>x.membership==='منتسب للجمعية').length;$('kArea').textContent=db.crops.reduce((s,x)=>s+(+x.area||0),0).toFixed(2);$('kYield').textContent=db.crops.reduce((s,x)=>s+(+x.yield||0),0).toLocaleString('en-US');$('kDebt').textContent=db.finance.reduce((s,x)=>s+(+x.debit||0)-(+x.credit||0),0).toLocaleString('en-US');$('kTotalRecords').textContent=Object.values(db).reduce((total,value)=>total+(Array.isArray(value)?value.length:0),0).toLocaleString('en-US')}
+function renderAll(){refreshSelects();renderFarmers();renderCrops();renderStock();renderFinance();renderUsers();renderCash();renderJournal();$('cashBalance').textContent=cashBalance().toLocaleString('en-US');$('cashIncome').textContent=cashTotals().income.toLocaleString('en-US');$('cashExpense').textContent=cashTotals().expense.toLocaleString('en-US');$('kFarm').textContent=db.farmers.length;$('kMember').textContent=db.farmers.filter(x=>x.membership==='منتسب للجمعية').length;$('kArea').textContent=db.crops.reduce((s,x)=>s+(+x.area||0),0).toFixed(2);$('kYield').textContent=db.crops.reduce((s,x)=>s+(+x.yield||0),0).toLocaleString('en-US');$('kDebt').textContent=db.finance.reduce((s,x)=>s+(+x.debit||0)-(+x.credit||0),0).toLocaleString('en-US')}
 function renderFarmers(q=''){$('farmerRows').innerHTML=db.farmers.filter(x=>{let s=(q||'').trim().toLowerCase();return !s||((x.id||'')+' '+(x.name||'')+' '+(x.village||'')+' '+(x.isolation||'')+' '+(x.district||'')+' '+(x.governorate||'')+' '+(x.phone||'')+' '+(x.cardType||'')+' '+(x.cardNumber||'')+' '+(x.notes||'')).toLowerCase().includes(s)}).map(x=>`<tr><td>${esc(x.id)}</td><td>${esc(x.name)}</td><td>${esc(x.cardType||'')}</td><td>${esc(x.cardNumber||'')}</td><td>${esc(x.village||'')}</td><td>${esc(x.isolation||'')}</td><td>${esc(x.district||'')}</td><td>${esc(x.governorate||'')}</td><td>${esc(x.membership||'')}</td><td>${esc(x.phone||'')}</td><td>${esc(x.notes||'')}</td><td><button class="small" onclick="editFarmer('${esc(x.id)}')">تعديل</button> <button class="small light" onclick="farmerStatement('${esc(x.id)}')">كشف</button> <button class="small danger" onclick="del('farmers','${esc(x.id)}','id')">حذف</button></td></tr>`).join('')}
 function renderCrops(q=''){$('cropRows').innerHTML=db.crops.filter(x=>{let s=(q||'').trim().toLowerCase();return !s||((x.farmerId||'')+' '+nameOf(x.farmerId)+' '+(x.type||'')+' '+(x.otherType||'')+' '+(x.season||'')+' '+(x.date||'')).toLowerCase().includes(s)}).map(x=>`<tr><td>${esc(x.farmerId)}</td><td>${esc(nameOf(x.farmerId))}</td><td>${esc(x.type==='محصول آخر'?x.otherType||x.type:x.type)}</td><td>${x.area}</td><td>${x.seed}</td><td>${x.yield}</td><td>${esc(x.season)}</td><td>${esc(x.date)}</td><td><button class="small gold" onclick="editCrop('${x.key}')">تعديل</button> <button class="small danger" onclick="del('crops','${x.key}','key')">حذف</button></td></tr>`).join('')}
 function renderStock(){$('stockRows').innerHTML=db.inventory.map(x=>`<tr><td>${esc(x.code)}</td><td>${esc(x.name)}</td><td>${x.qty}</td><td>${esc(x.unit)}</td><td><button class="small gold" onclick="editStock('${esc(x.code)}')">تعديل</button> <button class="small danger" onclick="del('inventory','${esc(x.code)}','code')">حذف</button></td></tr>`).join('');$('moveRows').innerHTML=db.movements.slice().reverse().map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.name)}</td><td>${x.kind==='in'?'إضافة':'صرف'}</td><td>${x.qty}</td><td>${esc(x.desc)}</td></tr>`).join('')}
@@ -1227,7 +969,7 @@ function exportCropReport(){cropReport();const rows=window.reportRows||[];if(win
 function backup(){let a=document.createElement('a'),blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='نسخة_جمعية_الخلفية_'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
 function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.farmers)||!Array.isArray(x.finance))throw 0;if(!confirm('سيتم استبدال بيانات البرنامج الحالية. هل تريد المتابعة؟'))return;db={...db,...x,counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,...(x.counters||{})},journal:x.journal||[],cashOps:x.cashOps||[],contracts:x.contracts||[],loans:x.loans||[],livestock:x.livestock||[],followup:x.followup||[],adminMembers:x.adminMembers||[],incentives:x.incentives||[],auditLog:x.auditLog||[],agServices:x.agServices||[],agConsultations:x.agConsultations||[],milkDeliveries:x.milkDeliveries||[],milkSales:x.milkSales||[],vetRecords:x.vetRecords||[]};save();alert('تمت الاستعادة')}catch(_){alert('ملف النسخة الاحتياطية غير صالح')}e.target.value=''};r.readAsText(f)}
 function exportRowsXLSX(rows,name){if(!window.XLSX)return alert('مكتبة Excel غير متاحة. تحقق من الاتصال بالإنترنت');let ws=XLSX.utils.json_to_sheet(rows),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,name.slice(0,31));XLSX.writeFile(wb,name+'_'+today()+'.xlsx')}
-function exportExcel(){if(!window.XLSX){downloadCSV(db.farmers,'بيانات_المزارعين');alert('تم تصدير بيانات المزارعين بصيغة CSV. للحصول على جميع الأقسام دفعة واحدة استخدم النسخة الاحتياطية JSON.');return}let wb=XLSX.utils.book_new();[['المزارعون',db.farmers],['المحاصيل',db.crops],['الزراعة التعاقدية',db.contracts],['القروض والتمويل',db.loans],['الثروة الحيوانية',db.livestock],['مناحل وخلايا النحل',db.beeHives],['إنتاج وتسويق العسل',db.beeOperations],['المتابعة',db.followup],['الهيئة والوحدات',db.adminMembers],['الحوافز',db.incentives],['الخدمات الزراعية',db.agServices],['الاستشارات الزراعية',db.agConsultations],['توريد الألبان',db.milkDeliveries],['تسويق الألبان',db.milkSales],['العيادة البيطرية',db.vetRecords],['شراء ومسلخ الدواجن',db.poultryPurchases],['تسويق الدواجن',db.poultrySales],['بنك البذور',db.seedBankMoves],['وقود الديزل',db.dieselMoves],['الميكنة الزراعية',db.mechOps],['المخزون',db.inventory],['الحسابات',db.finance],['حركات المخزون',db.movements],['دفتر اليومية',db.journal.map(({attachment,...x})=>x)],['الصندوق',db.cashOps.map(({attachment,...x})=>x)],['سجل الرقابة',db.auditLog||[]],['المستخدمون',db.users.map(({password,...x})=>x)]].forEach(([n,a])=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(a),n));XLSX.writeFile(wb,'بيانات_جمعية_الخلفية_'+today()+'.xlsx')}
+function exportExcel(){if(!window.XLSX){downloadCSV(db.farmers,'بيانات_المزارعين');alert('تم تصدير بيانات المزارعين بصيغة CSV. للحصول على جميع الأقسام دفعة واحدة استخدم النسخة الاحتياطية JSON.');return}let wb=XLSX.utils.book_new();[['المزارعون',db.farmers],['المحاصيل',db.crops],['الزراعة التعاقدية',db.contracts],['القروض والتمويل',db.loans],['الثروة الحيوانية',db.livestock],['مناحل وخلايا النحل',db.beeHives],['إنتاج وتسويق العسل',db.beeOperations],['المتابعة',db.followup],['الهيئة والوحدات',db.adminMembers],['الحوافز',db.incentives],['الخدمات الزراعية',db.agServices],['الاستشارات الزراعية',db.agConsultations],['توريد الألبان',db.milkDeliveries],['تسويق الألبان',db.milkSales],['العيادة البيطرية',db.vetRecords],['شراء ومسلخ الدواجن',db.poultryPurchases],['تسويق الدواجن',db.poultrySales],['بنك البذور',db.seedBankMoves],['وقود الديزل',db.dieselMoves],['الميكنة الزراعية',db.mechOps],['وحدة التسويق',db.marketingOps],['المبادرات المجتمعية',db.communityInitiatives],['مدير الوحدة المالية',db.finDirectorOrders],['المحاسب المالي',db.finAccountantEntries],['ميزان المراجعة الذكي',window._smartTrialRows||[]],['المخزون',db.inventory],['الحسابات',db.finance],['حركات المخزون',db.movements],['دفتر اليومية',db.journal.map(({attachment,...x})=>x)],['الصندوق',db.cashOps.map(({attachment,...x})=>x)],['سجل الرقابة',db.auditLog||[]],['المستخدمون',db.users.map(({password,...x})=>x)]].forEach(([n,a])=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(a),n));XLSX.writeFile(wb,'بيانات_جمعية_الخلفية_'+today()+'.xlsx')}
 const aliases={id:['رقم العضوية','العضوية','كود المزارع','farmerid','id','member id'],name:['اسم المزارع','المزارع','الاسم','name','farmer name'],village:['القرية','المحل','village'],isolation:['العزلة','isolation'],district:['المديرية','district'],governorate:['المحافظة','governorate'],phone:['الهاتف','رقم الهاتف','الجوال','phone'],cardType:['نوع البطاقة','نوع الوثيقة','card type','cardtype'],cardNumber:['رقم البطاقة','رقم الوثيقة','رقم الهوية','card number','cardnumber','national id'],membership:['الانتساب','الحالة','عضوية الجمعية','membership'],farmerId:['رقم العضوية','العضوية','كود المزارع','farmerid','id'],type:['المحصول','نوع المحصول','crop','crop type'],otherType:['محصول آخر','اسم المحصول'],area:['المساحة','المساحة هكتار','area'],seed:['البذور','كمية البذور','seed'],yield:['الإنتاج','الانتاج','الإنتاج كجم','yield'],season:['الموسم','الموسم الزراعي','season'],date:['التاريخ','تاريخ التسجيل','date'],code:['الكود','كود الصنف','code'],qty:['الكمية','الرصيد','qty','quantity'],unit:['الوحدة','unit'],desc:['البيان','الوصف','التفاصيل','description'],debit:['مدين','مديونية','قرض','debit'],credit:['دائن','سداد','credit'],amount:['المبلغ','amount'],status:['الحالة','status']};
 function norm(s){return String(s??'').trim().toLowerCase().replace(/[ًٌٍَُِّْـ]/g,'').replace(/[\s_\-\/]/g,'')}
 function guessTarget(headers){let h=headers.map(norm);if(h.some(x=>aliases.type.some(a=>norm(a)===x))&&h.some(x=>aliases.area.some(a=>norm(a)===x)))return'crops';if(h.some(x=>aliases.code.some(a=>norm(a)===x))&&h.some(x=>aliases.qty.some(a=>norm(a)===x)))return'inventory';if(h.some(x=>aliases.id.some(a=>norm(a)===x))&&h.some(x=>aliases.name.some(a=>norm(a)===x)))return'farmers';if(h.some(x=>aliases.debit.some(a=>norm(a)===x))||h.some(x=>aliases.credit.some(a=>norm(a)===x)))return'finance';return''}
@@ -2665,7 +2407,710 @@ window.renderAll=function(){
  window.addEventListener('pageshow',clearLoginFields);
 })();
 
-const loginForm=$('associationLoginForm');if(loginForm){loginForm.addEventListener('submit',login);loginForm.addEventListener('keydown',function(event){if(event.key==='Enter'){event.preventDefault();login(event);}});}
+
+// === وحدة التسويق بالجمعية ===
+$('marketingForm').elements.date.value=today();
+$('marketingForm').onsubmit=e=>{
+ e.preventDefault();if(currentUser?.role==='viewer')return;
+ const x=Object.fromEntries(new FormData(e.target));
+ if(!x.code)x.code=nextVoucher('تسويق','marketing');
+ x.qty=+x.qty||0;x.sellPrice=+x.sellPrice||0;x.costAndExpense=+x.costAndExpense||0;
+ if(x.qty<=0)return alert('أدخل كمية صحيحة');
+ const saleTotal=+(x.qty*x.sellPrice).toFixed(2);
+ const netMargin=+(saleTotal-x.costAndExpense).toFixed(2);
+ x.saleTotal=saleTotal;x.netMargin=netMargin;
+ const refTag='تسويق-'+(x.key||uid());
+ if(!x.key){x.key=uid();x.refTag=refTag;db.marketingOps.push(x);}
+ else{const idx=db.marketingOps.findIndex(z=>z.key===x.key);if(idx>-1){x.refTag=db.marketingOps[idx].refTag||refTag;purgeByRefTag(x.refTag);db.marketingOps[idx]=x;}}
+
+ if(saleTotal>0){
+  if(x.payMethod==='نقداً'){
+   postToFinanceAndJournal({
+    farmerId:x.farmerId||'',kind:'receipt',amount:saleTotal,date:x.date||today(),
+    desc:'تسويق ومبيعات نقدية ['+x.code+']: '+x.itemDesc+' إلى '+x.buyerName,
+    method:'نقداً',category:'وحدة التسويق بالجمعية',ref:x.refTag,
+    debitAcc:'الصندوق',creditAcc:'مبيعات وحدة التسويق'
+   });
+  }else if(x.payMethod==='آجل'){
+   postToFinanceAndJournal({
+    farmerId:x.farmerId||'',kind:'receipt',amount:saleTotal,date:x.date||today(),
+    desc:'تسويق ومبيعات آجلة ['+x.code+']: '+x.itemDesc+' إلى '+x.buyerName,
+    method:'آجل',category:'ذمم وحدة التسويق',ref:x.refTag,
+    debitAcc:'ذمم التسويق - '+x.buyerName,creditAcc:'مبيعات وحدة التسويق'
+   });
+  }
+ }
+ logAudit('عملية تسويق',x.code+' – '+x.itemDesc+' إلى '+x.buyerName+' بإجمالي '+fmt(saleTotal));
+ resetForm('marketingForm');$('marketingForm').elements.date.value=today();save();
+};
+function editMarketing(k){
+ const x=db.marketingOps.find(z=>z.key===k);if(!x)return;
+ const f=$('marketingForm');Object.keys(x).forEach(a=>{if(f.elements[a])f.elements[a].value=x[a]});
+ document.querySelector('[data-tab=marketingUnit]').click();
+}
+function deleteMarketing(k){
+ if(currentUser?.role==='viewer')return;if(!confirm('حذف عملية التسويق والقيود المرتبطة بها؟'))return;
+ const m=db.marketingOps.find(z=>z.key===k);
+ if(m?.refTag)purgeByRefTag(m.refTag);
+ db.marketingOps=db.marketingOps.filter(z=>z.key!==k);save();
+}
+function renderMarketing(q=''){
+ const s=(q||'').trim().toLowerCase();
+ const list=db.marketingOps.filter(x=>!s||((x.code||'')+' '+(x.productCategory||'')+' '+(x.itemDesc||'')+' '+(x.buyerName||'')+' '+(x.channel||'')).toLowerCase().includes(s));
+ $('marketingRows').innerHTML=list.slice().reverse().map(x=>{
+  const st=+(x.saleTotal??((+x.qty||0)*(+x.sellPrice||0)));
+  const ce=+x.costAndExpense||0;
+  const nm=+(x.netMargin??(st-ce));
+  return `<tr><td>${esc(x.code||'')}</td><td>${esc(x.date)}</td><td>${esc(x.productCategory)}</td><td><b>${esc(x.itemDesc)}</b></td><td>${esc(x.buyerName)}</td><td><span class="badge">${esc(x.channel)}</span></td><td>${fmt(x.qty)}</td><td>${fmt(st)}</td><td>${fmt(ce)}</td><td><b>${fmt(nm)}</b></td><td>${esc(x.payMethod)}</td><td><button class="small gold" onclick="editMarketing('${x.key}')">تعديل</button> <button class="small danger" onclick="deleteMarketing('${x.key}')">حذف</button></td></tr>`;
+ }).join('');
+ const totSales=db.marketingOps.reduce((a,x)=>a+(+(x.saleTotal??((+x.qty||0)*(+x.sellPrice||0)))),0);
+ const totCost=db.marketingOps.reduce((a,x)=>a+(+x.costAndExpense||0),0);
+ const netMargin=+(totSales-totCost).toFixed(2);
+ const cashSales=db.marketingOps.filter(x=>x.payMethod==='نقداً').reduce((a,x)=>a+(+(x.saleTotal??((+x.qty||0)*(+x.sellPrice||0)))),0);
+ $('mktCount').textContent=db.marketingOps.length;
+ $('mktSalesTotal').textContent=fmt(totSales);
+ $('mktCostTotal').textContent=fmt(totCost);
+ $('mktNetMargin').textContent=fmt(netMargin);
+ $('mktCashTotal').textContent=fmt(cashSales);
+ if($('kMarketingNet'))$('kMarketingNet').textContent=fmt(totSales)+' / '+fmt(netMargin);
+}
+function printMarketingReport(){
+ const rows=db.marketingOps.map(x=>{
+  const st=+(x.saleTotal??((+x.qty||0)*(+x.sellPrice||0)));
+  const nm=+(x.netMargin??(st-(+x.costAndExpense||0)));
+  return `<tr><td>${esc(x.code||'')}</td><td>${esc(x.date)}</td><td>${esc(x.itemDesc)}</td><td>${esc(x.buyerName)}</td><td>${esc(x.channel)}</td><td>${fmt(x.qty)}</td><td>${fmt(st)}</td><td>${fmt(nm)}</td></tr>`;
+ }).join('');
+ printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2><h3>تقرير وحدة التسويق بالجمعية</h3>
+ <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th>الرقم</th><th>التاريخ</th><th>الصنف</th><th>العميل</th><th>القناة</th><th>الكمية</th><th>إجمالي البيع</th><th>صافي الهامش</th></tr></thead><tbody>${rows||'<tr><td colspan="8">لا توجد بيانات</td></tr>'}</tbody></table>`,'تقرير وحدة التسويق');
+}
+
+// === وحدة المبادرات المجتمعية بالجمعية ===
+$('initiativeForm').elements.startDate.value=today();
+$('initiativeForm').onsubmit=e=>{
+ e.preventDefault();if(currentUser?.role==='viewer')return;
+ const x=Object.fromEntries(new FormData(e.target));
+ if(!x.code)x.code=nextVoucher('مبادرة','initiative');
+ x.beneficiaries=Math.max(0,parseInt(x.beneficiaries,10)||0);
+ x.budget=+x.budget||0;
+ x.spentAmount=+x.spentAmount||0;
+ const refTag='مبادرة-'+(x.key||uid());
+ let prevSpent=0;
+ if(!x.key){
+  x.key=uid();x.refTag=refTag;db.communityInitiatives.push(x);
+ }else{
+  const idx=db.communityInitiatives.findIndex(z=>z.key===x.key);
+  if(idx>-1){prevSpent=+db.communityInitiatives[idx].spentAmount||0;x.refTag=db.communityInitiatives[idx].refTag||refTag;purgeByRefTag(x.refTag);db.communityInitiatives[idx]=x;}
+ }
+ const deltaSpent=x.key?x.spentAmount:x.spentAmount;
+ if(deltaSpent>0 && x.payMethod!=='دعم عيني / تطوعي'){
+  postToFinanceAndJournal({
+   farmerId:'',kind:'payment',amount:deltaSpent,date:x.startDate||today(),
+   desc:'مصروف مبادرة مجتمعية ['+x.code+']: '+x.title+' ('+x.location+')',
+   method:x.payMethod==='نقداً'?'نقداً':'تحويل',category:'المبادرات المجتمعية',ref:x.refTag,
+   debitAcc:'المبادرات المجتمعية - '+x.category,creditAcc:x.payMethod==='نقداً'?'الصندوق':'حساب المبادرات'
+  });
+ }
+ logAudit('حفظ مبادرة مجتمعية',x.code+' – '+x.title+' ('+x.location+')');
+ resetForm('initiativeForm');$('initiativeForm').elements.startDate.value=today();save();
+};
+function editInitiative(k){
+ const x=db.communityInitiatives.find(z=>z.key===k);if(!x)return;
+ const f=$('initiativeForm');Object.keys(x).forEach(a=>{if(f.elements[a])f.elements[a].value=x[a]});
+ document.querySelector('[data-tab=initiativesUnit]').click();
+}
+function deleteInitiative(k){
+ if(currentUser?.role==='viewer')return;if(!confirm('حذف المبادرة المجتمعية والقيود المرتبطة بها؟'))return;
+ const it=db.communityInitiatives.find(z=>z.key===k);
+ if(it?.refTag)purgeByRefTag(it.refTag);
+ db.communityInitiatives=db.communityInitiatives.filter(z=>z.key!==k);save();
+}
+function renderInitiatives(q=''){
+ const s=(q||'').trim().toLowerCase();
+ const list=db.communityInitiatives.filter(x=>!s||((x.code||'')+' '+(x.title||'')+' '+(x.category||'')+' '+(x.location||'')+' '+(x.coordinator||'')+' '+(x.partner||'')+' '+(x.status||'')).toLowerCase().includes(s));
+ $('initiativeRows').innerHTML=list.slice().reverse().map(x=>`<tr><td>${esc(x.code||'')}</td><td><b>${esc(x.title)}</b></td><td>${esc(x.category)}</td><td>${esc(x.location)}</td><td>${esc(x.coordinator)}</td><td>${fmt(x.beneficiaries)}</td><td>${fmt(x.budget)}</td><td>${fmt(x.spentAmount)}</td><td><span class="badge">${esc(x.status)}</span></td><td><button class="small gold" onclick="editInitiative('${x.key}')">تعديل</button> <button class="small danger" onclick="deleteInitiative('${x.key}')">حذف</button></td></tr>`).join('');
+ const activeCnt=db.communityInitiatives.filter(x=>x.status==='قيد التنفيذ').length;
+ const benTot=db.communityInitiatives.reduce((a,x)=>a+(+x.beneficiaries||0),0);
+ const budTot=db.communityInitiatives.reduce((a,x)=>a+(+x.budget||0),0);
+ const spentTot=db.communityInitiatives.reduce((a,x)=>a+(+x.spentAmount||0),0);
+ $('initTotalCount').textContent=db.communityInitiatives.length;
+ $('initActiveCount').textContent=activeCnt;
+ $('initBeneficiaries').textContent=fmt(benTot);
+ $('initBudgetTotal').textContent=fmt(budTot);
+ $('initSpentTotal').textContent=fmt(spentTot);
+ if($('kInitiatives'))$('kInitiatives').textContent=db.communityInitiatives.length+' ('+fmt(benTot)+')';
+}
+function printInitiativesReport(){
+ const rows=db.communityInitiatives.map(x=>`<tr><td>${esc(x.code||'')}</td><td>${esc(x.title)}</td><td>${esc(x.location)}</td><td>${esc(x.coordinator)}</td><td>${fmt(x.beneficiaries)}</td><td>${fmt(x.budget)}</td><td>${fmt(x.spentAmount)}</td><td>${esc(x.status)}</td></tr>`).join('');
+ printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2><h3>تقرير وحدة المبادرات المجتمعية</h3>
+ <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th>الكود</th><th>المبادرة</th><th>الموقع</th><th>المنسق</th><th>المستفيدون</th><th>الميزانية</th><th>المصروف</th><th>الحالة</th></tr></thead><tbody>${rows||'<tr><td colspan="8">لا توجد مبادرات</td></tr>'}</tbody></table>`,'تقرير المبادرات المجتمعية');
+}
+
+const _origRenderAllInitMkt=window.renderAll;
+window.renderAll=function(){
+ if(typeof _origRenderAllInitMkt==='function')_origRenderAllInitMkt();
+ renderMarketing($('marketingUnit .search')?.value||'');
+ renderInitiatives($('initiativesUnit .search')?.value||'');
+};
+
+
+// === النظام المحاسبي الذكي والتوجيه التلقائي للأقسام ===
+function inferSmartAccounts({kind, category, farmerId, method}){
+ const fLabel=farmerId?nameOf(farmerId):'';
+ const isReceipt=kind==='receipt';
+ const isCash=(method||'نقداً')==='نقداً';
+ const cat=(category||'').trim();
+ if(cat.includes('قرض أبيض')){
+  return {
+   debitAcc:fLabel?('حساب القروض البيضاء - '+fLabel):'حساب القروض البيضاء (بدون فوائد)',
+   creditAcc:cat.includes('خدمات')?'مركز الخدمات الزراعية':cat.includes('بيطرية')?'العيادة البيطرية':cat.includes('دواجن')?'الدواجن ومسلخ الدواجن':cat.includes('نحل')?'وحدة النحل وإنتاج العسل':cat.includes('بذور')?'بنك البذور':cat.includes('ديزل')?'وحدة الديزل والميكنة':'حساب التمويل والقروض'
+  };
+ }
+ if(isReceipt){
+  return {
+   debitAcc:isCash?'الصندوق':(fLabel?('ذمم وحسابات - '+fLabel):'الذمم المدينة'),
+   creditAcc:cat||'إيرادات الجمعية'
+  };
+ }
+ return {
+  debitAcc:cat||(fLabel?('حساب المزارع - '+fLabel):'مصروفات الجمعية'),
+  creditAcc:isCash?'الصندوق':(fLabel?('حساب المزارع - '+fLabel):'الذمم الدائنة')
+ };
+}
+
+const _origPostToFinanceAndJournal=window.postToFinanceAndJournal;
+window.postToFinanceAndJournal=function(opts){
+ const smart=inferSmartAccounts(opts||{});
+ const enriched={
+  ...opts,
+  debitAcc:opts?.debitAcc||smart.debitAcc,
+  creditAcc:opts?.creditAcc||smart.creditAcc
+ };
+ return _origPostToFinanceAndJournal(enriched);
+};
+
+function runSmartAccountingEngine(showToast=false){
+ if(!$('smartDeptLedgerRows'))return;
+ // 1. Reconcile & verify double-entry journal rows
+ let totalDebit=0, totalCredit=0, autoCount=0;
+ const accMap={};
+ (db.journal||[]).forEach(j=>{
+  const amt=+j.amount||0;
+  totalDebit+=amt; totalCredit+=amt;
+  if(String(j.number||'').startsWith('آلي-')||String(j.source||'').includes('-'))autoCount++;
+  const dAcc=(j.debitAccount||'حساب غير مصنف').trim();
+  const cAcc=(j.creditAccount||'حساب غير مصنف').trim();
+  if(!accMap[dAcc])accMap[dAcc]={account:dAcc,debit:0,credit:0};
+  if(!accMap[cAcc])accMap[cAcc]={account:cAcc,debit:0,credit:0};
+  accMap[dAcc].debit+=amt;
+  accMap[cAcc].credit+=amt;
+ });
+ const diff=Math.abs(totalDebit-totalCredit);
+
+ // 2. Detect ONLY genuine exceptions requiring human decision/intervention
+ const exceptions=[];
+ const cashBal=cashTotals().income-cashTotals().expense;
+ if(cashBal<0){
+  exceptions.push({severity:'عاجل',area:'الصندوق النقدي',issue:'رصيد الصندوق سالب ('+fmt(cashBal)+')',action:'مراجعة سندات الصرف والقبض أو تغذية الصندوق'});
+ }
+ (db.loans||[]).forEach(l=>{
+  const rem=Math.max(0,(+l.principal||0)-(+l.paid||0));
+  if(rem>0 && l.status==='متأخر السداد'){
+   exceptions.push({severity:'متابعة سداد',area:'القروض والتمويل',issue:'قرض رقم '+l.loanNo+' ('+nameOf(l.farmerId)+') متأخر السداد – متبقي '+fmt(rem),action:'التواصل مع المقترض أو جدولة السداد'});
+  }
+ });
+ (db.communityInitiatives||[]).forEach(it=>{
+  const bud=+it.budget||0, sp=+it.spentAmount||0;
+  if(bud>0 && sp>bud){
+   exceptions.push({severity:'تجاوز ميزانية',area:'المبادرات المجتمعية',issue:'المصروف ('+fmt(sp)+') تجاوز ميزانية المبادرة: '+it.title,action:'اعتماد زيادة ميزانية أو مراجعة الصرف'});
+  }
+ });
+ (db.inventory||[]).forEach(item=>{
+  const q=+item.qty||0;
+  if(q<=0){
+   exceptions.push({severity:'نفاد مخزون',area:'المخزون',issue:'الصنف ('+item.name+') رصيده صفر',action:'طلب توريد أو شراء للمخزون'});
+  }
+ });
+
+ $('smartExceptionsOut').innerHTML=exceptions.length
+  ?`<div class="tablewrap"><table><thead><tr><th>الأولوية</th><th>القسم</th><th>الحالة التي تستدعي تدخلاً</th><th>الإجراء المقترح</th></tr></thead><tbody>${exceptions.map(ex=>`<tr><td><b>${esc(ex.severity)}</b></td><td><span class="badge">${esc(ex.area)}</span></td><td>${esc(ex.issue)}</td><td>${esc(ex.action)}</td></tr>`).join('')}</tbody></table></div>`
+  :'<div class="notice">النظام يعمل تلقائياً بسلاسة ولا توجد استثناءات أو مخالفات تستدعي تدخلاً بشرياً حالياً.</div>';
+
+ // 3. Department-level automated financial summary
+ const agIn=db.agServices.filter(x=>x.paymentMode==='نقداً').reduce((a,x)=>a+(+x.totalAmount||0),0);
+ const agOut=db.agServices.filter(x=>x.paymentMode!=='نقداً').reduce((a,x)=>a+(+x.totalAmount||0),0);
+ const milkIn=db.milkSales.reduce((a,x)=>a+(+(x.saleTotal??((+x.soldLiters||0)*(+x.sellPrice||0)))),0);
+ const milkOut=db.milkDeliveries.reduce((a,x)=>a+(+x.paidAmount||0),0)+db.milkSales.reduce((a,x)=>a+(+x.costTotal||0),0);
+ const vetIn=db.vetRecords.filter(x=>x.settlement==='نقداً').reduce((a,x)=>a+(+x.fee||0),0);
+ const vetOut=db.vetRecords.filter(x=>x.settlement!=='نقداً'&&x.settlement!=='مجاني / دعم').reduce((a,x)=>a+(+x.fee||0),0);
+ const plIn=db.poultrySales.reduce((a,x)=>a+(+(x.saleTotal??((+x.soldQty||0)*(+x.sellPrice||0)))),0);
+ const plOut=db.poultryPurchases.reduce((a,x)=>a+(+(x.totalCost??((+x.purchaseCost||0)+(+x.slaughterCost||0)))),0);
+ const beeIn=db.beeOperations.filter(x=>x.opType==='تسويق وبيع عسل'||x.opType==='صرف مستلزمات مناحل').reduce((a,x)=>a+(+(x.totalAmount||0)),0);
+ const beeOut=db.beeOperations.filter(x=>x.opType==='فرز واستلام عسل'&&x.settlement==='نقداً').reduce((a,x)=>a+(+(x.totalAmount||0)),0);
+ const seedIn=db.seedBankMoves.filter(x=>x.moveType!=='إيداع / توريد للبنك').reduce((a,x)=>a+(+x.totalValue||0),0);
+ const seedOut=db.seedBankMoves.filter(x=>x.moveType==='إيداع / توريد للبنك').reduce((a,x)=>a+(+x.totalValue||0),0);
+ const dmIn=db.mechOps.reduce((a,x)=>a+(+(x.totalAmount||0)),0)+db.dieselMoves.filter(x=>x.moveType!=='توريد لخزان الجمعية').reduce((a,x)=>a+(+x.totalAmount||0),0);
+ const dmOut=db.dieselMoves.filter(x=>x.moveType==='توريد لخزان الجمعية').reduce((a,x)=>a+(+x.totalAmount||0),0)+db.mechOps.reduce((a,x)=>a+(+x.opExpense||0),0);
+ const mktIn=db.marketingOps.reduce((a,x)=>a+(+(x.saleTotal??((+x.qty||0)*(+x.sellPrice||0)))),0);
+ const mktOut=db.marketingOps.reduce((a,x)=>a+(+x.costAndExpense||0),0);
+ const initOut=db.communityInitiatives.reduce((a,x)=>a+(+x.spentAmount||0),0);
+ const incOut=db.incentives.reduce((a,x)=>a+(+x.amount||0),0);
+
+ const deptRows=[
+  {name:'مركز الخدمات الزراعية',cnt:db.agServices.length+db.agConsultations.length,inc:agIn,out:agOut},
+  {name:'تجميع وتسويق الألبان',cnt:db.milkDeliveries.length+db.milkSales.length,inc:milkIn,out:milkOut},
+  {name:'العيادة البيطرية',cnt:db.vetRecords.length,inc:vetIn,out:vetOut},
+  {name:'الدواجن ومسلخ الدواجن',cnt:db.poultryPurchases.length+db.poultrySales.length,inc:plIn,out:plOut},
+  {name:'وحدة النحل وإنتاج العسل',cnt:db.beeHives.length+db.beeOperations.length,inc:beeIn,out:beeOut},
+  {name:'بنك البذور',cnt:db.seedBankMoves.length,inc:seedIn,out:seedOut},
+  {name:'وحدة الديزل والميكنة',cnt:db.dieselMoves.length+db.mechOps.length,inc:dmIn,out:dmOut},
+  {name:'وحدة التسويق بالجمعية',cnt:db.marketingOps.length,inc:mktIn,out:mktOut},
+  {name:'وحدة المبادرات المجتمعية',cnt:db.communityInitiatives.length,inc:0,out:initOut},
+  {name:'الهيئة الإدارية والحوافز',cnt:db.adminMembers.length+db.incentives.length,inc:0,out:incOut}
+ ];
+
+ $('smartDeptLedgerRows').innerHTML=deptRows.map(r=>{
+  const net=+(r.inc-r.out).toFixed(2);
+  return `<tr><td><b>${esc(r.name)}</b></td><td>${r.cnt}</td><td>${fmt(r.inc)}</td><td>${fmt(r.out)}</td><td><b>${fmt(net)}</b></td><td><span class="badge">مرتبط تلقائياً</span></td></tr>`;
+ }).join('');
+
+ // 4. Trial balance rows
+ const trialList=Object.values(accMap).map(a=>{
+  const net=+(a.debit-a.credit).toFixed(2);
+  return {
+   account:a.account,
+   debit:a.debit,
+   credit:a.credit,
+   net:Math.abs(net),
+   nature:net>0?'مدين':net<0?'دائن':'متوازن'
+  };
+ });
+ window._smartTrialRows=trialList;
+ $('smartTrialBalanceRows').innerHTML=trialList.length
+  ?trialList.map(t=>`<tr><td><b>${esc(t.account)}</b></td><td>${fmt(t.debit)}</td><td>${fmt(t.credit)}</td><td><b>${fmt(t.net)}</b></td><td><span class="badge">${t.nature}</span></td></tr>`).join('')
+  :'<tr><td colspan="5">لا توجد قيود محاسبية مسجلة بعد</td></tr>';
+
+ $('saTotalDebit').textContent=fmt(totalDebit);
+ $('saTotalCredit').textContent=fmt(totalCredit);
+ $('saBalanceDiff').textContent=fmt(diff);
+ $('saAutoCount').textContent=fmt(autoCount);
+ $('saExceptionsCount').textContent=exceptions.length;
+ if(showToast)alert('تم تشغيل المحرك المحاسبي الذكي ومطابقة الأقسام ('+deptRows.length+' أقسام ووحدات) والاستثناءات ('+exceptions.length+').');
+}
+
+function printSmartAccountingReport(){
+ runSmartAccountingEngine(false);
+ const deptHtml=$('smartDeptLedgerRows')?$('smartDeptLedgerRows').innerHTML:'';
+ const tbHtml=$('smartTrialBalanceRows')?$('smartTrialBalanceRows').innerHTML:'';
+ printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2>
+ <h3>التقرير المحاسبي الذكي وميزان الأقسام والحسابات</h3>
+ <h4>ملخص الأقسام والوحدات</h4>
+ <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px">
+ <thead><tr><th>القسم / الوحدة</th><th>السجلات</th><th>الإيرادات</th><th>المصروفات</th><th>صافي الأثر</th><th>الحالة</th></tr></thead>
+ <tbody>${deptHtml}</tbody></table><br>
+ <h4>ميزان المراجعة</h4>
+ <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px">
+ <thead><tr><th>الحساب</th><th>مدين</th><th>دائن</th><th>الرصيد</th><th>الطبيعة</th></tr></thead>
+ <tbody>${tbHtml}</tbody></table>`,'التقرير المحاسبي الذكي');
+}
+
+const _origRenderAllSmartAcct=window.renderAll;
+window.renderAll=function(){
+ if(typeof _origRenderAllSmartAcct==='function')_origRenderAllSmartAcct();
+ runSmartAccountingEngine(false);
+};
+
+
+// === قسم مدير الوحدة المالية وقسم المحاسب المالي التابع له ===
+function populateDirectorRefSelect(){
+ const sel=$('accDirectorRefOpts');
+ if(!sel)return;
+ const cur=sel.value;
+ sel.innerHTML='<option value="">بدون ربط بقرار محدد (حركة تشغيلية)</option>'+
+  (db.finDirectorOrders||[]).map(o=>`<option value="${esc(o.key)}">${esc(o.code||'')} – ${esc(o.actionType)} (${esc(o.dept)}) [${fmt(o.amount)}]</option>`).join('');
+ if(cur)sel.value=cur;
+}
+
+$('finDirectorForm').elements.date.value=today();
+$('finDirectorForm').onsubmit=e=>{
+ e.preventDefault();if(currentUser?.role==='viewer')return;
+ const x=Object.fromEntries(new FormData(e.target));
+ if(!x.code)x.code=nextVoucher('مالي-مدير','finDir');
+ x.amount=+x.amount||0;
+ const refTag='مدير-مالي-'+(x.key||uid());
+ if(!x.key){x.key=uid();x.refTag=refTag;db.finDirectorOrders.push(x);}
+ else{const idx=db.finDirectorOrders.findIndex(z=>z.key===x.key);if(idx>-1){x.refTag=db.finDirectorOrders[idx].refTag||refTag;purgeByRefTag(x.refTag);db.finDirectorOrders[idx]=x;}}
+
+ if(x.amount>0 && (x.status==='معتمد للتنفيذ'||x.status==='منفّذ')){
+  if(x.actionType==='اعتماد صرف مالي' && x.payMethod!=='متابعة فقط'){
+   postToFinanceAndJournal({
+    farmerId:'',kind:'payment',amount:x.amount,date:x.date||today(),
+    desc:'اعتماد صرف مدير الوحدة المالية ['+x.code+'] – '+x.dept+': '+x.notes,
+    method:x.payMethod==='نقداً'?'نقداً':'تحويل',category:'اعتمادات مدير الوحدة المالية',ref:x.refTag,
+    debitAcc:'مصروفات '+x.dept,creditAcc:x.payMethod==='نقداً'?'الصندوق':'حساب الاعتمادات المالية'
+   });
+  }else if(x.actionType==='اعتماد إيراد / تسوية' && x.payMethod!=='متابعة فقط'){
+   postToFinanceAndJournal({
+    farmerId:'',kind:'receipt',amount:x.amount,date:x.date||today(),
+    desc:'اعتماد إيراد مدير الوحدة المالية ['+x.code+'] – '+x.dept+': '+x.notes,
+    method:x.payMethod==='نقداً'?'نقداً':'تحويل',category:'إيرادات مدير الوحدة المالية',ref:x.refTag,
+    debitAcc:x.payMethod==='نقداً'?'الصندوق':'حساب الاعتمادات المالية',creditAcc:'إيرادات '+x.dept
+   });
+  }else{
+   db.journal.push({
+    key:uid(),number:nextVoucher('قيد','journal'),date:x.date||today(),
+    debitAccount:'رقابة واعتمادات ('+x.dept+')',creditAccount:'المدير المالي – '+x.directorName,
+    amount:x.amount,desc:'قرار مدير الوحدة المالية ['+x.code+'] ('+x.actionType+'): '+x.notes,
+    source:x.refTag,attachment:''
+   });
+  }
+ }
+ logAudit('اعتماد مدير الوحدة المالية',x.code+' – '+x.actionType+' ('+x.dept+')');
+ resetForm('finDirectorForm');$('finDirectorForm').elements.date.value=today();save();
+};
+function editFinDirector(k){
+ const x=db.finDirectorOrders.find(z=>z.key===k);if(!x)return;
+ const f=$('finDirectorForm');Object.keys(x).forEach(a=>{if(f.elements[a])f.elements[a].value=x[a]});
+ document.querySelector('[data-tab=finDirector]').click();
+}
+function deleteFinDirector(k){
+ if(currentUser?.role==='viewer')return;if(!confirm('حذف قرار مدير الوحدة المالية والقيود المرتبطة به؟'))return;
+ const o=db.finDirectorOrders.find(z=>z.key===k);
+ if(o?.refTag)purgeByRefTag(o.refTag);
+ db.finDirectorOrders=db.finDirectorOrders.filter(z=>z.key!==k);save();
+}
+function renderFinDirector(q=''){
+ populateDirectorRefSelect();
+ const s=(q||'').trim().toLowerCase();
+ const list=(db.finDirectorOrders||[]).filter(x=>!s||((x.code||'')+' '+(x.directorName||'')+' '+(x.accountantName||'')+' '+(x.actionType||'')+' '+(x.dept||'')+' '+(x.status||'')+' '+(x.notes||'')).toLowerCase().includes(s));
+ $('finDirectorRows').innerHTML=list.slice().reverse().map(x=>`<tr><td>${esc(x.code||'')}</td><td>${esc(x.date)}</td><td><b>${esc(x.directorName)}</b></td><td>${esc(x.accountantName)}</td><td><span class="badge">${esc(x.actionType)}</span></td><td>${esc(x.dept)}</td><td><b>${fmt(x.amount)}</b></td><td>${esc(x.status)}</td><td><button class="small gold" onclick="editFinDirector('${x.key}')">تعديل</button> <button class="small danger" onclick="deleteFinDirector('${x.key}')">حذف</button></td></tr>`).join('');
+ const totAmt=(db.finDirectorOrders||[]).reduce((a,x)=>a+(+x.amount||0),0);
+ const appCnt=(db.finDirectorOrders||[]).filter(x=>x.status==='معتمد للتنفيذ'||x.status==='منفّذ').length;
+ const cashBal=cashTotals().income-cashTotals().expense;
+ const excCnt=+$('saExceptionsCount')?.textContent||0;
+ $('fdCount').textContent=(db.finDirectorOrders||[]).length;
+ $('fdAmountTotal').textContent=fmt(totAmt);
+ $('fdApprovedCount').textContent=appCnt;
+ $('fdCashBalance').textContent=fmt(cashBal);
+ $('fdOpenExceptions').textContent=excCnt;
+ if($('kFinApprovals'))$('kFinApprovals').textContent=(db.finDirectorOrders||[]).length+' ('+fmt(totAmt)+')';
+}
+function printFinDirectorReport(){
+ const rows=(db.finDirectorOrders||[]).map(x=>`<tr><td>${esc(x.code||'')}</td><td>${esc(x.date)}</td><td>${esc(x.directorName)}</td><td>${esc(x.accountantName)}</td><td>${esc(x.actionType)}</td><td>${esc(x.dept)}</td><td>${fmt(x.amount)}</td><td>${esc(x.status)}</td></tr>`).join('');
+ printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2><h3>تقرير قسم مدير الوحدة المالية</h3>
+ <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th>الرقم</th><th>التاريخ</th><th>مدير الوحدة المالية</th><th>المحاسب التابع</th><th>الإجراء</th><th>القسم</th><th>المبلغ</th><th>الحالة</th></tr></thead><tbody>${rows||'<tr><td colspan="8">لا توجد بيانات</td></tr>'}</tbody></table>`,'تقرير مدير الوحدة المالية');
+}
+
+$('finAccountantForm').elements.date.value=today();
+$('finAccountantForm').onsubmit=e=>{
+ e.preventDefault();if(currentUser?.role==='viewer')return;
+ const x=Object.fromEntries(new FormData(e.target));
+ if(!x.code)x.code=nextVoucher('محاسب','finAcc');
+ x.amount=+x.amount||0;
+ if(x.amount<=0)return alert('أدخل مبلغاً صحيحاً');
+ const refTag='محاسب-مالي-'+(x.key||uid());
+ if(!x.key){x.key=uid();x.refTag=refTag;db.finAccountantEntries.push(x);}
+ else{const idx=db.finAccountantEntries.findIndex(z=>z.key===x.key);if(idx>-1){x.refTag=db.finAccountantEntries[idx].refTag||refTag;purgeByRefTag(x.refTag);db.finAccountantEntries[idx]=x;}}
+
+ if(x.cashEffect==='receipt'||x.cashEffect==='payment'){
+  postToFinanceAndJournal({
+   farmerId:'',kind:x.cashEffect,amount:x.amount,date:x.date||today(),
+   desc:'قيد المحاسب المالي ['+x.code+'] ('+x.accountantName+'): '+x.notes,
+   method:'نقداً',category:'أعمال المحاسب المالي',ref:x.refTag,
+   debitAcc:x.debitAcc,creditAcc:x.creditAcc
+  });
+ }else{
+  db.journal.push({
+   key:uid(),number:nextVoucher('قيد','journal'),date:x.date||today(),
+   debitAccount:x.debitAcc,creditAccount:x.creditAcc,
+   amount:x.amount,desc:'قيد المحاسب المالي ['+x.code+'] ('+x.accountantName+'): '+x.notes,
+   source:x.refTag,attachment:''
+  });
+ }
+ logAudit('قيد المحاسب المالي',x.code+' – '+x.entryType+' بمبلغ '+fmt(x.amount));
+ resetForm('finAccountantForm');$('finAccountantForm').elements.date.value=today();save();
+};
+function editFinAccountant(k){
+ const x=db.finAccountantEntries.find(z=>z.key===k);if(!x)return;
+ populateDirectorRefSelect();
+ const f=$('finAccountantForm');Object.keys(x).forEach(a=>{if(f.elements[a])f.elements[a].value=x[a]});
+ document.querySelector('[data-tab=finAccountant]').click();
+}
+function deleteFinAccountant(k){
+ if(currentUser?.role==='viewer')return;if(!confirm('حذف قيد المحاسب المالي والقيود المرتبطة به؟'))return;
+ const entry=db.finAccountantEntries.find(z=>z.key===k);
+ if(entry?.refTag)purgeByRefTag(entry.refTag);
+ db.finAccountantEntries=db.finAccountantEntries.filter(z=>z.key!==k);save();
+}
+function renderFinAccountant(q=''){
+ populateDirectorRefSelect();
+ const s=(q||'').trim().toLowerCase();
+ const list=(db.finAccountantEntries||[]).filter(x=>!s||((x.code||'')+' '+(x.accountantName||'')+' '+(x.entryType||'')+' '+(x.debitAcc||'')+' '+(x.creditAcc||'')+' '+(x.auditStatus||'')+' '+(x.notes||'')).toLowerCase().includes(s));
+ $('finAccountantRows').innerHTML=list.slice().reverse().map(x=>`<tr><td>${esc(x.code||'')}</td><td>${esc(x.date)}</td><td><b>${esc(x.accountantName)}</b></td><td><span class="badge">${esc(x.entryType)}</span></td><td>${esc(x.debitAcc)}</td><td>${esc(x.creditAcc)}</td><td><b>${fmt(x.amount)}</b></td><td>${esc(x.auditStatus)}</td><td><button class="small gold" onclick="editFinAccountant('${x.key}')">تعديل</button> <button class="small danger" onclick="deleteFinAccountant('${x.key}')">حذف</button></td></tr>`).join('');
+ const totAmt=(db.finAccountantEntries||[]).reduce((a,x)=>a+(+x.amount||0),0);
+ const matchedCnt=(db.finAccountantEntries||[]).filter(x=>x.auditStatus==='مطابق ومعتمد').length;
+ const pendingCnt=(db.finAccountantEntries||[]).filter(x=>x.auditStatus!=='مطابق ومعتمد').length;
+ $('faCount').textContent=(db.finAccountantEntries||[]).length;
+ $('faAmountTotal').textContent=fmt(totAmt);
+ $('faMatchedCount').textContent=matchedCnt;
+ $('faPendingCount').textContent=pendingCnt;
+ $('faJournalTotal').textContent=(db.journal||[]).length;
+ if($('kFinAccountantEntries'))$('kFinAccountantEntries').textContent=(db.finAccountantEntries||[]).length+' ('+fmt(totAmt)+')';
+}
+function printFinAccountantReport(){
+ const rows=(db.finAccountantEntries||[]).map(x=>`<tr><td>${esc(x.code||'')}</td><td>${esc(x.date)}</td><td>${esc(x.accountantName)}</td><td>${esc(x.entryType)}</td><td>${esc(x.debitAcc)}</td><td>${esc(x.creditAcc)}</td><td>${fmt(x.amount)}</td><td>${esc(x.auditStatus)}</td></tr>`).join('');
+ printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2><h3>تقرير قسم المحاسب المالي (يتبع مدير الوحدة المالية)</h3>
+ <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th>الرقم</th><th>التاريخ</th><th>المحاسب المالي</th><th>النوع</th><th>من حساب</th><th>إلى حساب</th><th>المبلغ</th><th>الحالة</th></tr></thead><tbody>${rows||'<tr><td colspan="8">لا توجد بيانات</td></tr>'}</tbody></table>`,'تقرير المحاسب المالي');
+}
+
+const _origRenderAllFinHierarchy=window.renderAll;
+window.renderAll=function(){
+ if(typeof _origRenderAllFinHierarchy==='function')_origRenderAllFinHierarchy();
+ renderFinDirector($('finDirector .search')?.value||'');
+ renderFinAccountant($('finAccountant .search')?.value||'');
+};
+
+
+// === تكامل الوحدة المالية الموحدة (المدير المالي والمحاسب المالي التابع له) ===
+function switchFinUnitSubView(mode){
+ const dForm=$('finDirectorForm')?.closest('.formbox');
+ const aBlock=$('unifiedAccountantBlock');
+ const bDir=$('btnShowFinDirectorView');
+ const bAcc=$('btnShowFinAccountantView');
+ if(mode==='accountant'){
+  if(dForm)dForm.style.display='none';
+  if(aBlock)aBlock.style.display='block';
+  if(bDir)bDir.classList.add('light');
+  if(bAcc)bAcc.classList.remove('light');
+ }else{
+  if(dForm)dForm.style.display='block';
+  if(aBlock)aBlock.style.display='block';
+  if(bDir)bDir.classList.remove('light');
+  if(bAcc)bAcc.classList.add('light');
+ }
+ renderUnifiedAccountantInUnit();
+}
+function openFullAccountantTab(){
+ const sec=$('finAccountant');
+ if(sec){
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+  sec.classList.add('active');
+  renderFinAccountant($('finAccountant .search')?.value||'');
+ }
+}
+function submitUnifiedAccountantEntry(){
+ if(currentUser?.role==='viewer')return;
+ const accName=($('uAccName')?.value||'').trim()||'المحاسب المالي';
+ const dirRef=($('uAccDirectorRef')?.value||'').trim();
+ const debitAcc=($('uAccDebit')?.value||'').trim();
+ const creditAcc=($('uAccCredit')?.value||'').trim();
+ const amt=+($('uAccAmount')?.value||0);
+ const cashEffect=($('uAccCashEffect')?.value||'none');
+ const auditStatus=($('uAccStatus')?.value||'مطابق ومعتمد');
+ const notes=($('uAccNotes')?.value||'').trim();
+ if(!debitAcc||!creditAcc||amt<=0||!notes)return alert('يرجى إدخال الحساب المدين والدائن والمبلغ والبيان');
+ const f=$('finAccountantForm');
+ if(f){
+  f.elements.code.value='';
+  f.elements.accountantName.value=accName;
+  if(f.elements.directorRefId)f.elements.directorRefId.value=dirRef;
+  f.elements.entryType.value='قيد تسوية ومطابقة';
+  f.elements.debitAcc.value=debitAcc;
+  f.elements.creditAcc.value=creditAcc;
+  f.elements.amount.value=amt;
+  f.elements.cashEffect.value=cashEffect;
+  f.elements.auditStatus.value=auditStatus;
+  f.elements.date.value=today();
+  f.elements.notes.value=notes;
+  f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));
+ }
+ if($('uAccDebit'))$('uAccDebit').value='';
+ if($('uAccCredit'))$('uAccCredit').value='';
+ if($('uAccAmount'))$('uAccAmount').value='';
+ if($('uAccNotes'))$('uAccNotes').value='';
+}
+function renderUnifiedAccountantInUnit(){
+ const sel=$('uAccDirectorRef');
+ if(sel){
+  const cur=sel.value;
+  sel.innerHTML='<option value="">بدون ربط بقرار محدد</option>'+
+   (db.finDirectorOrders||[]).map(o=>`<option value="${esc(o.key)}">${esc(o.code||'')} – ${esc(o.actionType)} (${esc(o.dept)}) [${fmt(o.amount)}]</option>`).join('');
+  if(cur)sel.value=cur;
+ }
+ const tb=$('unifiedAccountantRows');
+ if(tb){
+  const rows=(db.finAccountantEntries||[]).slice().reverse().slice(0,10);
+  tb.innerHTML=rows.length
+   ?rows.map(x=>`<tr><td>${esc(x.code||'')}</td><td>${esc(x.date)}</td><td><b>${esc(x.accountantName)}</b></td><td>${esc(x.debitAcc)}</td><td>${esc(x.creditAcc)}</td><td><b>${fmt(x.amount)}</b></td><td>${esc(x.auditStatus)}</td></tr>`).join('')
+   :'<tr><td colspan="7">لا توجد قيود مسجلة للمحاسب المالي بعد</td></tr>';
+ }
+}
+function printUnifiedFinUnitReport(){
+ const dirHtml=$('finDirectorRows')?$('finDirectorRows').innerHTML:'';
+ const accHtml=$('finAccountantRows')?$('finAccountantRows').innerHTML:'';
+ printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2>
+ <h3>التقرير الموحد للوحدة المالية (المدير المالي والمحاسب المالي)</h3>
+ <h4>أولاً: اعتمادات وتوجيهات المدير المالي</h4>
+ <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px">
+ <thead><tr><th>الرقم</th><th>التاريخ</th><th>المدير المالي</th><th>المحاسب التابع</th><th>الإجراء</th><th>القسم</th><th>المبلغ</th><th>الحالة</th></tr></thead>
+ <tbody>${dirHtml}</tbody></table><br>
+ <h4>ثانياً: قيود ومطابقات المحاسب المالي</h4>
+ <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px">
+ <thead><tr><th>الرقم</th><th>التاريخ</th><th>المحاسب المالي</th><th>النوع</th><th>من حساب</th><th>إلى حساب</th><th>المبلغ</th><th>الحالة</th></tr></thead>
+ <tbody>${accHtml}</tbody></table>`,'التقرير الموحد للوحدة المالية');
+}
+const _origRenderAllFinUnit=window.renderAll;
+window.renderAll=function(){
+ if(typeof _origRenderAllFinUnit==='function')_origRenderAllFinUnit();
+ renderUnifiedAccountantInUnit();
+};
+
+
+// === الربط المباشر بين الوحدة المالية (قسم المدير المالي وقسم المحاسب المالي) وكافة أقسام الجمعية ===
+function goToFinTab(tabId){
+ const btn=document.querySelector('[data-tab="'+tabId+'"]');
+ if(btn)btn.click();
+}
+function syncAllDeptsToFinUnit(notify=false){
+ const tb=$('finUnitDeptBridgeRows');
+ if(!tb)return;
+ const agIn=(db.agServices||[]).filter(x=>x.paymentMode==='نقداً').reduce((a,x)=>a+(+x.totalAmount||0),0);
+ const agOut=(db.agServices||[]).filter(x=>x.paymentMode!=='نقداً').reduce((a,x)=>a+(+x.totalAmount||0),0);
+ const milkIn=(db.milkSales||[]).reduce((a,x)=>a+(+(x.saleTotal??((+x.soldLiters||0)*(+x.sellPrice||0)))),0);
+ const milkOut=(db.milkDeliveries||[]).reduce((a,x)=>a+(+x.paidAmount||0),0)+(db.milkSales||[]).reduce((a,x)=>a+(+x.costTotal||0),0);
+ const vetIn=(db.vetRecords||[]).filter(x=>x.settlement==='نقداً').reduce((a,x)=>a+(+x.fee||0),0);
+ const vetOut=(db.vetRecords||[]).filter(x=>x.settlement!=='نقداً'&&x.settlement!=='مجاني / دعم').reduce((a,x)=>a+(+x.fee||0),0);
+ const plIn=(db.poultrySales||[]).reduce((a,x)=>a+(+(x.saleTotal??((+x.soldQty||0)*(+x.sellPrice||0)))),0);
+ const plOut=(db.poultryPurchases||[]).reduce((a,x)=>a+(+(x.totalCost??((+x.purchaseCost||0)+(+x.slaughterCost||0)))),0);
+ const beeIn=(db.beeOperations||[]).filter(x=>x.opType==='تسويق وبيع عسل'||x.opType==='صرف مستلزمات مناحل').reduce((a,x)=>a+(+(x.totalAmount||0)),0);
+ const beeOut=(db.beeOperations||[]).filter(x=>x.opType==='فرز واستلام عسل'&&x.settlement==='نقداً').reduce((a,x)=>a+(+(x.totalAmount||0)),0);
+ const seedIn=(db.seedBankMoves||[]).filter(x=>x.moveType!=='إيداع / توريد للبنك').reduce((a,x)=>a+(+x.totalValue||0),0);
+ const seedOut=(db.seedBankMoves||[]).filter(x=>x.moveType==='إيداع / توريد للبنك').reduce((a,x)=>a+(+x.totalValue||0),0);
+ const dmIn=(db.mechOps||[]).reduce((a,x)=>a+(+(x.totalAmount||0)),0)+(db.dieselMoves||[]).filter(x=>x.moveType!=='توريد لخزان الجمعية').reduce((a,x)=>a+(+x.totalAmount||0),0);
+ const dmOut=(db.dieselMoves||[]).filter(x=>x.moveType==='توريد لخزان الجمعية').reduce((a,x)=>a+(+x.totalAmount||0),0)+(db.mechOps||[]).reduce((a,x)=>a+(+x.opExpense||0),0);
+ const mktIn=(db.marketingOps||[]).reduce((a,x)=>a+(+(x.saleTotal??((+x.qty||0)*(+x.sellPrice||0)))),0);
+ const mktOut=(db.marketingOps||[]).reduce((a,x)=>a+(+x.costAndExpense||0),0);
+ const initOut=(db.communityInitiatives||[]).reduce((a,x)=>a+(+x.spentAmount||0),0);
+ const loanIn=(db.loans||[]).reduce((a,x)=>a+(+x.paid||0),0);
+ const loanOut=(db.loans||[]).reduce((a,x)=>a+(+x.principal||0),0);
+ const finIn=(db.finance||[]).filter(x=>x.kind==='receipt').reduce((a,x)=>a+(+x.amount||0),0);
+ const finOut=(db.finance||[]).filter(x=>x.kind==='payment').reduce((a,x)=>a+(+x.amount||0),0);
+
+ const rows=[
+  {name:'حسابات المزارعين والسندات',cnt:(db.finance||[]).length,inc:finIn,out:finOut},
+  {name:'القروض والتمويل',cnt:(db.loans||[]).length,inc:loanIn,out:loanOut},
+  {name:'مركز الخدمات الزراعية',cnt:(db.agServices||[]).length,inc:agIn,out:agOut},
+  {name:'تجميع وتسويق الألبان',cnt:(db.milkDeliveries||[]).length+(db.milkSales||[]).length,inc:milkIn,out:milkOut},
+  {name:'العيادة البيطرية',cnt:(db.vetRecords||[]).length,inc:vetIn,out:vetOut},
+  {name:'الدواجن ومسلخ الدواجن',cnt:(db.poultryPurchases||[]).length+(db.poultrySales||[]).length,inc:plIn,out:plOut},
+  {name:'وحدة النحل وإنتاج العسل',cnt:(db.beeOperations||[]).length,inc:beeIn,out:beeOut},
+  {name:'بنك البذور',cnt:(db.seedBankMoves||[]).length,inc:seedIn,out:seedOut},
+  {name:'وحدة الديزل والميكنة',cnt:(db.dieselMoves||[]).length+(db.mechOps||[]).length,inc:dmIn,out:dmOut},
+  {name:'وحدة التسويق بالجمعية',cnt:(db.marketingOps||[]).length,inc:mktIn,out:mktOut},
+  {name:'وحدة المبادرات المجتمعية',cnt:(db.communityInitiatives||[]).length,inc:0,out:initOut}
+ ];
+ tb.innerHTML=rows.map(r=>{
+  const net=+(r.inc-r.out).toFixed(2);
+  return `<tr><td><b>${esc(r.name)}</b></td><td>${r.cnt}</td><td>${fmt(r.inc)}</td><td>${fmt(r.out)}</td><td><b>${fmt(net)}</b></td><td><span class="badge">مربوط بالوحدة المالية</span></td></tr>`;
+ }).join('');
+ if(notify)alert('تم تحديث ومطابقة الربط المالي لجميع أقسام ووحدات الجمعية مع الوحدة المالية بنجاح.');
+}
+
+const _origRenderAllBridge=window.renderAll;
+window.renderAll=function(){
+ if(typeof _origRenderAllBridge==='function')_origRenderAllBridge();
+ syncAllDeptsToFinUnit(false);
+};
+
+
+// === الوحدة المالية الشاملة (المرجعية المركزية لكافة الأمور المالية بالجمعية) ===
+if($('masterFinQuickForm')){
+ $('masterFinQuickForm').elements.date.value=today();
+ $('masterFinQuickForm').onsubmit=e=>{
+  e.preventDefault();if(currentUser?.role==='viewer')return;
+  const x=Object.fromEntries(new FormData(e.target));
+  x.amount=+x.amount||0;
+  if(x.amount<=0)return alert('يرجى إدخال مبلغ صحيح');
+  const refTag='وحدة-مالية-'+uid();
+  const isRec=x.kind==='receipt';
+  postToFinanceAndJournal({
+   farmerId:x.farmerId||'',kind:x.kind,amount:x.amount,date:x.date||today(),
+   desc:'['+x.dept+'] '+x.desc+' (اعتماد المدير المالي: '+x.directorName+')',
+   method:x.method||'نقداً',category:x.dept,ref:refTag,
+   debitAcc:isRec?(x.method==='نقداً'?'الصندوق':'ذمم '+x.dept):('مصروفات '+x.dept),
+   creditAcc:isRec?('إيرادات '+x.dept):(x.method==='نقداً'?'الصندوق':'مستحقات '+x.dept)
+  });
+  db.finDirectorOrders.push({
+   key:uid(),code:nextVoucher('مالي-مدير','finDir'),directorName:x.directorName,
+   accountantName:'المحاسب المالي',actionType:isRec?'اعتماد إيراد / تسوية':'اعتماد صرف مالي',
+   dept:x.dept,amount:x.amount,payMethod:x.method,status:'منفّذ',date:x.date||today(),
+   notes:x.desc,refTag
+  });
+  logAudit('حركة الوحدة المالية الشاملة',x.dept+' – '+x.desc+' بمبلغ '+fmt(x.amount));
+  resetForm('masterFinQuickForm');$('masterFinQuickForm').elements.date.value=today();save();
+ };
+}
+
+function renderMasterFinancialUnit(q=''){
+ if(!$('mfuAllDeptsRows'))return;
+ const cTot=cashTotals();
+ const cashNet=+(cTot.income-cTot.expense).toFixed(2);
+ const finRec=(db.finance||[]).filter(x=>x.kind==='receipt').reduce((a,x)=>a+(+x.amount||0),0);
+ const finPay=(db.finance||[]).filter(x=>x.kind==='payment').reduce((a,x)=>a+(+x.amount||0),0);
+ const loanPrin=(db.loans||[]).reduce((a,x)=>a+(+x.principal||0),0);
+ const loanPaid=(db.loans||[]).reduce((a,x)=>a+(+x.paid||0),0);
+ const loanRem=Math.max(0,+(loanPrin-loanPaid).toFixed(2));
+ const dirTot=(db.finDirectorOrders||[]).reduce((a,x)=>a+(+x.amount||0),0);
+ const accTot=(db.finAccountantEntries||[]).reduce((a,x)=>a+(+x.amount||0),0);
+
+ if($('mfuCashIn'))$('mfuCashIn').textContent=fmt(cTot.income);
+ if($('mfuCashOut'))$('mfuCashOut').textContent=fmt(cTot.expense);
+ if($('mfuCashNet'))$('mfuCashNet').textContent=fmt(cashNet);
+ if($('mfuReceipts'))$('mfuReceipts').textContent=fmt(finRec);
+ if($('mfuPayments'))$('mfuPayments').textContent=fmt(finPay);
+ if($('mfuLoansPrincipal'))$('mfuLoansPrincipal').textContent=fmt(loanPrin);
+ if($('mfuLoansPaid'))$('mfuLoansPaid').textContent=fmt(loanPaid);
+ if($('mfuLoansRem'))$('mfuLoansRem').textContent=fmt(loanRem);
+ if($('mfuDirectorTotal'))$('mfuDirectorTotal').textContent=fmt(dirTot);
+ if($('mfuAccountantTotal'))$('mfuAccountantTotal').textContent=fmt(accTot);
+
+ // Reuse full department financial rows from syncAllDeptsToFinUnit
+ syncAllDeptsToFinUnit(false);
+ const bridgeBody=$('finUnitDeptBridgeRows');
+ if(bridgeBody && $('mfuAllDeptsRows')){
+  $('mfuAllDeptsRows').innerHTML=bridgeBody.innerHTML;
+ }
+
+ const s=(q||'').trim().toLowerCase();
+ const finList=(db.finance||[]).filter(x=>!s||((x.voucher||'')+' '+(x.desc||'')+' '+(x.method||'')+' '+nameOf(x.farmerId)).toLowerCase().includes(s));
+ if($('mfuRecentLedgerRows')){
+  $('mfuRecentLedgerRows').innerHTML=finList.slice().reverse().slice(0,30).map(x=>`<tr><td>${esc(x.voucher||'')}</td><td>${esc(x.date)}</td><td><span class="badge">${x.kind==='receipt'?'قبض / إيراد':'صرف / مصروف'}</span></td><td>${esc(x.farmerId?nameOf(x.farmerId):'عام الجمعية')}</td><td>${esc(x.method)}</td><td><b>${fmt(x.amount)}</b></td><td>${esc(x.desc)}</td></tr>`).join('')
+   ||'<tr><td colspan="7">لا توجد حركات مالية مسجلة بعد</td></tr>';
+ }
+}
+
+function printMasterFinancialUnitReport(){
+ renderMasterFinancialUnit('');
+ const deptsHtml=$('mfuAllDeptsRows')?$('mfuAllDeptsRows').innerHTML:'';
+ const ledgerHtml=$('mfuRecentLedgerRows')?$('mfuRecentLedgerRows').innerHTML:'';
+ printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2>
+ <h3>التقرير المالي الشامل للوحدة المالية (المركز المالي للجمعية)</h3>
+ <p><b>إجمالي إيرادات الصندوق:</b> ${$('mfuCashIn')?.textContent||'0'} | <b>إجمالي مصروفات الصندوق:</b> ${$('mfuCashOut')?.textContent||'0'} | <b>صافي الصندوق:</b> ${$('mfuCashNet')?.textContent||'0'}</p>
+ <h4>1) الموقف المالي لجميع أقسام ووحدات الجمعية</h4>
+ <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px">
+ <thead><tr><th>القسم / الوحدة</th><th>العمليات</th><th>الإيرادات</th><th>المصروفات</th><th>الصافي</th><th>الحالة</th></tr></thead>
+ <tbody>${deptsHtml}</tbody></table><br>
+ <h4>2) سجل السندات والحركات المالية</h4>
+ <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px">
+ <thead><tr><th>السند</th><th>التاريخ</th><th>النوع</th><th>الجهة</th><th>الطريقة</th><th>المبلغ</th><th>البيان</th></tr></thead>
+ <tbody>${ledgerHtml}</tbody></table>`,'التقرير المالي الشامل للوحدة المالية');
+}
+
+const _origRenderAllMasterFin=window.renderAll;
+window.renderAll=function(){
+ if(typeof _origRenderAllMasterFin==='function')_origRenderAllMasterFin();
+ renderMasterFinancialUnit($('financialUnitMaster .search')?.value||'');
+};
+
 load(); if($('reportYear'))$('reportYear').value=new Date().getFullYear(); // تجهيز قاعدة البيانات المحلية قبل تسجيل الدخول
 function updateNetworkStatus(){}
 </script>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bajil-khalfiyah-offline-v12';
+const CACHE_NAME = 'bajil-khalfiyah-offline-v19';
 const APP_SHELL = [
   './',
   './index.html',
