@@ -6,7 +6,7 @@ for(const marker of [
  'format:\'bajil-association-full-backup\'','backupChecksum','async function backup()','async function restore(e)',
  'await getStoredFiles()','bytesToBase64(f.data)','base64ToBuffer(f.data)',
  'function exportCSVSelected()','function exportExcel()','Object.keys(db).filter(k=>Array.isArray(db[k]))',
- 'function parseCSV(text)','function uploadAssociationFiles()','function redistributeFiles()',
+ 'function parseCSV(text)','const priority=[\'farmers\',\'crops\',\'inventory\',\'finance\']','sheetMap={farmers:[\'المزارعون\']','function uploadAssociationFiles()','function redistributeFiles()',
  'function renderFileLibrary()','function downloadAssociationFile(id)','function deleteAssociationFile(id)',
  'indexedDB.open(\'bajil-association-files\',1)','function classifyAssociationFile(name,type)',
  'if(b.dataset.tab===\'files\')renderFileLibrary()','full-data-tools-and-zero-top-gap-v22',
