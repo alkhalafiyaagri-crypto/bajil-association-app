@@ -109,7 +109,7 @@ const DBKEY='bajil_khalfiyah_v11', OLDKEY='bajil_khalfiyah_v10';
   const printCss=await page.evaluate(()=>document.getElementById('v29-print-runtime')?.textContent||'');
   const printLogic=page.evaluate(()=>String(printAssociationSection));
   const logicText=await printLogic;
-  if(!printCss.includes('A4 landscape;margin:0')||!printCss.includes('min-height:190mm')||!logicText.includes('preparePrintRows')||!logicText.includes('break-before'))throw new Error('Full-page landscape print layout or per-page row-fill logic was not applied');
+  if(!printCss.includes('A4 landscape;margin:0')||!printCss.includes('min-height:196mm')||!printCss.includes('padding:2mm 3mm')||!logicText.includes('preparePrintRows')||!logicText.includes('break-before')||!logicText.includes('g.capacity-g.used'))throw new Error('Full-page landscape print layout or per-page row-fill rules were not applied');
   console.log('PASS: print button invokes A4 landscape with zero CSS page margins and page-filling row distribution');
   await page.emulateMedia({media:'print'});
   const printState=await page.evaluate(()=>({active:getComputedStyle(document.querySelector('.panel.active')).display,inactive:getComputedStyle(document.querySelector('.panel:not(.active)')).display}));
