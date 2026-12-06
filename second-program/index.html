@@ -3005,5 +3005,26 @@ window.addEventListener('load',()=>{
 
 </script>
 
+
+<script id="bajil-android-native-actions-v25">
+(function(){
+ const bridge=()=>window.BajilAndroid||null;
+ const originalClick=HTMLAnchorElement.prototype.click;
+ HTMLAnchorElement.prototype.click=function(){
+  const href=this.href||'',name=this.download||'تنزيل_منظومة_جمعية_باجل';
+  if(href.startsWith('blob:')&&bridge()&&typeof bridge().saveFile==='function'){
+   const mime=this.dataset.mime||'application/octet-stream';
+   fetch(href).then(r=>r.blob()).then(blob=>blob.arrayBuffer()).then(buf=>{
+    const bytes=new Uint8Array(buf);let binary='';const chunk=0x8000;
+    for(let i=0;i<bytes.length;i+=chunk)binary+=String.fromCharCode.apply(null,bytes.subarray(i,Math.min(i+chunk,bytes.length)));
+    bridge().saveFile(name,mime,btoa(binary));
+   }).catch(e=>alert('تعذر تجهيز الملف للتنزيل: '+e.message));
+   return;
+  }
+  return originalClick.call(this);
+ };
+ if(bridge()&&typeof bridge().printPage==='function')window.print=function(){bridge().printPage()};
+})();
+</script>
 </body></html>
 <!-- v23 strict zero-top-login, atomic restore/import, offline CSV and Excel, print, smart file categorization -->

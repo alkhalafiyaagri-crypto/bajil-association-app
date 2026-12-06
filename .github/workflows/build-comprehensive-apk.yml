@@ -83,6 +83,122 @@ jobs:
       - name: Extract Android project
         run: unzip -q source-project.zip
 
+      - name: Inspect Android WebView file and download handlers
+        shell: bash
+        run: |
+          set -e
+          echo "=== ANDROID MAIN ACTIVITY SOURCE ==="
+          find bajil_android_project/app/src/main -type f -print
+          MAIN="$(find bajil_android_project/app/src/main -type f -name MainActivity.java -print -quit)"
+          test -n "$MAIN"
+          sed -n '1,260p' "$MAIN"
+          echo "=== ANDROID MANIFEST ==="
+          sed -n '1,220p' bajil_android_project/app/src/main/AndroidManifest.xml
+
+      - name: Package native WebView source for device-action repair
+        shell: bash
+        run: |
+          set -e
+          mkdir -p /tmp/bajil-native-source
+          cp bajil_android_project/app/src/main/java/ye/org/bajil/association/MainActivity.java /tmp/bajil-native-source/
+          cp bajil_android_project/app/src/main/AndroidManifest.xml /tmp/bajil-native-source/
+      - name: Repair Android WebView file chooser, downloads, printing and fullscreen
+        shell: bash
+        run: |
+          set -e
+          MAIN="bajil_android_project/app/src/main/java/ye/org/bajil/association/MainActivity.java"
+          test -f "$MAIN"
+          cat > "$MAIN" <<'JAVA'
+          package ye.org.bajil.association;
+          
+          import android.app.Activity;
+          import android.app.AlertDialog;
+          import android.content.ActivityNotFoundException;
+          import android.content.Intent;
+          import android.graphics.Color;
+          import android.net.Uri;
+          import android.os.Bundle;
+          import android.os.Build;
+          import android.util.Base64;
+          import android.view.View;
+          import android.view.WindowManager;
+          import android.webkit.JavascriptInterface;
+          import android.webkit.ValueCallback;
+          import android.webkit.WebChromeClient;
+          import android.webkit.WebResourceRequest;
+          import android.webkit.WebResourceResponse;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+          import android.print.PrintAttributes;
+          import android.print.PrintManager;
+          import android.content.Context;
+          import androidx.webkit.WebViewAssetLoader;
+          import java.io.OutputStream;
+          import java.io.InputStream;
+          import java.io.ByteArrayOutputStream;
+          import java.io.IOException;
+          
+          public class MainActivity extends Activity {
+           private static final int PICK_FILE=4101, CREATE_FILE=4102;
+           private WebView web;
+           private ValueCallback<Uri[]> fileCallback;
+           private byte[] pendingBytes;
+           private String pendingMime="application/octet-stream";
+           private String pendingName="download.bin";
+          
+           private void immersive(){
+            getWindow().setStatusBarColor(Color.TRANSPARENT);
+            getWindow().setNavigationBarColor(Color.BLACK);
+            getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,WindowManager.LayoutParams.FLAG_FULLSCREEN);
+            final int flags=View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|View.SYSTEM_UI_FLAG_LAYOUT_STABLE|View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN|View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
+            getWindow().getDecorView().setSystemUiVisibility(flags);
+           }
+           @Override public void onCreate(Bundle state){
+            super.onCreate(state);immersive();
+            web=new WebView(this);web.setBackgroundColor(Color.rgb(232,245,233));setContentView(web);
+            WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setDatabaseEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(true);s.setJavaScriptCanOpenWindowsAutomatically(false);s.setSupportMultipleWindows(false);
+            web.addJavascriptInterface(new NativeBridge(),"BajilAndroid");
+            WebViewAssetLoader loader=new WebViewAssetLoader.Builder().addPathHandler("/assets/",new WebViewAssetLoader.AssetsPathHandler(this)).build();
+            web.setWebViewClient(new WebViewClient(){
+             @Override public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest r){return loader.shouldInterceptRequest(r.getUrl());}
+             @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){String u=r.getUrl().toString();return !(u.startsWith("https://appassets.androidplatform.net/")||u.startsWith("about:blank"));}
+            });
+            web.setWebChromeClient(new WebChromeClient(){
+             @Override public boolean onShowFileChooser(WebView view,ValueCallback<Uri[]> callback,FileChooserParams params){
+              if(fileCallback!=null)fileCallback.onReceiveValue(null);fileCallback=callback;
+              Intent intent=new Intent(Intent.ACTION_OPEN_DOCUMENT);intent.addCategory(Intent.CATEGORY_OPENABLE);intent.setType("*/*");intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE,params.getMode()==FileChooserParams.MODE_OPEN_MULTIPLE);
+              try{startActivityForResult(intent,PICK_FILE);return true;}catch(ActivityNotFoundException e){fileCallback=null;callback.onReceiveValue(null);new AlertDialog.Builder(MainActivity.this).setMessage("لا يوجد مدير ملفات متاح على الجهاز").setPositiveButton("حسناً",null).show();return false;}
+             }
+            });
+            web.loadUrl("https://appassets.androidplatform.net/assets/index.html");
+           }
+           private class NativeBridge{
+            @JavascriptInterface public void saveFile(String name,String mime,String encoded){
+             try{pendingName=(name==null||name.trim().isEmpty())?"association-export.bin":name.replaceAll("[\\\\/:*?\"<>|]","_");pendingMime=(mime==null||mime.isEmpty())?"application/octet-stream":mime;pendingBytes=Base64.decode(encoded,Base64.DEFAULT);
+              runOnUiThread(()->{Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT);i.addCategory(Intent.CATEGORY_OPENABLE);i.setType(pendingMime);i.putExtra(Intent.EXTRA_TITLE,pendingName);try{startActivityForResult(i,CREATE_FILE);}catch(ActivityNotFoundException e){pendingBytes=null;}});
+             }catch(Exception e){runOnUiThread(()->new AlertDialog.Builder(MainActivity.this).setMessage("تعذر تجهيز الملف: "+e.getMessage()).setPositiveButton("حسناً",null).show());}
+            }
+            @JavascriptInterface public void printPage(){runOnUiThread(()->{try{PrintManager pm=(PrintManager)getSystemService(Context.PRINT_SERVICE);pm.print("جمعية_باجل",web.createPrintDocumentAdapter("جمعية باجل"),new PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).setColorMode(PrintAttributes.COLOR_MODE_COLOR).setResolution(new PrintAttributes.Resolution("bajil","Default",300,300)).setMinMargins(PrintAttributes.Margins.NO_MARGINS).build());}catch(Exception e){new AlertDialog.Builder(MainActivity.this).setMessage("تعذرت تهيئة الطباعة: "+e.getMessage()).setPositiveButton("حسناً",null).show();}});}
+           }
+           @Override protected void onActivityResult(int requestCode,int resultCode,Intent data){
+            super.onActivityResult(requestCode,resultCode,data);
+            if(requestCode==PICK_FILE){if(fileCallback==null)return;Uri[] result=null;if(resultCode==RESULT_OK&&data!=null){if(data.getClipData()!=null){int n=data.getClipData().getItemCount();result=new Uri[n];for(int i=0;i<n;i++)result[i]=data.getClipData().getItemAt(i).getUri();}else if(data.getData()!=null)result=new Uri[]{data.getData()};}fileCallback.onReceiveValue(result);fileCallback=null;}
+            else if(requestCode==CREATE_FILE){if(resultCode==RESULT_OK&&data!=null&&data.getData()!=null&&pendingBytes!=null){try(OutputStream out=getContentResolver().openOutputStream(data.getData())){out.write(pendingBytes);runOnUiThread(()->new AlertDialog.Builder(this).setMessage("تم حفظ الملف: "+pendingName).setPositiveButton("حسناً",null).show());}catch(Exception e){new AlertDialog.Builder(this).setMessage("تعذر حفظ الملف: "+e.getMessage()).setPositiveButton("حسناً",null).show();}}pendingBytes=null;}
+           }
+           @Override public void onWindowFocusChanged(boolean hasFocus){super.onWindowFocusChanged(hasFocus);if(hasFocus)immersive();}
+           @Override public void onBackPressed(){if(web!=null&&web.canGoBack())web.goBack();else super.onBackPressed();}
+          }
+          JAVA
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("bajil_android_project/app/src/main/AndroidManifest.xml")
+          s=p.read_text(encoding="utf-8")
+          s=s.replace('android:screenOrientation="landscape"','android:screenOrientation="landscape" android:configChanges="orientation|screenSize|keyboardHidden"')
+          if 'android:hardwareAccelerated="true"' not in s:
+              s=s.replace('<application ', '<application android:hardwareAccelerated="true" ')
+          p.write_text(s,encoding="utf-8")
+          PY
       - name: Hide Android top status bar without changing login or app data
         shell: bash
         run: |
@@ -286,6 +402,14 @@ jobs:
             /tmp/test-bajil-excel.js
             bajil_android_project/app/src/main/assets/xlsx.full.min.js
           if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload native WebView source
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bajil-Native-WebView-Source
+          path: /tmp/bajil-native-source/
+          if-no-files-found: error
           retention-days: 3
 
       - name: Validate uploaded version 8 HTML and JavaScript
