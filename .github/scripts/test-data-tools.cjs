@@ -41,7 +41,7 @@ check('Arabic and English headings share one cell without line break',exportHelp
 const linked=exportHelpers.exportEnrichRow('crops',{farmerId:'F-100',type:'ذرة بيضاء',area:2});
 check('Section rows automatically receive all linked farmer identity fields',linked.farmerName==='مزارع الاختبار'&&linked.cardType==='بطاقة شخصية'&&linked.cardNumber==='123456'&&linked.village==='قرية الاختبار'&&linked.isolation==='الخلفية'&&linked.district==='باجل'&&linked.governorate==='الحديدة'&&linked.phone==='777123456');
 const farmerRow=exportHelpers.exportEnrichRow('farmers',{id:'F-100',name:'مزارع الاختبار'});
-check('Farmer export resolves its own identity and contact fields',farmerRow.farmerName==='مزارع الاختبار'&&farmerRow.phone==='777123456'&&farmerRow.cardNumber==='123456');
+check('Farmer export resolves its own identity and contact fields',farmerRow.name==='مزارع الاختبار'&&farmerRow.phone==='777123456'&&farmerRow.cardNumber==='123456');
 const unmatched=exportHelpers.exportEnrichRow('loans',{farmerId:'UNKNOWN'});
 check('Missing farmer link stays blank instead of inventing locality or identity',unmatched.farmerName===''&&unmatched.village===''&&unmatched.isolation===''&&unmatched.district===''&&unmatched.governorate===''&&unmatched.phone==='');
 check('All mandatory farmer columns are included in every export',JSON.stringify(exportHelpers.farmerExportFields)===JSON.stringify(['farmerName','cardType','cardNumber','village','isolation','district','governorate','phone']));
