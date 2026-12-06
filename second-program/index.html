@@ -1421,7 +1421,7 @@ function cropReport(){let type=$('reportCrop').value,season=$('reportSeason').va
 function downloadCSV(rows,name,key=''){
  if(!rows||!rows.length)return alert('لا توجد بيانات للتصدير');
  const identityColumns=key==='farmers'?farmerExportFields.filter(k=>k!=='farmerName'):farmerExportFields;
- const keys=[...new Set([...identityColumns,...rows.flatMap(x=>Object.keys(x||{}))])].filter(k=>k!=='password');
+ const keys=[...new Set([...identityColumns,...rows.flatMap(x=>Object.keys(x||{}))])].filter(k=>k!=='password'&&(key!=='farmers'||k!=='farmerName'));
  const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
  const csv='\uFEFF'+[keys.map(k=>cell(exportHeader(k))).join(','),...rows.map(r=>keys.map(k=>cell(r[k])).join(','))].join('\r\n');
  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'_'+today()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
@@ -1462,7 +1462,7 @@ function exportRowsXLSX(rows,name,key=''){
  if(!rows||!rows.length)return alert('لا توجد بيانات للتصدير');
  const enriched=rows.map(r=>exportEnrichRow(key,r));
  const identityColumns=key==='farmers'?farmerExportFields.filter(k=>k!=='farmerName'):farmerExportFields;
- const keys=[...new Set([...identityColumns,...enriched.flatMap(x=>Object.keys(x||{}))])].filter(k=>k!=='password');
+ const keys=[...new Set([...identityColumns,...enriched.flatMap(x=>Object.keys(x||{}))])].filter(k=>k!=='password'&&(key!=='farmers'||k!=='farmerName'));
  const data=[keys.map(exportHeader),...enriched.map(r=>keys.map(k=>r?.[k]??''))];
  const ws=XLSX.utils.aoa_to_sheet(data),wb=XLSX.utils.book_new();styleExportSheet(ws);
  XLSX.utils.book_append_sheet(wb,ws,name.slice(0,31));XLSX.writeFile(wb,name+'_'+today()+'.xlsx');
@@ -1477,7 +1477,7 @@ function exportExcel(){
   for(const key of keys){
    const rows=(db[key]||[]).map(item=>exportEnrichRow(key,item));
    const identityColumns=key==='farmers'?farmerExportFields.filter(k=>k!=='farmerName'):farmerExportFields;
-   const columns=[...new Set([...identityColumns,...rows.flatMap(r=>Object.keys(r))])].filter(k=>k!=='password');
+   const columns=[...new Set([...identityColumns,...rows.flatMap(r=>Object.keys(r))])].filter(k=>k!=='password'&&(key!=='farmers'||k!=='farmerName'));
    const data=[columns.map(exportHeader),...rows.map(r=>columns.map(k=>r[k]??''))],ws=XLSX.utils.aoa_to_sheet(data);
    styleExportSheet(ws);XLSX.utils.book_append_sheet(wb,ws,(labels[key]||key).slice(0,31));
   }
