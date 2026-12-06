@@ -49,4 +49,22 @@ check('Farmer section does not duplicate the farmer name column',source.includes
 check('CSV and Excel selected-section exporters use enriched bilingual rows',source.includes("keys.map(k=>cell(exportHeader(k)))")&&source.includes("rows.map(x=>exportEnrichRow(target,x))")&&source.includes("const identityColumns=key==='farmers'?farmerExportFields.filter")&&source.includes("...identityColumns"));
 check('Landscape print uses zero page margins and fills page row groups',source.includes('@page{size:A4 landscape;margin:0}')&&source.includes('min-height:196mm')&&source.includes('const extra=Math.max(0,g.capacity-g.used)/g.rows.length'));
 
+
+for(const id of ['marketingUnit','initiativesUnit','financialUnitMaster','smartAccounting','finDirector','finAccountant']){
+ check('V38 department tab and matching panel exist: '+id,
+  new RegExp('data-tab="'+id+'"').test(source)&&new RegExp('<section id="'+id+'" class="panel"').test(source));
+}
+for(const marker of ['marketingOps:[]','communityInitiatives:[]','finDirectorOrders:[]','finAccountantEntries:[]',
+ 'function renderMarketing','function renderInitiatives','function renderMasterFinancialUnit',
+ 'function renderFinDirector','function renderFinAccountant','function runSmartAccountingEngine',
+ 'postToFinanceAndJournal({','id="marketingForm"','id="initiativeForm"','id="masterFinQuickForm"',
+ 'id="finDirectorForm"','id="finAccountantForm"']){
+ check('V38 integrated unit data and workflow marker: '+marker,source.includes(marker));
+}
+check('V38 unit records are normalized when loading older local databases',
+ source.includes('marketingOps:Array.isArray(d.marketingOps)?d.marketingOps:[]')&&
+ source.includes('communityInitiatives:Array.isArray(d.communityInitiatives)?d.communityInitiatives:[]')&&
+ source.includes('finDirectorOrders:Array.isArray(d.finDirectorOrders)?d.finDirectorOrders:[]')&&
+ source.includes('finAccountantEntries:Array.isArray(d.finAccountantEntries)?d.finAccountantEntries:[]'));
+
 console.log('All data management regression checks passed.');
