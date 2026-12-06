@@ -1446,7 +1446,7 @@ function exportEnrichRow(key,item){
  let farmer=(db.farmers||[]).find(f=>farmerId!=null&&String(f.id)===String(farmerId));
  const possibleName=row.farmerName||(typeof row.farmer==='string'?row.farmer:'')||(typeof row.member==='string'?row.member:'');
  if(!farmer&&possibleName)farmer=(db.farmers||[]).find(f=>String(f.id)===String(possibleName))||(db.farmers||[]).find(f=>String(f.name||'').trim()===String(possibleName).trim());
- if(key==='farmers'){row.farmerId=row.farmerId||row.id;row.farmerName=row.farmerName||row.name;farmer=farmer||row}
+ if(key==='farmers'){row.farmerId=row.farmerId||row.id;delete row.farmerName;farmer=farmer||row}
  if(farmer){
   if(key!=='farmers'){row.farmerId=row.farmerId||farmer.id;row.farmerName=row.farmerName||farmer.name}
   for(const field of ['cardType','cardNumber','village','isolation','district','governorate','phone'])row[field]=row[field]||farmer[field]||'';
