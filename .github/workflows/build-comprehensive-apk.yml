@@ -95,6 +95,13 @@ jobs:
           echo "=== ANDROID MANIFEST ==="
           sed -n '1,220p' bajil_android_project/app/src/main/AndroidManifest.xml
 
+      - name: Package native WebView source for device-action repair
+        shell: bash
+        run: |
+          set -e
+          mkdir -p /tmp/bajil-native-source
+          cp bajil_android_project/app/src/main/java/ye/org/bajil/association/MainActivity.java /tmp/bajil-native-source/
+          cp bajil_android_project/app/src/main/AndroidManifest.xml /tmp/bajil-native-source/
       - name: Hide Android top status bar without changing login or app data
         shell: bash
         run: |
@@ -298,6 +305,14 @@ jobs:
             /tmp/test-bajil-excel.js
             bajil_android_project/app/src/main/assets/xlsx.full.min.js
           if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload native WebView source
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bajil-Native-WebView-Source
+          path: /tmp/bajil-native-source/
+          if-no-files-found: error
           retention-days: 3
 
       - name: Validate uploaded version 8 HTML and JavaScript
