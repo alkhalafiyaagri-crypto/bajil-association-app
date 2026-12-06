@@ -85,7 +85,7 @@ const DBKEY='bajil_khalfiyah_v11', OLDKEY='bajil_khalfiyah_v10';
   const csvLocality=await page.evaluate(()=>{const x=db.farmers.find(x=>x.id==='CSV-IMPORTED');return [x.isolation,x.district,x.governorate]});
   if(JSON.stringify(csvLocality)!==JSON.stringify(['الخلفية','باجل','الحديدة']))throw new Error('CSV import did not fill branch locality defaults: '+JSON.stringify(csvLocality));
   console.log('PASS: CSV import parses Arabic headers and fills missing branch locality fields');
-  const xlsxBase64=await page.evaluate(()=>{const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet([['رقم العضوية','اسم المزارع','القرية','العزلة','المديرية','المحافظة','الهاتف'],['XLSX-IMPORTED','مزارع Excel','قرية الاختبار','الخلفية','باجل','الحديدة','777000002']]);XLSX.utils.book_append_sheet(wb,ws,'المزارعون');return XLSX.write(wb,{bookType:'xlsx',type:'base64'})});
+  const xlsxBase64=await page.evaluate(()=>{const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet([['رقم العضوية\nMember ID','اسم المزارع\nFarmer Name','القرية\nVillage','العزلة\nIsolation','المديرية\nDistrict','المحافظة\nGovernorate','الهاتف\nPhone'],['XLSX-IMPORTED','مزارع Excel','قرية الاختبار','الخلفية','باجل','الحديدة','777000002']]);XLSX.utils.book_append_sheet(wb,ws,'بيانات تجريبية');return XLSX.write(wb,{bookType:'xlsx',type:'base64'})});
   await page.locator('#smartFile').setInputFiles({name:'farmers-import.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',buffer:Buffer.from(xlsxBase64,'base64')});
   await page.locator('button[onclick="previewImport()"]').click();
   await page.locator('#importPreview button').filter({hasText:'اعتماد الاستيراد'}).click();
