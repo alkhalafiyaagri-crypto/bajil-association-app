@@ -3010,7 +3010,6 @@ window.addEventListener('load',()=>{
 (function(){
  const bridge=()=>window.BajilAndroid||null;
  const originalClick=HTMLAnchorElement.prototype.click;
- const originalPrint=window.print.bind(window);
  HTMLAnchorElement.prototype.click=function(){
   const href=this.href||'',name=this.download||'تنزيل_منظومة_جمعية_باجل';
   if(href.startsWith('blob:')&&bridge()&&typeof bridge().saveFile==='function'){
@@ -3024,7 +3023,7 @@ window.addEventListener('load',()=>{
   }
   return originalClick.call(this);
  };
- window.print=function(){const b=bridge();if(b&&typeof b.printPage==='function')b.printPage();else originalPrint()};
+ if(bridge()&&typeof bridge().printPage==='function')window.print=function(){bridge().printPage()};
 })();
 </script>
 </body></html>
