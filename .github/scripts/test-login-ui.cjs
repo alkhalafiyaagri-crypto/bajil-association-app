@@ -52,6 +52,7 @@ const DBKEY='bajil_khalfiyah_v11', OLDKEY='bajil_khalfiyah_v10';
   await page.waitForFunction(()=>document.querySelector('#associationFileRows')?.innerText.includes('كشف المزارعين.pdf'));
   console.log('PASS: full backup restore recovers file metadata and file content');
   await page.locator('[data-tab="imports"]').click();
+  await page.evaluate(()=>{db.farmers=[{id:'CSV-TEST-1',name:'مزارع اختبار CSV'}]});
   await page.locator('#csvTarget').selectOption('farmers');
   const csvPromise=page.waitForEvent('download');
   await page.locator('button[onclick="exportCSVSelected()"]').click();
