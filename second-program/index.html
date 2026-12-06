@@ -632,6 +632,20 @@ body{background-color:#d9f3d8!important;background-image:linear-gradient(135deg,
 @media print{html,body{height:auto!important;min-height:0!important;margin:0!important;padding:0!important;background:#fff!important}#app.wrap,#app .panel.active,#app .panel.active .tablewrap{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin:0!important}#app .panel.active{break-inside:auto!important}#app .panel.active table{width:100%!important;min-width:0!important;height:auto!important;table-layout:auto!important}#app .panel.active thead{display:table-header-group!important}#app .panel.active tr{break-inside:avoid!important;page-break-inside:avoid!important}}
 </style>
 </style>
+
+<style id="v29-vivid-green-rounded-cards">
+/* خلفية خضراء زاهية هادئة وإطار دائري واضح لبطاقات المؤشرات */
+:root{--agri-v29-green:#218447;--agri-v29-deep:#14532d;--agri-v29-bg:#c9f1ca}
+html{background:#c9f1ca!important}
+body{background-color:#c9f1ca!important;background-image:linear-gradient(135deg,#d9f8d5 0%,#c5edc6 48%,#e5f8df 100%)!important;background-attachment:fixed!important}
+#app.wrap{background:transparent!important}
+#app .panel{background:rgba(255,255,250,.98)!important;border-color:#8fc99a!important}
+.kpis>.kpi,#app>.kpis:nth-of-type(n)>.kpi{border:2.5px solid #218447!important;border-radius:18px!important;background:linear-gradient(145deg,#fff 0%,#eaf9eb 100%)!important;box-shadow:0 3px 10px rgba(22,101,52,.14),inset 0 0 0 1px rgba(33,132,71,.12)!important}
+.kpis>.kpi small{color:#285d39!important}
+.kpis>.kpi strong{color:#14532d!important}
+.kpis>.kpi.kpi-total-records{border-color:#126b38!important;background:linear-gradient(145deg,#d7f8dc,#fff)!important}
+@media print{html,body{background:#fff!important;background-image:none!important}}
+</style>
 </head><body>
 <div id="login"><form class="loginbox" id="associationLoginForm" novalidate><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" type="text" value="" autocomplete="off" autocapitalize="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" autocomplete="current-password" autocapitalize="off" spellcheck="false" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button id="loginSubmitButton" type="button" style="width:100%">تسجيل الدخول</button><p class="muted">أدخل اسم المستخدم وكلمة المرور للوصول إلى المنظومة</p></form></div>
 <header><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="./assets/logo.png" alt="شعار الجمعية" style="width:86px;height:58px;object-fit:contain;background:#fff;border-radius:6px;padding:2px"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض – فرع عزلة الخلفية</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
@@ -1338,7 +1352,52 @@ function showStatement(){let id=$('statementFarmer').value;if(!id)return alert('
 function farmerStatement(id){$('statementFarmer').value=id;document.querySelector('[data-tab=finance]').click();showStatement()}
 function printStatement(){if(!lastStatement)return alert('اعرض كشف الحساب أولاً');printHtml(lastStatement,'كشف حساب')}
 function printVoucher(k){let x=db.finance.find(z=>z.key===k),html=`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2><h3>${x.kind==='receipt'?'سند قبض':'سند صرف'} رقم ${esc(x.voucher)}</h3><p>استلمنا من / صرفنا إلى: ${esc(nameOf(x.farmerId))}</p><p>المبلغ: ${x.amount}</p><p>البيان: ${esc(x.desc)}</p><p>التاريخ: ${esc(x.date)} – طريقة الدفع: ${esc(x.method)}</p>${x.attachment?'<img src=\''+x.attachment+'\' style=\'max-width:260px;max-height:180px\'>':''}<br><p>توقيع المستلم: .................... &nbsp;&nbsp; توقيع أمين الصندوق: ....................</p>`;printHtml(html,'سند')}
-function printAssociationSection(){const active=document.querySelector('#app .panel.active');if(!active){alert('اختر القسم الذي تريد طباعته أولاً');return false}let style=document.getElementById('v28-print-runtime');if(!style){style=document.createElement('style');style.id='v28-print-runtime';style.textContent='@page{size:A4 landscape;margin:4mm} @media print{html,body{width:100%!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important}body>header{display:block!important;position:static!important;margin:0 0 3mm!important;padding:3mm!important;break-after:avoid!important}#app.wrap{height:auto!important;min-height:0!important;margin:0!important;padding:0!important}#app .panel.active{display:block!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:2mm!important;overflow:visible!important;break-inside:auto!important}#app .panel.active .tablewrap{height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important}#app .panel.active table{width:100%!important;height:auto!important;min-height:0!important;table-layout:auto!important;border-collapse:collapse!important;font-size:8pt!important}#app .panel.active thead{display:table-header-group!important}#app .panel.active tfoot{display:table-footer-group!important}#app .panel.active tr{height:auto!important;break-inside:avoid!important;page-break-inside:avoid!important}#app .panel.active td,#app .panel.active th{padding:3px!important;line-height:1.2!important;text-align:center!important;vertical-align:middle!important;white-space:normal!important;overflow-wrap:anywhere!important}}';document.head.appendChild(style)}window.print();return true}
+function printAssociationSection(){
+ const active=document.querySelector('#app .panel.active');
+ if(!active){alert('اختر القسم الذي تريد طباعته أولاً');return false}
+ let style=document.getElementById('v29-print-runtime');
+ if(!style){
+  style=document.createElement('style');style.id='v29-print-runtime';
+  style.textContent='@page{size:A4 landscape;margin:0} @media print{html,body{width:100%!important;height:auto!important;min-height:210mm!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}body>header{display:block!important;position:static!important;width:100%!important;max-width:none!important;min-height:14mm!important;margin:0!important;padding:2.5mm 5mm!important;break-after:avoid!important}body>header img{max-height:13mm!important;object-fit:contain!important}#login,.top,.tabs,.noprint,.formbox,.search,button,.filebtn,.install-action,.kpis{display:none!important}#app.wrap{display:block!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important}#app .panel{display:none!important}#app .panel.active{display:block!important;width:100%!important;max-width:none!important;min-height:190mm!important;height:auto!important;max-height:none!important;margin:0!important;padding:3mm 4mm!important;overflow:visible!important;break-inside:auto!important;background:#fff!important;border:0!important;box-shadow:none!important}#app .panel.active .tablewrap{display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;border:0!important}#app .panel.active table{width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;table-layout:auto!important;border-collapse:collapse!important;font-size:8pt!important}#app .panel.active thead{display:table-header-group!important}#app .panel.active tfoot{display:table-footer-group!important}#app .panel.active tr{break-inside:avoid!important;page-break-inside:avoid!important}#app .panel.active td,#app .panel.active th{padding:3px!important;line-height:1.2!important;text-align:center!important;vertical-align:middle!important;white-space:normal!important;overflow-wrap:anywhere!important}#app .panel.active th{background:#176b3a!important;color:#fff!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}}';
+  document.head.appendChild(style);
+ }
+ const resetPrintRows=()=>{
+  active.querySelectorAll('[data-bajil-print-row]').forEach(row=>{row.style.removeProperty('height');row.style.removeProperty('break-before');row.style.removeProperty('page-break-before');row.removeAttribute('data-bajil-print-row')});
+ };
+ const preparePrintRows=()=>{
+  resetPrintRows();
+  const mm=96/25.4,pageHeight=210*mm;
+  const header=document.querySelector('body>header'),heading=active.querySelector('h2');
+  const firstOverhead=(header?.getBoundingClientRect().height||0)+(heading?.getBoundingClientRect().height||0)+22*mm;
+  active.querySelectorAll('table').forEach(table=>{
+   const bodyRows=Array.from(table.tBodies).flatMap(tbody=>Array.from(tbody.rows));
+   if(!bodyRows.length)return;
+   const headHeight=table.tHead?.getBoundingClientRect().height||0;
+   const firstCapacity=Math.max(120,pageHeight-firstOverhead-headHeight);
+   const nextCapacity=Math.max(120,pageHeight-10*mm-headHeight);
+   const groups=[];let group=[],used=0,capacity=firstCapacity;
+   for(const row of bodyRows){
+    const natural=Math.max(18,row.getBoundingClientRect().height||24);
+    if(group.length&&used+natural>capacity){groups.push({rows:group,used,capacity});group=[];used=0;capacity=nextCapacity}
+    group.push({row,natural});used+=natural;
+   }
+   if(group.length)groups.push({rows:group,used,capacity});
+   groups.forEach((g,index)=>{
+    const extra=Math.max(0,g.capacity-g.used)/g.rows.length;
+    g.rows.forEach((entry,rowIndex)=>{
+     const row=entry.row;row.setAttribute('data-bajil-print-row','1');
+     row.style.setProperty('height',(entry.natural+extra)+'px','important');
+     if(index>0&&rowIndex===0){row.style.setProperty('break-before','page','important');row.style.setProperty('page-break-before','always','important')}
+    });
+   });
+  });
+ };
+ preparePrintRows();
+ window.addEventListener('afterprint',resetPrintRows,{once:true});
+ window.print();
+ setTimeout(resetPrintRows,120000);
+ return true;
+}
 function printHtml(html,title){let w=window.open('','_blank');if(!w)return alert('اسمح بالنوافذ المنبثقة للطباعة');w.document.write('<html dir="rtl"><meta charset="utf-8"><title>'+title+'</title><body style="font-family:Tahoma;padding:25px">'+html+'</body></html>');w.document.close();w.print()}
  
 async function fileToData(file){if(!file||!file.name)return '';if(!file.type.startsWith('image/'))throw Error('المرفق يجب أن يكون صورة');if(file.size>8*1024*1024)throw Error('حجم الصورة أكبر من 8 ميجابايت');return await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{let scale=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.72))};im.onerror=()=>reject(Error('تعذر قراءة الصورة'));im.src=r.result};r.onerror=()=>reject(Error('تعذر تحميل الملف'));r.readAsDataURL(file)})}
