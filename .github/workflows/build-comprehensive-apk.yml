@@ -171,12 +171,19 @@ jobs:
           import re
           source=Path("second-program/index.html").read_text(encoding="utf-8")
           asset=Path("bajil_android_project/app/src/main/assets/index.html")
-          pattern=r'<script src="https://cdn\.jsdelivr\.net/npm/xlsx[^"]+"></script>'
-          final,count=re.subn(pattern,'<script src="./xlsx.full.min.js"></script>',source,count=1)
-          if count!=1:
-              raise SystemExit("Expected one external Excel library reference in the app source.")
+          local='<script src="./xlsx.full.min.js"></script>'
+          if local in source:
+              final=source
+              print("The application already uses the bundled offline Excel library.")
+          else:
+              import re
+              final,count=re.subn(r'<script src="https://cdn\\.jsdelivr\\.net/npm/xlsx[^"]+"></script>',local,source,count=1)
+              if count!=1:
+                  raise SystemExit("Expected one supported Excel library reference (local or CDN).")
           asset.write_text(final,encoding="utf-8")
-          print("Installed the exact original app interface; only the Excel script points to the bundled styled library.")
+          if local not in asset.read_text(encoding="utf-8"):
+              raise SystemExit("Local Excel script reference was not installed.")
+          print("Installed the application with the bundled local Excel library.")
           PY
           test -s "$APP/assets/index.html"
           test -s "$APP/assets/xlsx.full.min.js"
