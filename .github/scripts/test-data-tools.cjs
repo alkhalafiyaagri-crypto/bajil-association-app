@@ -45,6 +45,7 @@ check('Farmer export resolves its own identity and contact fields',farmerRow.far
 const unmatched=exportHelpers.exportEnrichRow('loans',{farmerId:'UNKNOWN'});
 check('Missing farmer link stays blank instead of inventing locality or identity',unmatched.farmerName===''&&unmatched.village===''&&unmatched.isolation===''&&unmatched.district===''&&unmatched.governorate===''&&unmatched.phone==='');
 check('All mandatory farmer columns are included in every export',JSON.stringify(exportHelpers.farmerExportFields)===JSON.stringify(['farmerName','cardType','cardNumber','village','isolation','district','governorate','phone']));
+check('Farmer section does not duplicate the farmer name column',source.includes("key==='farmers'?farmerExportFields.filter(k=>k!=='farmerName'):farmerExportFields"));
 check('CSV and Excel selected-section exporters use enriched bilingual rows',source.includes("keys.map(k=>cell(exportHeader(k)))")&&source.includes("rows.map(x=>exportEnrichRow(target,x))")&&source.includes("...farmerExportFields"));
 check('Landscape print uses zero page margins and fills page row groups',source.includes('@page{size:A4 landscape;margin:0}')&&source.includes('min-height:196mm')&&source.includes('const extra=Math.max(0,g.capacity-g.used)/g.rows.length'));
 
