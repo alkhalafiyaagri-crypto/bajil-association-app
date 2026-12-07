@@ -183,7 +183,7 @@ async function seedPreviouslyConfiguredAdmin(page){
   await enter.route('https://**',route=>route.abort());
   await enter.goto('http://127.0.0.1:8765/index.html',{waitUntil:'load'});
   await enter.waitForTimeout(100);
-  await initializeAdmin(enter);
+  await seedPreviouslyConfiguredAdmin(enter);
   await enter.locator('#loginUser').fill('الخلفية');
   await enter.locator('#loginPass').fill(TEST_ADMIN_PASSWORD);
   await enter.locator('#loginPass').press('Enter');
