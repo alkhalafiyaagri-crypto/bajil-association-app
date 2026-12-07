@@ -305,9 +305,9 @@ async function seedPreviouslyConfiguredAdmin(page){
     window.print=()=>{};
     window.printHtml('<div class="kpi">CARD</div><div class="dashboard-card">CARD2</div><div id="print-business-data">KEEP</div>','V39 print test');
     const root=document.getElementById('bajil-invoice-print-root');
-    return {root:!!root,cards:root?.querySelectorAll('.kpi,.dashboard-card').length,content:root?.querySelector('#print-business-data')?.textContent};
+    return {root:!!root,cards:root?.querySelectorAll('.kpi,.dashboard-card').length,content:root?.querySelector('#print-business-data')?.textContent,brandFirst:root?.firstElementChild?.classList.contains('bajil-print-brand')};
   });
-  if(!printCheck.root||printCheck.cards!==0||printCheck.content!=='KEEP'||!document.querySelector('#bajil-invoice-print-root')?.firstElementChild?.classList.contains('bajil-print-brand'))throw new Error('V39 print card exclusion/logo-first layout failed: '+JSON.stringify(printCheck));
+  if(!printCheck.root||printCheck.cards!==0||printCheck.content!=='KEEP'||!printCheck.brandFirst)throw new Error('V39 print card exclusion/logo-first layout failed: '+JSON.stringify(printCheck));
   console.log('PASS: V39 invoice/report print output excludes dashboard cards and retains business content');
   await page.emulateMedia({media:'print'});
   const directPrintCards=await page.evaluate(()=>{const classes=['kpis','kpi','dashboard-kpis','dashboard-card','stat-card','summary-card','metric-card','display-card'];const nodes=classes.map(c=>{const e=document.createElement('div');e.className=c;document.body.appendChild(e);return e});const marked=document.createElement('div');marked.setAttribute('data-print-exclude','');document.body.appendChild(marked);const result={style:!!document.getElementById('bajil-universal-print-card-exclusion'),hidden:nodes.every(e=>getComputedStyle(e).display==='none')&&getComputedStyle(marked).display==='none'};nodes.forEach(e=>e.remove());marked.remove();return result});
