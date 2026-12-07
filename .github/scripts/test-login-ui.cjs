@@ -257,6 +257,11 @@ const DBKEY='bajil_khalfiyah_v11', OLDKEY='bajil_khalfiyah_v10';
   });
   if(!printCheck.root||printCheck.cards!==0||printCheck.content!=='KEEP')throw new Error('V39 print card exclusion failed: '+JSON.stringify(printCheck));
   console.log('PASS: V39 invoice/report print output excludes dashboard cards and retains business content');
+  await page.emulateMedia({media:'print'});
+  const directPrintCards=await page.evaluate(()=>{const classes=['kpis','kpi','dashboard-kpis','dashboard-card','stat-card','summary-card','metric-card','display-card'];const nodes=classes.map(c=>{const e=document.createElement('div');e.className=c;document.body.appendChild(e);return e});const marked=document.createElement('div');marked.setAttribute('data-print-exclude','');document.body.appendChild(marked);const result={style:!!document.getElementById('bajil-universal-print-card-exclusion'),hidden:nodes.every(e=>getComputedStyle(e).display==='none')&&getComputedStyle(marked).display==='none'};nodes.forEach(e=>e.remove());marked.remove();return result});
+  await page.emulateMedia({media:'screen'});
+  if(!directPrintCards.style||!directPrintCards.hidden)throw new Error('Direct window.print path does not hide every dashboard/statistic card: '+JSON.stringify(directPrintCards));
+  console.log('PASS: global print media rules hide every dashboard/statistic card on direct window.print routes');
 
 
     if(pageErrors.length)throw new Error('Browser JavaScript errors: '+pageErrors.join(' | '));
