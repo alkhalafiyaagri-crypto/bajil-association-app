@@ -65,3 +65,4 @@ check('V39 CSV and Excel use the same section field-order helper',source.include
 check('V39 invoice and report printing always strips display cards',source.includes('Always remove dashboard/statistic display cards')&&source.includes('.summary-card,.metric-card,.display-card,[data-print-exclude]'));
 check('V39 section print CSS hides dashboard display cards',source.includes('.dashboard-kpis,.dashboard-card,.stat-card,.summary-card,.metric-card,.display-card,[data-print-exclude]{display:none!important}'));
 console.log('All data management regression checks passed.');
+
