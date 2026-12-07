@@ -112,6 +112,7 @@ async function seedPreviouslyConfiguredAdmin(page){
   await fileRow.locator('button').filter({hasText:'حذف'}).click();
   await page.evaluate(async()=>{await putStoredFile({id:'STALE-ONLY',name:'stale.pdf',type:'application/pdf',size:3,lastModified:1,data:new TextEncoder().encode('old').buffer})});
   const restoreInput=page.locator('input[type="file"][onchange="restore(event)"]');
+  page.once('dialog', dialog => dialog.accept());
   await restoreInput.setInputFiles(backupPath);
   await page.waitForFunction(()=>document.querySelector('#associationFileRows')?.innerText.includes('كشف المزارعين.pdf'));
   const restored=await page.evaluate(async()=>({farmer:db.farmers.find(x=>x.id==='KEEP-CSV')?.name,files:(await getStoredFiles()).map(x=>x.id)}));
