@@ -1022,7 +1022,7 @@ body>header .bajil-green-brand-box .bajil-brand-copy p{font-size:clamp(10px,1.1v
 <div class="kpi"><small>سجلات الاستشارات والإرشاد</small><strong id="agConsultCount">0</strong></div>
 </div>
 
-<h3>سجل عمليات صرف المستلزمات والري الحديث</h3>
+<div class="buttons noprint" style="align-items:center;justify-content:space-between;margin:8px 0"><h3 style="margin:0">سجل عمليات صرف المستلزمات والري الحديث</h3><button type="button" class="light" onclick="printAgServicesReport()">طباعة سجل الصرف</button></div>
 <input class="search" placeholder="بحث برقم الإشعار أو المزارع أو الصنف أو نظام الدفع..." oninput="renderAgServices(this.value)">
 <div class="tablewrap"><table><thead><tr><th>رقم الإشعار</th><th>التاريخ</th><th>المزارع</th><th>التصنيف</th><th>الصنف</th><th>الكمية</th><th>الإجمالي</th><th>نظام الصرف</th><th>إجراءات</th></tr></thead><tbody id="agServiceRows"></tbody></table></div>
 
@@ -1848,7 +1848,7 @@ function printHtml(html,title,options={}){
   const root=document.createElement('div');root.id='bajil-invoice-print-root';
   if(options.onePage)root.classList.add('bajil-one-page');
   if(options.invoiceOnly)root.classList.add('bajil-invoice-only');
-  root.innerHTML='<button type="button" class="bajil-print-close" onclick="window.__closeBajilPrint()">إغلاق معاينة الفاتورة</button><p class="bajil-print-save-note">للحفظ في الهاتف: اختر «حفظ كملف PDF» من شاشة الطباعة ثم اختر مجلد التنزيلات.</p><header class="bajil-print-brand"><img src="'+logo+'" alt="شعار الجمعية"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div></header><main class="bajil-print-content">'+cleanHtml+'</main>';
+  root.innerHTML='<header class="bajil-print-brand"><img src="'+logo+'" alt="شعار الجمعية"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div></header><button type="button" class="bajil-print-close" onclick="window.__closeBajilPrint()">إغلاق المعاينة</button><p class="bajil-print-save-note">للحفظ في الهاتف: اختر «حفظ كملف PDF» من شاشة الطباعة ثم اختر مجلد التنزيلات.</p><main class="bajil-print-content">'+cleanHtml+'</main>';
   document.body.appendChild(root);document.title=title+' - جمعية باجل';
   if(options.onePage){
    const content=root.querySelector('.bajil-print-content');
@@ -2562,6 +2562,20 @@ function deleteAgService(k){
  db.agServices=db.agServices.filter(z=>z.key!==k);
  logAudit('حذف صرف خدمات زراعية',x?.noticeNo||k);save();
 }
+function printAgServicesReport(){
+ const query=($('agServices')?.querySelector('.search')?.value||'').trim().toLowerCase();
+ const records=db.agServices.filter(x=>!query||((x.noticeNo||'')+' '+nameOf(x.farmerId)+' '+(x.serviceCategory||'')+' '+(x.itemName||'')+' '+(x.paymentMode||'')).toLowerCase().includes(query));
+ const rows=records.map(x=>`<tr><td>${esc(x.noticeNo||'')}</td><td>${esc(x.date||'')}</td><td>${esc(nameOf(x.farmerId))}</td><td>${esc(x.serviceCategory||'')}</td><td>${esc(x.itemName||'')}</td><td>${fmt(x.qty)}</td><td>${fmt(x.unitPrice)}</td><td>${fmt(x.totalAmount)}</td><td>${esc(x.paymentMode||'')}</td><td>${esc(x.dueDate||'—')}</td></tr>`).join('');
+ const total=records.reduce((sum,x)=>sum+(+x.totalAmount||0),0);
+ const html=`<h2>سجل عمليات صرف المستلزمات والري الحديث</h2>
+ <p><b>عدد العمليات:</b> ${fmt(records.length)} &nbsp; | &nbsp; <b>إجمالي قيمة الصرف:</b> ${fmt(total)}</p>
+ <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:10px">
+ <thead><tr><th>رقم الإشعار</th><th>التاريخ</th><th>المزارع</th><th>التصنيف</th><th>الصنف</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th><th>نظام الصرف</th><th>الاستحقاق</th></tr></thead>
+ <tbody>${rows||'<tr><td colspan="10">لا توجد عمليات صرف مسجلة</td></tr>'}</tbody></table>
+ <p style="margin-top:14px">اعتماد مسؤول مركز الخدمات: ............................ &nbsp; توقيع المحاسب: ............................</p>`;
+ printHtml(html,'سجل عمليات صرف المستلزمات والري الحديث');
+}
+ 
 function renderAgServices(q=''){
  const s=(q||'').trim().toLowerCase();
  const list=db.agServices.filter(x=>!s||((x.noticeNo||'')+' '+nameOf(x.farmerId)+' '+(x.serviceCategory||'')+' '+(x.itemName||'')+' '+(x.paymentMode||'')).toLowerCase().includes(s));
