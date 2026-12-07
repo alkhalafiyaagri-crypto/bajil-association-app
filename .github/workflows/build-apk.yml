@@ -533,8 +533,16 @@ jobs:
           new="x['رقم العضوية *']==='XLSX-IMPORTED'&&x['اسم المزارع *']==='مزارع Excel'"
           if old not in s:
               raise SystemExit("Legacy Excel export header assertion not found")
-          p.write_text(s.replace(old,new,1),encoding="utf-8")
-          print("Updated browser assertion to verify the actual Arabic form headers.")
+          s=s.replace(old,new,1)
+          old2="if(!normalReport.cardsRetained||normalReport.invoiceOnly)throw new Error('Non-invoice print content was modified: '+JSON.stringify(normalReport));"
+          new2="if(normalReport.cardsRetained||normalReport.invoiceOnly)throw new Error('Dashboard cards must be excluded from non-invoice print output: '+JSON.stringify(normalReport));"
+          old3="console.log('PASS: dashboard cards remain in all non-invoice reports and are removed only from service invoices');"
+          new3="console.log('PASS: dashboard cards are excluded from non-invoice reports as well as invoices');"
+          if old2 not in s or old3 not in s:
+              raise SystemExit("Legacy non-invoice print assertion not found")
+          s=s.replace(old2,new2,1).replace(old3,new3,1)
+          p.write_text(s,encoding="utf-8")
+          print("Updated browser assertions for Arabic Excel headers and card-free printing in every report.")
           PY
           node .github/scripts/test-login-ui.cjs
           kill "$(cat /tmp/bajil-http.pid)" || true
