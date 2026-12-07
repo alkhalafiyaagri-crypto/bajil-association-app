@@ -67,4 +67,12 @@ check('V38 unit records are normalized when loading older local databases',
  source.includes('finDirectorOrders:Array.isArray(d.finDirectorOrders)?d.finDirectorOrders:[]')&&
  source.includes('finAccountantEntries:Array.isArray(d.finAccountantEntries)?d.finAccountantEntries:[]'));
 
-console.log('All data management regression checks passed.');
+
+for(const marker of ['function getSectionExportColumns','function getSectionExportHeader','marketingOps:\'marketingUnit\'','communityInitiatives:\'initiativesUnit\'','finDirectorOrders:\'finDirector\'','finAccountantEntries:\'finAccountant\'']){
+ check('V39 section-specific export schema marker: '+marker,source.includes(marker));
+}
+check('V39 Excel export no longer enriches section records with unrelated farmer fields',!source.includes('rows=(db[key]||[]).map(item=>exportEnrichRow(key,item))'));
+check('V39 CSV and Excel use the same section field-order helper',source.includes('columns=getSectionExportColumns(key,rows)'));
+check('V39 invoice and report printing always strips display cards',source.includes('Always remove dashboard/statistic display cards')&&source.includes('.summary-card,.metric-card,.display-card,[data-print-exclude]'));
+check('V39 section print CSS hides dashboard display cards',source.includes('.dashboard-kpis,.dashboard-card,.stat-card,.summary-card,.metric-card,.display-card,[data-print-exclude]{display:none!important}'));
+\nconsole.log('All data management regression checks passed.');
