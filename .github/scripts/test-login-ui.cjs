@@ -233,7 +233,24 @@ const DBKEY='bajil_khalfiyah_v11', OLDKEY='bajil_khalfiyah_v10';
   await page.locator('[data-tab="smartAccounting"]').click();
   const smartVisible=await page.locator('#smartAccounting').isVisible();
   if(!smartVisible||!(await page.evaluate(()=>typeof window.runSmartAccountingEngine==='function')))throw new Error('V38 smart accounting panel is not available');
-  console.log('PASS: V38 smart accounting panel is accessible from the application navigation');
+  console.log('PASS: V38 smart accounting panel is accessible from the application navigation');\n
+  const exportCheck=await page.evaluate(()=>{
+    const form=[...document.querySelectorAll('#marketingUnit form input[name],#marketingUnit form select[name],#marketingUnit form textarea[name]')].map(x=>x.name).filter((x,i,a)=>x&&a.indexOf(x)===i);
+    const record={};for(const k of form)record[k]='sample';record.unrelatedForeignField='MUST_NOT_EXPORT';record.password='MUST_NOT_EXPORT';
+    const columns=window.getSectionExportColumns('marketingOps',[record]);
+    return {form,columns,foreign:columns.includes('unrelatedForeignField'),password:columns.includes('password')};
+  });
+  if(!exportCheck.columns.length||exportCheck.foreign||exportCheck.password||exportCheck.columns.some((x,i)=>x!==exportCheck.form.filter(k=>exportCheck.columns.includes(k))[i]))throw new Error('V39 section Excel export field order/isolation failed: '+JSON.stringify(exportCheck));
+  console.log('PASS: V39 Excel export preserves marketing form field order and excludes foreign/password fields');
+  const printCheck=await page.evaluate(()=>{
+    window.print=()=>{};
+    window.printHtml('<div class="kpi">CARD</div><div class="dashboard-card">CARD2</div><div id="print-business-data">KEEP</div>','V39 print test');
+    const root=document.getElementById('bajil-invoice-print-root');
+    return {root:!!root,cards:root?.querySelectorAll('.kpi,.dashboard-card').length,content:root?.querySelector('#print-business-data')?.textContent};
+  });
+  if(!printCheck.root||printCheck.cards!==0||printCheck.content!=='KEEP')throw new Error('V39 print card exclusion failed: '+JSON.stringify(printCheck));
+  console.log('PASS: V39 invoice/report print output excludes dashboard cards and retains business content');
+
 
     if(pageErrors.length)throw new Error('Browser JavaScript errors: '+pageErrors.join(' | '));
   console.log('PASS: no uncaught browser JavaScript errors during real UI login');
