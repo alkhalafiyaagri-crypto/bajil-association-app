@@ -4246,15 +4246,15 @@ window.addEventListener('load',()=>{
 })();
 </script>
 <style id="bajil-green-brand-equal-height-final">
-/* ارتفاع المستطيل الأخضر يساوي الارتفاع الخارجي الفعلي للشعار: 58px + 4px padding */
-body>header .bajil-brand-row{height:62px!important;min-height:62px!important;align-items:center!important}
+/* توحيد الارتفاع الخارجي: إطار الشعار 58px محتوى + 4px حشوة = 62px، والمستطيل الأخضر 62px بالضبط */
+body>header .bajil-brand-row{height:62px!important;min-height:62px!important;max-height:62px!important;align-items:center!important}
 body>header .bajil-green-brand-box{box-sizing:border-box!important;height:62px!important;min-height:62px!important;max-height:62px!important;padding:0 8px!important;gap:8px!important;align-items:center!important;overflow:hidden!important}
-body>header .bajil-green-brand-box>img{width:86px!important;height:58px!important;min-width:86px!important;min-height:58px!important;flex:0 0 86px!important;object-fit:contain!important}
+body>header .bajil-green-brand-box>img{box-sizing:content-box!important;width:86px!important;height:58px!important;min-width:86px!important;min-height:58px!important;max-width:86px!important;max-height:58px!important;padding:2px!important;border:0!important;flex:0 0 86px!important;object-fit:contain!important;background:#fff!important}
 body>header .bajil-green-brand-box .bajil-brand-copy{min-width:0!important;max-width:100%!important;text-align:center!important}
 @media(max-width:600px){
- body>header .bajil-brand-row{height:62px!important;min-height:62px!important}
+ body>header .bajil-brand-row{height:62px!important;min-height:62px!important;max-height:62px!important}
  body>header .bajil-green-brand-box{height:62px!important;min-height:62px!important;max-height:62px!important;padding:0 6px!important;gap:6px!important}
- body>header .bajil-green-brand-box>img{width:86px!important;height:58px!important;min-width:86px!important;min-height:58px!important;flex-basis:86px!important}
+ body>header .bajil-green-brand-box>img{box-sizing:content-box!important;width:86px!important;height:58px!important;min-width:86px!important;min-height:58px!important;max-width:86px!important;max-height:58px!important;padding:2px!important;flex-basis:86px!important}
 }
 </style>
 </body></html>
