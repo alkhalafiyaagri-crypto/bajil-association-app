@@ -288,13 +288,26 @@ async function seedPreviouslyConfiguredAdmin(page){
   const emptySpecialSchemas=await page.evaluate(()=>({audit:getSectionExportColumns('auditLog',[]),files:getSectionExportColumns('fileLibrary',[])}));
   if(emptySpecialSchemas.audit.join(',')!=='time,user,role,actionType,details'||emptySpecialSchemas.files.join(',')!=='id,name,type,size,category,detectedTables,classificationMode,uploadedAt')throw new Error('V40 empty non-form sections lack stable export headers: '+JSON.stringify(emptySpecialSchemas));
   console.log('PASS: empty audit and file-library sheets retain their complete predefined column schemas');
+  const agLedgerPrint=await page.evaluate(()=>{
+    window.print=()=>{};
+    db.agServices=[{key:'CI-AG-1',noticeNo:'AG-TEST-001',date:'2026-12-08',farmerId:'CI-FARMER',serviceCategory:'مستلزمات ري حديث',itemName:'أنابيب اختبار',qty:4,unitPrice:125,totalAmount:500,paymentMode:'نقداً',dueDate:'2026-12-15'}];
+    const before=typeof window.printAgServicesReport==='function';
+    if(before)window.printAgServicesReport();
+    const root=document.getElementById('bajil-invoice-print-root');
+    const brand=root?.firstElementChild;
+    return {hasAction:before,brandFirst:brand?.classList.contains('bajil-print-brand'),hasLogo:!!brand?.querySelector('img[alt="شعار الجمعية"]'),hasTitle:root?.innerText.includes('سجل عمليات صرف المستلزمات والري الحديث'),hasRecord:root?.innerText.includes('AG-TEST-001'),hasItem:root?.innerText.includes('أنابيب اختبار'),hasTotal:root?.innerText.includes('500')};
+  });
+  if(!agLedgerPrint.hasAction||!agLedgerPrint.brandFirst||!agLedgerPrint.hasLogo||!agLedgerPrint.hasTitle||!agLedgerPrint.hasRecord||!agLedgerPrint.hasItem||!agLedgerPrint.hasTotal)throw new Error('Agricultural supplies/modern irrigation ledger print header or data failed: '+JSON.stringify(agLedgerPrint));
+  console.log('PASS: agricultural supplies and modern irrigation ledger prints as a complete report with the association logo above the title and all selected records');
+  window.__closeBajilPrint?.();
+
   const printCheck=await page.evaluate(()=>{
     window.print=()=>{};
     window.printHtml('<div class="kpi">CARD</div><div class="dashboard-card">CARD2</div><div id="print-business-data">KEEP</div>','V39 print test');
     const root=document.getElementById('bajil-invoice-print-root');
     return {root:!!root,cards:root?.querySelectorAll('.kpi,.dashboard-card').length,content:root?.querySelector('#print-business-data')?.textContent};
   });
-  if(!printCheck.root||printCheck.cards!==0||printCheck.content!=='KEEP')throw new Error('V39 print card exclusion failed: '+JSON.stringify(printCheck));
+  if(!printCheck.root||printCheck.cards!==0||printCheck.content!=='KEEP'||!document.querySelector('#bajil-invoice-print-root')?.firstElementChild?.classList.contains('bajil-print-brand'))throw new Error('V39 print card exclusion/logo-first layout failed: '+JSON.stringify(printCheck));
   console.log('PASS: V39 invoice/report print output excludes dashboard cards and retains business content');
   await page.emulateMedia({media:'print'});
   const directPrintCards=await page.evaluate(()=>{const classes=['kpis','kpi','dashboard-kpis','dashboard-card','stat-card','summary-card','metric-card','display-card'];const nodes=classes.map(c=>{const e=document.createElement('div');e.className=c;document.body.appendChild(e);return e});const marked=document.createElement('div');marked.setAttribute('data-print-exclude','');document.body.appendChild(marked);const result={style:!!document.getElementById('bajil-universal-print-card-exclusion'),hidden:nodes.every(e=>getComputedStyle(e).display==='none')&&getComputedStyle(marked).display==='none'};nodes.forEach(e=>e.remove());marked.remove();return result});
