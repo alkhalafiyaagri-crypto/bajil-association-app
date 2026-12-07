@@ -1630,7 +1630,7 @@ function del(t,v,k){if(currentUser.role==='viewer')return;if(!confirm(t==='finan
 function showStatement(){let id=$('statementFarmer').value;if(!id)return alert('اختر المزارع');let from=$('fromDate').value,to=$('toDate').value,all=db.finance.filter(x=>x.farmerId===id).sort((a,b)=>a.date.localeCompare(b.date)),opening=all.filter(x=>(!from||x.date<from)).reduce((s,x)=>s+x.debit-x.credit,0),list=all.filter(x=>(!from||x.date>=from)&&(!to||x.date<=to));let bal=opening,rows=list.map(x=>{bal+=x.debit-x.credit;return `<tr><td>${esc(x.date)}</td><td>${esc(x.voucher)}</td><td>${esc(x.desc)}</td><td>${x.debit}</td><td>${x.credit}</td><td>${bal.toLocaleString('en-US')}</td></tr>`}).join('');lastStatement=`<h3>كشف حساب ${esc(nameOf(id))} – رقم العضوية ${esc(id)}</h3><p>الرصيد السابق: ${opening.toLocaleString('en-US')}</p><div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>السند</th><th>البيان</th><th>مدين</th><th>دائن</th><th>الرصيد</th></tr></thead><tbody>${rows||'<tr><td colspan="6">لا توجد حركات في الفترة</td></tr>'}</tbody></table></div><b>الرصيد الختامي: ${bal.toLocaleString('en-US')}</b>`;$('statementOut').innerHTML=lastStatement}
 function farmerStatement(id){$('statementFarmer').value=id;document.querySelector('[data-tab=finance]').click();showStatement()}
 function printStatement(){if(!lastStatement)return alert('اعرض كشف الحساب أولاً');printHtml(lastStatement,'كشف حساب')}
-function printVoucher(k){let x=db.finance.find(z=>z.key===k),html=`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2><h3>${x.kind==='receipt'?'سند قبض':'سند صرف'} رقم ${esc(x.voucher)}</h3><p>استلمنا من / صرفنا إلى: ${esc(nameOf(x.farmerId))}</p><p>المبلغ: ${x.amount}</p><p>البيان: ${esc(x.desc)}</p><p>التاريخ: ${esc(x.date)} – طريقة الدفع: ${esc(x.method)}</p>${x.attachment?'<img src=\''+x.attachment+'\' style=\'max-width:260px;max-height:180px\'>':''}<br><p>توقيع المستلم: .................... &nbsp;&nbsp; توقيع أمين الصندوق: ....................</p>`;printHtml(html,'سند')}
+function printVoucher(k){let x=db.finance.find(z=>z.key===k),html=`<h2>جمعية مديرية باجل التعاونية الزراعية</h2><h3>${x.kind==='receipt'?'سند قبض':'سند صرف'} رقم ${esc(x.voucher)}</h3><p>استلمنا من / صرفنا إلى: ${esc(nameOf(x.farmerId))}</p><p>المبلغ: ${x.amount}</p><p>البيان: ${esc(x.desc)}</p><p>التاريخ: ${esc(x.date)} – طريقة الدفع: ${esc(x.method)}</p>${x.attachment?'<img src=\''+x.attachment+'\' style=\'max-width:260px;max-height:180px\'>':''}<br><p>توقيع المستلم: .................... &nbsp;&nbsp; توقيع أمين الصندوق: ....................</p>`;printHtml(html,'سند')}
 function printAssociationSection(){
  const active=document.querySelector('#app .panel.active');
  if(!active){alert('اختر القسم الذي تريد طباعته أولاً');return false}
@@ -1696,7 +1696,7 @@ function printHtml(html,title,options={}){
   const root=document.createElement('div');root.id='bajil-invoice-print-root';
   if(options.onePage)root.classList.add('bajil-one-page');
   if(options.invoiceOnly)root.classList.add('bajil-invoice-only');
-  root.innerHTML='<button type="button" class="bajil-print-close" onclick="window.__closeBajilPrint()">إغلاق معاينة الفاتورة</button><p class="bajil-print-save-note">للحفظ في الهاتف: اختر «حفظ كملف PDF» من شاشة الطباعة ثم اختر مجلد التنزيلات.</p><header class="bajil-print-brand"><img src="'+logo+'" alt="شعار الجمعية"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض – فرع عزلة الخلفية</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div></header><main class="bajil-print-content">'+cleanHtml+'</main>';
+  root.innerHTML='<button type="button" class="bajil-print-close" onclick="window.__closeBajilPrint()">إغلاق معاينة الفاتورة</button><p class="bajil-print-save-note">للحفظ في الهاتف: اختر «حفظ كملف PDF» من شاشة الطباعة ثم اختر مجلد التنزيلات.</p><header class="bajil-print-brand"><img src="'+logo+'" alt="شعار الجمعية"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div></header><main class="bajil-print-content">'+cleanHtml+'</main>';
   document.body.appendChild(root);document.title=title+' - جمعية باجل';
   if(options.onePage){
    const content=root.querySelector('.bajil-print-content');
@@ -2366,7 +2366,7 @@ $('agServiceForm').onsubmit=e=>{
 
 function printAgServiceNotice(k){
  const x=db.agServices.find(z=>z.key===k);if(!x)return;
- const html=`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2>
+ const html=`<h2>جمعية مديرية باجل التعاونية الزراعية</h2>
  <h3>إشعار / فاتورة صرف مركز الخدمات الزراعية رقم ${esc(x.noticeNo)}</h3>
  <p><b>التاريخ:</b> ${esc(x.date)} | <b>المزارع:</b> ${esc(nameOf(x.farmerId))} (${esc(x.farmerId)})</p>
  <p><b>التصنيف:</b> ${esc(x.serviceCategory)} | <b>الصنف:</b> ${esc(x.itemName)} | <b>الكمية:</b> ${fmt(x.qty)}</p>
@@ -2507,7 +2507,7 @@ function printMilkStatement(){
   const net=+d.netLiters||0,due=+d.dueAmount||0,paid=+d.paidAmount||0,rem=Math.max(0,due-paid);
   return `<tr><td>${esc(d.date)}</td><td>${esc(nameOf(d.farmerId))}</td><td>${fmt(d.grossLiters)}</td><td>${fmt(d.spoiledLiters)}</td><td>${esc(d.spoilReason||'—')}</td><td>${fmt(net)}</td><td>${fmt(due)}</td><td>${fmt(paid)}</td><td>${fmt(rem)}</td></tr>`;
  }).join('');
- const html=`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2>
+ const html=`<h2>جمعية مديرية باجل التعاونية الزراعية</h2>
  <h3>كشف توريد واستلام ومستحقات الألبان</h3>
  <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px">
  <thead><tr><th>التاريخ</th><th>المربي</th><th>الإجمالي (لتر)</th><th>التالف</th><th>سبب التلف</th><th>الصافي (لتر)</th><th>المستحق</th><th>المدفوع</th><th>المتبقي</th></tr></thead>
@@ -2944,7 +2944,7 @@ function printPoultryReport(){
   const st=+(x.saleTotal??((+x.soldQty||0)*(+x.sellPrice||0)));
   return `<tr><td>${esc(x.date)}</td><td>${esc(x.buyer)}</td><td>${esc(x.productType)}</td><td>${fmt(x.soldQty)}</td><td>${fmt(st)}</td></tr>`;
  }).join('');
- const html=`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2>
+ const html=`<h2>جمعية مديرية باجل التعاونية الزراعية</h2>
  <h3>تقرير قسم الدواجن ومسلخ الدواجن (الشراء والتجهيز والتسويق)</h3>
  <h4>عمليات الشراء والمذبوحة في المسلخ</h4>
  <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px">
@@ -3078,7 +3078,7 @@ function renderBeeOps(){
 function printBeeReport(){
  const hRows=db.beeHives.map(x=>`<tr><td>${esc(nameOf(x.farmerId))}</td><td>${esc(x.hiveType)}</td><td>${fmt(x.hiveCount)}</td><td>${fmt(x.activeHives)}</td><td>${esc(x.apiaryLocation||'—')}</td><td>${esc(x.date)}</td></tr>`).join('');
  const oRows=db.beeOperations.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.opType)}</td><td>${esc(x.farmerId?nameOf(x.farmerId):'خارجي')}</td><td>${esc(x.itemDesc)}</td><td>${fmt(x.qty)}</td><td>${fmt(x.totalAmount||0)}</td></tr>`).join('');
- printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2><h3>تقرير وحدة النحل وإنتاج العسل</h3>
+ printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية</h2><h3>تقرير وحدة النحل وإنتاج العسل</h3>
  <h4>المناحل وخلايا النحل</h4><table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th>النحال</th><th>نوع الخلايا</th><th>العدد</th><th>المنتجة</th><th>الموقع</th><th>التاريخ</th></tr></thead><tbody>${hRows||'<tr><td colspan="6">لا توجد بيانات</td></tr>'}</tbody></table><br>
  <h4>إنتاج العسل ومستلزمات المناحل</h4><table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th>التاريخ</th><th>العملية</th><th>النحال/العميل</th><th>البيان</th><th>الكمية</th><th>الإجمالي</th></tr></thead><tbody>${oRows||'<tr><td colspan="6">لا توجد بيانات</td></tr>'}</tbody></table>`,'تقرير وحدة النحل');
 }
@@ -3167,7 +3167,7 @@ function renderSeedBank(q=''){
 }
 function printSeedBankReport(){
  const rows=db.seedBankMoves.map(x=>`<tr><td>${esc(x.code||'')}</td><td>${esc(x.date)}</td><td>${esc(x.moveType)}</td><td>${esc(nameOf(x.farmerId))}</td><td>${esc(x.seedName)}</td><td>${fmt(x.qtyKg)}</td><td>${esc(x.dealMode)}</td></tr>`).join('');
- printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2><h3>كشف حركات وأرصدة بنك البذور</h3>
+ printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية</h2><h3>كشف حركات وأرصدة بنك البذور</h3>
  <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th>السند</th><th>التاريخ</th><th>الحركة</th><th>المزارع</th><th>البذور</th><th>الكمية (كجم)</th><th>التعامل</th></tr></thead><tbody>${rows||'<tr><td colspan="7">لا توجد حركات</td></tr>'}</tbody></table>`,'تقرير بنك البذور');
 }
 
@@ -3327,7 +3327,7 @@ function updateDieselMechSummaryKpi(balL,hrs){
 function printDieselMechReport(){
  const dRows=db.dieselMoves.map(x=>`<tr><td>${esc(x.code||'')}</td><td>${esc(x.date)}</td><td>${esc(x.moveType)}</td><td>${esc(x.farmerId?nameOf(x.farmerId):'الجمعية')}</td><td>${fmt(x.liters)}</td><td>${fmt(x.totalAmount||0)}</td></tr>`).join('');
  const mRows=db.mechOps.map(x=>`<tr><td>${esc(x.code||'')}</td><td>${esc(x.date)}</td><td>${esc(nameOf(x.farmerId))}</td><td>${esc(x.machineName)}</td><td>${fmt(x.hours)}</td><td>${fmt(x.totalAmount||0)}</td></tr>`).join('');
- printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2><h3>تقرير وحدة الديزل والميكنة الزراعية</h3>
+ printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية</h2><h3>تقرير وحدة الديزل والميكنة الزراعية</h3>
  <h4>حركات وقود الديزل</h4><table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th>السند</th><th>التاريخ</th><th>الحركة</th><th>المستفيد</th><th>الكمية (لتر)</th><th>الإجمالي</th></tr></thead><tbody>${dRows||'<tr><td colspan="6">لا توجد بيانات</td></tr>'}</tbody></table><br>
  <h4>تشغيل الميكنة الزراعية</h4><table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th>السند</th><th>التاريخ</th><th>المزارع</th><th>الآلية</th><th>الساعات</th><th>الإجمالي</th></tr></thead><tbody>${mRows||'<tr><td colspan="6">لا توجد بيانات</td></tr>'}</tbody></table>`,'تقرير الديزل والميكنة');
 }
@@ -3432,7 +3432,7 @@ function printMarketingReport(){
   const nm=+(x.netMargin??(st-(+x.costAndExpense||0)));
   return `<tr><td>${esc(x.code||'')}</td><td>${esc(x.date)}</td><td>${esc(x.itemDesc)}</td><td>${esc(x.buyerName)}</td><td>${esc(x.channel)}</td><td>${fmt(x.qty)}</td><td>${fmt(st)}</td><td>${fmt(nm)}</td></tr>`;
  }).join('');
- printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2><h3>تقرير وحدة التسويق بالجمعية</h3>
+ printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية</h2><h3>تقرير وحدة التسويق بالجمعية</h3>
  <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th>الرقم</th><th>التاريخ</th><th>الصنف</th><th>العميل</th><th>القناة</th><th>الكمية</th><th>إجمالي البيع</th><th>صافي الهامش</th></tr></thead><tbody>${rows||'<tr><td colspan="8">لا توجد بيانات</td></tr>'}</tbody></table>`,'تقرير وحدة التسويق');
 }
 
@@ -3493,7 +3493,7 @@ function renderInitiatives(q=''){
 }
 function printInitiativesReport(){
  const rows=db.communityInitiatives.map(x=>`<tr><td>${esc(x.code||'')}</td><td>${esc(x.title)}</td><td>${esc(x.location)}</td><td>${esc(x.coordinator)}</td><td>${fmt(x.beneficiaries)}</td><td>${fmt(x.budget)}</td><td>${fmt(x.spentAmount)}</td><td>${esc(x.status)}</td></tr>`).join('');
- printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2><h3>تقرير وحدة المبادرات المجتمعية</h3>
+ printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية</h2><h3>تقرير وحدة المبادرات المجتمعية</h3>
  <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th>الكود</th><th>المبادرة</th><th>الموقع</th><th>المنسق</th><th>المستفيدون</th><th>الميزانية</th><th>المصروف</th><th>الحالة</th></tr></thead><tbody>${rows||'<tr><td colspan="8">لا توجد مبادرات</td></tr>'}</tbody></table>`,'تقرير المبادرات المجتمعية');
 }
 
@@ -3653,7 +3653,7 @@ function printSmartAccountingReport(){
  runSmartAccountingEngine(false);
  const deptHtml=$('smartDeptLedgerRows')?$('smartDeptLedgerRows').innerHTML:'';
  const tbHtml=$('smartTrialBalanceRows')?$('smartTrialBalanceRows').innerHTML:'';
- printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2>
+ printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية</h2>
  <h3>التقرير المحاسبي الذكي وميزان الأقسام والحسابات</h3>
  <h4>ملخص الأقسام والوحدات</h4>
  <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px">
@@ -3748,7 +3748,7 @@ function renderFinDirector(q=''){
 }
 function printFinDirectorReport(){
  const rows=(db.finDirectorOrders||[]).map(x=>`<tr><td>${esc(x.code||'')}</td><td>${esc(x.date)}</td><td>${esc(x.directorName)}</td><td>${esc(x.accountantName)}</td><td>${esc(x.actionType)}</td><td>${esc(x.dept)}</td><td>${fmt(x.amount)}</td><td>${esc(x.status)}</td></tr>`).join('');
- printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2><h3>تقرير قسم مدير الوحدة المالية</h3>
+ printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية</h2><h3>تقرير قسم مدير الوحدة المالية</h3>
  <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th>الرقم</th><th>التاريخ</th><th>مدير الوحدة المالية</th><th>المحاسب التابع</th><th>الإجراء</th><th>القسم</th><th>المبلغ</th><th>الحالة</th></tr></thead><tbody>${rows||'<tr><td colspan="8">لا توجد بيانات</td></tr>'}</tbody></table>`,'تقرير مدير الوحدة المالية');
 }
 
@@ -3810,7 +3810,7 @@ function renderFinAccountant(q=''){
 }
 function printFinAccountantReport(){
  const rows=(db.finAccountantEntries||[]).map(x=>`<tr><td>${esc(x.code||'')}</td><td>${esc(x.date)}</td><td>${esc(x.accountantName)}</td><td>${esc(x.entryType)}</td><td>${esc(x.debitAcc)}</td><td>${esc(x.creditAcc)}</td><td>${fmt(x.amount)}</td><td>${esc(x.auditStatus)}</td></tr>`).join('');
- printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2><h3>تقرير قسم المحاسب المالي (يتبع مدير الوحدة المالية)</h3>
+ printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية</h2><h3>تقرير قسم المحاسب المالي (يتبع مدير الوحدة المالية)</h3>
  <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th>الرقم</th><th>التاريخ</th><th>المحاسب المالي</th><th>النوع</th><th>من حساب</th><th>إلى حساب</th><th>المبلغ</th><th>الحالة</th></tr></thead><tbody>${rows||'<tr><td colspan="8">لا توجد بيانات</td></tr>'}</tbody></table>`,'تقرير المحاسب المالي');
 }
 
@@ -3899,7 +3899,7 @@ function renderUnifiedAccountantInUnit(){
 function printUnifiedFinUnitReport(){
  const dirHtml=$('finDirectorRows')?$('finDirectorRows').innerHTML:'';
  const accHtml=$('finAccountantRows')?$('finAccountantRows').innerHTML:'';
- printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2>
+ printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية</h2>
  <h3>التقرير الموحد للوحدة المالية (المدير المالي والمحاسب المالي)</h3>
  <h4>أولاً: اعتمادات وتوجيهات المدير المالي</h4>
  <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px">
@@ -4044,7 +4044,7 @@ function printMasterFinancialUnitReport(){
  renderMasterFinancialUnit('');
  const deptsHtml=$('mfuAllDeptsRows')?$('mfuAllDeptsRows').innerHTML:'';
  const ledgerHtml=$('mfuRecentLedgerRows')?$('mfuRecentLedgerRows').innerHTML:'';
- printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2>
+ printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية</h2>
  <h3>التقرير المالي الشامل للوحدة المالية (المركز المالي للجمعية)</h3>
  <p><b>إجمالي إيرادات الصندوق:</b> ${$('mfuCashIn')?.textContent||'0'} | <b>إجمالي مصروفات الصندوق:</b> ${$('mfuCashOut')?.textContent||'0'} | <b>صافي الصندوق:</b> ${$('mfuCashNet')?.textContent||'0'}</p>
  <h4>1) الموقف المالي لجميع أقسام ووحدات الجمعية</h4>
