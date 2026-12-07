@@ -233,7 +233,8 @@ const DBKEY='bajil_khalfiyah_v11', OLDKEY='bajil_khalfiyah_v10';
   await page.locator('[data-tab="smartAccounting"]').click();
   const smartVisible=await page.locator('#smartAccounting').isVisible();
   if(!smartVisible||!(await page.evaluate(()=>typeof window.runSmartAccountingEngine==='function')))throw new Error('V38 smart accounting panel is not available');
-  console.log('PASS: V38 smart accounting panel is accessible from the application navigation');\n
+  console.log('PASS: V38 smart accounting panel is accessible from the application navigation');
+
   const exportCheck=await page.evaluate(()=>{
     const form=[...document.querySelectorAll('#marketingUnit form input[name],#marketingUnit form select[name],#marketingUnit form textarea[name]')].map(x=>x.name).filter((x,i,a)=>x&&a.indexOf(x)===i);
     const record={};for(const k of form)record[k]='sample';record.unrelatedForeignField='MUST_NOT_EXPORT';record.password='MUST_NOT_EXPORT';
