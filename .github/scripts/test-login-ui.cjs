@@ -54,7 +54,7 @@ async function initializeAdmin(page){
   await page.locator('#followupForm [name="subject"]').fill('متابعة اختبار القسم المرتبط بعد التعديل');
   await page.locator('#followupForm button[type="submit"], #followupForm button:not([type])').click();
   await page.waitForFunction(()=>db.followup.some(x=>x.subject==='متابعة اختبار القسم المرتبط بعد التعديل'));
-  page.on('dialog',dialog=>dialog.accept());
+  
   await page.locator('#followupRows tr').filter({hasText:'متابعة اختبار القسم المرتبط بعد التعديل'}).locator('button').filter({hasText:'حذف'}).click();
   await page.waitForFunction(()=>!db.followup.some(x=>x.subject.includes('متابعة اختبار القسم المرتبط')));
   console.log('PASS: follow-up lists all 19 allowed departments/units by name only and supports create, edit, search/list and delete without linking an individual record');
