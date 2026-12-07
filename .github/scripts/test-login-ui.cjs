@@ -4,14 +4,24 @@ const fs = require('fs');
 const source = fs.readFileSync('bajil_android_project/app/src/main/assets/index.html','utf8');
 const TEST_ADMIN_PASSWORD='Bajil-CI-Admin-2026';
 const DBKEY='bajil_khalfiyah_v11', OLDKEY='bajil_khalfiyah_v10';
-async function initializeAdmin(page){
- await page.locator('#adminSetupBox').waitFor({state:'visible',timeout:8000});
- page.on('dialog',dialog=>dialog.accept());
- await page.locator('#setupAdminUsername').fill('الخلفية');
- await page.locator('#setupAdminPassword').fill(TEST_ADMIN_PASSWORD);
- await page.locator('#setupAdminConfirm').fill(TEST_ADMIN_PASSWORD);
- await page.locator('#setupAdminButton').click();
- await page.waitForFunction(key=>{const d=JSON.parse(localStorage.getItem(key)||'{}');return d.users?.some(u=>u.username==='الخلفية'&&u.passwordHash&&!u.password)},DBKEY);
+async function seedPreviouslyConfiguredAdmin(page){
+ const credential=await page.evaluate(async password=>await createPasswordRecord(password),TEST_ADMIN_PASSWORD);
+ await page.evaluate(({key,credential})=>{
+  const data=JSON.parse(localStorage.getItem(key)||'{}');
+  data.users=[{username:'الخلفية',role:'admin',active:true,...credential}];
+  localStorage.setItem(key,JSON.stringify(data));
+ },{key:DBKEY,credential});
+ await page.reload({waitUntil:'load'});
+ await page.waitForTimeout(100);
+ const direct=await page.evaluate(()=>({
+  setupHidden:document.querySelector('#adminSetupBox')?.hidden===true,
+  loginVisible:!document.querySelector('#loginFields')?.hidden,
+  username:document.querySelector('#loginUser')?.value,
+  password:document.querySelector('#loginPass')?.value
+ }));
+ if(!direct.setupHidden||!direct.loginVisible||direct.username||direct.password)
+  throw new Error('Direct login must be shown with blank credential fields and no account-creation screen: '+JSON.stringify(direct));
+ console.log('PASS: direct login is shown, account setup is hidden, and saved credentials are not exposed');
 }
 (async()=>{
  const browser=await chromium.launch({headless:true});
@@ -28,14 +38,14 @@ async function initializeAdmin(page){
   const loginFrame=await page.evaluate(()=>({top:document.querySelector('#login').getBoundingClientRect().top,height:document.querySelector('#login').getBoundingClientRect().height,viewport:innerHeight,padding:getComputedStyle(document.body).paddingTop,cardMargin:getComputedStyle(document.querySelector('#login .loginbox')).marginTop}));
   if(loginFrame.top!==0||loginFrame.height<loginFrame.viewport||loginFrame.padding!=='0px'||loginFrame.cardMargin!=='0px')throw new Error('Login screen still has an unwanted top gap: '+JSON.stringify(loginFrame));
   console.log('PASS: login green background fills the complete mobile viewport with zero top margin');
-  await initializeAdmin(page);
+  await seedPreviouslyConfiguredAdmin(page);
   await page.locator('#loginUser').fill('الخلفية');
   await page.locator('#loginPass').fill(TEST_ADMIN_PASSWORD);
   await page.locator('#loginSubmitButton').click();
   await page.waitForTimeout(700);
   const state=await page.evaluate(()=>({loginDisplay:getComputedStyle(document.querySelector('#login')).display,appDisplay:getComputedStyle(document.querySelector('#app')).display,error:document.querySelector('#loginError')?.textContent,loginType:typeof login,user:document.querySelector('#loginUser')?.value,passLength:document.querySelector('#loginPass')?.value.length}));
   if(state.appDisplay==='none'||state.loginDisplay!=='none')throw new Error('Real UI click did not complete login: '+JSON.stringify(state)+'; console='+consoleErrors.join(' | ')+'; pageErrors='+pageErrors.join(' | '));
-  console.log('PASS: real rendered login button click opens the app on a fresh install');
+  console.log('PASS: real rendered login button click opens the app with the previously configured administrator account');
   await page.locator('[data-tab="followup"]').click();
   const followupSchema=await page.evaluate(()=>{const select=document.querySelector('#followupForm select[name="department"]');return{options:[...select.options].map(o=>({text:o.textContent.trim(),value:o.value})),nav:[...document.querySelectorAll('.tab[data-tab]')].map(b=>b.textContent.trim()),helper:document.querySelector('#followupForm .field small')?.textContent||''}});
   const expectedDepartments=['المزارعون','المحاصيل والتقارير','قسم المتابعة','الزراعة التعاقدية','القروض والتمويل','المخزون','بنك البذور','مركز الخدمات الزراعية','الثروة الحيوانية','العيادة البيطرية','تجميع وتسويق الألبان','الدواجن ومسلخ الدواجن','وحدة النحل وإنتاج العسل','وحدة الديزل والميكنة','الوحدة المالية (المركز المالي الشامل)','الوحدة المالية: قسم المدير المالي','وحدة التسويق بالجمعية','وحدة المبادرات المجتمعية','الهيئة الإدارية والوحدات'];
