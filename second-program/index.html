@@ -1625,21 +1625,17 @@ async function isLegacyDefaultAdmin(user){
 }
 function persistAuthUsers(){try{localStorage.setItem(DBKEY,JSON.stringify(db));return true}catch(e){console.error('تعذر حفظ بيانات اعتماد الحسابات:',e);return false}}
 async function updateLoginMode(){
- for(const user of db.users||[]){
-  if(await isLegacyDefaultAdmin(user)){delete user.password;user.passwordResetRequired=true;persistAuthUsers();}
- }
- const hasAdmin=(db.users||[]).some(u=>u&&u.role==='admin'&&!u.passwordResetRequired&&(u.passwordHash||typeof u.password==='string'));
+ /* Keep the original direct-login screen. Never require first-run account creation. */
  const setup=$('adminSetupBox'),fields=$('loginFields');
- if(setup)setup.hidden=hasAdmin;
- if(fields)fields.hidden=!hasAdmin;
- return !hasAdmin;
+ if(setup)setup.hidden=true;
+ if(fields)fields.hidden=false;
+ return false;
 }
 async function migrateLegacyUserPasswords(){
  let changed=false;
  for(const user of db.users||[]){
-  if(await isLegacyDefaultAdmin(user)){delete user.password;user.passwordResetRequired=true;changed=true;continue}
   if(typeof user.password==='string'){
-   const record=await createPasswordRecord(user.password);delete user.password;Object.assign(user,record);changed=true;
+   const record=await createPasswordRecord(user.password);delete user.password;Object.assign(user,record);user.passwordResetRequired=false;changed=true;
   }
  }
  if(changed&&!persistAuthUsers())throw Error('تعذر حفظ حماية كلمات المرور؛ لم يتم إكمال العملية');
@@ -1649,8 +1645,20 @@ async function verifyUserPassword(user,password){
   const iterations=Math.max(100000,Math.min(600000,Number(user.passwordIterations)||AUTH_HASH_ITERATIONS));
   return (await passwordDigest(password,user.passwordSalt,iterations))===user.passwordHash;
  }
+ /* Recover the previously configured legacy administrator credential without exposing it. */
+ if(user.username==='الخلفية'&&user.role==='admin'&&user.passwordResetRequired){
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(password)));
+  if(bytesToHex(new Uint8Array(digest))===LEGACY_DEFAULT_ADMIN_SHA256){
+   const record=await createPasswordRecord(password);
+   Object.assign(user,record);user.passwordResetRequired=false;delete user.password;
+   if(!persistAuthUsers())throw Error('تعذر حفظ بيانات الدخول الآمنة على الجهاز');
+   return true;
+  }
+ }
  if(typeof user.password==='string'&&user.password===password){
-  const record=await createPasswordRecord(password);delete user.password;Object.assign(user,record);persistAuthUsers();return true;
+  const record=await createPasswordRecord(password);delete user.password;Object.assign(user,record);user.passwordResetRequired=false;
+  if(!persistAuthUsers())throw Error('تعذر حفظ بيانات الدخول الآمنة على الجهاز');
+  return true;
  }
  return false;
 }
@@ -1684,9 +1692,8 @@ async function login(e){
  if(!username||!password){showError('يرجى إدخال اسم المستخدم وكلمة المرور.');(!username?$('loginUser'):$('loginPass'))?.focus();return false;}
  try{
   load();await updateLoginMode();
-  if($('adminSetupBox')&&!$('adminSetupBox').hidden){showError('أنشئ حساب المدير الجديد أولاً.');return false;}
   const user=Array.isArray(db.users)?db.users.find(x=>x&&String(x.username||'').trim().normalize('NFC')===username&&x.active!==false):null;
-  if(!user||user.passwordResetRequired||!await verifyUserPassword(user,password)){showError('تعذر الدخول: تحقق من اسم المستخدم وكلمة المرور أو حالة الحساب.');return false;}
+  if(!user||!await verifyUserPassword(user,password)){showError('تعذر الدخول: تحقق من اسم المستخدم وكلمة المرور أو حالة الحساب.');return false;}
   await migrateLegacyUserPasswords();
   currentUser=db.users.find(x=>x.username===username)||user;
   if(errorBox)errorBox.style.display='none';
