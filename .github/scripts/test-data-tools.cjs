@@ -66,6 +66,7 @@ check('V40 export schema includes every form field even when the section has no 
 check('V40 export headers always combine Arabic and English labels',source.includes("return arabic+' / '+english"));
 check('V40 XLSX writer explicitly emits a real XLSX workbook',source.includes("{bookType:'xlsx',compression:true}"));
 check('V40 section field schemas are mapped to their own forms for stable order',source.includes('const exportFormMap='));
+check('V40 empty audit/file-library sheets retain explicit stable schemas',source.includes("const exportStaticFields={auditLog:['time','user','role','actionType','details'],fileLibrary:['id','name','type','size','category','detectedTables','classificationMode','uploadedAt']}"));
 check('V39 invoice and report printing always strips display cards',source.includes('Always remove dashboard/statistic display cards')&&source.includes('.summary-card,.metric-card,.display-card,[data-print-exclude]'));
 check('V39 section print CSS hides dashboard display cards',source.includes('.dashboard-kpis,.dashboard-card,.stat-card,.summary-card,.metric-card,.display-card,[data-print-exclude]{display:none!important}'));
 console.log('All data management regression checks passed.');
