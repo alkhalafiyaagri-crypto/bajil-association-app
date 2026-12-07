@@ -246,6 +246,9 @@ const DBKEY='bajil_khalfiyah_v11', OLDKEY='bajil_khalfiyah_v10';
   const emptyExportSchema=await page.evaluate(()=>{const form=[...document.querySelectorAll('#marketingForm input[name],#marketingForm select[name],#marketingForm textarea[name]')].filter(x=>!['hidden','submit','button','reset'].includes(String(x.type||'').toLowerCase())).map(x=>x.name).filter((x,i,a)=>x&&a.indexOf(x)===i);const columns=getSectionExportColumns('marketingOps',[]);const header=columns.length?getSectionExportHeader('marketingOps',columns[0]):'';return{form,columns,header}});
   if(!emptyExportSchema.form.length||JSON.stringify(emptyExportSchema.columns)!==JSON.stringify(emptyExportSchema.form)||!emptyExportSchema.header.includes(' / '))throw new Error('V40 empty-section export does not preserve all bilingual ordered headers: '+JSON.stringify(emptyExportSchema));
   console.log('PASS: empty sections export every form field in original order with Arabic/English headers');
+  const emptySpecialSchemas=await page.evaluate(()=>({audit:getSectionExportColumns('auditLog',[]),files:getSectionExportColumns('fileLibrary',[])}));
+  if(emptySpecialSchemas.audit.join(',')!=='time,user,role,actionType,details'||emptySpecialSchemas.files.join(',')!=='id,name,type,size,category,detectedTables,classificationMode,uploadedAt')throw new Error('V40 empty non-form sections lack stable export headers: '+JSON.stringify(emptySpecialSchemas));
+  console.log('PASS: empty audit and file-library sheets retain their complete predefined column schemas');
   const printCheck=await page.evaluate(()=>{
     window.print=()=>{};
     window.printHtml('<div class="kpi">CARD</div><div class="dashboard-card">CARD2</div><div id="print-business-data">KEEP</div>','V39 print test');
