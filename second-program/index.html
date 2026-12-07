@@ -4245,5 +4245,16 @@ window.addEventListener('load',()=>{
  if(bridge()&&typeof bridge().printPage==='function')window.print=function(){bridge().printPage()};
 })();
 </script>
+<style id="bajil-green-brand-equal-height-final">
+/* مساواة ارتفاع الإطار الأخضر بإطار الشعار الأبيض دون تغيير أبعاد صورة الشعار */
+body>header .bajil-brand-row{min-height:66px!important;height:auto!important;align-items:center!important}
+body>header .bajil-green-brand-box{box-sizing:border-box!important;height:66px!important;min-height:66px!important;max-height:66px!important;padding:0 8px!important;gap:8px!important;align-items:center!important;overflow:hidden!important}
+body>header .bajil-green-brand-box>img{box-sizing:content-box!important;width:86px!important;height:58px!important;min-width:86px!important;max-width:86px!important;min-height:58px!important;max-height:58px!important;padding:2px!important;flex:0 0 86px!important;object-fit:contain!important}
+body>header .bajil-green-brand-box .bajil-brand-copy{min-width:0!important;max-width:100%!important;text-align:center!important}
+@media(max-width:600px){
+ body>header .bajil-green-brand-box{height:66px!important;min-height:66px!important;max-height:66px!important;padding:0 6px!important;gap:6px!important}
+ body>header .bajil-green-brand-box>img{width:86px!important;height:58px!important;min-width:86px!important;max-width:86px!important;min-height:58px!important;max-height:58px!important;flex-basis:86px!important}
+}
+</style>
 </body></html>
 <!-- v23 strict zero-top-login, atomic restore/import, offline CSV and Excel, print, smart file categorization -->
