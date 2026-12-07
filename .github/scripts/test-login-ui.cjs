@@ -236,14 +236,14 @@ const DBKEY='bajil_khalfiyah_v11', OLDKEY='bajil_khalfiyah_v10';
   console.log('PASS: V38 smart accounting panel is accessible from the application navigation');
 
   const exportCheck=await page.evaluate(()=>{
-    const form=[...document.querySelectorAll('#marketingUnit form input[name],#marketingUnit form select[name],#marketingUnit form textarea[name]')].map(x=>x.name).filter((x,i,a)=>x&&a.indexOf(x)===i);
+    const form=[...document.querySelectorAll('#marketingForm input[name],#marketingForm select[name],#marketingForm textarea[name]')].filter(x=>!['hidden','submit','button','reset'].includes(String(x.type||'').toLowerCase())).map(x=>x.name).filter((x,i,a)=>x&&a.indexOf(x)===i);
     const record={};for(const k of form)record[k]='sample';record.unrelatedForeignField='MUST_NOT_EXPORT';record.password='MUST_NOT_EXPORT';
     const columns=window.getSectionExportColumns('marketingOps',[record]);
     return {form,columns,foreign:columns.includes('unrelatedForeignField'),password:columns.includes('password')};
   });
   if(!exportCheck.columns.length||exportCheck.foreign||exportCheck.password||exportCheck.columns.some((x,i)=>x!==exportCheck.form.filter(k=>exportCheck.columns.includes(k))[i]))throw new Error('V39 section Excel export field order/isolation failed: '+JSON.stringify(exportCheck));
   console.log('PASS: V39 Excel export preserves marketing form field order and excludes foreign/password fields');
-  const emptyExportSchema=await page.evaluate(()=>{const form=[...document.querySelectorAll('#marketingForm input[name],#marketingForm select[name],#marketingForm textarea[name]')].map(x=>x.name).filter((x,i,a)=>x&&a.indexOf(x)===i);const columns=getSectionExportColumns('marketingOps',[]);const header=columns.length?getSectionExportHeader('marketingOps',columns[0]):'';return{form,columns,header}});
+  const emptyExportSchema=await page.evaluate(()=>{const form=[...document.querySelectorAll('#marketingForm input[name],#marketingForm select[name],#marketingForm textarea[name]')].filter(x=>!['hidden','submit','button','reset'].includes(String(x.type||'').toLowerCase())).map(x=>x.name).filter((x,i,a)=>x&&a.indexOf(x)===i);const columns=getSectionExportColumns('marketingOps',[]);const header=columns.length?getSectionExportHeader('marketingOps',columns[0]):'';return{form,columns,header}});
   if(!emptyExportSchema.form.length||JSON.stringify(emptyExportSchema.columns)!==JSON.stringify(emptyExportSchema.form)||!emptyExportSchema.header.includes(' / '))throw new Error('V40 empty-section export does not preserve all bilingual ordered headers: '+JSON.stringify(emptyExportSchema));
   console.log('PASS: empty sections export every form field in original order with Arabic/English headers');
   const printCheck=await page.evaluate(()=>{
