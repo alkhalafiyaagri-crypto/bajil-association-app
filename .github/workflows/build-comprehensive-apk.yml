@@ -564,3 +564,5 @@ jobs:
           path: bajil_android_project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
+
+# CI: verify logo-first one-page invoice and repeated branding on paginated agricultural supplies ledger.
