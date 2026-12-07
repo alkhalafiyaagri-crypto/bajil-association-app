@@ -566,3 +566,5 @@ jobs:
           retention-days: 30
 
 # CI: verify logo-first one-page invoice and repeated branding on paginated agricultural supplies ledger.
+
+# Re-run CI for the final invoice one-page header fit and multi-page ledger header fix.
