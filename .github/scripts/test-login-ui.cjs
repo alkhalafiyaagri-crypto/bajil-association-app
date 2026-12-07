@@ -299,7 +299,7 @@ async function seedPreviouslyConfiguredAdmin(page){
   });
   if(!agLedgerPrint.hasAction||!agLedgerPrint.brandFirst||!agLedgerPrint.hasLogo||!agLedgerPrint.hasTitle||!agLedgerPrint.hasRecord||!agLedgerPrint.hasItem||!agLedgerPrint.hasTotal)throw new Error('Agricultural supplies/modern irrigation ledger print header or data failed: '+JSON.stringify(agLedgerPrint));
   console.log('PASS: agricultural supplies and modern irrigation ledger prints as a complete report with the association logo above the title and all selected records');
-  window.__closeBajilPrint?.();
+  await page.evaluate(()=>window.__closeBajilPrint?.());
 
   const printCheck=await page.evaluate(()=>{
     window.print=()=>{};
