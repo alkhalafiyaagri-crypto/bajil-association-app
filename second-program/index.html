@@ -658,8 +658,8 @@ body{background-color:#c9f1ca!important;background-image:linear-gradient(135deg,
  #app .panel.active{box-sizing:border-box!important;padding:2mm!important}
 }
 /* تكبير بسيط لاسم الجمعية مع الحفاظ على الشعار وأبعاده وموضعه */
-body>header .bajil-brand-copy h1{font-size:clamp(12.5px,1.6vw,21px)!important;line-height:1.4!important}
-#login .loginbox h2{font-size:14px!important;line-height:1.45!important}
+body>header .bajil-brand-copy h1{font-size:clamp(14px,1.85vw,24px)!important;line-height:1.4!important}
+#login .loginbox h2{font-size:15.5px!important;line-height:1.45!important}
 </style>
 </head><body>
 <div id="login"><form class="loginbox" id="associationLoginForm" novalidate><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><div class="field"><label>اسم المستخدم</label><input id="loginUser" type="text" value="" autocomplete="off" autocapitalize="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button id="loginSubmitButton" type="button" style="width:100%">تسجيل الدخول</button><p class="muted">أدخل اسم المستخدم وكلمة المرور للوصول إلى المنظومة</p></form></div>
@@ -1807,7 +1807,18 @@ function downloadCSV(rows,name,key=''){if(!rows||!rows.length)return alert('لا
 const aliases={id:['رقم العضوية','العضوية','كود المزارع','farmerid','id','member id'],name:['اسم المزارع','المزارع','الاسم','name','farmer name'],village:['القرية','المحل','village'],isolation:['العزلة','isolation'],district:['المديرية','district'],governorate:['المحافظة','governorate'],phone:['الهاتف','رقم الهاتف','الجوال','phone'],cardType:['نوع البطاقة','نوع الوثيقة','card type','cardtype'],cardNumber:['رقم البطاقة','رقم الوثيقة','رقم الهوية','card number','cardnumber','national id'],membership:['الانتساب','الحالة','عضوية الجمعية','membership'],farmerId:['رقم العضوية','العضوية','كود المزارع','farmerid','id'],type:['المحصول','نوع المحصول','crop','crop type'],otherType:['محصول آخر','اسم المحصول'],area:['المساحة','المساحة هكتار','area'],seed:['البذور','كمية البذور','seed'],yield:['الإنتاج','الانتاج','الإنتاج كجم','yield'],season:['الموسم','الموسم الزراعي','season'],date:['التاريخ','تاريخ التسجيل','date'],code:['الكود','كود الصنف','code'],qty:['الكمية','الرصيد','qty','quantity'],unit:['الوحدة','unit'],desc:['البيان','الوصف','التفاصيل','description'],debit:['مدين','مديونية','قرض','debit'],credit:['دائن','سداد','credit'],amount:['المبلغ','amount'],status:['الحالة','status']};
 function norm(s){return String(s??'').trim().toLowerCase().replace(/[ًٌٍَُِّْـ]/g,'').replace(/[\s_\-\/]/g,'')}
 function headerHasAlias(header,list){const h=norm(header);return list.some(a=>{const n=norm(a);return h===n||h.startsWith(n)||h.endsWith(n)})}
-function guessTarget(headers){if(headers.some(x=>headerHasAlias(x,aliases.type))&&headers.some(x=>headerHasAlias(x,aliases.area)))return'crops';if(headers.some(x=>headerHasAlias(x,aliases.code))&&headers.some(x=>headerHasAlias(x,aliases.qty)))return'inventory';if(headers.some(x=>headerHasAlias(x,aliases.id))&&headers.some(x=>headerHasAlias(x,aliases.name)))return'farmers';if(headers.some(x=>headerHasAlias(x,aliases.debit))||headers.some(x=>headerHasAlias(x,aliases.credit)))return'finance';return''}
+function guessTarget(headers){
+ const has=(field)=>headers.some(x=>headerHasAlias(x,aliases[field]||[]));
+ const scores={
+  farmers:(has('id')?2:0)+(has('name')?2:0)+(has('village')?1:0)+(has('phone')?1:0),
+  crops:(has('farmerId')?2:0)+(has('type')?2:0)+(has('area')?2:0)+(has('seed')?1:0),
+  inventory:(has('code')?2:0)+(has('name')?1:0)+(has('qty')?2:0)+(has('unit')?1:0),
+  finance:(has('farmerId')?2:0)+(has('debit')?2:0)+(has('credit')?2:0)+(has('desc')?1:0)+(has('date')?1:0)
+ };
+ const ranked=Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+ if(!ranked.length||ranked[0][1]<4||ranked[0][1]===ranked[1][1])return'';
+ return ranked[0][0];
+}
 function mapRow(row,target){let out={};for(let field of Object.keys(aliases)){if(target==='farmers'&&!['id','name','village','isolation','district','governorate','phone','cardType','cardNumber','membership','status'].includes(field))continue;if(target==='crops'&&!['farmerId','type','otherType','area','seed','yield','season','date'].includes(field))continue;if(target==='inventory'&&!['code','name','qty','unit'].includes(field))continue;if(target==='finance'&&!['farmerId','desc','debit','credit','amount','date'].includes(field))continue;let key=Object.keys(row).find(k=>headerHasAlias(k,aliases[field]));if(key!==undefined)out[field]=row[key]}
 if(target==='farmers'){out.id=String(out.id??'').trim();out.name=String(out.name??'').trim();out.village=String(out.village??'').trim();out.isolation=String(out.isolation??'').trim()||'الخلفية';out.district=String(out.district??'').trim()||'باجل';out.governorate=String(out.governorate??'').trim()||'الحديدة';out.cardType=String(out.cardType??'').trim();out.cardNumber=String(out.cardNumber??'').trim();out.membership=String(out.membership||'').includes('غير')?'غير منتسب للجمعية':'منتسب للجمعية'}
 if(target==='crops'){out.farmerId=String(out.farmerId??'').trim();out.type=String(out.type??'').trim()||'محصول آخر';out.area=+out.area||0;out.seed=+out.seed||0;out.yield=+out.yield||0;out.date=excelDate(out.date)||today();out.key=uid()}
@@ -1825,18 +1836,26 @@ function targetFromSheetName(name){
  return Object.keys(map).find(k=>map[k].some(n=>norm(n)===norm(name)))||'';
 }
 function buildWorkbookImportPlans(wb,chosen='auto'){
- const plans=[],seen=new Set(),names=chosen==='auto'?wb.SheetNames:[wb.SheetNames.find(n=>targetFromSheetName(n)===chosen)||wb.SheetNames[0]].filter(Boolean);
+ const grouped=new Map(),names=chosen==='auto'?wb.SheetNames:[wb.SheetNames.find(n=>targetFromSheetName(n)===chosen)||wb.SheetNames[0]].filter(Boolean);
  for(const sheetName of names){
-  const rows=XLSX.utils.sheet_to_json(wb.Sheets[sheetName],{defval:''});
+  const rows=XLSX.utils.sheet_to_json(wb.Sheets[sheetName],{defval:'',raw:false});
   if(!rows.length)continue;
-  const target=chosen==='auto'?(targetFromSheetName(sheetName)||guessTarget(Object.keys(rows[0]))):chosen;
-  if(!target||!['farmers','crops','inventory','finance'].includes(target)||seen.has(target))continue;
+  const headers=Object.keys(rows[0]);
+  const namedTarget=targetFromSheetName(sheetName);
+  const contentTarget=guessTarget(headers);
+  const target=chosen==='auto'?(namedTarget&&(!contentTarget||contentTarget===namedTarget)?namedTarget:contentTarget):chosen;
+  if(!target||!['farmers','crops','inventory','finance'].includes(target))continue;
   const mapped=prepareImportRows(rows,target);
-  if(mapped.length){plans.push({target,rows:mapped,sourceSheet:sheetName,sourceCount:rows.length});seen.add(target)}
+  if(!mapped.length)continue;
+  if(!grouped.has(target))grouped.set(target,{target,rows:[],sourceSheets:[],sourceCount:0,validCount:0});
+  const plan=grouped.get(target);
+  plan.rows.push(...mapped);
+  plan.sourceSheets.push(sheetName);
+  plan.sourceCount+=rows.length;
+  plan.validCount+=mapped.length;
  }
  const priority={farmers:0,crops:1,inventory:2,finance:3};
- plans.sort((a,b)=>priority[a.target]-priority[b.target]);
- return plans;
+ return [...grouped.values()].map(p=>({...p,sourceSheet:p.sourceSheets.join('، ')})).sort((a,b)=>priority[a.target]-priority[b.target]);
 }
 async function previewImport(fileOverride=null){
  const f=fileOverride||$('smartFile').files[0];
