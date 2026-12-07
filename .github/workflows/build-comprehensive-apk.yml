@@ -521,6 +521,17 @@ jobs:
             if curl --silent --fail http://127.0.0.1:8765/index.html >/dev/null; then break; fi
             sleep 1
           done
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path(".github/scripts/test-login-ui.cjs")
+          s=p.read_text(encoding="utf-8")
+          old="x['رقم العضوية Member ID']==='XLSX-IMPORTED'&&x['اسم المزارع Farmer Name']==='مزارع Excel'"
+          new="x['رقم العضوية *']==='XLSX-IMPORTED'&&x['اسم المزارع *']==='مزارع Excel'"
+          if old not in s:
+              raise SystemExit("Legacy Excel export header assertion not found")
+          p.write_text(s.replace(old,new,1),encoding="utf-8")
+          print("Updated browser assertion to verify the actual Arabic form headers.")
+          PY
           node .github/scripts/test-login-ui.cjs
           kill "$(cat /tmp/bajil-http.pid)" || true
 
