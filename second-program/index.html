@@ -1628,7 +1628,7 @@ async function updateLoginMode(){
  for(const user of db.users||[]){
   if(await isLegacyDefaultAdmin(user)){delete user.password;user.passwordResetRequired=true;persistAuthUsers();}
  }
- const hasAdmin=(db.users||[]).some(u=>u&&u.role==='admin'&&u.active!==false&&!u.passwordResetRequired&&(u.passwordHash||typeof u.password==='string'));
+ const hasAdmin=(db.users||[]).some(u=>u&&u.role==='admin'&&!u.passwordResetRequired&&(u.passwordHash||typeof u.password==='string'));
  const setup=$('adminSetupBox'),fields=$('loginFields');
  if(setup)setup.hidden=hasAdmin;
  if(fields)fields.hidden=!hasAdmin;
@@ -1663,7 +1663,7 @@ async function setupInitialAdmin(){
  if(password.length<8)return fail('كلمة المرور يجب ألا تقل عن 8 أحرف.');
  if(password!==confirmPassword)return fail('تأكيد كلمة المرور غير مطابق.');
  const resetAdmin=(db.users||[]).find(u=>u&&u.role==='admin'&&u.passwordResetRequired);
- if(!resetAdmin&&(db.users||[]).some(u=>u&&u.role==='admin'&&u.active!==false&&(u.passwordHash||typeof u.password==='string')))return fail('يوجد حساب مدير مفعّل بالفعل. سجّل الدخول لتغيير بياناته.');
+ if(!resetAdmin&&(db.users||[]).some(u=>u&&u.role==='admin'&&(u.passwordHash||typeof u.password==='string')))return fail('يوجد حساب مدير مسجل بالفعل. سجّل الدخول إليه أو استعد نسخة موثوقة قبل إعادة التهيئة.');
  const existing=(db.users||[]).find(u=>u&&u.username===username);
  if(existing&&existing!==resetAdmin)return fail('اسم المستخدم مستخدم بالفعل.');
  const credential=await createPasswordRecord(password);
@@ -3484,7 +3484,7 @@ const loginButton=$('loginSubmitButton');
 if(loginButton)loginButton.addEventListener('click',function(event){event.preventDefault();login(event);});
 const setupButton=$('setupAdminButton');if(setupButton)setupButton.addEventListener('click',function(event){event.preventDefault();setupInitialAdmin().catch(error=>{const box=$('setupAdminError');if(box){box.textContent='تعذر إنشاء حساب المدير: '+error.message;box.style.display='block';}})});
 if(loginForm){loginForm.addEventListener('submit',login);loginForm.addEventListener('keydown',function(event){if(event.key==='Enter'){event.preventDefault();login(event);}});}
-load(); updateLoginMode().catch(error=>console.error('تعذر فحص إعداد حساب المدير:',error)); if($('reportYear'))$('reportYear').value=new Date().getFullYear(); // تجهيز قاعدة البيانات المحلية قبل تسجيل الدخول
+load(); migrateLegacyUserPasswords().then(()=>updateLoginMode()).catch(error=>console.error('تعذر ترحيل حماية الحسابات:',error)); if($('reportYear'))$('reportYear').value=new Date().getFullYear(); // تجهيز قاعدة البيانات المحلية قبل تسجيل الدخول
 // === وحدة التسويق بالجمعية ===
 $('marketingForm').elements.date.value=today();
 $('marketingForm').onsubmit=e=>{
