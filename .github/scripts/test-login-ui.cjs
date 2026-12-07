@@ -294,8 +294,8 @@ async function seedPreviouslyConfiguredAdmin(page){
     const before=typeof window.printAgServicesReport==='function';
     if(before)window.printAgServicesReport();
     const root=document.getElementById('bajil-invoice-print-root');
-    const brand=root?.firstElementChild;
-    return {hasAction:before,brandFirst:brand?.classList.contains('bajil-print-brand'),hasLogo:!!brand?.querySelector('img[alt="شعار الجمعية"]'),hasTitle:root?.innerText.includes('سجل عمليات صرف المستلزمات والري الحديث'),hasRecord:root?.innerText.includes('AG-TEST-001'),hasItem:root?.innerText.includes('أنابيب اختبار'),hasTotal:root?.innerText.includes('500')};
+    const page=root?.querySelector('.bajil-ledger-page');const brand=page?.querySelector('.bajil-print-brand');
+    return {hasAction:before,brandFirst:!!brand&&page?.firstElementChild===brand,hasLogo:!!brand?.querySelector('img[alt="شعار الجمعية"]'),hasTitle:root?.innerText.includes('سجل عمليات صرف المستلزمات والري الحديث'),hasRecord:root?.innerText.includes('AG-TEST-001'),hasItem:root?.innerText.includes('أنابيب اختبار'),hasTotal:root?.innerText.includes('500'),pageCount:root?.querySelectorAll('.bajil-ledger-page').length};
   });
   if(!agLedgerPrint.hasAction||!agLedgerPrint.brandFirst||!agLedgerPrint.hasLogo||!agLedgerPrint.hasTitle||!agLedgerPrint.hasRecord||!agLedgerPrint.hasItem||!agLedgerPrint.hasTotal)throw new Error('Agricultural supplies/modern irrigation ledger print header or data failed: '+JSON.stringify(agLedgerPrint));
   console.log('PASS: agricultural supplies and modern irrigation ledger prints as a complete report with the association logo above the title and all selected records');
@@ -308,9 +308,9 @@ async function seedPreviouslyConfiguredAdmin(page){
     window.print=()=>{};
     window.printHtml('<div class="kpi">CARD</div><div class="dashboard-card">CARD2</div><div id="print-business-data">KEEP</div>','V39 print test');
     const root=document.getElementById('bajil-invoice-print-root');
-    const style=document.getElementById('bajil-invoice-print-style');return {root:!!root,cards:root?.querySelectorAll('.kpi,.dashboard-card').length,content:root?.querySelector('#print-business-data')?.textContent,brandFirst:root?.firstElementChild?.classList.contains('bajil-print-brand'),brandFixed:!!style?.textContent.includes('position:fixed;top:2mm'),pageTopReserved:!!style?.textContent.includes('margin:30mm 10mm 10mm')};
+    const style=document.getElementById('bajil-invoice-print-style');return {root:!!root,cards:root?.querySelectorAll('.kpi,.dashboard-card').length,content:root?.querySelector('#print-business-data')?.textContent,brandFirst:root?.firstElementChild?.classList.contains('bajil-print-brand'),brandFlow:getComputedStyle(root.querySelector('.bajil-print-brand')).position==='relative',pageTopReserved:!!style?.textContent.includes('@page{size:A4 landscape;margin:8mm}')};
   });
-  if(!printCheck.root||printCheck.cards!==0||printCheck.content!=='KEEP'||!printCheck.brandFirst||!printCheck.brandFixed||!printCheck.pageTopReserved)throw new Error('V39 print card exclusion/logo-first layout failed: '+JSON.stringify(printCheck));
+  if(!printCheck.root||printCheck.cards!==0||printCheck.content!=='KEEP'||!printCheck.brandFirst||!printCheck.brandFlow||!printCheck.pageTopReserved)throw new Error('V39 print card exclusion/logo-first layout failed: '+JSON.stringify(printCheck));
   console.log('PASS: V39 invoice/report print output excludes dashboard cards and retains business content');
   await page.emulateMedia({media:'print'});
   const directPrintCards=await page.evaluate(()=>{const classes=['kpis','kpi','dashboard-kpis','dashboard-card','stat-card','summary-card','metric-card','display-card'];const nodes=classes.map(c=>{const e=document.createElement('div');e.className=c;document.body.appendChild(e);return e});const marked=document.createElement('div');marked.setAttribute('data-print-exclude','');document.body.appendChild(marked);const result={style:!!document.getElementById('bajil-universal-print-card-exclusion'),hidden:nodes.every(e=>getComputedStyle(e).display==='none')&&getComputedStyle(marked).display==='none'};nodes.forEach(e=>e.remove());marked.remove();return result});
