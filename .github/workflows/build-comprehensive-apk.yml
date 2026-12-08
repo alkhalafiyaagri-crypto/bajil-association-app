@@ -1,3 +1,4 @@
+# Rebuild after logo-centered section header, zero whitespace and A4 landscape print regression repair.
 # Rebuild: verify logo-first invoice and agricultural supplies/modern irrigation ledger print layout.
 # Rebuild requested for zero-top-gap and English-header cleanup v10.
 # V40: run full Android and Chromium regression suite for prominent green login-field borders.
