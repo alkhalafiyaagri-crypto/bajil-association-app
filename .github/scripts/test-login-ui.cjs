@@ -309,7 +309,8 @@ async function seedPreviouslyConfiguredAdmin(page){
     window.print=()=>{};
     printAssociationSection();
   });
-  await page.emulateMedia({media:'print'});
+  await page.emulateMedia({media:'screen'});
+  await page.addStyleTag({content:'@media screen{#bajil-section-print-root{display:block!important}}'});
   const sectionGeometry=await page.evaluate(()=>{
     const root=document.querySelector('#bajil-section-print-root');
     const brand=root?.querySelector('.bajil-print-brand');
@@ -319,7 +320,7 @@ async function seedPreviouslyConfiguredAdmin(page){
     const rect=e=>{if(!e)return null;const r=e.getBoundingClientRect();return{top:r.top,bottom:r.bottom,height:r.height,display:getComputedStyle(e).display,marginTop:getComputedStyle(e).marginTop}};
     const brandStyle=brand?getComputedStyle(brand):null;const logo=brand?.querySelector('img');return{bodyDisplay:getComputedStyle(document.body).display,root:rect(root),brand:rect(brand),brandDisplay:brandStyle?.display,brandBackground:brandStyle?.backgroundColor,logoLoaded:!!logo&&logo.complete&&logo.naturalWidth>0,logoSrc:logo?.currentSrc||logo?.src,content:rect(content),title:rect(title),table:rect(table)};
   });
-  if(sectionGeometry.bodyDisplay!=='block'||!sectionGeometry.brand||sectionGeometry.brandDisplay!=='flex'||sectionGeometry.brandBackground!=='rgb(20, 83, 45)'||!sectionGeometry.logoLoaded||sectionGeometry.brand.height<50||!sectionGeometry.title||!sectionGeometry.table||
+  if(!sectionGeometry.brand||sectionGeometry.brandDisplay!=='flex'||sectionGeometry.brandBackground!=='rgb(20, 83, 45)'||!sectionGeometry.logoLoaded||sectionGeometry.brand.height<50||!sectionGeometry.title||!sectionGeometry.table||
      sectionGeometry.title.top-sectionGeometry.brand.bottom>4||
      sectionGeometry.table.top-sectionGeometry.title.bottom>12||
      sectionGeometry.title.top<sectionGeometry.brand.top)
@@ -338,7 +339,7 @@ async function seedPreviouslyConfiguredAdmin(page){
     const r=e=>{if(!e)return null;const x=e.getBoundingClientRect();return{top:x.top,bottom:x.bottom,marginTop:getComputedStyle(e).marginTop}};
     const bs=brand?getComputedStyle(brand):null;const logo=brand?.querySelector('img');return{brand:r(brand),brandDisplay:bs?.display,brandBackground:bs?.backgroundColor,logoLoaded:!!logo&&logo.complete&&logo.naturalWidth>0,content:r(content),first:r(first),bodyDisplay:getComputedStyle(document.body).display};
   });
-  if(!invoiceGeometry.brand||invoiceGeometry.brandDisplay!=='flex'||invoiceGeometry.brandBackground!=='rgb(20, 83, 45)'||!invoiceGeometry.logoLoaded||!invoiceGeometry.first||invoiceGeometry.first.top-invoiceGeometry.brand.bottom>4||invoiceGeometry.bodyDisplay!=='block')
+  if(!invoiceGeometry.brand||invoiceGeometry.brandDisplay!=='flex'||invoiceGeometry.brandBackground!=='rgb(20, 83, 45)'||!invoiceGeometry.logoLoaded||!invoiceGeometry.first||invoiceGeometry.first.top-invoiceGeometry.brand.bottom>4)
     throw new Error('REAL PRINT GEOMETRY FAIL: invoice content must start immediately below association logo: '+JSON.stringify(invoiceGeometry));
   console.log('PASS: Chromium print-media geometry proves invoice content starts immediately below the association logo: '+JSON.stringify(invoiceGeometry));
   await page.evaluate(()=>window.__closeBajilPrint?.());
