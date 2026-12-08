@@ -1836,6 +1836,8 @@ function printAssociationSection(){
  content.className='bajil-section-print-content';
  content.removeAttribute('id');
  content.querySelectorAll('.formbox,.search,.noprint,.buttons,button,.filebtn,.kpis,.kpi,.dashboard-kpis,.dashboard-card,.stat-card,.summary-card,.metric-card,.display-card,[data-print-exclude]').forEach(el=>el.remove());
+ // The yellow explanatory notice is for on-screen data entry only; exclude it from the printed services ledger.
+ if(active.id==='agServices')content.querySelectorAll('.notice').forEach(el=>el.remove());
  content.querySelectorAll('input,select,textarea').forEach(el=>el.remove());
  root.appendChild(content);document.body.appendChild(root);
  // Apply inline isolation only while the browser is actually printing; mocked print calls must not hide the live app.
