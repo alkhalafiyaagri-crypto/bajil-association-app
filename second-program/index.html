@@ -1838,7 +1838,11 @@ function printAssociationSection(){
  content.querySelectorAll('.formbox,.search,.noprint,.buttons,button,.filebtn,.kpis,.kpi,.dashboard-kpis,.dashboard-card,.stat-card,.summary-card,.metric-card,.display-card,[data-print-exclude]').forEach(el=>el.remove());
  content.querySelectorAll('input,select,textarea').forEach(el=>el.remove());
  root.appendChild(content);document.body.appendChild(root);
- const cleanup=()=>{root.remove();style.remove()};
+ // Hide every original body child with inline !important so legacy print CSS cannot re-show #app.
+ const hiddenBodyChildren=Array.from(document.body.children).filter(el=>el!==root).map(el=>({el,style:el.getAttribute('style')}));
+ hiddenBodyChildren.forEach(({el})=>el.style.setProperty('display','none','important'));
+ const restoreBodyChildren=()=>hiddenBodyChildren.forEach(({el,style})=>{if(style===null)el.removeAttribute('style');else el.setAttribute('style',style)});
+ const cleanup=()=>{restoreBodyChildren();root.remove();style.remove()};
  window.addEventListener('afterprint',cleanup,{once:true});
  setTimeout(cleanup,120000);
  const image=root.querySelector('.bajil-print-brand img');
@@ -1871,7 +1875,12 @@ function printHtml(html,title,options={}){
   if(options.onePage)root.classList.add('bajil-one-page');
   if(options.invoiceOnly)root.classList.add('bajil-invoice-only');
   root.innerHTML=(options.repeatBrand?'':'<div role="banner" class="bajil-print-brand"><img src="'+logo+'" alt="شعار الجمعية"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div></div>')+'<button type="button" class="bajil-print-close" onclick="window.__closeBajilPrint()">إغلاق المعاينة</button><p class="bajil-print-save-note">للحفظ في الهاتف: اختر «حفظ كملف PDF» من شاشة الطباعة ثم اختر مجلد التنزيلات.</p><main class="bajil-print-content">'+cleanHtml+'</main>';
-  document.body.appendChild(root);document.title=title+' - جمعية باجل';
+  document.body.appendChild(root);
+  // Inline isolation wins over older global @media print rules that re-enable #app.
+  const hiddenBodyChildren=Array.from(document.body.children).filter(el=>el!==root).map(el=>({el,style:el.getAttribute('style')}));
+  hiddenBodyChildren.forEach(({el})=>el.style.setProperty('display','none','important'));
+  const restoreBodyChildren=()=>hiddenBodyChildren.forEach(({el,style})=>{if(style===null)el.removeAttribute('style');else el.setAttribute('style',style)});
+  document.title=title+' - جمعية باجل';
   if(options.onePage){
    const content=root.querySelector('.bajil-print-content');
    const brandHeight=root.querySelector('.bajil-print-brand')?.getBoundingClientRect().height||0;
@@ -1880,7 +1889,7 @@ function printHtml(html,title,options={}){
    root.style.setProperty('--bajil-print-zoom',String(zoom));
    if(content)content.style.zoom=String(zoom);
   }
-  window.__closeBajilPrint=function(){document.getElementById('bajil-invoice-print-root')?.remove();document.getElementById('bajil-invoice-print-style')?.remove();delete window.__closeBajilPrint;};
+  window.__closeBajilPrint=function(){restoreBodyChildren();document.getElementById('bajil-invoice-print-root')?.remove();document.getElementById('bajil-invoice-print-style')?.remove();delete window.__closeBajilPrint;};
   const printNow=()=>{if(window.BajilAndroid&&typeof window.BajilAndroid.printPage==='function'){window.BajilAndroid.printPage();}else{window.print();}};
   const logoImage=root.querySelector('.bajil-print-brand img');
   if(logoImage&&!(logoImage.complete&&logoImage.naturalWidth>0)){
