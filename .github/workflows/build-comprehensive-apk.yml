@@ -572,3 +572,4 @@ jobs:
 # Regression fix: keep section print-only visibility rules out of normal screen mode.
 
 # Rebuild after final invoice image header and ledger top-brand print correction.
+# Rebuild after removing blank print space above tables and invoices.
