@@ -334,6 +334,7 @@ async function seedPreviouslyConfiguredAdmin(page){
     window.print=()=>{};
     printHtml('<h2>فاتورة اختبار موضع الطباعة</h2><p>اسم المزارع: مزارع اختبار الطباعة</p><table><tbody><tr><td>الإجمالي</td><td>600</td></tr></tbody></table>','فاتورة اختبار');
   });
+  await page.addStyleTag({content:'@media screen{#bajil-invoice-print-root .bajil-print-close,#bajil-invoice-print-root .bajil-print-save-note{display:none!important}}'});
   const invoiceGeometry=await page.evaluate(()=>{
     const root=document.querySelector('#bajil-invoice-print-root'),brand=root?.querySelector('.bajil-print-brand'),content=root?.querySelector('.bajil-print-content'),first=content?.firstElementChild;
     const r=e=>{if(!e)return null;const x=e.getBoundingClientRect();return{top:x.top,bottom:x.bottom,marginTop:getComputedStyle(e).marginTop}};
