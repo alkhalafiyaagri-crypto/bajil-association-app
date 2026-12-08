@@ -588,3 +588,4 @@ jobs:
 # Rerun invoice zero-gap geometry after excluding preview-only controls from the printed content flow.
 # Final print proof: export the regression PDF with Chromium print media enabled.
 # Rebuild after isolating invoice and section print styles so the association banner is never hidden by a stale preview.
+# Rebuild with explicit print-shell isolation and Chromium PDF verification.
