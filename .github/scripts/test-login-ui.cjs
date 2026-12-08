@@ -300,6 +300,49 @@ async function seedPreviouslyConfiguredAdmin(page){
   const sectionBrandPrint=await page.evaluate(()=>{window.print=()=>{};const ok=printAssociationSection();const root=document.getElementById('bajil-section-print-root');const brand=root?.querySelector('.bajil-print-brand');const content=root?.querySelector('.bajil-section-print-content');const style=document.getElementById('bajil-section-print-style');return{ok,brandFirst:!!brand&&root?.firstElementChild===brand,brandStatic:!!brand&&getComputedStyle(brand).position==='static',contentImmediatelyAfterBrand:!!brand&&brand.nextElementSibling===content,zeroGap:!!content&&getComputedStyle(content.querySelector('h2')).marginTop==='0px',pageTop:style?.textContent.includes('@page{size:A4 landscape;margin:4mm}')}});
   if(!sectionBrandPrint.ok||!sectionBrandPrint.brandFirst||!sectionBrandPrint.brandStatic||!sectionBrandPrint.contentImmediatelyAfterBrand||!sectionBrandPrint.zeroGap||!sectionBrandPrint.pageTop)throw new Error('Section print is not logo-first with no blank gap: '+JSON.stringify(sectionBrandPrint));
   console.log('PASS: selected section title and table start directly below the association logo without a blank area');
+
+  await page.locator('[data-tab="crops"]').click();
+  await page.evaluate(()=>{
+    db.farmers=[{id:'PRINT-001',name:'مزارع اختبار الطباعة'}];
+    db.crops=[{key:'PRINT-CROP-1',farmerId:'PRINT-001',type:'ذرة بيضاء',area:6,seed:60,yield:0,season:'2026',date:'2026-12-08'}];
+    renderCrops();
+    window.print=()=>{};
+    printAssociationSection();
+  });
+  await page.emulateMedia({media:'print'});
+  const sectionGeometry=await page.evaluate(()=>{
+    const root=document.querySelector('#bajil-section-print-root');
+    const brand=root?.querySelector('.bajil-print-brand');
+    const content=root?.querySelector('.bajil-section-print-content');
+    const title=content?.querySelector('h2');
+    const table=content?.querySelector('table');
+    const rect=e=>{if(!e)return null;const r=e.getBoundingClientRect();return{top:r.top,bottom:r.bottom,height:r.height,display:getComputedStyle(e).display,marginTop:getComputedStyle(e).marginTop}};
+    return{bodyDisplay:getComputedStyle(document.body).display,root:rect(root),brand:rect(brand),content:rect(content),title:rect(title),table:rect(table)};
+  });
+  if(sectionGeometry.bodyDisplay!=='block'||!sectionGeometry.brand||!sectionGeometry.title||!sectionGeometry.table||
+     sectionGeometry.title.top-sectionGeometry.brand.bottom>4||
+     sectionGeometry.table.top-sectionGeometry.title.bottom>12||
+     sectionGeometry.title.top<sectionGeometry.brand.top)
+    throw new Error('REAL PRINT GEOMETRY FAIL: section must start immediately after the logo, with no large blank region: '+JSON.stringify(sectionGeometry));
+  fs.mkdirSync('/tmp/bajil-print-regression',{recursive:true});
+  await page.screenshot({path:'/tmp/bajil-print-regression/section-print.png',fullPage:true});
+  await page.pdf({path:'/tmp/bajil-print-regression/section-print.pdf',landscape:true,printBackground:true});
+  console.log('PASS: Chromium print-media geometry proves the crop title is within 4px of the logo header and table within 12px of the title: '+JSON.stringify(sectionGeometry));
+  await page.evaluate(()=>{document.getElementById('bajil-section-print-root')?.remove();document.getElementById('bajil-section-print-style')?.remove()});
+  await page.evaluate(()=>{
+    window.print=()=>{};
+    printHtml('<h2>فاتورة اختبار موضع الطباعة</h2><p>اسم المزارع: مزارع اختبار الطباعة</p><table><tbody><tr><td>الإجمالي</td><td>600</td></tr></tbody></table>','فاتورة اختبار');
+  });
+  const invoiceGeometry=await page.evaluate(()=>{
+    const root=document.querySelector('#bajil-invoice-print-root'),brand=root?.querySelector('.bajil-print-brand'),content=root?.querySelector('.bajil-print-content'),first=content?.firstElementChild;
+    const r=e=>{if(!e)return null;const x=e.getBoundingClientRect();return{top:x.top,bottom:x.bottom,marginTop:getComputedStyle(e).marginTop}};
+    return{brand:r(brand),content:r(content),first:r(first),bodyDisplay:getComputedStyle(document.body).display};
+  });
+  if(!invoiceGeometry.brand||!invoiceGeometry.first||invoiceGeometry.first.top-invoiceGeometry.brand.bottom>4||invoiceGeometry.bodyDisplay!=='block')
+    throw new Error('REAL PRINT GEOMETRY FAIL: invoice content must start immediately below association logo: '+JSON.stringify(invoiceGeometry));
+  console.log('PASS: Chromium print-media geometry proves invoice content starts immediately below the association logo: '+JSON.stringify(invoiceGeometry));
+  await page.evaluate(()=>window.__closeBajilPrint?.());
+  await page.emulateMedia({media:'screen'});
   await page.evaluate(()=>{document.getElementById('bajil-section-print-root')?.remove();document.getElementById('bajil-section-print-style')?.remove()});
 
   const printCheck=await page.evaluate(()=>{
