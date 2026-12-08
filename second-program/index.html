@@ -1794,6 +1794,9 @@ function farmerStatement(id){$('statementFarmer').value=id;document.querySelecto
 function printStatement(){if(!lastStatement)return alert('اعرض كشف الحساب أولاً');printHtml(lastStatement,'كشف حساب')}
 function printVoucher(k){let x=db.finance.find(z=>z.key===k),html=`<h2>جمعية مديرية باجل التعاونية الزراعية</h2><h3>${x.kind==='receipt'?'سند قبض':'سند صرف'} رقم ${esc(x.voucher)}</h3><p>استلمنا من / صرفنا إلى: ${esc(nameOf(x.farmerId))}</p><p>المبلغ: ${x.amount}</p><p>البيان: ${esc(x.desc)}</p><p>التاريخ: ${esc(x.date)} – طريقة الدفع: ${esc(x.method)}</p>${x.attachment?'<img src=\''+x.attachment+'\' style=\'max-width:260px;max-height:180px\'>':''}<br><p>توقيع المستلم: .................... &nbsp;&nbsp; توقيع أمين الصندوق: ....................</p>`;printHtml(html,'سند')}
 function printAssociationSection(){
+ // Remove any previous invoice/ledger print preview and its global print stylesheet before building this section.
+ document.getElementById('bajil-invoice-print-root')?.remove();
+ document.getElementById('bajil-invoice-print-style')?.remove();
  const active=document.querySelector('#app .panel.active');
  if(!active){alert('اختر القسم الذي تريد طباعته أولاً');return false}
  // Build a clean print-only document in normal flow. The former fixed header and
@@ -1849,6 +1852,9 @@ function printAssociationSection(){
  return true;
 }
 function printHtml(html,title,options={}){
+  // Remove any previous section print document and stylesheet to prevent cross-hiding during print.
+  document.getElementById('bajil-section-print-root')?.remove();
+  document.getElementById('bajil-section-print-style')?.remove();
   const old=document.getElementById('bajil-invoice-print-root');if(old)old.remove();
   const oldStyle=document.getElementById('bajil-invoice-print-style');if(oldStyle)oldStyle.remove();
   const logoEl=document.querySelector('body>header img[alt="شعار الجمعية"]')||document.querySelector('body>header img');
