@@ -592,3 +592,4 @@ jobs:
 # Rebuild after stronger print isolation selector specificity correction.
 # Rebuild after inline print-isolation fix verified by Chromium assertions.
 # Rebuild after ensuring app visibility is restored outside the native beforeprint lifecycle.
+# Rebuild and validate the centered-logo invoice print redesign (A4 landscape, zero margins, no yellow notice).
