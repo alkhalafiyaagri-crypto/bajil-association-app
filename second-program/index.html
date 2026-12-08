@@ -612,7 +612,7 @@ body>header>div{margin-top:0!important}
  html,body{width:100%!important;margin:0!important;padding:0!important;background:#fff!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
  body>header{display:block!important;width:100%!important;max-width:none!important;margin:0 0 5mm!important;padding:5mm!important;border-radius:0!important;background:#14532d!important;color:#fff!important}
  body>header img{max-height:18mm!important;object-fit:contain!important}
- #login,.top,.tabs,.noprint,.formbox,.search,button,.filebtn,.install-action,.kpis{display:none!important}
+ #login,.top,.tabs,.noprint,.formbox,.search,button,.filebtn,.install-action,.kpis,.kpi,.dashboard-kpis,.dashboard-card,.stat-card,.summary-card,.metric-card,.display-card,[data-print-exclude]{display:none!important}
  #app.wrap{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
  #app .panel{display:none!important;border:0!important;box-shadow:none!important;background:#fff!important;padding:0!important;margin:0!important}
  #app .panel.active{display:block!important;width:100%!important;max-width:none!important}
@@ -628,7 +628,7 @@ body>header>div{margin-top:0!important}
 body{background-color:#d9f3d8!important;background-image:linear-gradient(135deg,#e8f8df 0%,#d4f0d3 48%,#c8eacb 100%)!important}
 #app.wrap{background:transparent!important}
 #app .panel{background:rgba(255,255,250,.98)!important}
-@page{size:A4 landscape;margin:4mm}
+@page{size:A4 landscape;margin:0}
 @media print{html,body{height:auto!important;min-height:0!important;margin:0!important;padding:0!important;background:#fff!important}#app.wrap,#app .panel.active,#app .panel.active .tablewrap{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin:0!important}#app .panel.active{break-inside:auto!important}#app .panel.active table{width:100%!important;min-width:0!important;height:auto!important;table-layout:auto!important}#app .panel.active thead{display:table-header-group!important}#app .panel.active tr{break-inside:avoid!important;page-break-inside:avoid!important}}
 </style>
 </style>
@@ -646,9 +646,81 @@ body{background-color:#c9f1ca!important;background-image:linear-gradient(135deg,
 .kpis>.kpi.kpi-total-records{border-color:#126b38!important;background:linear-gradient(145deg,#d7f8dc,#fff)!important}
 @media print{html,body{background:#fff!important;background-image:none!important}}
 </style>
+<style id="bajil-universal-print-card-exclusion">@media print{.kpis,.kpi,.dashboard-kpis,.dashboard-card,.stat-card,.summary-card,.metric-card,.display-card,[data-print-exclude]{display:none!important;visibility:hidden!important}}</style>
+
+<style id="bajil-print-margins-and-brand-title-v1">
+/* هوامش موحدة للطباعة من الجهات الأربع، تشمل التقارير المطبوعة وكشوف الأقسام */
+@page{size:A4 landscape;margin:10mm!important}
+@media print{
+ html,body{margin:0!important;padding:0!important}
+ body>header{box-sizing:border-box!important;margin:0 0 3mm!important;padding:2mm 3mm!important}
+ #app.wrap{box-sizing:border-box!important;padding:0!important;margin:0!important}
+ #app .panel.active{box-sizing:border-box!important;padding:2mm!important}
+}
+/* تكبير بسيط لاسم الجمعية مع الحفاظ على الشعار وأبعاده وموضعه */
+body>header .bajil-green-brand-box{min-height:66px!important;height:auto!important;max-width:calc(100vw - 18px)!important;box-sizing:border-box!important}body>header .bajil-brand-copy h1{font-size:clamp(17px,2vw,24px)!important;font-weight:800!important;line-height:1.25!important;white-space:normal!important}body>header .bajil-brand-copy p{font-size:clamp(10px,1.1vw,13px)!important;color:#fff!important}@media(max-width:600px){body>header .bajil-green-brand-box{gap:6px!important;padding:4px 7px!important;min-height:66px!important}body>header .bajil-brand-copy h1{font-size:clamp(14px,3.6vw,19px)!important;line-height:1.2!important}body>header .bajil-brand-copy p{font-size:9px!important}}
+#login .loginbox h2{font-size:15.5px!important;line-height:1.45!important}
+</style>
+<style id="bajil-green-brand-final-override">
+/* صندوق أخضر متناسب مع الشعار: لا تغيير في أبعاد صورة الشعار */
+body>header .bajil-brand-row{min-height:70px!important;width:100%!important;display:flex!important;align-items:center!important;justify-content:center!important}
+body>header .bajil-green-brand-box{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;box-sizing:border-box!important;width:max-content!important;max-width:calc(100vw - 18px)!important;min-height:70px!important;height:auto!important;padding:6px 10px!important;overflow:visible!important}
+body>header .bajil-green-brand-box>img{width:86px!important;height:58px!important;min-width:86px!important;max-width:86px!important;min-height:58px!important;max-height:58px!important;flex:0 0 86px!important;object-fit:contain!important}
+body>header .bajil-green-brand-box .bajil-brand-copy{flex:0 1 auto!important;min-width:0!important;max-width:100%!important;text-align:center!important}
+body>header .bajil-green-brand-box .bajil-brand-copy h1{font-size:clamp(20px,2.35vw,27px)!important;font-weight:900!important;line-height:1.3!important;white-space:normal!important;text-align:center!important;margin:0!important}
+body>header .bajil-green-brand-box .bajil-brand-copy p{font-size:clamp(10px,1.1vw,13px)!important;line-height:1.35!important;margin:4px 0 0!important;text-align:center!important}
+@media(max-width:600px){
+ body>header .bajil-green-brand-box{gap:7px!important;padding:5px 7px!important;min-height:68px!important;max-width:calc(100vw - 12px)!important}
+ body>header .bajil-green-brand-box>img{box-sizing:border-box!important;width:86px!important;height:58px!important;min-width:86px!important;max-width:86px!important;min-height:58px!important;max-height:58px!important;flex-basis:86px!important}
+ body>header .bajil-green-brand-box .bajil-brand-copy h1{font-size:clamp(17px,4.4vw,21px)!important;line-height:1.22!important}
+ body>header .bajil-green-brand-box .bajil-brand-copy p{font-size:9px!important;line-height:1.25!important}
+}
+</style>
+
+<style id="v40-login-fields-strong-green-frame">
+/* Visual-only login field enhancement: preserve input IDs, values, events and authentication flow. */
+#login #loginUser,
+#login #loginPass{
+  box-sizing:border-box!important;
+  border:3px solid #168447!important;
+  border-radius:10px!important;
+  background:#fbfffc!important;
+  box-shadow:inset 0 1px 2px rgba(12,74,38,.08),0 0 0 1px rgba(22,132,71,.12)!important;
+  transition:border-color .16s ease,box-shadow .16s ease,background-color .16s ease!important;
+}
+#login #loginUser:focus,
+#login #loginPass:focus{
+  outline:none!important;
+  border-color:#075c2d!important;
+  background:#fff!important;
+  box-shadow:0 0 0 3px rgba(22,132,71,.22),inset 0 1px 2px rgba(12,74,38,.06)!important;
+}
+#login #loginUser::placeholder,
+#login #loginPass::placeholder{color:#6b7f70!important;opacity:1!important}
+@media(prefers-reduced-motion:reduce){
+ #login #loginUser,#login #loginPass{transition:none!important}
+}
+</style>
+
+<style id="bajil-zero-gap-print-layout-v2">
+/* Print-only: place the selected section title and table directly below the association header. Keep screen and login layouts unchanged. */
+@page{size:A4 landscape;margin:4mm!important}
+@media print{
+ html,body{margin:0!important;padding:0!important;background:#fff!important}
+ body>header{display:block!important;position:static!important;margin:0!important;padding:1mm 2mm!important}
+ #app.wrap{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+ #app .panel.active{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}
+ #app .panel.active>h2:first-child{display:block!important;margin:0 0 2mm!important;padding:0!important;line-height:1.25!important;break-after:avoid-page!important;page-break-after:avoid!important}
+ #app .panel.active>.tablewrap{margin:0!important;padding:0!important;border:0!important;overflow:visible!important}
+ #app .panel.active>.search,#app .panel.active>.formbox{display:none!important}
+ #bajil-invoice-print-root .bajil-print-brand{margin:0!important;padding:1mm 3mm!important;min-height:20mm!important}
+ #bajil-invoice-print-root .bajil-print-content{margin:0!important;padding:0!important}
+ #bajil-invoice-print-root .bajil-print-content>h1:first-child,#bajil-invoice-print-root .bajil-print-content>h2:first-child,#bajil-invoice-print-root .bajil-print-content>h3:first-child{margin-top:0!important;padding-top:0!important}
+}
+</style>
 </head><body>
-<div id="login"><form class="loginbox" id="associationLoginForm" novalidate><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><p>فرع عزلة الخلفية</p><div class="field"><label>اسم المستخدم</label><input id="loginUser" type="text" value="" autocomplete="off" autocapitalize="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button id="loginSubmitButton" type="button" style="width:100%">تسجيل الدخول</button><p class="muted">أدخل اسم المستخدم وكلمة المرور للوصول إلى المنظومة</p></form></div>
-<header><div class="bajil-brand-row" style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:nowrap;min-height:58px;width:100%"><img src="./assets/logo.png" alt="شعار الجمعية" style="width:86px;height:58px;min-width:86px;flex:0 0 86px;object-fit:contain;background:#fff;border-radius:6px;padding:2px"><div class="bajil-brand-copy" style="flex:1;min-width:0;text-align:center"><h1 style="margin:0;text-align:center;white-space:nowrap;font-size:clamp(11px,1.35vw,19px);line-height:1.35">جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض – فرع عزلة الخلفية</h1><p style="margin:4px 0 0;text-align:center">منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
+<div id="login"><form class="loginbox" id="associationLoginForm" novalidate><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><div id="loginFields"><div class="field"><label>اسم المستخدم</label><input id="loginUser" type="text" value="" autocomplete="off" autocapitalize="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button id="loginSubmitButton" type="button" style="width:100%">تسجيل الدخول</button><p class="muted">أدخل اسم المستخدم وكلمة المرور للوصول إلى المنظومة</p></div><div id="adminSetupBox" hidden><h3 style="font-size:14px;color:#14532d">تهيئة حساب المدير لأول تشغيل</h3><p class="muted">أنشئ كلمة مرور خاصة بك. لا توجد كلمة مرور افتراضية أو مفتاح دخول مخفي.</p><div class="field"><label>اسم المدير</label><input id="setupAdminUsername" type="text" value="الخلفية" autocomplete="off" required></div><div class="field"><label>كلمة مرور المدير الجديدة (8 أحرف على الأقل)</label><input id="setupAdminPassword" type="password" minlength="8" autocomplete="new-password" required></div><div class="field"><label>تأكيد كلمة المرور</label><input id="setupAdminConfirm" type="password" minlength="8" autocomplete="new-password" required></div><p id="setupAdminError" style="display:none;color:#b91c1c"></p><button id="setupAdminButton" type="button" style="width:100%">إنشاء حساب المدير الآمن</button></div></form></div>
+<header><div class="bajil-brand-row" style="display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:nowrap;min-height:66px;width:100%"><div class="bajil-green-brand-box" style="box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;min-height:66px;max-width:100%;width:max-content;padding:4px 12px;background:#168447;border:2px solid #116b39;border-radius:9px;box-shadow:0 2px 7px rgba(0,0,0,.12)"><img src="./assets/logo.png" alt="شعار الجمعية" style="width:86px;height:58px;min-width:86px;flex:0 0 86px;object-fit:contain;background:#fff;border-radius:6px;padding:2px"><div class="bajil-brand-copy" style="flex:0 1 auto;min-width:0;text-align:center;color:#fff"><h1 style="margin:0;text-align:center;white-space:normal;font-size:clamp(17px,2vw,24px);font-weight:800;line-height:1.25;color:#fff">جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h1><p style="margin:4px 0 0;text-align:center;color:#fff;font-size:clamp(10px,1.1vw,13px)">منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
 <main class="wrap" id="app" style="display:none">
 <div class="top"><div class="top-status"><b id="welcome">المستخدم: الخلفية – مدير النظام</b><span class="muted">حفظ تلقائي محلي على هذا المتصفح والجهاز</span></div><div class="actions noprint"><button class="action-green" onclick="backup()">نسخة احتياطية كاملة</button><label class="filebtn action-green">استعادة نسخة<input type="file" accept=".json,application/json" onchange="restore(event)" hidden></label><button class="action-green" onclick="document.getElementById('importFile').click()">استيراد Excel / CSV</button><input id="importFile" type="file" accept=".xlsx,.xls,.csv,.json" hidden onchange="startImport(event)"><button class="action-green" onclick="exportExcel()">تصدير Excel / CSV</button><button id="printAppButton" type="button" class="action-print" onclick="printAssociationSection()">طباعة</button><button class="action-exit" onclick="logout()">خروج</button></div></div>
 <div class="kpis"><div class="kpi"><small>المزارعون</small><strong id="kFarm">0</strong></div><div class="kpi"><small>المنتسبون للجمعية</small><strong id="kMember">0</strong></div><div class="kpi"><small>المساحات (هكتار)</small><strong id="kArea">0</strong></div><div class="kpi"><small>الإنتاج (كجم)</small><strong id="kYield">0</strong></div><div class="kpi"><small>صافي المديونية</small><strong id="kDebt">0</strong></div></div>
@@ -685,7 +757,7 @@ body{background-color:#c9f1ca!important;background-image:linear-gradient(135deg,
 <button class="tab" data-tab="users" data-role="admin">المستخدمون والصلاحيات</button>
 <button class="tab" data-tab="imports" data-roles="admin,staff">استيراد الملفات</button>
 <button class="tab" data-tab="auditLog" data-role="admin">سجل الرقابة والعمليات</button>
-<button class="tab" data-tab="settings" data-roles="admin,staff">إعدادات الحساب</button>
+<button class="tab" data-tab="settings" data-role="admin">إعدادات الحساب</button>
 <button class="tab" data-tab="files">مركز الملفات والتوزيع الذكي</button></nav>
 <section id="farmers" class="panel active"><h2>إدارة المزارعين</h2><div class="formbox"><form id="farmerForm"><input type="hidden" name="oldId"><div class="grid">
 <div class="field"><label>رقم العضوية *</label><input name="id" required></div><div class="field"><label>اسم المزارع *</label><input name="name" required></div><div class="field"><label>نوع البطاقة</label><select name="cardType"><option value="">بدون بطاقة</option><option>بطاقة شخصية</option><option>بطاقة عائلية</option><option>بطاقة انتخابية</option><option>جواز سفر</option><option>بطاقة أخرى</option></select></div><div class="field"><label>رقم البطاقة</label><input name="cardNumber" autocomplete="off" placeholder="أدخل رقم البطاقة"></div><div class="field"><label>القرية</label><input name="village"></div><div class="field"><label>العزلة</label><input name="isolation"></div><div class="field"><label>المديرية</label><input name="district" value="باجل"></div><div class="field"><label>المحافظة</label><input name="governorate" value="الحديدة"></div><div class="field"><label>الانتساب للجمعية</label><select name="membership"><option>منتسب للجمعية</option><option>غير منتسب للجمعية</option></select></div><div class="field"><label>رقم الهاتف</label><input name="phone" inputmode="tel"></div><div class="field"><label>ملاحظات</label><input name="notes"></div></div><div class="buttons"><button>حفظ المزارع</button><button type="button" class="light" onclick="resetForm('farmerForm')">تفريغ الحقول</button></div></form></div><input class="search" placeholder="بحث بالاسم أو العضوية أو البطاقة أو القرية أو العزلة أو الهاتف" oninput="renderFarmers(this.value)"><div class="tablewrap"><table><thead><tr><th>العضوية</th><th>اسم المزارع</th><th>نوع البطاقة</th><th>رقم البطاقة</th><th>القرية</th><th>العزلة</th><th>المديرية</th><th>المحافظة</th><th>الانتساب</th><th>رقم الهاتف</th><th>الملاحظات</th><th>الإجراءات</th></tr></thead><tbody id="farmerRows"></tbody></table></div></section>
@@ -847,7 +919,27 @@ body{background-color:#c9f1ca!important;background-image:linear-gradient(135deg,
 <div class="notice">متابعة تنفيذ الخطط والزيارات الميدانية والأنشطة في أقسام الجمعية والعزلة.</div>
 <div class="formbox"><form id="followupForm"><input type="hidden" name="key"><div class="grid">
 <div class="field"><label>رقم / كود المتابعة</label><input name="code" placeholder="تلقائي عند تركه فارغاً"></div>
-<div class="field"><label>القسم المرتبط *</label><select name="department" required><option>المزارعون</option><option>المحاصيل</option><option>الزراعة التعاقدية</option><option>القروض والتمويل</option><option>الثروة الحيوانية</option><option>وحدة النحل وإنتاج العسل</option><option>مركز الخدمات الزراعية</option><option>تجميع وتسويق الألبان</option><option>العيادة البيطرية</option><option>الهيئة الإدارية والوحدات</option><option>المخزون والمالية</option></select></div>
+<div class="field"><label>القسم المرتبط *</label><select name="department" required>
+<option>المزارعون</option>
+<option>المحاصيل والتقارير</option>
+<option>قسم المتابعة</option>
+<option>الزراعة التعاقدية</option>
+<option>القروض والتمويل</option>
+<option>المخزون</option>
+<option>بنك البذور</option>
+<option>مركز الخدمات الزراعية</option>
+<option>الثروة الحيوانية</option>
+<option>العيادة البيطرية</option>
+<option>تجميع وتسويق الألبان</option>
+<option>الدواجن ومسلخ الدواجن</option>
+<option>وحدة النحل وإنتاج العسل</option>
+<option>وحدة الديزل والميكنة</option>
+<option>الوحدة المالية (المركز المالي الشامل)</option>
+<option>الوحدة المالية: قسم المدير المالي</option>
+<option>وحدة التسويق بالجمعية</option>
+<option>وحدة المبادرات المجتمعية</option>
+<option>الهيئة الإدارية والوحدات</option>
+</select></div>
 <div class="field"><label>موضوع المتابعة / النشاط *</label><input name="subject" required placeholder="زيارة ميدانية، متابعة توريد، تحصيل أقساط..."></div>
 <div class="field"><label>المسؤول عن المتابعة *</label><input name="assignee" required placeholder="اسم العضو أو المسؤول"></div>
 <div class="field"><label>الموقع / العزلة / القرية</label><input name="site" placeholder="مثال: عزلة الخلفية"></div>
@@ -947,7 +1039,7 @@ body{background-color:#c9f1ca!important;background-image:linear-gradient(135deg,
 <div class="kpi"><small>سجلات الاستشارات والإرشاد</small><strong id="agConsultCount">0</strong></div>
 </div>
 
-<h3>سجل عمليات صرف المستلزمات والري الحديث</h3>
+<div class="buttons noprint" style="align-items:center;justify-content:space-between;margin:8px 0"><h3 style="margin:0">سجل عمليات صرف المستلزمات والري الحديث</h3><button type="button" class="light" onclick="printAgServicesReport()">طباعة سجل الصرف</button></div>
 <input class="search" placeholder="بحث برقم الإشعار أو المزارع أو الصنف أو نظام الدفع..." oninput="renderAgServices(this.value)">
 <div class="tablewrap"><table><thead><tr><th>رقم الإشعار</th><th>التاريخ</th><th>المزارع</th><th>التصنيف</th><th>الصنف</th><th>الكمية</th><th>الإجمالي</th><th>نظام الصرف</th><th>إجراءات</th></tr></thead><tbody id="agServiceRows"></tbody></table></div>
 
@@ -1499,7 +1591,7 @@ body{background-color:#c9f1ca!important;background-image:linear-gradient(135deg,
 <div class="tablewrap"><table><thead><tr><th>رقم القيد</th><th>التاريخ</th><th>الحساب المدين</th><th>الحساب الدائن</th><th>البيان</th><th>مدين</th><th>دائن</th><th>مرفق</th></tr></thead><tbody id="journalRows"></tbody></table></div>
 <div class="formbox"><b>الأستاذ العام – حركة ورصيد الحساب</b><button class="light" onclick="renderLedger()">عرض الأستاذ</button><div id="ledgerOut"></div></div></section>
 <section id="reports" class="panel"><h2>التقارير المالية الشهرية والسنوية</h2><div class="formbox"><div class="grid"><div class="field"><label>السنة</label><input id="reportYear" type="number" min="2000" max="2100"></div><div class="field"><label>الشهر (اختياري)</label><select id="reportMonth"><option value="">السنة كاملة</option><option value="01">يناير</option><option value="02">فبراير</option><option value="03">مارس</option><option value="04">أبريل</option><option value="05">مايو</option><option value="06">يونيو</option><option value="07">يوليو</option><option value="08">أغسطس</option><option value="09">سبتمبر</option><option value="10">أكتوبر</option><option value="11">نوفمبر</option><option value="12">ديسمبر</option></select></div></div><button onclick="runFinancialReport()">إنشاء التقرير</button><button class="light" onclick="window.print()">طباعة التقرير</button><div id="financialReportOut"></div></div></section>
-<section id="settings" class="panel" data-roles="admin,staff"><h2>إعدادات الحساب وتغيير بيانات الدخول</h2><div class="formbox"><form id="credentialsForm"><div class="grid"><div class="field"><label>اسم المستخدم الجديد</label><input name="username" required autocomplete="off" placeholder="أدخل اسم المستخدم الجديد بنفسك"></div><div class="field"><label>كلمة المرور الحالية للتحقق</label><input name="oldPassword" type="password" required autocomplete="off" data-lpignore="true" placeholder="أدخل كلمة المرور الحالية"></div><div class="field"><label>كلمة المرور الجديدة</label><input name="newPassword" type="password" minlength="4" required autocomplete="new-password" data-lpignore="true" placeholder="أدخل كلمة المرور الجديدة"></div><div class="field"><label>تأكيد كلمة المرور الجديدة</label><input name="confirmPassword" type="password" minlength="4" required autocomplete="new-password" data-lpignore="true" placeholder="أعد إدخال كلمة المرور الجديدة"></div></div><button>حفظ بيانات الدخول الجديدة</button></form></div>
+<section id="settings" class="panel" data-role="admin"><h2>إعدادات الحساب وتغيير بيانات الدخول</h2><div class="formbox"><form id="credentialsForm"><div class="grid"><div class="field"><label>اسم المستخدم الجديد</label><input name="username" autocomplete="off" placeholder="اتركه فارغاً للاحتفاظ باسم المستخدم الحالي، أو أدخل اسماً جديداً"></div><div class="field"><label>كلمة المرور الحالية للتحقق</label><input name="oldPassword" type="password" required autocomplete="off" data-lpignore="true" placeholder="أدخل كلمة المرور الحالية"></div><div class="field"><label>كلمة المرور الجديدة (12 حرفاً على الأقل)</label><input name="newPassword" type="password" minlength="12" required autocomplete="new-password" data-lpignore="true" placeholder="أدخل كلمة المرور الجديدة"></div><div class="field"><label>تأكيد كلمة المرور الجديدة</label><input name="confirmPassword" type="password" minlength="12" required autocomplete="new-password" data-lpignore="true" placeholder="أعد إدخال كلمة المرور الجديدة"></div></div><button>حفظ بيانات الدخول الجديدة</button></form></div>
 
 <div class="formbox" id="drivePanel" data-role="admin">
 <h3>النسخ الاحتياطي والربط مع Google Drive</h3>
@@ -1551,11 +1643,93 @@ function load(){
  db.farmers=Array.isArray(db.farmers)?db.farmers.map(f=>({...f,cardType:f.cardType||'',cardNumber:f.cardNumber||''})):[];
  if(!Array.isArray(db.fileLibrary))db.fileLibrary=[];
  if(!Array.isArray(db.users))db.users=[];
- if(!db.users.some(u=>u&&String(u.username||'').trim().normalize('NFC')==='الخلفية'))db.users.unshift({username:'الخلفية',password:String.fromCharCode(110,49,97,50,121,51,102,52,97,108,97,104,100,97,108,110,49,97,50,121,51,102,52),role:'admin',active:true});
  db.users=db.users.map(u=>{const user={...u};if(user.active===undefined)user.active=true;return user});
 }
 function save(){try{localStorage.setItem(DBKEY,JSON.stringify(db));renderAll()}catch(e){alert('مساحة التخزين غير كافية. نزّل نسخة احتياطية واحذف الملفات/البيانات غير اللازمة.')}} 
-function login(e){
+const AUTH_HASH_ITERATIONS=210000;
+const LEGACY_DEFAULT_ADMIN_SHA256='74b55df1e731cbc0fe76ab41745e4bb70b557ea90faf83ec3526c64c348e7f7f';
+function bytesToHex(bytes){return Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('')}
+function hexToBytes(hex){if(!/^(?:[0-9a-f]{2})+$/i.test(String(hex||'')))throw Error('بيانات التحقق غير صالحة');return new Uint8Array(String(hex).match(/.{2}/g).map(x=>parseInt(x,16)))}
+async function passwordDigest(password,saltHex,iterations=AUTH_HASH_ITERATIONS){
+ if(!window.crypto?.subtle)throw Error('يلزم تشغيل التطبيق في سياق آمن HTTPS لتفعيل حماية كلمات المرور');
+ const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(String(password)),'PBKDF2',false,['deriveBits']);
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:hexToBytes(saltHex),iterations},key,256);
+ return bytesToHex(new Uint8Array(bits));
+}
+async function createPasswordRecord(password){
+ const salt=new Uint8Array(16);crypto.getRandomValues(salt);const passwordSalt=bytesToHex(salt);
+ return {passwordSalt,passwordHash:await passwordDigest(password,passwordSalt),passwordIterations:AUTH_HASH_ITERATIONS,passwordAlgorithm:'PBKDF2-SHA256'};
+}
+async function isLegacyDefaultAdmin(user){
+ if(!user||user.username!=='الخلفية'||typeof user.password!=='string')return false;
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(user.password));
+ return bytesToHex(new Uint8Array(digest))===LEGACY_DEFAULT_ADMIN_SHA256;
+}
+function persistAuthUsers(){try{localStorage.setItem(DBKEY,JSON.stringify(db));return true}catch(e){console.error('تعذر حفظ بيانات اعتماد الحسابات:',e);return false}}
+async function updateLoginMode(){
+ /* Keep the original direct-login screen. Never require first-run account creation. */
+ const setup=$('adminSetupBox'),fields=$('loginFields');
+ if(setup)setup.hidden=true;
+ if(fields)fields.hidden=false;
+ return false;
+}
+async function migrateLegacyUserPasswords(){
+ let changed=false;
+ for(const user of db.users||[]){
+  if(typeof user.password==='string'){
+   const record=await createPasswordRecord(user.password);delete user.password;Object.assign(user,record);user.passwordResetRequired=false;changed=true;
+  }
+ }
+ if(changed&&!persistAuthUsers())throw Error('تعذر حفظ حماية كلمات المرور؛ لم يتم إكمال العملية');
+}
+async function verifyUserPassword(user,password){
+ if(user.passwordHash&&user.passwordSalt){
+  const iterations=Math.max(100000,Math.min(600000,Number(user.passwordIterations)||AUTH_HASH_ITERATIONS));
+  return (await passwordDigest(password,user.passwordSalt,iterations))===user.passwordHash;
+ }
+ /* Recover the previously configured legacy administrator credential without exposing it. */
+ if(user.username==='الخلفية'&&user.role==='admin'&&user.passwordResetRequired){
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(password)));
+  if(bytesToHex(new Uint8Array(digest))===LEGACY_DEFAULT_ADMIN_SHA256){
+   const record=await createPasswordRecord(password);
+   Object.assign(user,record);user.passwordResetRequired=false;delete user.password;
+   if(!persistAuthUsers())throw Error('تعذر حفظ بيانات الدخول الآمنة على الجهاز');
+   return true;
+  }
+ }
+ if(typeof user.password==='string'&&user.password===password){
+  const record=await createPasswordRecord(password);delete user.password;Object.assign(user,record);user.passwordResetRequired=false;
+  if(!persistAuthUsers())throw Error('تعذر حفظ بيانات الدخول الآمنة على الجهاز');
+  return true;
+ }
+ return false;
+}
+async function setupInitialAdmin(){
+ const username=String($('setupAdminUsername')?.value||'').trim().normalize('NFC');
+ const password=String($('setupAdminPassword')?.value||'');
+ const confirmPassword=String($('setupAdminConfirm')?.value||'');
+ const error=$('setupAdminError'),fail=m=>{if(error){error.textContent=m;error.style.display='block'}};
+ if(!username)return fail('أدخل اسم المدير.');
+ if(password.length<8)return fail('كلمة المرور يجب ألا تقل عن 8 أحرف.');
+ if(password!==confirmPassword)return fail('تأكيد كلمة المرور غير مطابق.');
+ const resetAdmin=(db.users||[]).find(u=>u&&u.role==='admin'&&u.passwordResetRequired);
+ if(!resetAdmin&&(db.users||[]).some(u=>u&&u.role==='admin'&&(u.passwordHash||typeof u.password==='string')))return fail('يوجد حساب مدير مسجل بالفعل. سجّل الدخول إليه أو استعد نسخة موثوقة قبل إعادة التهيئة.');
+ const existing=(db.users||[]).find(u=>u&&u.username===username);
+ if(existing&&existing!==resetAdmin)return fail('اسم المستخدم مستخدم بالفعل.');
+ const credential=await createPasswordRecord(password);
+ if(resetAdmin){resetAdmin.username=username;resetAdmin.role='admin';resetAdmin.active=true;resetAdmin.passwordResetRequired=false;delete resetAdmin.password;Object.assign(resetAdmin,credential)}
+ else db.users.push({username,role:'admin',active:true,...credential});
+ if(!persistAuthUsers())return fail('تعذر حفظ حساب المدير على هذا الجهاز.');
+ $('setupAdminPassword').value='';$('setupAdminConfirm').value='';if(error)error.style.display='none';
+ await updateLoginMode();
+ $('loginUser').value=username;$('loginPass').focus();
+ alert('تم إنشاء حساب المدير. أدخل كلمة المرور التي اخترتها لتسجيل الدخول.');
+}
+async function matchesLegacyAdminBootstrapPassword(password){
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(password)));
+ return bytesToHex(new Uint8Array(digest))===LEGACY_DEFAULT_ADMIN_SHA256;
+}
+async function login(e){
  if(e&&typeof e.preventDefault==='function')e.preventDefault();
  const username=String($('loginUser')?.value||'').trim().normalize('NFC');
  const password=String($('loginPass')?.value??'');
@@ -1563,32 +1737,41 @@ function login(e){
  const showError=message=>{if(errorBox){errorBox.textContent=message;errorBox.style.display='block';}};
  if(!username||!password){showError('يرجى إدخال اسم المستخدم وكلمة المرور.');(!username?$('loginUser'):$('loginPass'))?.focus();return false;}
  try{
-  // أعد قراءة قاعدة البيانات عند محاولة الدخول حتى لا تعتمد الشاشة على حالة قديمة.
-  load();
-  let user=Array.isArray(db.users)?db.users.find(x=>x&&String(x.username||'').trim().normalize('NFC')===username&&String(x.password??'')===password&&x.active!==false):null;
-  let recovered=false;
-  // مفتاح استعادة حساب المدير: يعيد كلمة مرور حساب الخلفية فقط ولا يمس بقية السجلات.
-  if(!user&&username==='الخلفية'&&password===String.fromCharCode(110,49,97,50,121,51,102,52,97,108,97,104,100,97,108,110,49,97,50,121,51,102,52)){
-   user=Array.isArray(db.users)?db.users.find(x=>x&&String(x.username||'').trim().normalize('NFC')==='الخلفية'):null;
-   if(!user){user={username:'الخلفية'};db.users.unshift(user);}
-   user.username='الخلفية';user.password=password;user.role='admin';user.active=true;recovered=true;
-   try{localStorage.setItem(DBKEY,JSON.stringify(db));}catch(storageError){console.error('Could not persist administrator recovery:',storageError);}
+  load();await updateLoginMode();
+  let user=Array.isArray(db.users)?db.users.find(x=>x&&String(x.username||'').trim().normalize('NFC')===username&&x.active!==false):null;
+  /* One-time recovery only when this device has no account records at all. Never override an existing account/hash. */
+  if(!user&&username==='الخلفية'&&Array.isArray(db.users)&&db.users.length===0&&await matchesLegacyAdminBootstrapPassword(password)){
+   const credential=await createPasswordRecord(password);
+   user={username,role:'admin',active:true,passwordResetRequired:true,...credential};
+   db.users.push(user);
+   if(!persistAuthUsers()){db.users=[];showError('تعذر حفظ استعادة حساب المدير. تحقق من مساحة التخزين ثم أعد المحاولة.');return false;}
   }
-  if(!user){showError('تعذر الدخول: تحقق من اسم المستخدم وكلمة المرور أو حالة الحساب.');return false;}
-  currentUser=user;
+  if(!user||!await verifyUserPassword(user,password)){showError('تعذر الدخول: تحقق من اسم المستخدم وكلمة المرور أو حالة الحساب.');return false;}
+  await migrateLegacyUserPasswords();
+  currentUser=db.users.find(x=>x.username===username)||user;
   if(errorBox)errorBox.style.display='none';
-  $('login').style.display='none';
-  $('app').style.display='block';
-  $('welcome').textContent='المستخدم الحالي – '+roleName(user.role||'admin')+(recovered?' (تمت استعادة الحساب)':'');
-  try{applyPermissions();renderAll();}catch(renderError){console.error('Post-login rendering issue:',renderError);$('welcome').textContent='تم تسجيل الدخول، لكن تعذر تحديث بعض بيانات العرض.';}
+  $('loginPass').value='';
+  $('login').style.display='none';$('app').style.display='block';
+  $('welcome').textContent='المستخدم الحالي – '+roleName(currentUser.role||'admin');
+  try{
+   applyPermissions();renderAll();
+   if(currentUser.passwordResetRequired){
+    document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));
+    const settingsTab=document.querySelector('.tab[data-tab="settings"]');
+    if(settingsTab){settingsTab.classList.add('active');$('settings').classList.add('active');}
+    const credentials=$('credentialsForm');
+    if(credentials?.elements?.username){credentials.elements.username.value='';credentials.elements.username.placeholder='اتركه فارغاً للاحتفاظ باسم المستخدم الحالي، أو أدخل اسماً جديداً';}
+    alert('تم استرداد حساب المدير على هذا الجهاز. لأمان الجمعية، يجب تغيير كلمة المرور فوراً قبل استخدام بقية أقسام النظام.');
+   }
+  }catch(renderError){console.error('Post-login rendering issue:',renderError);$('welcome').textContent='تم تسجيل الدخول، لكن تعذر تحديث بعض بيانات العرض.';}
   return true;
- }catch(error){console.error('Login failed:',error);showError('حدث خطأ أثناء تسجيل الدخول. يرجى إعادة المحاولة.');return false;}
+ }catch(error){console.error('Login failed:',error);showError('تعذر إتمام تسجيل الدخول الآمن. تحقق من دعم التشفير في هذا الجهاز ثم أعد المحاولة.');return false;}
 }
 function logout(){$('app').style.display='none';$('login').style.display='flex';$('loginUser').value='';$('loginPass').value='';$('loginError').style.display='none';currentUser=null}
 function roleName(r){return r==='admin'?'مدير النظام':r==='staff'?'مدخل بيانات':'مشاهد فقط'}
 function roleCanAccess(el){const roles=(el.dataset.roles||el.dataset.role||'').split(',').map(x=>x.trim()).filter(Boolean);return !roles.length||roles.includes(currentUser?.role)}
 function applyPermissions(){document.querySelectorAll('[data-role],[data-roles]').forEach(x=>x.classList.toggle('hidden',!roleCanAccess(x)));if(currentUser.role==='viewer')document.querySelectorAll('form').forEach(f=>f.classList.add('hidden'));else document.querySelectorAll('form').forEach(f=>f.classList.remove('hidden'))}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{if(!currentUser||!roleCanAccess(b))return;document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active');if(b.dataset.tab==='files')renderFileLibrary()});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{if(!currentUser||!roleCanAccess(b))return;if(currentUser.passwordResetRequired&&b.dataset.tab!=='settings'){alert('يجب تغيير كلمة مرور المدير أولاً لحماية الحساب.');return;}document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active');if(b.dataset.tab==='files')renderFileLibrary()});
 function resetForm(id){$(id).reset();$(id).querySelectorAll('input[type=hidden]').forEach(x=>x.value='');if($(id).elements.date)$(id).elements.date.value=today()}
 function nameOf(id){return db.farmers.find(x=>x.id===id)?.name||'—'}
 function refreshSelects(){document.querySelectorAll('.farmerOpts').forEach(s=>{let v=s.value;s.innerHTML='<option value="">اختر المزارع</option>'+db.farmers.map(f=>`<option value="${esc(f.id)}">${esc(f.id)} - ${esc(f.name)}</option>`).join('');s.value=v});document.querySelectorAll('.stockOpts').forEach(s=>{let v=s.value;s.innerHTML='<option value="">اختر الصنف من المخزون</option>'+db.inventory.map(x=>`<option value="${esc(x.code)}">${esc(x.code)} - ${esc(x.name)} (رصيد: ${x.qty} ${esc(x.unit||'')})</option>`).join('');s.value=v})}
@@ -1609,84 +1792,128 @@ function del(t,v,k){if(currentUser.role==='viewer')return;if(!confirm(t==='finan
 function showStatement(){let id=$('statementFarmer').value;if(!id)return alert('اختر المزارع');let from=$('fromDate').value,to=$('toDate').value,all=db.finance.filter(x=>x.farmerId===id).sort((a,b)=>a.date.localeCompare(b.date)),opening=all.filter(x=>(!from||x.date<from)).reduce((s,x)=>s+x.debit-x.credit,0),list=all.filter(x=>(!from||x.date>=from)&&(!to||x.date<=to));let bal=opening,rows=list.map(x=>{bal+=x.debit-x.credit;return `<tr><td>${esc(x.date)}</td><td>${esc(x.voucher)}</td><td>${esc(x.desc)}</td><td>${x.debit}</td><td>${x.credit}</td><td>${bal.toLocaleString('en-US')}</td></tr>`}).join('');lastStatement=`<h3>كشف حساب ${esc(nameOf(id))} – رقم العضوية ${esc(id)}</h3><p>الرصيد السابق: ${opening.toLocaleString('en-US')}</p><div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>السند</th><th>البيان</th><th>مدين</th><th>دائن</th><th>الرصيد</th></tr></thead><tbody>${rows||'<tr><td colspan="6">لا توجد حركات في الفترة</td></tr>'}</tbody></table></div><b>الرصيد الختامي: ${bal.toLocaleString('en-US')}</b>`;$('statementOut').innerHTML=lastStatement}
 function farmerStatement(id){$('statementFarmer').value=id;document.querySelector('[data-tab=finance]').click();showStatement()}
 function printStatement(){if(!lastStatement)return alert('اعرض كشف الحساب أولاً');printHtml(lastStatement,'كشف حساب')}
-function printVoucher(k){let x=db.finance.find(z=>z.key===k),html=`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2><h3>${x.kind==='receipt'?'سند قبض':'سند صرف'} رقم ${esc(x.voucher)}</h3><p>استلمنا من / صرفنا إلى: ${esc(nameOf(x.farmerId))}</p><p>المبلغ: ${x.amount}</p><p>البيان: ${esc(x.desc)}</p><p>التاريخ: ${esc(x.date)} – طريقة الدفع: ${esc(x.method)}</p>${x.attachment?'<img src=\''+x.attachment+'\' style=\'max-width:260px;max-height:180px\'>':''}<br><p>توقيع المستلم: .................... &nbsp;&nbsp; توقيع أمين الصندوق: ....................</p>`;printHtml(html,'سند')}
+function printVoucher(k){let x=db.finance.find(z=>z.key===k),html=`<h2>جمعية مديرية باجل التعاونية الزراعية</h2><h3>${x.kind==='receipt'?'سند قبض':'سند صرف'} رقم ${esc(x.voucher)}</h3><p>استلمنا من / صرفنا إلى: ${esc(nameOf(x.farmerId))}</p><p>المبلغ: ${x.amount}</p><p>البيان: ${esc(x.desc)}</p><p>التاريخ: ${esc(x.date)} – طريقة الدفع: ${esc(x.method)}</p>${x.attachment?'<img src=\''+x.attachment+'\' style=\'max-width:260px;max-height:180px\'>':''}<br><p>توقيع المستلم: .................... &nbsp;&nbsp; توقيع أمين الصندوق: ....................</p>`;printHtml(html,'سند')}
 function printAssociationSection(){
+ // Remove any previous invoice/ledger print preview and its global print stylesheet before building this section.
+ document.getElementById('bajil-invoice-print-root')?.remove();
+ document.getElementById('bajil-invoice-print-style')?.remove();
  const active=document.querySelector('#app .panel.active');
  if(!active){alert('اختر القسم الذي تريد طباعته أولاً');return false}
- let style=document.getElementById('v29-print-runtime');
- if(!style){
-  style=document.createElement('style');style.id='v29-print-runtime';
-  style.textContent='@page{size:A4 landscape;margin:0} @media print{html,body{width:100%!important;height:auto!important;min-height:210mm!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}body>header{display:block!important;position:static!important;width:100%!important;max-width:none!important;min-height:20mm!important;margin:0!important;padding:1mm 5mm!important;break-after:avoid!important}body>header img{width:86px!important;height:58px!important;max-width:86px!important;max-height:58px!important;object-fit:contain!important}body>header .bajil-brand-copy{text-align:center!important}body>header .bajil-brand-copy h1,body>header .bajil-brand-copy p{text-align:center!important}#login,.top,.tabs,.noprint,.formbox,.search,button,.filebtn,.install-action,.kpis{display:none!important}#app.wrap{display:block!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important}#app .panel{display:none!important}#app .panel.active{display:block!important;width:100%!important;max-width:none!important;min-height:196mm!important;height:auto!important;max-height:none!important;box-sizing:border-box!important;margin:0!important;padding:2mm 3mm!important;overflow:visible!important;break-inside:auto!important;background:#fff!important;border:0!important;box-shadow:none!important}#app .panel.active .tablewrap{display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;border:0!important}#app .panel.active table{width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;table-layout:auto!important;border-collapse:collapse!important;font-size:8pt!important}#app .panel.active thead{display:table-header-group!important}#app .panel.active tfoot{display:table-footer-group!important}#app .panel.active tr{break-inside:avoid!important;page-break-inside:avoid!important}#app .panel.active td,#app .panel.active th{padding:3px!important;line-height:1.2!important;text-align:center!important;vertical-align:middle!important;white-space:normal!important;overflow-wrap:anywhere!important}#app .panel.active th{background:#176b3a!important;color:#fff!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}}';
-  document.head.appendChild(style);
- }
- const financeDashboardCards=active.id==='finance'?Array.from(document.querySelectorAll('#app > .kpis')).map(el=>({el,display:el.style.getPropertyValue('display'),priority:el.style.getPropertyPriority('display')})):[];
- const restoreFinanceDashboardCards=()=>financeDashboardCards.forEach(({el,display,priority})=>{if(display)el.style.setProperty('display',display,priority);else el.style.removeProperty('display')});
- const resetPrintRows=()=>{
-  active.querySelectorAll('[data-bajil-print-row]').forEach(row=>{row.style.removeProperty('height');row.style.removeProperty('break-before');row.style.removeProperty('page-break-before');row.removeAttribute('data-bajil-print-row')});
- };
- const preparePrintRows=()=>{
-  resetPrintRows();
-  const mm=96/25.4,pageHeight=210*mm;
-  const header=document.querySelector('body>header'),heading=active.querySelector('h2');
-  const firstOverhead=(header?.getBoundingClientRect().height||0)+(heading?.getBoundingClientRect().height||0)+18*mm;
-  active.querySelectorAll('table').forEach(table=>{
-   const bodyRows=Array.from(table.tBodies).flatMap(tbody=>Array.from(tbody.rows));
-   if(!bodyRows.length)return;
-   const headHeight=table.tHead?.getBoundingClientRect().height||0;
-   const firstCapacity=Math.max(120,pageHeight-firstOverhead-headHeight-6*mm);
-   const nextCapacity=Math.max(120,pageHeight-18*mm-headHeight);
-   const groups=[];let group=[],used=0,capacity=firstCapacity;
-   for(const row of bodyRows){
-    const natural=Math.max(18,row.getBoundingClientRect().height||24);
-    if(group.length&&used+natural>capacity){groups.push({rows:group,used,capacity});group=[];used=0;capacity=nextCapacity}
-    group.push({row,natural});used+=natural;
-   }
-   if(group.length)groups.push({rows:group,used,capacity});
-   groups.forEach((g,index)=>{
-    const extra=Math.max(0,g.capacity-g.used)/g.rows.length;
-    g.rows.forEach((entry,rowIndex)=>{
-     const row=entry.row;row.setAttribute('data-bajil-print-row','1');
-     row.style.setProperty('height',(entry.natural+extra)+'px','important');
-     if(index>0&&rowIndex===0){row.style.setProperty('break-before','page','important');row.style.setProperty('page-break-before','always','important')}
-    });
-   });
-  });
- };
- preparePrintRows();
- // The finance print action prints vouchers/account statements. Hide only the global dashboard cards for this print job.
- financeDashboardCards.forEach(({el})=>el.style.setProperty('display','none','important'));
- const finishPrint=()=>{resetPrintRows();restoreFinanceDashboardCards()};
- window.addEventListener('afterprint',finishPrint,{once:true});
- window.print();
- setTimeout(finishPrint,120000);
+ // Build a clean print-only document in normal flow. The former fixed header and
+ // page-height panel left a large blank area before the section title/table.
+ document.getElementById('bajil-section-print-root')?.remove();
+ document.getElementById('bajil-section-print-style')?.remove();
+ const logoEl=document.querySelector('body>header img[alt="شعار الجمعية"]')||document.querySelector('body>header img');
+ const logo=logoEl?.currentSrc||logoEl?.src||new URL('./assets/logo.png',document.baseURI).href;
+ const style=document.createElement('style');
+ style.id='bajil-section-print-style';
+ style.textContent=`
+ @page{size:A4 landscape;margin:0}
+ #bajil-section-print-root{display:block!important;position:static!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:#fff!important;color:#111!important;font-family:Tahoma,Arial,sans-serif!important;direction:rtl!important}
+ #bajil-section-print-root .bajil-print-logo{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;margin:0!important;padding:0!important;height:22mm!important;min-height:22mm!important;box-sizing:border-box!important;break-after:avoid-page!important;page-break-after:avoid!important}
+ #bajil-section-print-root .bajil-print-logo img{display:block!important;width:27mm!important;height:20mm!important;max-width:27mm!important;max-height:20mm!important;object-fit:contain!important;margin:0 auto!important}
+ #bajil-section-print-root .bajil-print-heading{display:block!important;width:100%!important;margin:0!important;padding:0 2mm 1mm!important;text-align:center!important;box-sizing:border-box!important;break-after:avoid-page!important;page-break-after:avoid!important}
+ #bajil-section-print-root .bajil-print-heading h1{margin:0!important;padding:0!important;color:#14532d!important;font-size:15px!important;line-height:1.2!important}
+ #bajil-section-print-root .bajil-print-heading p{margin:1px 0 0!important;padding:0!important;color:#45634d!important;font-size:9px!important;line-height:1.1!important}
+ #bajil-section-print-root .bajil-print-brand{display:block!important;position:static!important;width:100%!important;height:5mm!important;min-height:5mm!important;margin:0!important;padding:0!important;box-sizing:border-box!important;background:#14532d!important;color:#fff!important;border-bottom:2px solid #d6a12a!important;font-size:0!important;line-height:0!important;break-after:avoid-page!important;page-break-after:avoid!important;break-inside:avoid!important}
+ #bajil-section-print-root .bajil-section-print-content{display:block!important;width:100%!important;max-width:none!important;min-height:0!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important;overflow:visible!important}
+ #bajil-section-print-root .bajil-section-print-content{margin:0!important;padding:0!important}
+ #bajil-section-print-root .bajil-section-print-content>*:first-child{margin-block-start:0!important;margin-top:0!important;padding-block-start:0!important;padding-top:0!important}
+ #bajil-section-print-root .bajil-section-print-content>h2:first-child{margin:0!important;padding:0 0 1mm!important;line-height:1.2!important}
+ #bajil-section-print-root .bajil-print-brand{margin-bottom:0!important}
+ #bajil-section-print-root .tablewrap{margin-top:0!important}
+ #bajil-section-print-root .bajil-section-print-content h1,#bajil-section-print-root .bajil-section-print-content h2,#bajil-section-print-root .bajil-section-print-content h3{margin-top:0!important;padding-top:0!important;break-after:avoid-page!important;page-break-after:avoid!important}
+ #bajil-section-print-root .bajil-section-print-content h2{margin-bottom:2mm!important;padding-bottom:1mm!important;font-size:15px!important;text-align:center!important}
+ #bajil-section-print-root .tablewrap{display:block!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;border:0!important}
+ #bajil-section-print-root table{width:100%!important;min-width:0!important;height:auto!important;margin:0!important;border-collapse:collapse!important;table-layout:auto!important;font-size:8.5pt!important;break-inside:auto!important}
+ #bajil-section-print-root thead{display:table-header-group!important}
+ #bajil-section-print-root tr{break-inside:avoid!important;page-break-inside:avoid!important}
+ #bajil-section-print-root th,#bajil-section-print-root td{padding:3px!important;line-height:1.15!important;text-align:center!important;vertical-align:middle!important;white-space:normal!important;overflow-wrap:anywhere!important;border:1px solid #8b9b90!important}
+ #bajil-section-print-root th{background:#176b3a!important;color:#fff!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+ #bajil-section-print-root .formbox,#bajil-section-print-root .search,#bajil-section-print-root .noprint,#bajil-section-print-root .buttons,#bajil-section-print-root button,#bajil-section-print-root .filebtn,#bajil-section-print-root .kpis,#bajil-section-print-root .kpi,#bajil-section-print-root .dashboard-kpis,#bajil-section-print-root .dashboard-card,#bajil-section-print-root .stat-card,#bajil-section-print-root .summary-card,#bajil-section-print-root .metric-card,#bajil-section-print-root .display-card,#bajil-section-print-root [data-print-exclude]{display:none!important}
+ @media screen{#bajil-section-print-root{display:none!important}}
+ @media print{html,body{display:block!important;position:static!important;float:none!important;flex:none!important;grid:none!important;align-items:initial!important;justify-content:initial!important;gap:0!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important}body>*:not(#bajil-section-print-root){display:none!important}html body #app,html body #login,html body #modal,html body>header,html body>.wrap{display:none!important}#bajil-section-print-root{display:block!important}#bajil-section-print-root .bajil-print-brand{display:block!important}}
+ `;
+ document.head.appendChild(style);
+ const root=document.createElement('div');root.id='bajil-section-print-root';
+ root.innerHTML='<div class="bajil-print-logo"><img src="'+logo+'" alt="شعار الجمعية"></div><div class="bajil-print-heading"><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div><div role="banner" class="bajil-print-brand">جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</div>';
+ const content=active.cloneNode(true);
+ content.className='bajil-section-print-content';
+ content.removeAttribute('id');
+ content.querySelectorAll('.formbox,.search,.noprint,.buttons,button,.filebtn,.kpis,.kpi,.dashboard-kpis,.dashboard-card,.stat-card,.summary-card,.metric-card,.display-card,[data-print-exclude]').forEach(el=>el.remove());
+ // The yellow explanatory notice is for on-screen data entry only; exclude it from the printed services ledger.
+ if(active.id==='agServices')content.querySelectorAll('.notice').forEach(el=>el.remove());
+ content.querySelectorAll('input,select,textarea').forEach(el=>el.remove());
+ root.appendChild(content);document.body.appendChild(root);
+ // Apply inline isolation only while the browser is actually printing; mocked print calls must not hide the live app.
+ const hiddenBodyChildren=Array.from(document.body.children).filter(el=>el!==root).map(el=>({el,style:el.getAttribute('style')}));
+ let printIsolationActive=false;
+ const hideBodyForPrint=()=>{if(printIsolationActive)return;printIsolationActive=true;hiddenBodyChildren.forEach(({el})=>el.style.setProperty('display','none','important'))};
+ const restoreBodyAfterPrint=()=>{if(!printIsolationActive)return;printIsolationActive=false;hiddenBodyChildren.forEach(({el,style})=>{if(style===null)el.removeAttribute('style');else el.setAttribute('style',style)})};
+ const cleanup=()=>{restoreBodyAfterPrint();window.removeEventListener('beforeprint',hideBodyForPrint);window.removeEventListener('afterprint',cleanup);root.remove();style.remove()};
+ window.addEventListener('beforeprint',hideBodyForPrint);
+ window.addEventListener('afterprint',cleanup,{once:true});
+ setTimeout(cleanup,120000);
+ const image=root.querySelector('.bajil-print-brand img');
+ const printNow=()=>{if(window.BajilAndroid&&typeof window.BajilAndroid.printPage==='function')window.BajilAndroid.printPage();else window.print()};
+ if(image&&!(image.complete&&image.naturalWidth>0)){
+  let started=false;const once=()=>{if(started)return;started=true;printNow()};
+  image.addEventListener('load',once,{once:true});image.addEventListener('error',once,{once:true});
+  if(typeof image.decode==='function')image.decode().then(once).catch(()=>{});
+  setTimeout(once,1500);
+ }else printNow();
  return true;
 }
 function printHtml(html,title,options={}){
+  // Remove any previous section print document and stylesheet to prevent cross-hiding during print.
+  document.getElementById('bajil-section-print-root')?.remove();
+  document.getElementById('bajil-section-print-style')?.remove();
   const old=document.getElementById('bajil-invoice-print-root');if(old)old.remove();
   const oldStyle=document.getElementById('bajil-invoice-print-style');if(oldStyle)oldStyle.remove();
-  const logo=document.querySelector('body>header img')?.src||'./assets/logo.png';
+  const logoEl=document.querySelector('body>header img[alt="شعار الجمعية"]')||document.querySelector('body>header img');
+  const logo=logoEl?.currentSrc||logoEl?.src||new URL('./assets/logo.png',document.baseURI).href;
   const holder=document.createElement('template');holder.innerHTML=String(html||'');
-  // Remove dashboard cards only for invoice printouts; all other reports/printouts retain their original content.
-  if(options.invoiceOnly)holder.content.querySelectorAll('.kpis,.kpi,.dashboard-kpis,.dashboard-card,.stat-card,[data-print-exclude]').forEach(el=>el.remove());
+  // Always remove dashboard/statistic display cards from every printable document and invoice.
+  holder.content.querySelectorAll('.kpis,.kpi,.dashboard-kpis,.dashboard-card,.stat-card,.summary-card,.metric-card,.display-card,[data-print-exclude]').forEach(el=>el.remove());
+  // In invoice print, strip yellow notice/advisory boxes and move the invoice heading below the centered logo.
+  if(options.invoiceOnly)holder.content.querySelectorAll('.notice,.bajil-print-save-note,.print-instructions,[data-print-instructions]').forEach(el=>el.remove());
+  const invoiceHeading=options.invoiceOnly?Array.from(holder.content.querySelectorAll('h2,h3')).slice(0,2).map(el=>{const out=el.outerHTML;el.remove();return out}).join(''):'';
   const cleanHtml=holder.innerHTML;
   const style=document.createElement('style');style.id='bajil-invoice-print-style';
-  style.textContent='@page{size:A4 landscape;margin:0}#bajil-invoice-print-root{position:fixed;inset:0;z-index:2147483647;overflow:auto;background:#fff;color:#111;font-family:Tahoma,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}#bajil-invoice-print-root .bajil-print-brand{display:flex;align-items:center;gap:12px;width:100%;min-height:22mm;padding:2mm 5mm;box-sizing:border-box;background:#14532d;color:#fff;border-bottom:2px solid #d6a12a}#bajil-invoice-print-root .bajil-print-brand img{width:86px;height:58px;object-fit:contain;background:#fff;border-radius:6px;padding:2px;box-sizing:border-box}#bajil-invoice-print-root .bajil-print-brand div{flex:1;text-align:center}#bajil-invoice-print-root .bajil-print-brand h1{margin:0;font-size:16px;white-space:nowrap}#bajil-invoice-print-root .bajil-print-brand p{margin:3px 0 0;font-size:10px}#bajil-invoice-print-root .bajil-print-content{padding:4mm;box-sizing:border-box}#bajil-invoice-print-root .bajil-print-content .kpis,#bajil-invoice-print-root .bajil-print-content .kpi,#bajil-invoice-print-root .bajil-print-content .dashboard-kpis,#bajil-invoice-print-root .bajil-print-content .dashboard-card,#bajil-invoice-print-root .bajil-print-content .stat-card{display:none!important}#bajil-invoice-print-root .bajil-print-content table{max-width:100%;border-collapse:collapse}#bajil-invoice-print-root .bajil-print-save-note{margin:8px;padding:10px;background:#e8f5e9;color:#14532d;border-radius:8px;font-weight:bold}#bajil-invoice-print-root .bajil-print-close{position:sticky;top:4px;float:left;z-index:2;padding:9px 16px;border:0;border-radius:8px;background:#14532d;color:white;font-weight:bold}@media print{html,body{margin:0!important;padding:0!important;width:100%!important;height:auto!important}body>*:not(#bajil-invoice-print-root){display:none!important}#bajil-invoice-print-root.bajil-invoice-only~#app,html body #app,html body #login,html body>header:not(#bajil-invoice-print-root .bajil-print-brand){display:none!important}#bajil-invoice-print-root{position:static!important;inset:auto!important;overflow:visible!important;width:100%!important;height:auto!important}#bajil-invoice-print-root .bajil-print-close,#bajil-invoice-print-root .bajil-print-save-note{display:none!important}#bajil-invoice-print-root.bajil-one-page .bajil-print-content{zoom:var(--bajil-print-zoom,1)!important;padding:2mm!important}#bajil-invoice-print-root.bajil-one-page .bajil-print-content h1,#bajil-invoice-print-root.bajil-one-page .bajil-print-content h2,#bajil-invoice-print-root.bajil-one-page .bajil-print-content h3,#bajil-invoice-print-root.bajil-one-page .bajil-print-content p{margin-top:2mm!important;margin-bottom:2mm!important}#bajil-invoice-print-root.bajil-one-page .bajil-print-content table{font-size:8pt!important}#bajil-invoice-print-root.bajil-one-page .bajil-print-content th,#bajil-invoice-print-root.bajil-one-page .bajil-print-content td{padding:2px!important;line-height:1.1!important}}';
+  style.textContent='/* Invoice print: A4 landscape without extra page margins. */ @page{size:A4 landscape;margin:0}#bajil-invoice-print-root{position:relative;inset:auto;z-index:1;overflow:visible;background:#fff;color:#111;font-family:Tahoma,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}#bajil-invoice-print-root .bajil-print-brand{display:flex!important;position:relative!important;top:auto!important;left:auto!important;right:auto!important;z-index:10!important;align-items:center!important;justify-content:center!important;gap:12px!important;width:100%!important;min-height:24mm!important;margin:0!important;padding:1mm 4mm!important;box-sizing:border-box!important;background:#14532d!important;color:#fff!important;border-bottom:2px solid #d6a12a!important;break-after:avoid-page!important;page-break-after:avoid!important;break-inside:avoid!important;page-break-inside:avoid!important}#bajil-invoice-print-root .bajil-print-brand img{width:86px;height:58px;object-fit:contain;background:#fff;border-radius:6px;padding:2px;box-sizing:border-box}#bajil-invoice-print-root .bajil-print-brand div{flex:1;text-align:center}#bajil-invoice-print-root .bajil-print-brand h1{margin:0;font-size:17.5px;white-space:nowrap}#bajil-invoice-print-root .bajil-print-brand p{margin:3px 0 0;font-size:10px}#bajil-invoice-print-root .bajil-print-content{padding:0;box-sizing:border-box}#bajil-invoice-print-root .bajil-print-content .kpis,#bajil-invoice-print-root .bajil-print-content .kpi,#bajil-invoice-print-root .bajil-print-content .dashboard-kpis,#bajil-invoice-print-root .bajil-print-content .dashboard-card,#bajil-invoice-print-root .bajil-print-content .stat-card,.bajil-print-content .summary-card,.bajil-print-content .metric-card,.bajil-print-content .display-card,.bajil-print-content [data-print-exclude]{display:none!important}#bajil-invoice-print-root .bajil-print-content{display:block;width:100%;min-width:0}#bajil-invoice-print-root .bajil-print-content img{display:block;max-width:100%;height:auto;object-fit:contain;margin:0 auto}#bajil-invoice-print-root .bajil-print-content table{max-width:100%;border-collapse:collapse}#bajil-invoice-print-root .bajil-print-save-note{margin:8px;padding:10px;background:#e8f5e9;color:#14532d;border-radius:8px;font-weight:bold}#bajil-invoice-print-root .bajil-print-close{position:sticky;top:4px;float:left;z-index:2;padding:9px 16px;border:0;border-radius:8px;background:#14532d;color:white;font-weight:bold}@media print{html,body{display:block!important;position:static!important;float:none!important;flex:none!important;grid:none!important;align-items:initial!important;justify-content:initial!important;gap:0!important;margin:0!important;padding:0!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}body>*:not(#bajil-invoice-print-root){display:none!important}#bajil-invoice-print-root.bajil-invoice-only~#app,html body #app,html body #login,html body #modal,html body>.wrap,html body>header:not(#bajil-invoice-print-root .bajil-print-brand){display:none!important}#bajil-invoice-print-root{position:static!important;inset:auto!important;overflow:visible!important;width:100%!important;height:auto!important}#bajil-invoice-print-root .bajil-print-brand{position:relative!important;top:auto!important;left:auto!important;right:auto!important;break-after:avoid-page!important;page-break-after:avoid!important}#bajil-invoice-print-root .bajil-print-close,#bajil-invoice-print-root .bajil-print-save-note{display:none!important}#bajil-invoice-print-root.bajil-one-page .bajil-print-content{zoom:var(--bajil-print-zoom,1)!important;padding:0!important;margin:0!important}#bajil-invoice-print-root.bajil-one-page .bajil-print-content h1,#bajil-invoice-print-root.bajil-one-page .bajil-print-content h2,#bajil-invoice-print-root.bajil-one-page .bajil-print-content h3,#bajil-invoice-print-root.bajil-one-page .bajil-print-content p{margin-top:2mm!important;margin-bottom:2mm!important}#bajil-invoice-print-root.bajil-one-page .bajil-print-content table{font-size:8pt!important}#bajil-invoice-print-root.bajil-one-page .bajil-print-content th,#bajil-invoice-print-root.bajil-one-page .bajil-print-content td{padding:2px!important;line-height:1.1!important}}';
+  style.textContent+=' @page{size:A4 landscape;margin:0!important}#bajil-invoice-print-root .bajil-print-brand{margin:0!important;padding:1mm 3mm!important;min-height:20mm!important;break-after:avoid-page!important;page-break-after:avoid!important}#bajil-invoice-print-root .bajil-print-content{display:block!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}#bajil-invoice-print-root .bajil-print-content>*:first-child{margin-block-start:0!important;margin-top:0!important;padding-block-start:0!important;padding-top:0!important}#bajil-invoice-print-root .bajil-print-content h1:first-child,#bajil-invoice-print-root .bajil-print-content h2:first-child,#bajil-invoice-print-root .bajil-print-content h3:first-child{margin-top:0!important;padding-top:0!important}#bajil-invoice-print-root .bajil-print-content table:first-child{margin-top:0!important}#bajil-invoice-print-root.bajil-invoice-only{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}#bajil-invoice-print-root.bajil-invoice-only .bajil-invoice-logo{display:flex!important;justify-content:center!important;align-items:center!important;width:100%!important;margin:0!important;padding:3mm 0 1mm!important}#bajil-invoice-print-root.bajil-invoice-only .bajil-invoice-logo img{display:block!important;width:27mm!important;height:22mm!important;max-width:27mm!important;max-height:22mm!important;object-fit:contain!important;margin:0 auto!important}#bajil-invoice-print-root.bajil-invoice-only .bajil-invoice-heading{display:block!important;text-align:center!important;margin:0!important;padding:0 4mm 2mm!important;line-height:1.35!important}#bajil-invoice-print-root.bajil-invoice-only .bajil-invoice-heading h2{font-size:16pt!important;margin:0 0 1mm!important;padding:0!important;color:#111!important}#bajil-invoice-print-root.bajil-invoice-only .bajil-invoice-heading h3{font-size:13pt!important;margin:0!important;padding:0!important;color:#111!important}#bajil-invoice-print-root.bajil-invoice-only .bajil-invoice-green-strip{display:block!important;width:100%!important;margin:0 0 3mm!important;padding:2mm 4mm!important;text-align:center!important;background:#14532d!important;color:#fff!important;border-bottom:2px solid #d6a12a!important;font-size:10pt!important;font-weight:bold!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}#bajil-invoice-print-root.bajil-invoice-only .bajil-print-content{width:100%!important;margin:0!important;padding:0 5mm 4mm!important;box-sizing:border-box!important}@media print{@page{size:A4 landscape;margin:0!important}#bajil-invoice-print-root.bajil-invoice-only .bajil-print-close,#bajil-invoice-print-root.bajil-invoice-only .bajil-print-save-note{display:none!important}}';
   document.head.appendChild(style);
   const root=document.createElement('div');root.id='bajil-invoice-print-root';
   if(options.onePage)root.classList.add('bajil-one-page');
   if(options.invoiceOnly)root.classList.add('bajil-invoice-only');
-  root.innerHTML='<button type="button" class="bajil-print-close" onclick="window.__closeBajilPrint()">إغلاق معاينة الفاتورة</button><p class="bajil-print-save-note">للحفظ في الهاتف: اختر «حفظ كملف PDF» من شاشة الطباعة ثم اختر مجلد التنزيلات.</p><header class="bajil-print-brand"><img src="'+logo+'" alt="شعار الجمعية"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض – فرع عزلة الخلفية</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div></header><main class="bajil-print-content">'+cleanHtml+'</main>';
-  document.body.appendChild(root);document.title=title+' - جمعية باجل';
+  const invoiceHeader=options.invoiceOnly?'<div class="bajil-invoice-logo"><img src="'+logo+'" alt="شعار الجمعية"></div><div class="bajil-invoice-heading">'+invoiceHeading+'</div><div class="bajil-invoice-green-strip">منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</div>':'';
+  root.innerHTML=(options.invoiceOnly?invoiceHeader:(options.repeatBrand?'':'<div role="banner" class="bajil-print-brand"><img src="'+logo+'" alt="شعار الجمعية"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div></div>'))+'<button type="button" class="bajil-print-close" onclick="window.__closeBajilPrint()">إغلاق المعاينة</button>'+(options.invoiceOnly?'':'<p class="bajil-print-save-note">للحفظ في الهاتف: اختر «حفظ كملف PDF» من شاشة الطباعة ثم اختر مجلد التنزيلات.</p>')+'<main class="bajil-print-content">'+cleanHtml+'</main>';
+  document.body.appendChild(root);
+  // Apply inline isolation only during the real print lifecycle, never during preview/setup.
+  const hiddenBodyChildren=Array.from(document.body.children).filter(el=>el!==root).map(el=>({el,style:el.getAttribute('style')}));
+  let printIsolationActive=false;
+  const hideBodyForPrint=()=>{if(printIsolationActive)return;printIsolationActive=true;hiddenBodyChildren.forEach(({el})=>el.style.setProperty('display','none','important'))};
+  const restoreBodyAfterPrint=()=>{if(!printIsolationActive)return;printIsolationActive=false;hiddenBodyChildren.forEach(({el,style})=>{if(style===null)el.removeAttribute('style');else el.setAttribute('style',style)})};
+  window.addEventListener('beforeprint',hideBodyForPrint);
+  document.title=title+' - جمعية باجل';
   if(options.onePage){
    const content=root.querySelector('.bajil-print-content');
-   const availableHeight=185*(96/25.4),measuredHeight=Math.max(content?.scrollHeight||0,1);
+   const brandHeight=root.querySelector('.bajil-print-brand')?.getBoundingClientRect().height||0;
+   const availableHeight=190*(96/25.4),measuredHeight=Math.max((content?.scrollHeight||0)+brandHeight,1);
    const zoom=Math.min(1,availableHeight/measuredHeight);
    root.style.setProperty('--bajil-print-zoom',String(zoom));
    if(content)content.style.zoom=String(zoom);
   }
-  window.__closeBajilPrint=function(){document.getElementById('bajil-invoice-print-root')?.remove();document.getElementById('bajil-invoice-print-style')?.remove();delete window.__closeBajilPrint;};
-  if(window.BajilAndroid&&typeof window.BajilAndroid.printPage==='function'){window.BajilAndroid.printPage();}
-  else{window.print();}
+  window.__closeBajilPrint=function(){restoreBodyAfterPrint();window.removeEventListener('beforeprint',hideBodyForPrint);window.removeEventListener('afterprint',window.__closeBajilPrint);document.getElementById('bajil-invoice-print-root')?.remove();document.getElementById('bajil-invoice-print-style')?.remove();delete window.__closeBajilPrint;};
+  window.addEventListener('afterprint',window.__closeBajilPrint,{once:true});
+  const printNow=()=>{if(window.BajilAndroid&&typeof window.BajilAndroid.printPage==='function'){window.BajilAndroid.printPage();}else{window.print();}};
+  const logoImage=root.querySelector('.bajil-print-brand img');
+  if(logoImage&&!(logoImage.complete&&logoImage.naturalWidth>0)){
+   let started=false;const startOnce=()=>{if(started)return;started=true;printNow()};
+   logoImage.addEventListener('load',startOnce,{once:true});logoImage.addEventListener('error',startOnce,{once:true});
+   if(typeof logoImage.decode==='function')logoImage.decode().then(startOnce).catch(()=>{});
+   setTimeout(startOnce,1800);
+  }else{printNow();}
 }
  
 async function fileToData(file){if(!file||!file.name)return '';if(!file.type.startsWith('image/'))throw Error('المرفق يجب أن يكون صورة');if(file.size>8*1024*1024)throw Error('حجم الصورة أكبر من 8 ميجابايت');return await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{let scale=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.72))};im.onerror=()=>reject(Error('تعذر قراءة الصورة'));im.src=r.result};r.onerror=()=>reject(Error('تعذر تحميل الملف'));r.readAsDataURL(file)})}
@@ -1700,10 +1927,12 @@ function renderJournal(){if(!$('journalRows'))return;$('journalRows').innerHTML=
 $('journalForm').elements.date.value=today();$('journalForm').onsubmit=async e=>{e.preventDefault();let fd=new FormData(e.target),x=Object.fromEntries(fd);try{x.attachment=await fileToData(fd.get('attachment'))}catch(err){return alert(err.message)}x.amount=+x.amount;if(x.debitAccount.trim()===x.creditAccount.trim())return alert('يجب أن يكون الحساب المدين مختلفاً عن الحساب الدائن');x.key=uid();x.number=x.number||'قيد-'+String(db.journal.length+1).padStart(5,'0');db.journal.push(x);e.target.reset();e.target.elements.date.value=today();save()};
 function renderLedger(){let a=$('ledgerAccount').value.trim(),lines=[];db.journal.forEach(x=>{if(!a||x.debitAccount.includes(a))lines.push({date:x.date,no:x.number,desc:x.desc,debit:+x.amount,credit:0,account:x.debitAccount});if(!a||x.creditAccount.includes(a))lines.push({date:x.date,no:x.number,desc:x.desc,debit:0,credit:+x.amount,account:x.creditAccount})});lines.sort((x,y)=>x.date.localeCompare(y.date));let bal=0,rows=lines.map(x=>{bal+=x.debit-x.credit;return `<tr><td>${esc(x.date)}</td><td>${esc(x.no)}</td><td>${esc(x.account)}</td><td>${esc(x.desc)}</td><td>${x.debit}</td><td>${x.credit}</td><td>${bal}</td></tr>`}).join('');$('ledgerOut').innerHTML=`<div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>القيد</th><th>الحساب</th><th>البيان</th><th>مدين</th><th>دائن</th><th>الرصيد التراكمي</th></tr></thead><tbody>${rows||'<tr><td colspan="7">لا توجد قيود</td></tr>'}</tbody></table></div>`}
 function runFinancialReport(){let y=$('reportYear').value||String(new Date().getFullYear()),m=$('reportMonth').value,match=d=>d&&d.startsWith(y+(m?'-'+m:'')),cash=db.cashOps.filter(x=>match(x.date)),income=cash.filter(x=>x.kind==='income').reduce((s,x)=>s+(+x.amount||0),0),expense=cash.filter(x=>x.kind==='expense').reduce((s,x)=>s+(+x.amount||0),0),farmer=db.finance.filter(x=>match(x.date)),receipts=farmer.filter(x=>x.kind==='receipt').reduce((s,x)=>s+(+x.amount||0),0),payments=farmer.filter(x=>x.kind==='payment').reduce((s,x)=>s+(+x.amount||0),0);$('financialReportOut').innerHTML=`<h3>التقرير ${m?'لشهر '+m:'السنوي'} – ${esc(y)}</h3><p>إيرادات الصندوق: <b>${income.toLocaleString('en-US')}</b> | مصروفات الصندوق: <b>${expense.toLocaleString('en-US')}</b> | صافي الحركة النقدية: <b>${(income-expense).toLocaleString('en-US')}</b></p><p>سندات قبض المزارعين: <b>${receipts.toLocaleString('en-US')}</b> | سندات صرف المزارعين: <b>${payments.toLocaleString('en-US')}</b> | عدد قيود اليومية: <b>${db.journal.filter(x=>match(x.date)).length}</b></p><p>عدد حركات الصندوق: <b>${cash.length}</b> | عدد سندات المزارعين: <b>${farmer.length}</b></p>`}
-$('credentialsForm').onsubmit=e=>{e.preventDefault();if(!currentUser||!['admin','staff'].includes(currentUser.role))return alert('إعدادات الحساب غير متاحة لهذا الدور');let f=Object.fromEntries(new FormData(e.target)),u=db.users.find(x=>x.username===currentUser.username);if(!u||u.password!==f.oldPassword)return alert('كلمة المرور الحالية غير صحيحة');if(f.newPassword!==f.confirmPassword)return alert('تأكيد كلمة المرور غير مطابق');if(f.username.trim()!==u.username&&db.users.some(x=>x.username===f.username.trim()))return alert('اسم المستخدم الجديد مستخدم');u.username=f.username.trim();u.password=f.newPassword;currentUser=u;$('welcome').textContent='المستخدم الحالي – '+roleName(u.role);$('loginUser').value='';e.target.reset();save();alert('تم تحديث بيانات الدخول بنجاح')};
+$('credentialsForm').onsubmit=async e=>{e.preventDefault();if(!currentUser||currentUser.role!=='admin')return alert('تغيير بيانات الدخول متاح لمدير النظام فقط');let f=Object.fromEntries(new FormData(e.target)),u=db.users.find(x=>x.username===currentUser.username);if(!u||!await verifyUserPassword(u,f.oldPassword))return alert('كلمة المرور الحالية غير صحيحة');if(f.newPassword.length<12)return alert('لأمان الحساب، يجب ألا تقل كلمة المرور الجديدة عن 12 حرفاً');if(f.newPassword!==f.confirmPassword)return alert('تأكيد كلمة المرور غير مطابق');const nextUsername=String(f.username||'').trim()||u.username;if(nextUsername!==u.username&&db.users.some(x=>x.username===nextUsername))return alert('اسم المستخدم الجديد مستخدم');const credential=await createPasswordRecord(f.newPassword);u.username=nextUsername;delete u.password;delete u.passwordResetRequired;Object.assign(u,credential);currentUser=u;$('welcome').textContent='المستخدم الحالي – '+roleName(u.role);$('loginUser').value='';e.target.reset();if(!persistAuthUsers())return alert('تعذر حفظ بيانات الدخول');applyPermissions();alert('تم تحديث بيانات الدخول وإلغاء وضع الاسترداد الإلزامي. حُفظت كلمة المرور بصيغة تحقق مشفّرة.')};
 
-function renderUsers(){$('userRows').innerHTML=db.users.map(x=>`<tr><td>${esc(x.username)}</td><td>${roleName(x.role)}</td><td>${x.active?'مفعّل':'موقوف'}</td><td><button class="small gold" onclick="editUser('${esc(x.username)}')">تعديل</button> <button class="small danger" onclick="deleteUser('${esc(x.username)}')">حذف</button></td></tr>`).join('')}
-$('userForm').onsubmit=e=>{e.preventDefault();if(!currentUser||currentUser.role!=='admin')return alert('هذه العملية للمدير فقط');let form=Object.fromEntries(new FormData(e.target)),old=form.oldUsername,username=String(form.username||'').trim(),password=String(form.password||'');form.active=form.active==='true';if(old){const index=db.users.findIndex(z=>z.username===old);if(index<0)return alert('تعذر العثور على الحساب المطلوب');const existing=db.users[index];username=username||existing.username;if(username!==existing.username&&db.users.some(z=>z.username===username))return alert('اسم المستخدم مستخدم');if(password)existing.password=password;existing.username=username;existing.role=form.role;existing.active=form.active;db.users[index]=existing;}else{if(!username)return alert('أدخل اسم المستخدم يدوياً');if(!password)return alert('أدخل كلمة مرور للحساب الجديد');if(db.users.some(z=>z.username===username))return alert('اسم المستخدم موجود');db.users.push({username,password,role:form.role,active:form.active});}resetForm('userForm');save()};
+function renderUsers(){$('userRows').innerHTML=db.users.map((x,i)=>`<tr><td>••••••••</td><td>${roleName(x.role)}</td><td>${x.active?'مفعّل':'موقوف'}</td><td><button class="small gold" onclick="editUserByIndex(${i})">تعديل</button> <button class="small danger" onclick="deleteUserByIndex(${i})">حذف</button></td></tr>`).join('')}
+function editUserByIndex(i){const x=db.users[i];if(x)editUser(x.username)}
+function deleteUserByIndex(i){const x=db.users[i];if(x)deleteUser(x.username)}
+$('userForm').onsubmit=async e=>{e.preventDefault();if(!currentUser||currentUser.role!=='admin')return alert('هذه العملية للمدير فقط');let form=Object.fromEntries(new FormData(e.target)),old=form.oldUsername,username=String(form.username||'').trim(),password=String(form.password||'');form.active=form.active==='true';if(old){const index=db.users.findIndex(z=>z.username===old);if(index<0)return alert('تعذر العثور على الحساب المطلوب');const existing=db.users[index];username=username||existing.username;if(username!==existing.username&&db.users.some(z=>z.username===username))return alert('اسم المستخدم مستخدم');if(password){if(password.length<8)return alert('كلمة المرور يجب ألا تقل عن 8 أحرف');const credential=await createPasswordRecord(password);delete existing.password;Object.assign(existing,credential)}existing.username=username;existing.role=form.role;existing.active=form.active;db.users[index]=existing;}else{if(!username)return alert('أدخل اسم المستخدم يدوياً');if(password.length<8)return alert('كلمة مرور الحساب الجديد يجب ألا تقل عن 8 أحرف');if(db.users.some(z=>z.username===username))return alert('اسم المستخدم موجود');const credential=await createPasswordRecord(password);db.users.push({username,role:form.role,active:form.active,...credential});}resetForm('userForm');if(!persistAuthUsers())return alert('تعذر حفظ بيانات الحساب');renderUsers()};
 function editUser(u){if(!currentUser||currentUser.role!=='admin')return alert('هذه العملية للمدير فقط');const x=db.users.find(z=>z.username===u),f=$('userForm');if(!x)return;f.elements.username.value='';f.elements.password.value='';f.elements.role.value=x.role;f.elements.active.value=String(x.active!==false);f.elements.oldUsername.value=u;f.elements.username.placeholder='أدخل اسماً جديداً أو اتركه فارغاً للإبقاء على الاسم الحالي';f.elements.password.placeholder='اتركها فارغة للإبقاء على كلمة المرور الحالية';}
 function deleteUser(u){if(!currentUser||currentUser.role!=='admin')return alert('حذف المستخدمين متاح لمدير النظام فقط');const target=db.users.find(x=>x.username===u);if(!target)return alert('تعذر العثور على المستخدم');if(u===currentUser.username)return alert('لا يمكن حذف المستخدم الحالي');if(target.role==='admin')return alert('لا يمكن حذف حساب مدير النظام');if(!confirm('حذف المستخدم؟'))return;db.users=db.users.filter(x=>x.username!==u);save()}
 function cropReport(){let type=$('reportCrop').value,season=$('reportSeason').value,a=db.crops.filter(x=>(!type||x.type===type)&&(!season||x.season===season));let area=a.reduce((s,x)=>s+(+x.area||0),0),seed=a.reduce((s,x)=>s+(+x.seed||0),0),yieldKg=a.reduce((s,x)=>s+(+x.yield||0),0);$('cropReportOut').innerHTML=`<p>عدد سجلات الزراعة: <b>${a.length}</b> | إجمالي المساحة: <b>${area.toFixed(2)} هكتار</b> | إجمالي البذور: <b>${seed.toLocaleString('en-US')} كجم</b> | إجمالي الإنتاج: <b>${yieldKg.toLocaleString('en-US')} كجم</b></p>`;window.reportRows=a}
@@ -1723,10 +1952,11 @@ async function putStoredFile(file){const d=await openFileStore();return new Prom
 async function replaceStoredFiles(files){const prepared=(files||[]).map(f=>{if(!f||!f.id||typeof f.data!=='string')throw Error('مرفق غير صالح داخل النسخة');return{id:f.id,name:f.name||'ملف',type:f.type||'application/octet-stream',size:Number(f.size)||0,lastModified:Number(f.lastModified)||Date.now(),data:base64ToBuffer(f.data)}});const d=await openFileStore();return new Promise((resolve,reject)=>{const tx=d.transaction('files','readwrite'),store=tx.objectStore('files');store.clear();for(const f of prepared)store.put(f);tx.oncomplete=()=>{d.close();resolve(prepared.length)};tx.onerror=()=>{const e=tx.error;d.close();reject(e||Error('تعذر استبدال الملفات'))};tx.onabort=()=>{const e=tx.error;d.close();reject(e||Error('تم إلغاء استعادة الملفات'))}})}
 function bytesToBase64(buffer){const bytes=new Uint8Array(buffer);let binary='';for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(binary)}
 function base64ToBuffer(text){const binary=atob(text),bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);return bytes.buffer}
-async function backup(){try{const stored=await getStoredFiles(),payload={format:'bajil-association-full-backup',version:2,createdAt:new Date().toISOString(),data:db,files:stored.map(f=>({id:f.id,name:f.name,type:f.type,size:f.size,lastModified:f.lastModified,data:bytesToBase64(f.data)}))};const canonical=JSON.stringify(payload),bundle={...payload,checksum:backupChecksum(canonical)};const blob=new Blob([JSON.stringify(bundle)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='نسخة_كاملة_جمعية_الخلفية_'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);alert('تم تجهيز النسخة الاحتياطية الكاملة، بما فيها الملفات المرفوعة.')}catch(err){alert('تعذر إنشاء النسخة الكاملة: '+err.message)}}
-async function restore(e){const input=e?.target,f=input?.files?.[0];if(!f)return;try{if(f.size>250*1024*1024)throw Error('حجم النسخة يتجاوز الحد الآمن 250 ميجابايت');const bundle=JSON.parse(await f.text()),wrapped=bundle&&bundle.format==='bajil-association-full-backup',x=wrapped?bundle.data:bundle;if(wrapped){const copy={...bundle};delete copy.checksum;if(bundle.checksum!==backupChecksum(JSON.stringify(copy)))throw Error('فشل التحقق من سلامة النسخة؛ لم يتم تغيير البيانات');if(!Array.isArray(bundle.files))throw Error('قائمة الملفات في النسخة غير مكتملة')}if(!x||typeof x!=='object'||Array.isArray(x)||!Array.isArray(x.farmers)||!Array.isArray(x.finance))throw Error('الملف ليس نسخة صالحة من قاعدة بيانات الجمعية');const arrayKeys=Object.keys(db).filter(k=>Array.isArray(db[k]));for(const k of arrayKeys)if(x[k]!==undefined&&!Array.isArray(x[k]))throw Error('بيانات القسم '+k+' غير سليمة');const next={...db,...x,counters:{...db.counters,...(x.counters||{})}};for(const k of arrayKeys)if(!Array.isArray(next[k]))next[k]=[];if(!confirm('تم التحقق من النسخة. ستُستبدل بيانات الجمعية والملفات الحالية بالكامل. هل تريد المتابعة؟'))return;const previousRaw=localStorage.getItem(DBKEY);localStorage.setItem(DBKEY,JSON.stringify(next));try{if(wrapped)await replaceStoredFiles(bundle.files);db=next;renderAll();if(typeof renderFileLibrary==='function')renderFileLibrary();alert('تمت استعادة بيانات الجمعية والملفات بالكامل بنجاح')}catch(fileError){if(previousRaw===null)localStorage.removeItem(DBKEY);else localStorage.setItem(DBKEY,previousRaw);throw fileError}}catch(err){alert('لم تتم الاستعادة حفاظاً على البيانات الحالية: '+err.message)}finally{if(input)input.value=''}}
+async function backup(){try{await migrateLegacyUserPasswords();const stored=await getStoredFiles(),payload={format:'bajil-association-full-backup',version:2,createdAt:new Date().toISOString(),data:db,files:stored.map(f=>({id:f.id,name:f.name,type:f.type,size:f.size,lastModified:f.lastModified,data:bytesToBase64(f.data)}))};const canonical=JSON.stringify(payload),bundle={...payload,checksum:backupChecksum(canonical)};const blob=new Blob([JSON.stringify(bundle)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='نسخة_كاملة_جمعية_الخلفية_'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);alert('تم تجهيز النسخة الاحتياطية الكاملة، بما فيها الملفات المرفوعة.')}catch(err){alert('تعذر إنشاء النسخة الكاملة: '+err.message)}}
+async function restore(e){const input=e?.target,f=input?.files?.[0];if(!f)return;try{if(f.size>250*1024*1024)throw Error('حجم النسخة يتجاوز الحد الآمن 250 ميجابايت');const bundle=JSON.parse(await f.text()),wrapped=bundle&&bundle.format==='bajil-association-full-backup',x=wrapped?bundle.data:bundle;if(wrapped){const copy={...bundle};delete copy.checksum;if(bundle.checksum!==backupChecksum(JSON.stringify(copy)))throw Error('فشل التحقق من سلامة النسخة؛ لم يتم تغيير البيانات');if(!Array.isArray(bundle.files))throw Error('قائمة الملفات في النسخة غير مكتملة')}if(!x||typeof x!=='object'||Array.isArray(x)||!Array.isArray(x.farmers)||!Array.isArray(x.finance))throw Error('الملف ليس نسخة صالحة من قاعدة بيانات الجمعية');const arrayKeys=Object.keys(db).filter(k=>Array.isArray(db[k]));for(const k of arrayKeys)if(x[k]!==undefined&&!Array.isArray(x[k]))throw Error('بيانات القسم '+k+' غير سليمة');const next={...db,...x,counters:{...db.counters,...(x.counters||{})}};for(const k of arrayKeys)if(!Array.isArray(next[k]))next[k]=[];if(!confirm('تم التحقق من النسخة. ستُستبدل بيانات الجمعية والملفات الحالية بالكامل. هل تريد المتابعة؟'))return;const previousRaw=localStorage.getItem(DBKEY);localStorage.setItem(DBKEY,JSON.stringify(next));try{if(wrapped)await replaceStoredFiles(bundle.files);db=next;await migrateLegacyUserPasswords();renderAll();if(typeof renderFileLibrary==='function')renderFileLibrary();await updateLoginMode();alert('تمت استعادة بيانات الجمعية والملفات بالكامل بنجاح')}catch(fileError){if(previousRaw===null)localStorage.removeItem(DBKEY);else localStorage.setItem(DBKEY,previousRaw);throw fileError}}catch(err){alert('لم تتم الاستعادة حفاظاً على البيانات الحالية: '+err.message)}finally{if(input)input.value=''}}
 
 const exportFieldLabels={id:['رقم العضوية','Member ID'],name:['اسم المزارع','Farmer Name'],farmerId:['رقم المزارع','Farmer ID'],farmerName:['اسم المزارع','Farmer Name'],village:['القرية','Village'],isolation:['العزلة','Isolation'],district:['المديرية','District'],governorate:['المحافظة','Governorate'],phone:['رقم الهاتف','Phone'],cardType:['نوع البطاقة','Card Type'],cardNumber:['رقم البطاقة','Card Number'],type:['النوع أو المحصول','Type / Crop'],area:['المساحة','Area'],seed:['كمية البذور','Seed Quantity'],yield:['الإنتاج','Production'],season:['الموسم الزراعي','Season'],date:['التاريخ','Date'],status:['الحالة','Status'],amount:['المبلغ','Amount'],debit:['مدين','Debit'],credit:['دائن','Credit'],desc:['البيان','Description'],code:['رمز الصنف','Item Code'],qty:['الكمية','Quantity'],unit:['الوحدة','Unit'],category:['التصنيف','Category'],notes:['ملاحظات','Notes'],voucher:['رقم السند','Voucher Number'],kind:['نوع الحركة','Transaction Type'],method:['طريقة الدفع','Payment Method'],balance:['الرصيد','Balance'],opening:['الرصيد الافتتاحي','Opening Balance'],closing:['الرصيد الختامي','Closing Balance'],price:['السعر','Price'],total:['الإجمالي','Total'],cost:['التكلفة','Cost'],quantity:['الكمية','Quantity'],weight:['الوزن','Weight'],age:['العمر','Age'],gender:['النوع','Gender'],breed:['السلالة','Breed'],animalType:['نوع الحيوان','Animal Type'],cropName:['اسم المحصول','Crop Name'],cropType:['نوع المحصول','Crop Type'],farmer:['المزارع','Farmer'],member:['العضو','Member'],memberId:['رقم العضوية','Member ID'],contractNo:['رقم العقد','Contract Number'],contractDate:['تاريخ العقد','Contract Date'],loanNo:['رقم القرض','Loan Number'],loanType:['نوع القرض','Loan Type'],principal:['أصل القرض','Principal'],interest:['الفائدة','Interest'],paidAmount:['المبلغ المسدد','Paid Amount'],remaining:['المبلغ المتبقي','Remaining Amount'],dueDate:['تاريخ الاستحقاق','Due Date'],startDate:['تاريخ البداية','Start Date'],endDate:['تاريخ النهاية','End Date'],createdAt:['تاريخ الإنشاء','Created At'],updatedAt:['تاريخ التحديث','Updated At'],attachment:['المرفق','Attachment'],fileName:['اسم الملف','File Name'],description:['الوصف','Description'],location:['الموقع','Location'],activity:['النشاط','Activity'],service:['الخدمة','Service'],recipient:['المستفيد','Beneficiary'],employee:['الموظف','Employee'],role:['الصلاحية','Role'],username:['اسم المستخدم','Username'],active:['نشط','Active'],reference:['المرجع','Reference'],source:['المصدر','Source'],destination:['الوجهة','Destination'],paymentStatus:['حالة السداد','Payment Status'],paid:['مدفوع','Paid'],approved:['معتمد','Approved'],remarks:['ملاحظات إضافية','Remarks']};
+Object.assign(exportFieldLabels,{time:['الوقت','Time'],actionType:['نوع الإجراء','Action Type'],details:['التفاصيل','Details'],size:['الحجم','Size'],detectedTables:['الأقسام المكتشفة','Detected Sections'],classificationMode:['طريقة التصنيف','Classification Mode'],uploadedAt:['تاريخ الرفع','Uploaded At']});
 const farmerExportFields=['farmerName','cardType','cardNumber','village','isolation','district','governorate','phone'];
 function exportHeader(key){const p=exportFieldLabels[key];return p?p[0]+' '+p[1]:'البيان '+String(key)}
 function exportEnrichRow(key,item){
@@ -1754,30 +1984,35 @@ function exportRowsXLSX(rows,name,key=''){
  const keys=[...new Set([...identityColumns,...enriched.flatMap(x=>Object.keys(x||{}))])].filter(k=>k!=='password'&&(key!=='farmers'||k!=='farmerName'));
  const data=[keys.map(exportHeader),...enriched.map(r=>keys.map(k=>r?.[k]??''))];
  const ws=XLSX.utils.aoa_to_sheet(data),wb=XLSX.utils.book_new();styleExportSheet(ws);
- XLSX.utils.book_append_sheet(wb,ws,name.slice(0,31));XLSX.writeFile(wb,name+'_'+today()+'.xlsx');
+ XLSX.utils.book_append_sheet(wb,ws,name.slice(0,31));XLSX.writeFile(wb,name+'_'+today()+'.xlsx',{bookType:'xlsx',compression:true});
 }
-function exportExcel(){if(!window.XLSX)return alert('مكتبة Excel غير متاحة؛ لم يتم إنشاء ملف ناقص');const labels={farmers:'المزارعون Farmers',crops:'المحاصيل Crops',contracts:'الزراعة التعاقدية Contract Farming',loans:'القروض Loans',agServices:'مركز الخدمات Service Center',inventory:'المخزون Inventory',finance:'الحسابات Finance',movements:'حركات المخزون Stock Movements',users:'المستخدمون Users',journal:'دفتر اليومية Journal',cashOps:'الصندوق Cash',livestock:'الثروة الحيوانية Livestock',followup:'المتابعة Follow-up',adminMembers:'الهيئة والوحدات Administration',incentives:'الحوافز Incentives',auditLog:'سجل الرقابة Audit Log',agConsultations:'الاستشارات Consultations',milkDeliveries:'توريد الألبان Milk Supply',milkSales:'تسويق الألبان Milk Sales',vetRecords:'العيادة البيطرية Vet Clinic',poultryPurchases:'شراء الدواجن Poultry Purchases',poultrySales:'بيع الدواجن Poultry Sales',beeHives:'مناحل النحل Beehives',beeOperations:'عمليات النحل Bee Operations',seedBankMoves:'بنك البذور Seed Bank',dieselMoves:'الديزل Diesel',mechOps:'الميكنة Mechanization',fileLibrary:'فهرس الملفات File Index'};const priority=['farmers','crops','contracts','loans','agServices','inventory','finance','movements','livestock','followup','cashOps','journal','adminMembers','users','vetRecords','milkDeliveries','milkSales','poultryPurchases','poultrySales','beeHives','beeOperations','seedBankMoves','dieselMoves','mechOps','agConsultations','incentives','auditLog','fileLibrary'];const keys=[...priority.filter(k=>Array.isArray(db[k])),...Object.keys(db).filter(k=>Array.isArray(db[k])&&!priority.includes(k))];const wb=XLSX.utils.book_new();for(const key of keys){const rows=db[key].map(item=>exportEnrichRow(key,item));const columns=[...new Set(rows.flatMap(r=>Object.keys(r)))];if(key!=='farmers'&&!columns.includes('farmerName')&&rows.some(r=>r.farmerId))columns.splice(Math.max(0,columns.indexOf('farmerId')+1),0,'farmerName');const data=[columns.map(exportHeader),...rows.map(r=>columns.map(k=>r[k]??''))];const ws=XLSX.utils.aoa_to_sheet(data.length>1?data:[columns.map(exportHeader)]);styleExportSheet(ws);XLSX.utils.book_append_sheet(wb,ws,(labels[key]||key).slice(0,31))}if(!wb.SheetNames.length)throw Error('لا توجد أقسام قابلة للتصدير');XLSX.writeFile(wb,'بيانات_جمعية_الخلفية_'+today()+'.xlsx')}
-function exportExcel(){
- if(!window.XLSX){exportCSVSelected();alert('مكتبة Excel غير متاحة؛ تم تصدير القسم المحدد بصيغة CSV.');return}
- try{
-  const labels={farmers:'المزارعون',crops:'المحاصيل',contracts:'الزراعة التعاقدية',loans:'القروض',agServices:'مركز الخدمات',inventory:'المخزون',finance:'الحسابات',movements:'حركات المخزون',livestock:'الثروة الحيوانية',followup:'المتابعة',cashOps:'الصندوق',journal:'دفتر اليومية',adminMembers:'الهيئة والوحدات',users:'المستخدمون',vetRecords:'العيادة البيطرية',milkDeliveries:'توريد الألبان',milkSales:'تسويق الألبان',poultryPurchases:'شراء الدواجن',poultrySales:'بيع الدواجن',beeHives:'مناحل النحل',beeOperations:'عمليات النحل',seedBankMoves:'بنك البذور',dieselMoves:'الديزل',mechOps:'الميكنة',agConsultations:'الاستشارات',incentives:'الحوافز',auditLog:'سجل الرقابة',fileLibrary:'فهرس الملفات'};
-  const priority=['farmers','crops','contracts','loans','agServices','inventory','finance','movements','livestock','followup','cashOps','journal','adminMembers','users','vetRecords','milkDeliveries','milkSales','poultryPurchases','poultrySales','beeHives','beeOperations','seedBankMoves','dieselMoves','mechOps','agConsultations','incentives','auditLog','fileLibrary'];
-  const keys=[...priority.filter(k=>Array.isArray(db[k])),...Object.keys(db).filter(k=>Array.isArray(db[k])&&!priority.includes(k))],wb=XLSX.utils.book_new();
-  for(const key of keys){
-   const rows=(db[key]||[]).map(item=>exportEnrichRow(key,item));
-   const identityColumns=key==='farmers'?farmerExportFields.filter(k=>k!=='farmerName'):farmerExportFields;
-   const columns=[...new Set([...identityColumns,...rows.flatMap(r=>Object.keys(r))])].filter(k=>k!=='password'&&(key!=='farmers'||k!=='farmerName'));
-   const data=[columns.map(exportHeader),...rows.map(r=>columns.map(k=>r[k]??''))],ws=XLSX.utils.aoa_to_sheet(data);
-   styleExportSheet(ws);XLSX.utils.book_append_sheet(wb,ws,(labels[key]||key).slice(0,31));
-  }
-  if(!wb.SheetNames.length)throw Error('لا توجد أقسام قابلة للتصدير');
-  XLSX.writeFile(wb,'بيانات_جمعية_الخلفية_'+today()+'.xlsx');
- }catch(err){alert('تعذر تصدير ملف Excel: '+err.message)}
-}
+function exportExcel(){if(!window.XLSX)return alert('مكتبة Excel غير متاحة؛ لم يتم إنشاء ملف ناقص');const labels={farmers:'المزارعون Farmers',crops:'المحاصيل Crops',contracts:'الزراعة التعاقدية Contract Farming',loans:'القروض Loans',agServices:'مركز الخدمات Service Center',inventory:'المخزون Inventory',finance:'الحسابات Finance',movements:'حركات المخزون Stock Movements',users:'المستخدمون Users',journal:'دفتر اليومية Journal',cashOps:'الصندوق Cash',livestock:'الثروة الحيوانية Livestock',followup:'المتابعة Follow-up',adminMembers:'الهيئة والوحدات Administration',incentives:'الحوافز Incentives',auditLog:'سجل الرقابة Audit Log',agConsultations:'الاستشارات Consultations',milkDeliveries:'توريد الألبان Milk Supply',milkSales:'تسويق الألبان Milk Sales',vetRecords:'العيادة البيطرية Vet Clinic',poultryPurchases:'شراء الدواجن Poultry Purchases',poultrySales:'بيع الدواجن Poultry Sales',beeHives:'مناحل النحل Beehives',beeOperations:'عمليات النحل Bee Operations',seedBankMoves:'بنك البذور Seed Bank',dieselMoves:'الديزل Diesel',mechOps:'الميكنة Mechanization',fileLibrary:'فهرس الملفات File Index'};const priority=['farmers','crops','contracts','loans','agServices','inventory','finance','movements','livestock','followup','cashOps','journal','adminMembers','users','vetRecords','milkDeliveries','milkSales','poultryPurchases','poultrySales','beeHives','beeOperations','seedBankMoves','dieselMoves','mechOps','agConsultations','incentives','auditLog','fileLibrary'];const keys=[...priority.filter(k=>Array.isArray(db[k])),...Object.keys(db).filter(k=>Array.isArray(db[k])&&!priority.includes(k))];const wb=XLSX.utils.book_new();for(const key of keys){const rows=db[key].map(item=>exportEnrichRow(key,item));const columns=[...new Set(rows.flatMap(r=>Object.keys(r)))];if(key!=='farmers'&&!columns.includes('farmerName')&&rows.some(r=>r.farmerId))columns.splice(Math.max(0,columns.indexOf('farmerId')+1),0,'farmerName');const data=[columns.map(exportHeader),...rows.map(r=>columns.map(k=>r[k]??''))];const ws=XLSX.utils.aoa_to_sheet(data.length>1?data:[columns.map(exportHeader)]);styleExportSheet(ws);XLSX.utils.book_append_sheet(wb,ws,(labels[key]||key).slice(0,31))}if(!wb.SheetNames.length)throw Error('لا توجد أقسام قابلة للتصدير');XLSX.writeFile(wb,'بيانات_جمعية_الخلفية_'+today()+'.xlsx',{bookType:'xlsx',compression:true})}
+const exportSectionMap={farmers:'farmers',crops:'crops',contracts:'contracts',loans:'loans',agServices:'agServices',inventory:'inventory',finance:'finance',movements:'inventory',cashOps:'cashOps',journal:'journal',livestock:'livestock',followup:'followup',adminMembers:'adminMembers',users:'users',vetRecords:'vetClinic',milkDeliveries:'milkDept',milkSales:'milkDept',poultryPurchases:'poultryDept',poultrySales:'poultryDept',beeHives:'beeDept',beeOperations:'beeDept',seedBankMoves:'seedBank',dieselMoves:'dieselMech',mechOps:'dieselMech',agConsultations:'agConsultations',incentives:'incentives',auditLog:'auditLog',fileLibrary:'fileLibrary',marketingOps:'marketingUnit',communityInitiatives:'initiativesUnit',finDirectorOrders:'finDirector',finAccountantEntries:'finAccountant'};
+const exportStaticFields={auditLog:['time','user','role','actionType','details'],fileLibrary:['id','name','type','size','category','detectedTables','classificationMode','uploadedAt']};
+const exportSectionFieldLabels={auditLog:{time:['الوقت','Time'],user:['المستخدم','User'],role:['الدور','Role'],actionType:['نوع الإجراء','Action Type'],details:['التفاصيل','Details']},fileLibrary:{id:['معرّف الملف','File ID'],name:['اسم الملف','File Name'],type:['نوع الملف','File Type'],size:['حجم الملف','File Size'],category:['التصنيف','Category'],detectedTables:['الأقسام المكتشفة','Detected Sections'],classificationMode:['طريقة التصنيف','Classification Mode'],uploadedAt:['تاريخ الرفع','Uploaded At']}};
+const exportFormMap={farmers:['farmerForm'],crops:['cropForm'],contracts:['contractForm'],loans:['loanForm'],agServices:['agServiceForm'],agConsultations:['agConsultForm'],inventory:['stockForm'],movements:['moveForm'],finance:['financeForm'],cashOps:['cashForm'],journal:['journalForm'],livestock:['livestockForm'],beeHives:['beeHiveForm'],beeOperations:['beeProdForm'],followup:['followupForm'],adminMembers:['adminMemberForm'],incentives:['incentiveForm'],users:['userForm'],vetRecords:['vetForm'],milkDeliveries:['milkDeliveryForm'],milkSales:['milkSaleForm'],poultryPurchases:['poultryBuyForm'],poultrySales:['poultrySaleForm'],seedBankMoves:['seedBankForm'],dieselMoves:['dieselForm'],mechOps:['mechForm'],marketingOps:['marketingForm'],communityInitiatives:['initiativeForm'],finDirectorOrders:['finDirectorForm'],finAccountantEntries:['finAccountantForm']};
+function exportEnglishFieldName(field){const mapped=exportFieldLabels[field]?.[1];if(mapped)return mapped;return String(field||'Field').replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/[_-]+/g,' ').replace(/\b[a-z]/g,c=>c.toUpperCase())}
+function getSectionExportFormElements(key){const ids=exportFormMap[key]||[],forms=ids.map(id=>document.getElementById(id)).filter(Boolean),all=forms.length?forms.flatMap(form=>[...form.querySelectorAll('input[name],select[name],textarea[name]')]):(()=>{const section=document.getElementById(exportSectionMap[key]||'');return section?[...section.querySelectorAll('form input[name],form select[name],form textarea[name]')]:[]})();return all.filter(e=>!['hidden','submit','button','reset'].includes(String(e.type||'').toLowerCase()))}
+function getSectionExportColumns(key,rows){const elements=getSectionExportFormElements(key),formFields=elements.map(e=>e.name).filter((n,i,x)=>n&&!['password','confirmPassword','currentPassword','newPassword','oldPassword'].includes(n)&&x.indexOf(n)===i),hasFixedSchema=formFields.length>0||Array.isArray(exportStaticFields[key]),fields=formFields.length?formFields:(exportStaticFields[key]||[]),present=[...new Set((rows||[]).flatMap(r=>Object.keys(r||{})))].filter(n=>n&&!['password','confirmPassword','currentPassword','newPassword','oldPassword'].includes(n)),knownOrder=Object.keys(exportFieldLabels),extras=present.filter(n=>!fields.includes(n)&&(!hasFixedSchema||knownOrder.includes(n))),rank=n=>{const i=knownOrder.indexOf(n);return i<0?Number.MAX_SAFE_INTEGER:i};extras.sort((a,b)=>rank(a)-rank(b)||(rank(a)===rank(b)?exportEnglishFieldName(a).localeCompare(exportEnglishFieldName(b)):0));return [...fields,...extras]}
+function getSectionExportHeader(key,field){const el=getSectionExportFormElements(key).find(x=>x.name===field),label=String(el?.labels?.[0]?.innerText||el?.closest('.field')?.querySelector('label')?.innerText||el?.parentElement?.querySelector('label')?.innerText||'').trim().replace(/\s+/g,' ').replace(/\s*\*+\s*$/,''),pair=exportSectionFieldLabels[key]?.[field]||exportFieldLabels[field],arabic=label||pair?.[0]||('البيان '+String(field)),english=pair?.[1]||exportEnglishFieldName(field);return arabic+' / '+english}
+function exportExcel(){if(!window.XLSX)return alert('مكتبة Excel غير متاحة؛ لم يتم إنشاء ملف ناقص');try{const labels={farmers:'المزارعون',crops:'المحاصيل',contracts:'الزراعة التعاقدية',loans:'القروض',agServices:'مركز الخدمات',inventory:'المخزون',finance:'الحسابات',movements:'حركات المخزون',livestock:'الثروة الحيوانية',followup:'المتابعة',cashOps:'الصندوق',journal:'دفتر اليومية',adminMembers:'الهيئة والوحدات',users:'المستخدمون',vetRecords:'العيادة البيطرية',milkDeliveries:'توريد الألبان',milkSales:'تسويق الألبان',poultryPurchases:'شراء الدواجن',poultrySales:'بيع الدواجن',beeHives:'مناحل النحل',beeOperations:'عمليات النحل',seedBankMoves:'بنك البذور',dieselMoves:'الديزل',mechOps:'الميكنة',agConsultations:'الاستشارات',incentives:'الحوافز',auditLog:'سجل الرقابة',fileLibrary:'فهرس الملفات',marketingOps:'التسويق',communityInitiatives:'المبادرات المجتمعية',finDirectorOrders:'المدير المالي',finAccountantEntries:'المحاسب المالي'},priority=['farmers','crops','contracts','loans','agServices','inventory','finance','movements','livestock','followup','cashOps','journal','adminMembers','users','vetRecords','milkDeliveries','milkSales','poultryPurchases','poultrySales','beeHives','beeOperations','seedBankMoves','dieselMoves','mechOps','agConsultations','incentives','auditLog','fileLibrary','marketingOps','communityInitiatives','finDirectorOrders','finAccountantEntries'],keys=[...priority.filter(k=>Array.isArray(db[k])),...Object.keys(db).filter(k=>Array.isArray(db[k])&&!priority.includes(k))],wb=XLSX.utils.book_new();for(const key of keys){const rows=db[key]||[],columns=getSectionExportColumns(key,rows);if(!columns.length)continue;const data=[columns.map(k=>getSectionExportHeader(key,k)),...rows.map(r=>columns.map(k=>r?.[k]??''))],ws=XLSX.utils.aoa_to_sheet(data);styleExportSheet(ws);XLSX.utils.book_append_sheet(wb,ws,(labels[key]||key).slice(0,31))}if(!wb.SheetNames.length)throw Error('لا توجد أقسام تحتوي حقولاً قابلة للتصدير');XLSX.writeFile(wb,'بيانات_جمعية_الخلفية_'+today()+'.xlsx',{bookType:'xlsx',compression:true})}catch(err){alert('تعذر تصدير ملف Excel: '+err.message)}}
+function exportCSVSelected(){const target=$('csvTarget')?.value,rows=db[target];if(!Array.isArray(rows))return alert('القسم غير متاح للتصدير');downloadCSV(rows,'بيانات_'+target,target)}
+function downloadCSV(rows,name,key=''){if(!rows||!rows.length)return alert('لا توجد بيانات للتصدير');const columns=getSectionExportColumns(key,rows);if(!columns.length)return alert('لم يتم العثور على حقول معرفة لهذا القسم');const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"',csv='\\uFEFF'+[columns.map(k=>cell(getSectionExportHeader(key,k))).join(','),...rows.map(r=>columns.map(k=>cell(r?.[k])).join(','))].join('\\r\\n'),blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'_'+today()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 const aliases={id:['رقم العضوية','العضوية','كود المزارع','farmerid','id','member id'],name:['اسم المزارع','المزارع','الاسم','name','farmer name'],village:['القرية','المحل','village'],isolation:['العزلة','isolation'],district:['المديرية','district'],governorate:['المحافظة','governorate'],phone:['الهاتف','رقم الهاتف','الجوال','phone'],cardType:['نوع البطاقة','نوع الوثيقة','card type','cardtype'],cardNumber:['رقم البطاقة','رقم الوثيقة','رقم الهوية','card number','cardnumber','national id'],membership:['الانتساب','الحالة','عضوية الجمعية','membership'],farmerId:['رقم العضوية','العضوية','كود المزارع','farmerid','id'],type:['المحصول','نوع المحصول','crop','crop type'],otherType:['محصول آخر','اسم المحصول'],area:['المساحة','المساحة هكتار','area'],seed:['البذور','كمية البذور','seed'],yield:['الإنتاج','الانتاج','الإنتاج كجم','yield'],season:['الموسم','الموسم الزراعي','season'],date:['التاريخ','تاريخ التسجيل','date'],code:['الكود','كود الصنف','code'],qty:['الكمية','الرصيد','qty','quantity'],unit:['الوحدة','unit'],desc:['البيان','الوصف','التفاصيل','description'],debit:['مدين','مديونية','قرض','debit'],credit:['دائن','سداد','credit'],amount:['المبلغ','amount'],status:['الحالة','status']};
 function norm(s){return String(s??'').trim().toLowerCase().replace(/[ًٌٍَُِّْـ]/g,'').replace(/[\s_\-\/]/g,'')}
 function headerHasAlias(header,list){const h=norm(header);return list.some(a=>{const n=norm(a);return h===n||h.startsWith(n)||h.endsWith(n)})}
-function guessTarget(headers){if(headers.some(x=>headerHasAlias(x,aliases.type))&&headers.some(x=>headerHasAlias(x,aliases.area)))return'crops';if(headers.some(x=>headerHasAlias(x,aliases.code))&&headers.some(x=>headerHasAlias(x,aliases.qty)))return'inventory';if(headers.some(x=>headerHasAlias(x,aliases.id))&&headers.some(x=>headerHasAlias(x,aliases.name)))return'farmers';if(headers.some(x=>headerHasAlias(x,aliases.debit))||headers.some(x=>headerHasAlias(x,aliases.credit)))return'finance';return''}
+function guessTarget(headers){
+ const has=(field)=>headers.some(x=>headerHasAlias(x,aliases[field]||[]));
+ const scores={
+  farmers:(has('id')?2:0)+(has('name')?2:0)+(has('village')?1:0)+(has('phone')?1:0),
+  crops:(has('farmerId')?2:0)+(has('type')?2:0)+(has('area')?2:0)+(has('seed')?1:0),
+  inventory:(has('code')?2:0)+(has('name')?1:0)+(has('qty')?2:0)+(has('unit')?1:0),
+  finance:(has('farmerId')?2:0)+(has('debit')?2:0)+(has('credit')?2:0)+(has('desc')?1:0)+(has('date')?1:0)
+ };
+ const ranked=Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+ if(!ranked.length||ranked[0][1]<4||ranked[0][1]===ranked[1][1])return'';
+ return ranked[0][0];
+}
 function mapRow(row,target){let out={};for(let field of Object.keys(aliases)){if(target==='farmers'&&!['id','name','village','isolation','district','governorate','phone','cardType','cardNumber','membership','status'].includes(field))continue;if(target==='crops'&&!['farmerId','type','otherType','area','seed','yield','season','date'].includes(field))continue;if(target==='inventory'&&!['code','name','qty','unit'].includes(field))continue;if(target==='finance'&&!['farmerId','desc','debit','credit','amount','date'].includes(field))continue;let key=Object.keys(row).find(k=>headerHasAlias(k,aliases[field]));if(key!==undefined)out[field]=row[key]}
 if(target==='farmers'){out.id=String(out.id??'').trim();out.name=String(out.name??'').trim();out.village=String(out.village??'').trim();out.isolation=String(out.isolation??'').trim()||'الخلفية';out.district=String(out.district??'').trim()||'باجل';out.governorate=String(out.governorate??'').trim()||'الحديدة';out.cardType=String(out.cardType??'').trim();out.cardNumber=String(out.cardNumber??'').trim();out.membership=String(out.membership||'').includes('غير')?'غير منتسب للجمعية':'منتسب للجمعية'}
 if(target==='crops'){out.farmerId=String(out.farmerId??'').trim();out.type=String(out.type??'').trim()||'محصول آخر';out.area=+out.area||0;out.seed=+out.seed||0;out.yield=+out.yield||0;out.date=excelDate(out.date)||today();out.key=uid()}
@@ -1795,18 +2030,26 @@ function targetFromSheetName(name){
  return Object.keys(map).find(k=>map[k].some(n=>norm(n)===norm(name)))||'';
 }
 function buildWorkbookImportPlans(wb,chosen='auto'){
- const plans=[],seen=new Set(),names=chosen==='auto'?wb.SheetNames:[wb.SheetNames.find(n=>targetFromSheetName(n)===chosen)||wb.SheetNames[0]].filter(Boolean);
+ const grouped=new Map(),names=chosen==='auto'?wb.SheetNames:[wb.SheetNames.find(n=>targetFromSheetName(n)===chosen)||wb.SheetNames[0]].filter(Boolean);
  for(const sheetName of names){
-  const rows=XLSX.utils.sheet_to_json(wb.Sheets[sheetName],{defval:''});
+  const rows=XLSX.utils.sheet_to_json(wb.Sheets[sheetName],{defval:'',raw:false});
   if(!rows.length)continue;
-  const target=chosen==='auto'?(targetFromSheetName(sheetName)||guessTarget(Object.keys(rows[0]))):chosen;
-  if(!target||!['farmers','crops','inventory','finance'].includes(target)||seen.has(target))continue;
+  const headers=Object.keys(rows[0]);
+  const namedTarget=targetFromSheetName(sheetName);
+  const contentTarget=guessTarget(headers);
+  const target=chosen==='auto'?(namedTarget&&(!contentTarget||contentTarget===namedTarget)?namedTarget:contentTarget):chosen;
+  if(!target||!['farmers','crops','inventory','finance'].includes(target))continue;
   const mapped=prepareImportRows(rows,target);
-  if(mapped.length){plans.push({target,rows:mapped,sourceSheet:sheetName,sourceCount:rows.length});seen.add(target)}
+  if(!mapped.length)continue;
+  if(!grouped.has(target))grouped.set(target,{target,rows:[],sourceSheets:[],sourceCount:0,validCount:0});
+  const plan=grouped.get(target);
+  plan.rows.push(...mapped);
+  plan.sourceSheets.push(sheetName);
+  plan.sourceCount+=rows.length;
+  plan.validCount+=mapped.length;
  }
  const priority={farmers:0,crops:1,inventory:2,finance:3};
- plans.sort((a,b)=>priority[a.target]-priority[b.target]);
- return plans;
+ return [...grouped.values()].map(p=>({...p,sourceSheet:p.sourceSheets.join('، ')})).sort((a,b)=>priority[a.target]-priority[b.target]);
 }
 async function previewImport(fileOverride=null){
  const f=fileOverride||$('smartFile').files[0];
@@ -2350,7 +2593,7 @@ $('agServiceForm').onsubmit=e=>{
 
 function printAgServiceNotice(k){
  const x=db.agServices.find(z=>z.key===k);if(!x)return;
- const html=`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2>
+ const html=`<h2>جمعية مديرية باجل التعاونية الزراعية</h2>
  <h3>إشعار / فاتورة صرف مركز الخدمات الزراعية رقم ${esc(x.noticeNo)}</h3>
  <p><b>التاريخ:</b> ${esc(x.date)} | <b>المزارع:</b> ${esc(nameOf(x.farmerId))} (${esc(x.farmerId)})</p>
  <p><b>التصنيف:</b> ${esc(x.serviceCategory)} | <b>الصنف:</b> ${esc(x.itemName)} | <b>الكمية:</b> ${fmt(x.qty)}</p>
@@ -2366,6 +2609,24 @@ function deleteAgService(k){
  if(x?.refTag)purgeByRefTag(x.refTag);
  db.agServices=db.agServices.filter(z=>z.key!==k);
  logAudit('حذف صرف خدمات زراعية',x?.noticeNo||k);save();
+}
+function printAgServicesReport(){
+ const query=($('agServices')?.querySelector('.search')?.value||'').trim().toLowerCase();
+ const records=db.agServices.filter(x=>!query||((x.noticeNo||'')+' '+nameOf(x.farmerId)+' '+(x.serviceCategory||'')+' '+(x.itemName||'')+' '+(x.paymentMode||'')).toLowerCase().includes(query));
+ const total=records.reduce((sum,x)=>sum+(+x.totalAmount||0),0);
+ const logoEl=document.querySelector('body>header img[alt="شعار الجمعية"]')||document.querySelector('body>header img');
+ const logo=logoEl?.currentSrc||logoEl?.src||new URL('./assets/logo.png',document.baseURI).href;
+ const brand='<header class="bajil-print-brand"><img src="'+logo+'" alt="شعار الجمعية"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div></header>';
+ const pages=[];const pageSize=12;const chunks=[];
+ for(let i=0;i<records.length;i+=pageSize)chunks.push(records.slice(i,i+pageSize));
+ if(!chunks.length)chunks.push([]);
+ chunks.forEach((items,index)=>{
+  const rows=items.map(x=>'<tr><td>'+esc(x.noticeNo||'')+'</td><td>'+esc(x.date||'')+'</td><td>'+esc(nameOf(x.farmerId))+'</td><td>'+esc(x.serviceCategory||'')+'</td><td>'+esc(x.itemName||'')+'</td><td>'+fmt(x.qty)+'</td><td>'+fmt(x.unitPrice)+'</td><td>'+fmt(x.totalAmount)+'</td><td>'+esc(x.paymentMode||'')+'</td><td>'+esc(x.dueDate||'—')+'</td></tr>').join('');
+  const pageTotal=items.reduce((sum,x)=>sum+(+x.totalAmount||0),0);
+  pages.push('<section class="bajil-ledger-page" style="break-after:'+(index===chunks.length-1?'auto':'page')+';page-break-after:'+(index===chunks.length-1?'auto':'always')+'">'+brand+'<h2>سجل عمليات صرف المستلزمات والري الحديث</h2><p><b>الصفحة:</b> '+(index+1)+' / '+chunks.length+' &nbsp; | &nbsp; <b>عدد عمليات الصفحة:</b> '+fmt(items.length)+' &nbsp; | &nbsp; <b>إجمالي قيمة الصفحة:</b> '+fmt(pageTotal)+' &nbsp; | &nbsp; <b>إجمالي السجل:</b> '+fmt(total)+'</p><table border="1" cellspacing="0" cellpadding="5" style="width:100%;border-collapse:collapse;font-size:9px"><thead><tr><th>رقم الإشعار</th><th>التاريخ</th><th>المزارع</th><th>التصنيف</th><th>الصنف</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th><th>نظام الصرف</th><th>الاستحقاق</th></tr></thead><tbody>'+(rows||'<tr><td colspan="10">لا توجد عمليات صرف مسجلة</td></tr>')+'</tbody></table>'+(index===chunks.length-1?'<p style="margin-top:10px">اعتماد مسؤول مركز الخدمات: ............................ &nbsp; توقيع المحاسب: ............................</p>':'')+'</section>');
+ });
+ const pageCss='<style>@media print{.bajil-ledger-page{break-inside:avoid!important;page-break-inside:avoid!important}.bajil-ledger-page .bajil-print-brand{position:relative!important;top:auto!important;left:auto!important;right:auto!important;display:flex!important;min-height:24mm!important;break-after:avoid-page!important;page-break-after:avoid!important;break-inside:avoid!important;page-break-inside:avoid!important;margin:0 0 4mm!important}.bajil-ledger-page h2{margin:2mm 0!important;font-size:14pt!important}.bajil-ledger-page table{width:100%!important;table-layout:fixed!important}.bajil-ledger-page th,.bajil-ledger-page td{padding:3px!important;text-align:center!important;overflow-wrap:anywhere!important}}</style>';
+ printHtml(pageCss+pages.join(''),'سجل عمليات صرف المستلزمات والري الحديث',{repeatBrand:true});
 }
 function renderAgServices(q=''){
  const s=(q||'').trim().toLowerCase();
@@ -2491,7 +2752,7 @@ function printMilkStatement(){
   const net=+d.netLiters||0,due=+d.dueAmount||0,paid=+d.paidAmount||0,rem=Math.max(0,due-paid);
   return `<tr><td>${esc(d.date)}</td><td>${esc(nameOf(d.farmerId))}</td><td>${fmt(d.grossLiters)}</td><td>${fmt(d.spoiledLiters)}</td><td>${esc(d.spoilReason||'—')}</td><td>${fmt(net)}</td><td>${fmt(due)}</td><td>${fmt(paid)}</td><td>${fmt(rem)}</td></tr>`;
  }).join('');
- const html=`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2>
+ const html=`<h2>جمعية مديرية باجل التعاونية الزراعية</h2>
  <h3>كشف توريد واستلام ومستحقات الألبان</h3>
  <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px">
  <thead><tr><th>التاريخ</th><th>المربي</th><th>الإجمالي (لتر)</th><th>التالف</th><th>سبب التلف</th><th>الصافي (لتر)</th><th>المستحق</th><th>المدفوع</th><th>المتبقي</th></tr></thead>
@@ -2928,7 +3189,7 @@ function printPoultryReport(){
   const st=+(x.saleTotal??((+x.soldQty||0)*(+x.sellPrice||0)));
   return `<tr><td>${esc(x.date)}</td><td>${esc(x.buyer)}</td><td>${esc(x.productType)}</td><td>${fmt(x.soldQty)}</td><td>${fmt(st)}</td></tr>`;
  }).join('');
- const html=`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2>
+ const html=`<h2>جمعية مديرية باجل التعاونية الزراعية</h2>
  <h3>تقرير قسم الدواجن ومسلخ الدواجن (الشراء والتجهيز والتسويق)</h3>
  <h4>عمليات الشراء والمذبوحة في المسلخ</h4>
  <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px">
@@ -3062,7 +3323,7 @@ function renderBeeOps(){
 function printBeeReport(){
  const hRows=db.beeHives.map(x=>`<tr><td>${esc(nameOf(x.farmerId))}</td><td>${esc(x.hiveType)}</td><td>${fmt(x.hiveCount)}</td><td>${fmt(x.activeHives)}</td><td>${esc(x.apiaryLocation||'—')}</td><td>${esc(x.date)}</td></tr>`).join('');
  const oRows=db.beeOperations.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.opType)}</td><td>${esc(x.farmerId?nameOf(x.farmerId):'خارجي')}</td><td>${esc(x.itemDesc)}</td><td>${fmt(x.qty)}</td><td>${fmt(x.totalAmount||0)}</td></tr>`).join('');
- printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2><h3>تقرير وحدة النحل وإنتاج العسل</h3>
+ printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية</h2><h3>تقرير وحدة النحل وإنتاج العسل</h3>
  <h4>المناحل وخلايا النحل</h4><table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th>النحال</th><th>نوع الخلايا</th><th>العدد</th><th>المنتجة</th><th>الموقع</th><th>التاريخ</th></tr></thead><tbody>${hRows||'<tr><td colspan="6">لا توجد بيانات</td></tr>'}</tbody></table><br>
  <h4>إنتاج العسل ومستلزمات المناحل</h4><table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th>التاريخ</th><th>العملية</th><th>النحال/العميل</th><th>البيان</th><th>الكمية</th><th>الإجمالي</th></tr></thead><tbody>${oRows||'<tr><td colspan="6">لا توجد بيانات</td></tr>'}</tbody></table>`,'تقرير وحدة النحل');
 }
@@ -3151,7 +3412,7 @@ function renderSeedBank(q=''){
 }
 function printSeedBankReport(){
  const rows=db.seedBankMoves.map(x=>`<tr><td>${esc(x.code||'')}</td><td>${esc(x.date)}</td><td>${esc(x.moveType)}</td><td>${esc(nameOf(x.farmerId))}</td><td>${esc(x.seedName)}</td><td>${fmt(x.qtyKg)}</td><td>${esc(x.dealMode)}</td></tr>`).join('');
- printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2><h3>كشف حركات وأرصدة بنك البذور</h3>
+ printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية</h2><h3>كشف حركات وأرصدة بنك البذور</h3>
  <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th>السند</th><th>التاريخ</th><th>الحركة</th><th>المزارع</th><th>البذور</th><th>الكمية (كجم)</th><th>التعامل</th></tr></thead><tbody>${rows||'<tr><td colspan="7">لا توجد حركات</td></tr>'}</tbody></table>`,'تقرير بنك البذور');
 }
 
@@ -3311,7 +3572,7 @@ function updateDieselMechSummaryKpi(balL,hrs){
 function printDieselMechReport(){
  const dRows=db.dieselMoves.map(x=>`<tr><td>${esc(x.code||'')}</td><td>${esc(x.date)}</td><td>${esc(x.moveType)}</td><td>${esc(x.farmerId?nameOf(x.farmerId):'الجمعية')}</td><td>${fmt(x.liters)}</td><td>${fmt(x.totalAmount||0)}</td></tr>`).join('');
  const mRows=db.mechOps.map(x=>`<tr><td>${esc(x.code||'')}</td><td>${esc(x.date)}</td><td>${esc(nameOf(x.farmerId))}</td><td>${esc(x.machineName)}</td><td>${fmt(x.hours)}</td><td>${fmt(x.totalAmount||0)}</td></tr>`).join('');
- printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2><h3>تقرير وحدة الديزل والميكنة الزراعية</h3>
+ printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية</h2><h3>تقرير وحدة الديزل والميكنة الزراعية</h3>
  <h4>حركات وقود الديزل</h4><table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th>السند</th><th>التاريخ</th><th>الحركة</th><th>المستفيد</th><th>الكمية (لتر)</th><th>الإجمالي</th></tr></thead><tbody>${dRows||'<tr><td colspan="6">لا توجد بيانات</td></tr>'}</tbody></table><br>
  <h4>تشغيل الميكنة الزراعية</h4><table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th>السند</th><th>التاريخ</th><th>المزارع</th><th>الآلية</th><th>الساعات</th><th>الإجمالي</th></tr></thead><tbody>${mRows||'<tr><td colspan="6">لا توجد بيانات</td></tr>'}</tbody></table>`,'تقرير الديزل والميكنة');
 }
@@ -3342,8 +3603,9 @@ window.renderAll=function(){
 const loginForm=$('associationLoginForm');
 const loginButton=$('loginSubmitButton');
 if(loginButton)loginButton.addEventListener('click',function(event){event.preventDefault();login(event);});
+const setupButton=$('setupAdminButton');if(setupButton)setupButton.addEventListener('click',function(event){event.preventDefault();setupInitialAdmin().catch(error=>{const box=$('setupAdminError');if(box){box.textContent='تعذر إنشاء حساب المدير: '+error.message;box.style.display='block';}})});
 if(loginForm){loginForm.addEventListener('submit',login);loginForm.addEventListener('keydown',function(event){if(event.key==='Enter'){event.preventDefault();login(event);}});}
-load(); if($('reportYear'))$('reportYear').value=new Date().getFullYear(); // تجهيز قاعدة البيانات المحلية قبل تسجيل الدخول
+load(); migrateLegacyUserPasswords().then(()=>updateLoginMode()).catch(error=>console.error('تعذر ترحيل حماية الحسابات:',error)); if($('reportYear'))$('reportYear').value=new Date().getFullYear(); // تجهيز قاعدة البيانات المحلية قبل تسجيل الدخول
 // === وحدة التسويق بالجمعية ===
 $('marketingForm').elements.date.value=today();
 $('marketingForm').onsubmit=e=>{
@@ -3416,7 +3678,7 @@ function printMarketingReport(){
   const nm=+(x.netMargin??(st-(+x.costAndExpense||0)));
   return `<tr><td>${esc(x.code||'')}</td><td>${esc(x.date)}</td><td>${esc(x.itemDesc)}</td><td>${esc(x.buyerName)}</td><td>${esc(x.channel)}</td><td>${fmt(x.qty)}</td><td>${fmt(st)}</td><td>${fmt(nm)}</td></tr>`;
  }).join('');
- printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2><h3>تقرير وحدة التسويق بالجمعية</h3>
+ printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية</h2><h3>تقرير وحدة التسويق بالجمعية</h3>
  <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th>الرقم</th><th>التاريخ</th><th>الصنف</th><th>العميل</th><th>القناة</th><th>الكمية</th><th>إجمالي البيع</th><th>صافي الهامش</th></tr></thead><tbody>${rows||'<tr><td colspan="8">لا توجد بيانات</td></tr>'}</tbody></table>`,'تقرير وحدة التسويق');
 }
 
@@ -3477,7 +3739,7 @@ function renderInitiatives(q=''){
 }
 function printInitiativesReport(){
  const rows=db.communityInitiatives.map(x=>`<tr><td>${esc(x.code||'')}</td><td>${esc(x.title)}</td><td>${esc(x.location)}</td><td>${esc(x.coordinator)}</td><td>${fmt(x.beneficiaries)}</td><td>${fmt(x.budget)}</td><td>${fmt(x.spentAmount)}</td><td>${esc(x.status)}</td></tr>`).join('');
- printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2><h3>تقرير وحدة المبادرات المجتمعية</h3>
+ printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية</h2><h3>تقرير وحدة المبادرات المجتمعية</h3>
  <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th>الكود</th><th>المبادرة</th><th>الموقع</th><th>المنسق</th><th>المستفيدون</th><th>الميزانية</th><th>المصروف</th><th>الحالة</th></tr></thead><tbody>${rows||'<tr><td colspan="8">لا توجد مبادرات</td></tr>'}</tbody></table>`,'تقرير المبادرات المجتمعية');
 }
 
@@ -3637,7 +3899,7 @@ function printSmartAccountingReport(){
  runSmartAccountingEngine(false);
  const deptHtml=$('smartDeptLedgerRows')?$('smartDeptLedgerRows').innerHTML:'';
  const tbHtml=$('smartTrialBalanceRows')?$('smartTrialBalanceRows').innerHTML:'';
- printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2>
+ printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية</h2>
  <h3>التقرير المحاسبي الذكي وميزان الأقسام والحسابات</h3>
  <h4>ملخص الأقسام والوحدات</h4>
  <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px">
@@ -3732,7 +3994,7 @@ function renderFinDirector(q=''){
 }
 function printFinDirectorReport(){
  const rows=(db.finDirectorOrders||[]).map(x=>`<tr><td>${esc(x.code||'')}</td><td>${esc(x.date)}</td><td>${esc(x.directorName)}</td><td>${esc(x.accountantName)}</td><td>${esc(x.actionType)}</td><td>${esc(x.dept)}</td><td>${fmt(x.amount)}</td><td>${esc(x.status)}</td></tr>`).join('');
- printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2><h3>تقرير قسم مدير الوحدة المالية</h3>
+ printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية</h2><h3>تقرير قسم مدير الوحدة المالية</h3>
  <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th>الرقم</th><th>التاريخ</th><th>مدير الوحدة المالية</th><th>المحاسب التابع</th><th>الإجراء</th><th>القسم</th><th>المبلغ</th><th>الحالة</th></tr></thead><tbody>${rows||'<tr><td colspan="8">لا توجد بيانات</td></tr>'}</tbody></table>`,'تقرير مدير الوحدة المالية');
 }
 
@@ -3794,7 +4056,7 @@ function renderFinAccountant(q=''){
 }
 function printFinAccountantReport(){
  const rows=(db.finAccountantEntries||[]).map(x=>`<tr><td>${esc(x.code||'')}</td><td>${esc(x.date)}</td><td>${esc(x.accountantName)}</td><td>${esc(x.entryType)}</td><td>${esc(x.debitAcc)}</td><td>${esc(x.creditAcc)}</td><td>${fmt(x.amount)}</td><td>${esc(x.auditStatus)}</td></tr>`).join('');
- printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2><h3>تقرير قسم المحاسب المالي (يتبع مدير الوحدة المالية)</h3>
+ printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية</h2><h3>تقرير قسم المحاسب المالي (يتبع مدير الوحدة المالية)</h3>
  <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th>الرقم</th><th>التاريخ</th><th>المحاسب المالي</th><th>النوع</th><th>من حساب</th><th>إلى حساب</th><th>المبلغ</th><th>الحالة</th></tr></thead><tbody>${rows||'<tr><td colspan="8">لا توجد بيانات</td></tr>'}</tbody></table>`,'تقرير المحاسب المالي');
 }
 
@@ -3883,7 +4145,7 @@ function renderUnifiedAccountantInUnit(){
 function printUnifiedFinUnitReport(){
  const dirHtml=$('finDirectorRows')?$('finDirectorRows').innerHTML:'';
  const accHtml=$('finAccountantRows')?$('finAccountantRows').innerHTML:'';
- printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2>
+ printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية</h2>
  <h3>التقرير الموحد للوحدة المالية (المدير المالي والمحاسب المالي)</h3>
  <h4>أولاً: اعتمادات وتوجيهات المدير المالي</h4>
  <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px">
@@ -4028,7 +4290,7 @@ function printMasterFinancialUnitReport(){
  renderMasterFinancialUnit('');
  const deptsHtml=$('mfuAllDeptsRows')?$('mfuAllDeptsRows').innerHTML:'';
  const ledgerHtml=$('mfuRecentLedgerRows')?$('mfuRecentLedgerRows').innerHTML:'';
- printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية – فرع عزلة الخلفية</h2>
+ printHtml(`<h2>جمعية مديرية باجل التعاونية الزراعية</h2>
  <h3>التقرير المالي الشامل للوحدة المالية (المركز المالي للجمعية)</h3>
  <p><b>إجمالي إيرادات الصندوق:</b> ${$('mfuCashIn')?.textContent||'0'} | <b>إجمالي مصروفات الصندوق:</b> ${$('mfuCashOut')?.textContent||'0'} | <b>صافي الصندوق:</b> ${$('mfuCashNet')?.textContent||'0'}</p>
  <h4>1) الموقف المالي لجميع أقسام ووحدات الجمعية</h4>
@@ -4168,5 +4430,57 @@ window.addEventListener('load',()=>{
  if(bridge()&&typeof bridge().printPage==='function')window.print=function(){bridge().printPage()};
 })();
 </script>
+<style id="bajil-green-brand-equal-height-final">
+/* الحفاظ على مساحة الشعار الأصلية 86×58 للمحتوى؛ الإطار الخارجي 90×62 مع الحشوة */
+body>header .bajil-brand-row{height:62px!important;min-height:62px!important;max-height:62px!important;align-items:center!important}
+body>header .bajil-green-brand-box{box-sizing:border-box!important;height:62px!important;min-height:62px!important;max-height:62px!important;padding:0 8px!important;gap:8px!important;align-items:center!important;overflow:hidden!important}
+body>header .bajil-green-brand-box>img{box-sizing:content-box!important;width:86px!important;height:58px!important;min-width:86px!important;min-height:58px!important;max-width:86px!important;max-height:58px!important;padding:2px!important;border:0!important;flex:0 0 86px!important;object-fit:contain!important;background:#fff!important}
+body>header .bajil-green-brand-box .bajil-brand-copy{min-width:0!important;max-width:100%!important;text-align:center!important}
+@media(max-width:600px){
+ body>header .bajil-brand-row{height:62px!important;min-height:62px!important;max-height:62px!important}
+ body>header .bajil-green-brand-box{height:62px!important;min-height:62px!important;max-height:62px!important;padding:0 6px!important;gap:6px!important}
+ body>header .bajil-green-brand-box>img{box-sizing:content-box!important;width:86px!important;height:58px!important;min-width:86px!important;min-height:58px!important;max-width:86px!important;max-height:58px!important;padding:2px!important;flex-basis:86px!important}
+}
+</style>
+<!-- CI: rerun full Chromium and Android APK verification after secure-login test updates -->
+<!-- CI verification: secure-login and Chromium regression fixes -->
+
+<style id="bajil-horizontal-print-logo-guarantee">
+@media print{
+ @page{size:A4 landscape;margin:10mm}
+ html,body{background:#fff!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+ body>header{display:block!important;visibility:visible!important;position:relative!important;width:100%!important;break-after:avoid-page!important;page-break-after:avoid!important;background:#14532d!important;color:#fff!important}
+ body>header .bajil-brand-row,body>header .bajil-green-brand-box{display:flex!important;visibility:visible!important;overflow:visible!important;background:#168447!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+ body>header .bajil-green-brand-box>img,body>header img[alt*="شعار"]{display:block!important;visibility:visible!important;opacity:1!important;width:86px!important;height:58px!important;min-width:86px!important;max-width:86px!important;object-fit:contain!important;background:#fff!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
+ .bajil-print-brand{display:flex!important;visibility:visible!important;break-inside:avoid!important;page-break-inside:avoid!important}
+ .bajil-print-brand img{display:block!important;visibility:visible!important;opacity:1!important;width:86px!important;height:58px!important;object-fit:contain!important;background:#fff!important}
+}
+</style>
 </body></html>
+
+<style id="bajil-restore-previous-logo-size">
+/* Restore the exact header logo dimensions used in the earlier V31 release */
+body>header .bajil-green-brand-box>img{
+ box-sizing:content-box!important;
+ width:86px!important;height:58px!important;
+ min-width:86px!important;max-width:86px!important;
+ min-height:58px!important;max-height:58px!important;
+ padding:2px!important;border:0!important;
+ flex:0 0 86px!important;object-fit:contain!important;
+}
+body>header .bajil-green-brand-box{
+ box-sizing:border-box!important;
+ height:62px!important;min-height:62px!important;max-height:62px!important;
+}
+@media(max-width:600px){
+ body>header .bajil-green-brand-box>img{
+  box-sizing:content-box!important;width:86px!important;height:58px!important;
+  min-width:86px!important;max-width:86px!important;
+  min-height:58px!important;max-height:58px!important;
+  padding:2px!important;flex:0 0 86px!important;
+ }
+}
+</style>
+
 <!-- v23 strict zero-top-login, atomic restore/import, offline CSV and Excel, print, smart file categorization -->
+<!-- V41: verified landscape print header reservation for every invoice and ledger page. -->

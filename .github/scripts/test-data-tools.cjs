@@ -30,25 +30,14 @@ check('Backup checksum helper exists',checksumStart>=0&&checksumEnd>checksumStar
 const checksum=vm.runInNewContext(source.slice(checksumStart,checksumEnd)+';backupChecksum');
 check('Backup checksum is deterministic',checksum('bajil')===checksum('bajil')&&checksum('bajil')!==checksum('other'));
 
-// Verify bilingual, single-cell headings and automatic farmer identity enrichment in every section export.
-const exportStart=source.indexOf('const exportFieldLabels=');
-const exportEnd=source.indexOf('\nfunction styleExportSheet',exportStart);
-check('Bilingual export helper block exists',exportStart>=0&&exportEnd>exportStart);
-const exportHelpers=vm.runInNewContext(source.slice(exportStart,exportEnd)+';({exportHeader,exportEnrichRow,farmerExportFields})',{
- db:{farmers:[{id:'F-100',name:'مزارع الاختبار',cardType:'بطاقة شخصية',cardNumber:'123456',village:'قرية الاختبار',isolation:'الخلفية',district:'باجل',governorate:'الحديدة',phone:'777123456'}]}
-});
-check('Arabic and English headings share one cell without line break',exportHelpers.exportHeader('farmerName')==='اسم المزارع Farmer Name'&&!exportHelpers.exportHeader('farmerName').includes('\n'));
-const linked=exportHelpers.exportEnrichRow('crops',{farmerId:'F-100',type:'ذرة بيضاء',area:2});
-check('Section rows automatically receive all linked farmer identity fields',linked.farmerName==='مزارع الاختبار'&&linked.cardType==='بطاقة شخصية'&&linked.cardNumber==='123456'&&linked.village==='قرية الاختبار'&&linked.isolation==='الخلفية'&&linked.district==='باجل'&&linked.governorate==='الحديدة'&&linked.phone==='777123456');
-const farmerRow=exportHelpers.exportEnrichRow('farmers',{id:'F-100',name:'مزارع الاختبار'});
-check('Farmer export resolves its own identity and contact fields',farmerRow.name==='مزارع الاختبار'&&farmerRow.phone==='777123456'&&farmerRow.cardNumber==='123456');
-const unmatched=exportHelpers.exportEnrichRow('loans',{farmerId:'UNKNOWN'});
-check('Missing farmer link stays blank instead of inventing locality or identity',unmatched.farmerName===''&&unmatched.village===''&&unmatched.isolation===''&&unmatched.district===''&&unmatched.governorate===''&&unmatched.phone==='');
-check('All mandatory farmer columns are included in every export',JSON.stringify(exportHelpers.farmerExportFields)===JSON.stringify(['farmerName','cardType','cardNumber','village','isolation','district','governorate','phone']));
-check('Farmer section does not duplicate the farmer name column',source.includes("key==='farmers'?farmerExportFields.filter(k=>k!=='farmerName'):farmerExportFields"));
-check('CSV and Excel selected-section exporters use enriched bilingual rows',source.includes("keys.map(k=>cell(exportHeader(k)))")&&source.includes("rows.map(x=>exportEnrichRow(target,x))")&&source.includes("const identityColumns=key==='farmers'?farmerExportFields.filter")&&source.includes("...identityColumns"));
-check('Landscape print uses zero page margins and fills page row groups',source.includes('@page{size:A4 landscape;margin:0}')&&source.includes('min-height:196mm')&&source.includes('const extra=Math.max(0,g.capacity-g.used)/g.rows.length'));
-
+// Verify V39 section-specific export columns and card-free printing.
+for(const marker of ['function getSectionExportColumns','function getSectionExportHeader',"marketingOps:'marketingUnit'","communityInitiatives:'initiativesUnit'","finDirectorOrders:'finDirector'","finAccountantEntries:'finAccountant'"]){
+ check('V39 section-specific export schema marker: '+marker,source.includes(marker));
+}
+check('V39 Excel export no longer appends unrelated farmer identity fields',!source.includes('rows=(db[key]||[]).map(item=>exportEnrichRow(key,item))'));
+check('V39 CSV and Excel share section field-order helper',source.includes('columns=getSectionExportColumns(key,rows)'));
+check('V39 print function strips dashboard and statistic cards',source.includes('Always remove dashboard/statistic display cards')&&source.includes('.summary-card,.metric-card,.display-card,[data-print-exclude]'));
+check('V39 print stylesheet hides dashboard/statistic cards',source.includes('.dashboard-kpis,.dashboard-card,.stat-card,.summary-card,.metric-card,.display-card,[data-print-exclude]{display:none!important}'));
 
 for(const id of ['marketingUnit','initiativesUnit','financialUnitMaster','smartAccounting','finDirector','finAccountant']){
  check('V38 department tab and matching panel exist: '+id,
@@ -67,4 +56,19 @@ check('V38 unit records are normalized when loading older local databases',
  source.includes('finDirectorOrders:Array.isArray(d.finDirectorOrders)?d.finDirectorOrders:[]')&&
  source.includes('finAccountantEntries:Array.isArray(d.finAccountantEntries)?d.finAccountantEntries:[]'));
 
+
+for(const marker of ['function getSectionExportColumns','function getSectionExportHeader','marketingOps:\'marketingUnit\'','communityInitiatives:\'initiativesUnit\'','finDirectorOrders:\'finDirector\'','finAccountantEntries:\'finAccountant\'']){
+ check('V39 section-specific export schema marker: '+marker,source.includes(marker));
+}
+check('V39 Excel export no longer enriches section records with unrelated farmer fields',!source.includes('rows=(db[key]||[]).map(item=>exportEnrichRow(key,item))'));
+check('V39 CSV and Excel use the same section field-order helper',source.includes('columns=getSectionExportColumns(key,rows)'));
+check('V40 export schema includes every form field even when the section has no records',source.includes('return [...fields,...extras]'));
+check('V40 export headers always combine Arabic and English labels',source.includes("return arabic+' / '+english"));
+check('V40 XLSX writer explicitly emits a real XLSX workbook',source.includes("{bookType:'xlsx',compression:true}"));
+check('V40 section field schemas are mapped to their own forms for stable order',source.includes('const exportFormMap='));
+check('V40 empty audit/file-library sheets retain explicit stable schemas',source.includes("const exportStaticFields={auditLog:['time','user','role','actionType','details'],fileLibrary:['id','name','type','size','category','detectedTables','classificationMode','uploadedAt']}"));
+check('V39 invoice and report printing always strips display cards',source.includes('Always remove dashboard/statistic display cards')&&source.includes('.summary-card,.metric-card,.display-card,[data-print-exclude]'));
+check('V39 section print CSS hides dashboard display cards',source.includes('.dashboard-kpis,.dashboard-card,.stat-card,.summary-card,.metric-card,.display-card,[data-print-exclude]{display:none!important}'));
+check('V40 all direct print routes have a global card exclusion stylesheet',source.includes('id="bajil-universal-print-card-exclusion"')&&source.includes('@media print{.kpis,.kpi,.dashboard-kpis,.dashboard-card,.stat-card,.summary-card,.metric-card,.display-card,[data-print-exclude]{display:none!important;visibility:hidden!important}}'));
 console.log('All data management regression checks passed.');
+

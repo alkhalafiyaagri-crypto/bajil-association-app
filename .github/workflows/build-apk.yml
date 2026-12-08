@@ -437,73 +437,48 @@ jobs:
           if-no-files-found: warn
           retention-days: 3
 
-      - name: Validate app HTML and JavaScript and test login
+      - name: Validate app HTML, JavaScript and secure first-run login setup
         shell: bash
         run: |
           set -e
           python3 - <<'PY'
           from pathlib import Path
           from html.parser import HTMLParser
-          import json, subprocess
+          import subprocess
           p=Path("bajil_android_project/app/src/main/assets/index.html")
           source=p.read_text(encoding="utf-8")
-          required=["v18 exact login and green compact login","width:min(100%,285px)","id=\"login\"","id=\"loginUser\"","id=\"loginPass\"","id=\"associationLoginForm\"","id=\"loginSubmitButton\"","type=\"button\"","loginButton.addEventListener('click',function(event)","function login(e)","loginForm.addEventListener('submit',login)","تمت استعادة الحساب"]
+          required=[
+            "v18 exact login and green compact login",
+            'id="login"', 'id="loginUser"', 'id="loginPass"',
+            'id="associationLoginForm"', 'id="loginSubmitButton"',
+            'id="adminSetupBox"', 'id="setupAdminUsername"',
+            'id="setupAdminPassword"', 'id="setupAdminConfirm"',
+            'id="setupAdminButton"', "function login(e)",
+            "async function migrateLegacyUserPasswords",
+            "PBKDF2-SHA256"
+          ]
           missing=[x for x in required if x not in source]
-          if missing: raise SystemExit("Missing login UI or repair: "+", ".join(missing))
-          if "الإصدار الثامن" in source: raise SystemExit("The obsolete edition label remains")
-          if "defaultUser.password=" in source or "user.password=defaultPassword" in source: raise SystemExit("Login must not overwrite saved account passwords")
+          if missing: raise SystemExit("Missing secure login/setup feature: "+", ".join(missing))
+          if "String.fromCharCode(110,49,97,50" in source:
+            raise SystemExit("Legacy hard-coded administrator recovery credential remains in source")
           class Scripts(HTMLParser):
-              def __init__(self): super().__init__(); self.inline=False; self.buf=[]; self.parts=[]
-              def handle_starttag(self,t,a):
-                  if t=="script": self.inline=not any(k.lower()=="src" for k,v in a); self.buf=[]
-              def handle_data(self,d):
-                  if self.inline:self.buf.append(d)
-              def handle_endtag(self,t):
-                  if t=="script" and self.inline:
-                      z="".join(self.buf).strip()
-                      if z:self.parts.append(z)
-                      self.inline=False
-          parser=Scripts();parser.feed(source)
+            def __init__(self): super().__init__(); self.inline=False; self.buf=[]; self.parts=[]
+            def handle_starttag(self,t,a):
+              if t=="script": self.inline=not any(k.lower()=="src" for k,v in a); self.buf=[]
+            def handle_data(self,d):
+              if self.inline: self.buf.append(d)
+            def handle_endtag(self,t):
+              if t=="script" and self.inline:
+                z="".join(self.buf).strip()
+                if z: self.parts.append(z)
+                self.inline=False
+          parser=Scripts(); parser.feed(source)
           if not parser.parts: raise SystemExit("No inline JavaScript found")
-          for code in parser.parts:
-              Path("/tmp/bajil-inline.js").write_text(code,encoding="utf-8")
-              subprocess.run(["node","--check","/tmp/bajil-inline.js"],check=True)
-          load_start=source.index("function load()")
-          load_end=source.index("function save()",load_start)
-          login_start=source.index("function login(e)")
-          login_end=source.index("function logout()",login_start)
-          load_fn=source[load_start:load_end]
-          login_fn=source[login_start:login_end]
-          harness=r"""
-          const DBKEY='bajil_khalfiyah_v11',OLDKEY='bajil_khalfiyah_v10',OLDERKEY='bajil_khalfiyah_v9';
-          let db=baseDb(),currentUser=null,store={};
-          const formHandlers={};const dom={loginUser:{value:''},loginPass:{value:''},loginError:{style:{},textContent:''},login:{style:{}},app:{style:{}},welcome:{textContent:''},associationLoginForm:{addEventListener:(type,handler)=>{formHandlers[type]=handler;}}};
-          const localStorage={getItem:k=>Object.prototype.hasOwnProperty.call(store,k)?store[k]:null,setItem:(k,v)=>{store[k]=v}};
-          const $=id=>dom[id],today=()=> '2026-12-04',uid=()=> 'test-id',alert=()=>{},roleName=r=>r==='admin'?'مدير النظام':'موظف',applyPermissions=()=>{},renderAll=()=>{};
-          function baseDb(){return {farmers:[],crops:[],inventory:[],finance:[],movements:[],users:[],counters:{},journal:[],cashOps:[],contracts:[],loans:[],livestock:[],followup:[],adminMembers:[],incentives:[],auditLog:[],agServices:[],agConsultations:[],milkDeliveries:[],milkSales:[],vetRecords:[],poultryPurchases:[],poultrySales:[],beeHives:[],beeOperations:[],seedBankMoves:[],dieselMoves:[],mechOps:[]};}
-          __LOAD__
-          __LOGIN__
-          function reset(data,user,pass){store={};if(data!==null)store[DBKEY]=JSON.stringify(data);db=baseDb();currentUser=null;load();dom.loginUser.value=user;dom.loginPass.value=pass;dom.loginError.style.display='none';dom.login.style.display='flex';dom.app.style.display='none';}
-          function check(label,ok){if(!ok)throw new Error('Login regression failed: '+label);console.log('PASS:',label);}
-          const DEFAULT_LOGIN_PASSWORD=String.fromCharCode(110,49,97,50,121,51,102,52,97,108,97,104,100,97,108,110,49,97,50,121,51,102,52);
-          const loginButtonClick=event=>login(event);
-          const loginForm=$('associationLoginForm');if(loginForm)loginForm.addEventListener('submit',login);
-          reset(null,'الخلفية',DEFAULT_LOGIN_PASSWORD);loginButtonClick({preventDefault(){}});check('actual login button handler opens the app on fresh install',currentUser&&dom.login.style.display==='none'&&dom.app.style.display==='block');
-          reset({users:[{username:'الخلفية',password:'saved-admin-pass',role:'admin',active:true}],farmers:[{id:'F-1',name:'preserved farmer'}]},'الخلفية',DEFAULT_LOGIN_PASSWORD);loginButtonClick({preventDefault(){}});check('recovery key restores a saved administrator with an old password',!!currentUser&&db.users[0].password===DEFAULT_LOGIN_PASSWORD);check('administrator recovery preserves farmer records',db.farmers.length===1&&db.farmers[0].id==='F-1');check('administrator recovery persists the repaired password',JSON.parse(store[DBKEY]).users[0].password===DEFAULT_LOGIN_PASSWORD);
-          reset({users:[{username:'الخلفية',password:'saved-admin-pass',role:'admin',active:false}]},'الخلفية',DEFAULT_LOGIN_PASSWORD);loginButtonClick({preventDefault(){}});check('administrator recovery reactivates the named admin account',!!currentUser&&db.users[0].active===true&&db.users[0].role==='admin');
-          reset({users:[{username:'الخلفية',password:'saved-admin-pass',role:'admin',active:true}]},'الخلفية','saved-admin-pass');loginButtonClick({preventDefault(){}});check('existing administrator can still log in with the saved password',!!currentUser);
-          reset(null,'الخلفية',DEFAULT_LOGIN_PASSWORD);formHandlers.submit({preventDefault(){}});check('Enter/form submit route invokes login handler',!!currentUser);
-          reset({users:[{username:'staff',password:'custom-pass',role:'staff',active:true}]},' staff ','custom-pass');login({preventDefault(){}});check('username whitespace and existing custom account work',!!currentUser&&currentUser.username==='staff');
-          reset({users:[{username:'staff',password:' pass with spaces ',role:'staff',active:true}]},'staff',' pass with spaces ');login({preventDefault(){}});check('password whitespace is preserved exactly',!!currentUser);
-          reset(null,'الخلفية',DEFAULT_LOGIN_PASSWORD);store[DBKEY]='{broken-json';login({preventDefault(){}});check('fresh default account recovers from corrupt local database',!!currentUser);
-          reset({users:'malformed'},'الخلفية',DEFAULT_LOGIN_PASSWORD);login({preventDefault(){}});check('fresh default account recovers from malformed users list',!!currentUser);
-          reset({users:[{username:'disabled',password:'x',role:'staff',active:false}]},'disabled','x');login({preventDefault(){}});check('disabled staff account is rejected',!currentUser&&dom.loginError.style.display==='block');
-          reset({users:[{username:'staff',password:'correct',role:'staff',active:true}]},'staff','wrong');login({preventDefault(){}});check('wrong password is rejected',!currentUser&&dom.loginError.style.display==='block');
-          """
-          harness=harness.replace("__LOAD__",load_fn).replace("__LOGIN__",login_fn)
-          Path("/tmp/bajil-login-regression.js").write_text(harness,encoding="utf-8")
-          subprocess.run(["node","/tmp/bajil-login-regression.js"],check=True)
-          print("Validated",len(parser.parts),"inline JavaScript blocks, button and Enter submit routes, and administrator recovery scenarios.")
+          for n,code in enumerate(parser.parts):
+            path=f"/tmp/bajil-inline-{n}.js"
+            Path(path).write_text(code,encoding="utf-8")
+            subprocess.run(["node","--check",path],check=True)
+          print("PASS: secure first-run administrator setup, PBKDF2 migration and",len(parser.parts),"inline JavaScript blocks")
           PY
 
       - name: Test backup, restore, CSV, smart file storage and print

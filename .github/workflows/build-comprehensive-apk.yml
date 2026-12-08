@@ -1,4 +1,7 @@
+# Rebuild after logo-centered section header, zero whitespace and A4 landscape print regression repair.
+# Rebuild: verify logo-first invoice and agricultural supplies/modern irrigation ledger print layout.
 # Rebuild requested for zero-top-gap and English-header cleanup v10.
+# V40: run full Android and Chromium regression suite for prominent green login-field borders.
 # Trigger current backup, restore, smart Excel import and print repairs.
 # Trigger rebuild for the verified exported Excel cell-style update.
 # Rebuild current centered one-line association header revision v9
@@ -523,6 +526,14 @@ jobs:
           done
           node .github/scripts/test-login-ui.cjs
           kill "$(cat /tmp/bajil-http.pid)" || true
+      - name: Upload real Chromium print-layout evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bajil-Print-Layout-Chromium-Evidence
+          path: /tmp/bajil-print-regression/
+          if-no-files-found: warn
+          retention-days: 7
 
       - name: Build installable APK
         working-directory: bajil_android_project
@@ -548,7 +559,7 @@ jobs:
                   if required not in names: raise SystemExit("APK is missing "+required)
               embedded=z.read("assets/index.html").decode("utf-8")
           if embedded!=source: raise SystemExit("APK HTML differs from the current full data-tools source")
-          required=("id=\"associationLoginForm\"","function login(e)","backupChecksum","function uploadAssociationFiles()","function redistributeFiles()","function exportCSVSelected()","function buildWorkbookImportPlans(wb,chosen='auto')", "strict-edge-to-edge-header-v24","full-data-tools-and-zero-top-gap-v22","strict-zero-top-login-v23","replaceStoredFiles(bundle.files)","printAssociationSection()",'id="marketingUnit"','id="initiativesUnit"','id="financialUnitMaster"','id="smartAccounting"','id="finDirector"','id="finAccountant"',"function renderMarketing","function renderInitiatives","function renderMasterFinancialUnit","function renderFinDirector","function renderFinAccountant","function runSmartAccountingEngine")
+          required=("id=\"associationLoginForm\"","function login(e)","backupChecksum","function uploadAssociationFiles()","function redistributeFiles()","function exportCSVSelected()","function buildWorkbookImportPlans(wb,chosen='auto')", "strict-edge-to-edge-header-v24","full-data-tools-and-zero-top-gap-v22","strict-zero-top-login-v23","replaceStoredFiles(bundle.files)","printAssociationSection()",'id="marketingUnit"','id="initiativesUnit"','id="financialUnitMaster"','id="smartAccounting"','id="finDirector"','id="finAccountant"',"function renderMarketing","function renderInitiatives","function renderMasterFinancialUnit","function renderFinDirector","function renderFinAccountant","function runSmartAccountingEngine","function getSectionExportColumns","function getSectionExportHeader","Always remove dashboard/statistic display cards","marketingOps:\'marketingUnit'")
           missing=[marker for marker in required if marker not in embedded]
           if missing: raise SystemExit("APK is missing required features: "+", ".join(missing))
           print("APK integrity passed. Login, full backup, restore, offline Excel, CSV, smart files, zero top gap and logo assets are embedded.")
@@ -562,3 +573,25 @@ jobs:
           path: bajil_android_project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
+
+# CI: verify logo-first one-page invoice and repeated branding on paginated agricultural supplies ledger.
+
+# Re-run CI for the final invoice one-page header fit and multi-page ledger header fix.
+
+# Regression fix: keep section print-only visibility rules out of normal screen mode.
+
+# Rebuild after final invoice image header and ledger top-brand print correction.
+# Rebuild after removing blank print space above tables and invoices.
+
+# Rebuild after replacing the legacy fixed-header print flow with a logo-first zero-gap print document and Chromium regression assertions.
+# Force a fresh Chromium print run after converting print headers into visible banner blocks and asserting the logo pixels.
+# Rebuild Chromium print geometry after exposing the print-only layout to the visual assertion.
+# Rerun invoice zero-gap geometry after excluding preview-only controls from the printed content flow.
+# Final print proof: export the regression PDF with Chromium print media enabled.
+# Rebuild after isolating invoice and section print styles so the association banner is never hidden by a stale preview.
+# Rebuild with explicit print-shell isolation and Chromium PDF verification.
+# Rebuild after stronger print isolation selector specificity correction.
+# Rebuild after inline print-isolation fix verified by Chromium assertions.
+# Rebuild after ensuring app visibility is restored outside the native beforeprint lifecycle.
+# Rebuild and validate the centered-logo invoice print redesign (A4 landscape, zero margins, no yellow notice).
+# Re-run tests for print-only removal of the yellow services notice and revised invoice header.
