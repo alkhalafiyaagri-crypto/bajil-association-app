@@ -570,3 +570,5 @@ jobs:
 # Re-run CI for the final invoice one-page header fit and multi-page ledger header fix.
 
 # Regression fix: keep section print-only visibility rules out of normal screen mode.
+
+# Rebuild after final invoice image header and ledger top-brand print correction.
