@@ -573,3 +573,5 @@ jobs:
 
 # Rebuild after final invoice image header and ledger top-brand print correction.
 # Rebuild after removing blank print space above tables and invoices.
+
+# Rebuild after replacing the legacy fixed-header print flow with a logo-first zero-gap print document and Chromium regression assertions.
