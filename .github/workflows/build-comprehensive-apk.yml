@@ -584,3 +584,4 @@ jobs:
 
 # Rebuild after replacing the legacy fixed-header print flow with a logo-first zero-gap print document and Chromium regression assertions.
 # Force a fresh Chromium print run after converting print headers into visible banner blocks and asserting the logo pixels.
+# Rebuild Chromium print geometry after exposing the print-only layout to the visual assertion.
