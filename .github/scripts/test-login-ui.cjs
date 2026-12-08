@@ -301,8 +301,8 @@ async function seedPreviouslyConfiguredAdmin(page){
   });
   if(!agLedgerPrint.hasAction||!agLedgerPrint.brandFirst||!agLedgerPrint.hasLogo||!agLedgerPrint.hasTitle||!agLedgerPrint.hasRecord||!agLedgerPrint.hasItem||!agLedgerPrint.hasTotal)throw new Error('Agricultural supplies/modern irrigation ledger print header or data failed: '+JSON.stringify(agLedgerPrint));
   console.log('PASS: agricultural supplies and modern irrigation ledger prints as a complete report with the association logo above the title and all selected records');
-  const sectionBrandPrint=await page.evaluate(()=>{window.print=()=>{};const ok=printAssociationSection();const root=document.getElementById('bajil-section-print-root');const brand=root?.querySelector('.bajil-print-brand');const content=root?.querySelector('.bajil-section-print-content');const style=document.getElementById('bajil-section-print-style');return{ok,brandFirst:!!brand&&root?.firstElementChild===brand,brandStatic:!!brand&&getComputedStyle(brand).position==='static',contentImmediatelyAfterBrand:!!brand&&brand.nextElementSibling===content,zeroGap:!!content&&getComputedStyle(content.querySelector('h2')).marginTop==='0px',pageTop:style?.textContent.includes('@page{size:A4 landscape;margin:4mm}')}});
-  if(!sectionBrandPrint.ok||!sectionBrandPrint.brandFirst||!sectionBrandPrint.brandStatic||!sectionBrandPrint.contentImmediatelyAfterBrand||!sectionBrandPrint.zeroGap||!sectionBrandPrint.pageTop)throw new Error('Section print is not logo-first with no blank gap: '+JSON.stringify(sectionBrandPrint));
+  const sectionBrandPrint=await page.evaluate(()=>{window.print=()=>{};const ok=printAssociationSection();const root=document.getElementById('bajil-section-print-root');const logo=root?.querySelector('.bajil-print-logo');const heading=root?.querySelector('.bajil-print-heading');const brand=root?.querySelector('.bajil-print-brand');const content=root?.querySelector('.bajil-section-print-content');const style=document.getElementById('bajil-section-print-style');return{ok,logoFirst:!!logo&&root?.firstElementChild===logo,logoLoaded:!!logo?.querySelector('img')?.naturalWidth,headingAfterLogo:logo?.nextElementSibling===heading,greenAfterHeading:heading?.nextElementSibling===brand,brandStatic:!!brand&&getComputedStyle(brand).position==='static',contentImmediatelyAfterGreen:!!brand&&brand.nextElementSibling===content,zeroGap:!!content&&getComputedStyle(content.querySelector('h2')).marginTop==='0px',pageTop:style?.textContent.includes('@page{size:A4 landscape;margin:4mm}')}});
+  if(!sectionBrandPrint.ok||!sectionBrandPrint.logoFirst||!sectionBrandPrint.logoLoaded||!sectionBrandPrint.headingAfterLogo||!sectionBrandPrint.greenAfterHeading||!sectionBrandPrint.brandStatic||!sectionBrandPrint.contentImmediatelyAfterGreen||!sectionBrandPrint.zeroGap||!sectionBrandPrint.pageTop)throw new Error('Section print header order or zero-gap layout failed: '+JSON.stringify(sectionBrandPrint));
   console.log('PASS: selected section title and table start directly below the association logo without a blank area');
 
   await page.locator('[data-tab="crops"]').click();
@@ -318,17 +318,21 @@ async function seedPreviouslyConfiguredAdmin(page){
   const sectionGeometry=await page.evaluate(()=>{
     const root=document.querySelector('#bajil-section-print-root');
     const brand=root?.querySelector('.bajil-print-brand');
+    const logo=root?.querySelector('.bajil-print-logo img');
+    const heading=root?.querySelector('.bajil-print-heading');
     const content=root?.querySelector('.bajil-section-print-content');
     const title=content?.querySelector('h2');
     const table=content?.querySelector('table');
     const rect=e=>{if(!e)return null;const r=e.getBoundingClientRect();return{top:r.top,bottom:r.bottom,height:r.height,display:getComputedStyle(e).display,marginTop:getComputedStyle(e).marginTop}};
-    const brandStyle=brand?getComputedStyle(brand):null;const logo=brand?.querySelector('img');return{bodyDisplay:getComputedStyle(document.body).display,root:rect(root),brand:rect(brand),brandDisplay:brandStyle?.display,brandBackground:brandStyle?.backgroundColor,logoLoaded:!!logo&&logo.complete&&logo.naturalWidth>0,logoSrc:logo?.currentSrc||logo?.src,content:rect(content),title:rect(title),table:rect(table)};
+    const brandStyle=brand?getComputedStyle(brand):null;return{bodyDisplay:getComputedStyle(document.body).display,root:rect(root),brand:rect(brand),brandDisplay:brandStyle?.display,brandBackground:brandStyle?.backgroundColor,logo:rect(logo),logoLoaded:!!logo&&logo.complete&&logo.naturalWidth>0,logoSrc:logo?.currentSrc||logo?.src,heading:rect(heading),content:rect(content),title:rect(title),table:rect(table)};
   });
-  if(!sectionGeometry.brand||sectionGeometry.brandDisplay!=='flex'||sectionGeometry.brandBackground!=='rgb(20, 83, 45)'||!sectionGeometry.logoLoaded||sectionGeometry.brand.height<50||!sectionGeometry.title||!sectionGeometry.table||
+  if(!sectionGeometry.brand||sectionGeometry.brandDisplay!=='block'||sectionGeometry.brandBackground!=='rgb(20, 83, 45)'||!sectionGeometry.logoLoaded||sectionGeometry.logo.height<50||!sectionGeometry.heading||!sectionGeometry.title||!sectionGeometry.table||
+     sectionGeometry.heading.top-sectionGeometry.logo.bottom>4||
+     sectionGeometry.brand.top-sectionGeometry.heading.bottom>4||
      sectionGeometry.title.top-sectionGeometry.brand.bottom>4||
      sectionGeometry.table.top-sectionGeometry.title.bottom>12||
-     sectionGeometry.title.top<sectionGeometry.brand.top)
-    throw new Error('REAL PRINT GEOMETRY FAIL: section must start immediately after the logo, with no large blank region: '+JSON.stringify(sectionGeometry));
+     sectionGeometry.title.top<sectionGeometry.logo.top)
+    throw new Error('REAL PRINT GEOMETRY FAIL: centered logo, invoice heading, green strip and table must be contiguous without a blank gap: '+JSON.stringify(sectionGeometry));
   fs.mkdirSync('/tmp/bajil-print-regression',{recursive:true});
   await page.screenshot({path:'/tmp/bajil-print-regression/section-preview.png',fullPage:true});
   await page.emulateMedia({media:'print'});
