@@ -590,3 +590,4 @@ jobs:
 # Rebuild after isolating invoice and section print styles so the association banner is never hidden by a stale preview.
 # Rebuild with explicit print-shell isolation and Chromium PDF verification.
 # Rebuild after stronger print isolation selector specificity correction.
+# Rebuild after inline print-isolation fix verified by Chromium assertions.
