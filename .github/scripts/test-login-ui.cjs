@@ -297,10 +297,10 @@ async function seedPreviouslyConfiguredAdmin(page){
   });
   if(!agLedgerPrint.hasAction||!agLedgerPrint.brandFirst||!agLedgerPrint.hasLogo||!agLedgerPrint.hasTitle||!agLedgerPrint.hasRecord||!agLedgerPrint.hasItem||!agLedgerPrint.hasTotal)throw new Error('Agricultural supplies/modern irrigation ledger print header or data failed: '+JSON.stringify(agLedgerPrint));
   console.log('PASS: agricultural supplies and modern irrigation ledger prints as a complete report with the association logo above the title and all selected records');
-  const sectionBrandPrint=await page.evaluate(()=>{window.print=()=>{};const ok=printAssociationSection();const brand=document.querySelector('.bajil-section-print-brand');const style=document.getElementById('v29-print-runtime');return{ok,brandFirst:!!brand&&brand.parentElement?.firstElementChild===brand,brandFixed:!!style?.textContent.includes('position:fixed!important'),pageTopReserved:!!style?.textContent.includes('margin:30mm 8mm 8mm')}});
-  if(!sectionBrandPrint.ok||!sectionBrandPrint.brandFirst||!sectionBrandPrint.brandFixed||!sectionBrandPrint.pageTopReserved)throw new Error('Landscape section print does not repeat the association logo/name in the reserved top header area: '+JSON.stringify(sectionBrandPrint));
-  console.log('PASS: landscape section printing reserves a top header and repeats the association brand on printed pages');
-  await page.evaluate(()=>{document.querySelector('.bajil-section-print-brand')?.remove();window.__closeBajilPrint?.()});
+  const sectionBrandPrint=await page.evaluate(()=>{window.print=()=>{};const ok=printAssociationSection();const root=document.getElementById('bajil-section-print-root');const brand=root?.querySelector('.bajil-print-brand');const content=root?.querySelector('.bajil-section-print-content');const style=document.getElementById('bajil-section-print-style');return{ok,brandFirst:!!brand&&root?.firstElementChild===brand,brandStatic:!!brand&&getComputedStyle(brand).position==='static',contentImmediatelyAfterBrand:!!brand&&brand.nextElementSibling===content,zeroGap:!!content&&getComputedStyle(content.querySelector('h2')).marginTop==='0px',pageTop:style?.textContent.includes('@page{size:A4 landscape;margin:4mm}')}});
+  if(!sectionBrandPrint.ok||!sectionBrandPrint.brandFirst||!sectionBrandPrint.brandStatic||!sectionBrandPrint.contentImmediatelyAfterBrand||!sectionBrandPrint.zeroGap||!sectionBrandPrint.pageTop)throw new Error('Section print is not logo-first with no blank gap: '+JSON.stringify(sectionBrandPrint));
+  console.log('PASS: selected section title and table start directly below the association logo without a blank area');
+  await page.evaluate(()=>{document.getElementById('bajil-section-print-root')?.remove();document.getElementById('bajil-section-print-style')?.remove()});
 
   const printCheck=await page.evaluate(()=>{
     window.print=()=>{};
