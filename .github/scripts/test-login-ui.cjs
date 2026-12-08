@@ -328,6 +328,8 @@ async function seedPreviouslyConfiguredAdmin(page){
   fs.mkdirSync('/tmp/bajil-print-regression',{recursive:true});
   await page.screenshot({path:'/tmp/bajil-print-regression/section-preview.png',fullPage:true});
   await page.emulateMedia({media:'print'});
+  const printIsolation=await page.evaluate(()=>({app:getComputedStyle(document.querySelector('#app')).display,login:getComputedStyle(document.querySelector('#login')).display,header:getComputedStyle(document.querySelector('body>header')).display,root:getComputedStyle(document.querySelector('#bajil-section-print-root')).display}));
+  if(printIsolation.app!=='none'||printIsolation.login!=='none'||printIsolation.header!=='none'||printIsolation.root!=='block')throw new Error('PRINT ISOLATION FAIL: original app must be hidden and only the logo-first print document shown: '+JSON.stringify(printIsolation));
   await page.pdf({path:'/tmp/bajil-print-regression/section-print.pdf',landscape:true,printBackground:true});
   console.log('PASS: Chromium print-media geometry proves the crop title is within 4px of the logo header and table within 12px of the title: '+JSON.stringify(sectionGeometry));
   await page.evaluate(()=>{document.getElementById('bajil-section-print-root')?.remove();document.getElementById('bajil-section-print-style')?.remove()});
