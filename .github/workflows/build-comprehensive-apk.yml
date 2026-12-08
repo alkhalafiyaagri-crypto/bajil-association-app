@@ -591,3 +591,4 @@ jobs:
 # Rebuild with explicit print-shell isolation and Chromium PDF verification.
 # Rebuild after stronger print isolation selector specificity correction.
 # Rebuild after inline print-isolation fix verified by Chromium assertions.
+# Rebuild after ensuring app visibility is restored outside the native beforeprint lifecycle.
