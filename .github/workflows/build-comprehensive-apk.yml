@@ -525,6 +525,14 @@ jobs:
           done
           node .github/scripts/test-login-ui.cjs
           kill "$(cat /tmp/bajil-http.pid)" || true
+      - name: Upload real Chromium print-layout evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bajil-Print-Layout-Chromium-Evidence
+          path: /tmp/bajil-print-regression/
+          if-no-files-found: warn
+          retention-days: 7
 
       - name: Build installable APK
         working-directory: bajil_android_project
