@@ -1828,7 +1828,7 @@ function printAssociationSection(){
  `;
  document.head.appendChild(style);
  const root=document.createElement('div');root.id='bajil-section-print-root';
- root.innerHTML='<header class="bajil-print-brand"><img src="'+logo+'" alt="شعار الجمعية"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div></header>';
+ root.innerHTML='<div role="banner" class="bajil-print-brand"><img src="'+logo+'" alt="شعار الجمعية"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div></div>';
  const content=active.cloneNode(true);
  content.className='bajil-section-print-content';
  content.removeAttribute('id');
@@ -1864,7 +1864,7 @@ function printHtml(html,title,options={}){
   const root=document.createElement('div');root.id='bajil-invoice-print-root';
   if(options.onePage)root.classList.add('bajil-one-page');
   if(options.invoiceOnly)root.classList.add('bajil-invoice-only');
-  root.innerHTML=(options.repeatBrand?'':'<header class="bajil-print-brand"><img src="'+logo+'" alt="شعار الجمعية"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div></header>')+'<button type="button" class="bajil-print-close" onclick="window.__closeBajilPrint()">إغلاق المعاينة</button><p class="bajil-print-save-note">للحفظ في الهاتف: اختر «حفظ كملف PDF» من شاشة الطباعة ثم اختر مجلد التنزيلات.</p><main class="bajil-print-content">'+cleanHtml+'</main>';
+  root.innerHTML=(options.repeatBrand?'':'<div role="banner" class="bajil-print-brand"><img src="'+logo+'" alt="شعار الجمعية"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div></div>')+'<button type="button" class="bajil-print-close" onclick="window.__closeBajilPrint()">إغلاق المعاينة</button><p class="bajil-print-save-note">للحفظ في الهاتف: اختر «حفظ كملف PDF» من شاشة الطباعة ثم اختر مجلد التنزيلات.</p><main class="bajil-print-content">'+cleanHtml+'</main>';
   document.body.appendChild(root);document.title=title+' - جمعية باجل';
   if(options.onePage){
    const content=root.querySelector('.bajil-print-content');
