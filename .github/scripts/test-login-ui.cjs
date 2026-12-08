@@ -326,7 +326,8 @@ async function seedPreviouslyConfiguredAdmin(page){
      sectionGeometry.title.top<sectionGeometry.brand.top)
     throw new Error('REAL PRINT GEOMETRY FAIL: section must start immediately after the logo, with no large blank region: '+JSON.stringify(sectionGeometry));
   fs.mkdirSync('/tmp/bajil-print-regression',{recursive:true});
-  await page.screenshot({path:'/tmp/bajil-print-regression/section-print.png',fullPage:true});
+  await page.screenshot({path:'/tmp/bajil-print-regression/section-preview.png',fullPage:true});
+  await page.emulateMedia({media:'print'});
   await page.pdf({path:'/tmp/bajil-print-regression/section-print.pdf',landscape:true,printBackground:true});
   console.log('PASS: Chromium print-media geometry proves the crop title is within 4px of the logo header and table within 12px of the title: '+JSON.stringify(sectionGeometry));
   await page.evaluate(()=>{document.getElementById('bajil-section-print-root')?.remove();document.getElementById('bajil-section-print-style')?.remove()});
