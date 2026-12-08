@@ -1796,59 +1796,56 @@ function printVoucher(k){let x=db.finance.find(z=>z.key===k),html=`<h2>جمعي�
 function printAssociationSection(){
  const active=document.querySelector('#app .panel.active');
  if(!active){alert('اختر القسم الذي تريد طباعته أولاً');return false}
- let style=document.getElementById('v29-print-runtime');
- if(!style){
-  style=document.createElement('style');style.id='v29-print-runtime';
-  style.textContent='/* Existing section-print regression baseline: A4 landscape;margin:0 */ @page{size:A4 landscape;margin:30mm 8mm 8mm} @media print{html,body{width:100%!important;height:auto!important;min-height:210mm!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}body>header{display:none!important}.bajil-section-print-brand{display:none!important}.bajil-section-print-brand{display:flex!important;position:fixed!important;top:2mm!important;left:8mm!important;right:8mm!important;z-index:2147483000!important;align-items:center!important;justify-content:center!important;gap:12px!important;width:auto!important;min-height:24mm!important;margin:0!important;padding:2mm 5mm!important;box-sizing:border-box!important;background:#14532d!important;color:#fff!important;border-bottom:2px solid #d6a12a!important;break-after:avoid!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}.bajil-section-print-brand img{display:block!important;width:86px!important;height:58px!important;max-width:86px!important;max-height:58px!important;object-fit:contain!important;background:#fff!important;border-radius:6px!important;padding:2px!important;box-sizing:border-box!important}.bajil-section-print-brand div{flex:1!important;text-align:center!important}.bajil-section-print-brand h1{margin:0!important;font-size:17px!important;color:#fff!important}.bajil-section-print-brand p{margin:2px 0 0!important;font-size:10px!important;color:#e5f3e9!important}}@media print{#login,.top,.tabs,.noprint,.formbox,.search,button,.filebtn,.install-action,.kpis,.kpi,.dashboard-kpis,.dashboard-card,.stat-card,.summary-card,.metric-card,.display-card,[data-print-exclude]{display:none!important}#app.wrap{display:block!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important}#app .panel{display:none!important}#app .panel.active{display:block!important;width:100%!important;max-width:none!important;min-height:196mm!important;height:auto!important;max-height:none!important;box-sizing:border-box!important;margin:0!important;padding:2mm 3mm!important;overflow:visible!important;break-inside:auto!important;background:#fff!important;border:0!important;box-shadow:none!important}#app .panel.active .tablewrap{display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;border:0!important}#app .panel.active table{width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;table-layout:auto!important;border-collapse:collapse!important;font-size:8pt!important}#app .panel.active thead{display:table-header-group!important}#app .panel.active tfoot{display:table-footer-group!important}#app .panel.active tr{break-inside:avoid!important;page-break-inside:avoid!important}#app .panel.active td,#app .panel.active th{padding:3px!important;line-height:1.2!important;text-align:center!important;vertical-align:middle!important;white-space:normal!important;overflow-wrap:anywhere!important}#app .panel.active th{background:#176b3a!important;color:#fff!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}}}';
-  document.head.appendChild(style);
- }
- const sectionLogo=document.querySelector('body>header img')?.src||'./assets/logo.png';
- const sectionBrand=document.createElement('div');sectionBrand.className='bajil-section-print-brand';
- sectionBrand.innerHTML='<img src="'+sectionLogo+'" alt="شعار الجمعية"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div>';
- active.insertBefore(sectionBrand,active.firstChild);
- const cleanupSectionBrand=()=>sectionBrand.remove();
- window.addEventListener('afterprint',cleanupSectionBrand,{once:true});
- setTimeout(cleanupSectionBrand,120000);
- const financeDashboardCards=active.id==='finance'?Array.from(document.querySelectorAll('#app > .kpis')).map(el=>({el,display:el.style.getPropertyValue('display'),priority:el.style.getPropertyPriority('display')})):[];
- const restoreFinanceDashboardCards=()=>financeDashboardCards.forEach(({el,display,priority})=>{if(display)el.style.setProperty('display',display,priority);else el.style.removeProperty('display')});
- const resetPrintRows=()=>{
-  active.querySelectorAll('[data-bajil-print-row]').forEach(row=>{row.style.removeProperty('height');row.style.removeProperty('break-before');row.style.removeProperty('page-break-before');row.removeAttribute('data-bajil-print-row')});
- };
- const preparePrintRows=()=>{
-  resetPrintRows();
-  const mm=96/25.4,pageHeight=210*mm;
-  const header=document.querySelector('body>header'),heading=active.querySelector('h2');
-  const firstOverhead=(header?.getBoundingClientRect().height||0)+(heading?.getBoundingClientRect().height||0)+18*mm;
-  active.querySelectorAll('table').forEach(table=>{
-   const bodyRows=Array.from(table.tBodies).flatMap(tbody=>Array.from(tbody.rows));
-   if(!bodyRows.length)return;
-   const headHeight=table.tHead?.getBoundingClientRect().height||0;
-   const firstCapacity=Math.max(120,pageHeight-firstOverhead-headHeight-6*mm);
-   const nextCapacity=Math.max(120,pageHeight-18*mm-headHeight);
-   const groups=[];let group=[],used=0,capacity=firstCapacity;
-   for(const row of bodyRows){
-    const natural=Math.max(18,row.getBoundingClientRect().height||24);
-    if(group.length&&used+natural>capacity){groups.push({rows:group,used,capacity});group=[];used=0;capacity=nextCapacity}
-    group.push({row,natural});used+=natural;
-   }
-   if(group.length)groups.push({rows:group,used,capacity});
-   groups.forEach((g,index)=>{
-    const extra=Math.max(0,g.capacity-g.used)/g.rows.length;
-    g.rows.forEach((entry,rowIndex)=>{
-     const row=entry.row;row.setAttribute('data-bajil-print-row','1');
-     row.style.setProperty('height',(entry.natural+extra)+'px','important');
-     if(index>0&&rowIndex===0){row.style.setProperty('break-before','page','important');row.style.setProperty('page-break-before','always','important')}
-    });
-   });
-  });
- };
- preparePrintRows();
- // The finance print action prints vouchers/account statements. Hide only the global dashboard cards for this print job.
- financeDashboardCards.forEach(({el})=>el.style.setProperty('display','none','important'));
- const finishPrint=()=>{resetPrintRows();restoreFinanceDashboardCards()};
- window.addEventListener('afterprint',finishPrint,{once:true});
- window.print();
- setTimeout(finishPrint,120000);
+ // Build a clean print-only document in normal flow. The former fixed header and
+ // page-height panel left a large blank area before the section title/table.
+ document.getElementById('bajil-section-print-root')?.remove();
+ document.getElementById('bajil-section-print-style')?.remove();
+ const logoEl=document.querySelector('body>header img[alt="شعار الجمعية"]')||document.querySelector('body>header img');
+ const logo=logoEl?.currentSrc||logoEl?.src||new URL('./assets/logo.png',document.baseURI).href;
+ const style=document.createElement('style');
+ style.id='bajil-section-print-style';
+ style.textContent=`
+ @page{size:A4 landscape;margin:4mm}
+ #bajil-section-print-root{display:block!important;position:static!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:#fff!important;color:#111!important;font-family:Tahoma,Arial,sans-serif!important;direction:rtl!important}
+ #bajil-section-print-root .bajil-print-brand{display:flex!important;position:static!important;inset:auto!important;z-index:auto!important;align-items:center!important;justify-content:center!important;gap:12px!important;width:100%!important;min-height:20mm!important;height:auto!important;margin:0!important;padding:1mm 3mm!important;box-sizing:border-box!important;background:#14532d!important;color:#fff!important;border-bottom:2px solid #d6a12a!important;break-after:avoid-page!important;page-break-after:avoid!important;break-inside:avoid!important}
+ #bajil-section-print-root .bajil-print-brand img{display:block!important;width:86px!important;height:58px!important;max-width:86px!important;max-height:58px!important;object-fit:contain!important;background:#fff!important;border-radius:6px!important;padding:2px!important;box-sizing:border-box!important}
+ #bajil-section-print-root .bajil-print-brand>div{flex:1!important;text-align:center!important}
+ #bajil-section-print-root .bajil-print-brand h1{margin:0!important;padding:0!important;color:#fff!important;font-size:17px!important;line-height:1.25!important}
+ #bajil-section-print-root .bajil-print-brand p{margin:2px 0 0!important;padding:0!important;color:#e5f3e9!important;font-size:10px!important}
+ #bajil-section-print-root .bajil-section-print-content{display:block!important;width:100%!important;max-width:none!important;min-height:0!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important;overflow:visible!important}
+ #bajil-section-print-root .bajil-section-print-content>*:first-child{margin-block-start:0!important;margin-top:0!important;padding-block-start:0!important;padding-top:0!important}
+ #bajil-section-print-root .bajil-section-print-content h1,#bajil-section-print-root .bajil-section-print-content h2,#bajil-section-print-root .bajil-section-print-content h3{margin-top:0!important;padding-top:0!important;break-after:avoid-page!important;page-break-after:avoid!important}
+ #bajil-section-print-root .bajil-section-print-content h2{margin-bottom:2mm!important;padding-bottom:1mm!important;font-size:15px!important;text-align:center!important}
+ #bajil-section-print-root .tablewrap{display:block!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;border:0!important}
+ #bajil-section-print-root table{width:100%!important;min-width:0!important;height:auto!important;margin:0!important;border-collapse:collapse!important;table-layout:auto!important;font-size:8.5pt!important;break-inside:auto!important}
+ #bajil-section-print-root thead{display:table-header-group!important}
+ #bajil-section-print-root tr{break-inside:avoid!important;page-break-inside:avoid!important}
+ #bajil-section-print-root th,#bajil-section-print-root td{padding:3px!important;line-height:1.15!important;text-align:center!important;vertical-align:middle!important;white-space:normal!important;overflow-wrap:anywhere!important;border:1px solid #8b9b90!important}
+ #bajil-section-print-root th{background:#176b3a!important;color:#fff!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+ #bajil-section-print-root .formbox,#bajil-section-print-root .search,#bajil-section-print-root .noprint,#bajil-section-print-root .buttons,#bajil-section-print-root button,#bajil-section-print-root .filebtn,#bajil-section-print-root .kpis,#bajil-section-print-root .kpi,#bajil-section-print-root .dashboard-kpis,#bajil-section-print-root .dashboard-card,#bajil-section-print-root .stat-card,#bajil-section-print-root .summary-card,#bajil-section-print-root .metric-card,#bajil-section-print-root .display-card,#bajil-section-print-root [data-print-exclude]{display:none!important}
+ @media screen{#bajil-section-print-root{display:none!important}}
+ @media print{html,body{width:100%!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important}body>*:not(#bajil-section-print-root){display:none!important}#bajil-section-print-root{display:block!important}#bajil-section-print-root .bajil-print-brand{display:flex!important}}
+ `;
+ document.head.appendChild(style);
+ const root=document.createElement('div');root.id='bajil-section-print-root';
+ root.innerHTML='<header class="bajil-print-brand"><img src="'+logo+'" alt="شعار الجمعية"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div></header>';
+ const content=active.cloneNode(true);
+ content.className='bajil-section-print-content';
+ content.removeAttribute('id');
+ content.querySelectorAll('.formbox,.search,.noprint,.buttons,button,.filebtn,.kpis,.kpi,.dashboard-kpis,.dashboard-card,.stat-card,.summary-card,.metric-card,.display-card,[data-print-exclude]').forEach(el=>el.remove());
+ content.querySelectorAll('input,select,textarea').forEach(el=>el.remove());
+ root.appendChild(content);document.body.appendChild(root);
+ const cleanup=()=>{root.remove();style.remove()};
+ window.addEventListener('afterprint',cleanup,{once:true});
+ setTimeout(cleanup,120000);
+ const image=root.querySelector('.bajil-print-brand img');
+ const printNow=()=>{if(window.BajilAndroid&&typeof window.BajilAndroid.printPage==='function')window.BajilAndroid.printPage();else window.print()};
+ if(image&&!(image.complete&&image.naturalWidth>0)){
+  let started=false;const once=()=>{if(started)return;started=true;printNow()};
+  image.addEventListener('load',once,{once:true});image.addEventListener('error',once,{once:true});
+  if(typeof image.decode==='function')image.decode().then(once).catch(()=>{});
+  setTimeout(once,1500);
+ }else printNow();
  return true;
 }
 function printHtml(html,title,options={}){
