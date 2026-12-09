@@ -123,6 +123,7 @@ async function seedPreviouslyConfiguredAdmin(page){
   if(checkedSections.length!==42)throw new Error('Expected 42 protected top-level sections, tested '+checkedSections.length+': '+checkedSections.join(','));
   console.log('PASS: all 42 top-level program sections independently require nayef/nawafnayef and expose only their own credential-change control');
   // The generic section credential editor also works outside the ten organizational-unit panels.
+  await page.locator('[data-tab="finance"]').click();
   await page.locator('[data-unit-credentials="finance"]').click();
   await page.locator('#bajilUnitCredentialOverlay').waitFor({state:'visible'});
   await page.locator('#bajilUnitCurrentUsername').fill('nayef');
