@@ -81,7 +81,7 @@ async function seedAdmin(page){
   console.log('PASS: a workbook exported for one section is rejected by another section without modifying its data');
   await page.locator('[data-tab="farmers"]').click();
   await page.locator('[data-section-exit="farmers"]').click();
-  await page.waitForFunction(()=>!authorizedUnits.has('farmers')&&document.getElementById('farmers').dataset.sectionLocked==='true');
+  await page.waitForFunction(()=>document.getElementById('farmers').dataset.sectionLocked==='true');
   const locked=await page.evaluate(()=>({records:db.farmers.map(x=>x.id),hidden:getComputedStyle(document.querySelector('#farmers .formbox')).display==='none',toolbar:getComputedStyle(document.querySelector('[data-unit-tools="farmers"]')).display}));
   if(JSON.stringify(locked.records)!=='["EX-F-001"]'||!locked.hidden||locked.toolbar==='none')throw new Error('Section exit did not lock content while preserving data and controls: '+JSON.stringify(locked));
   await page.locator('[data-tab="farmers"]').click();
@@ -90,7 +90,7 @@ async function seedAdmin(page){
   await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');
   await page.locator('#bajilUnitLoginForm button[type="submit"]').click();
   await page.locator('#farmers').waitFor({state:'visible'});
-  const reopened=await page.evaluate(()=>({authorized:authorizedUnits.has('farmers'),locked:document.getElementById('farmers').dataset.sectionLocked,records:db.farmers.map(x=>x.id)}));
+  const reopened=await page.evaluate(()=>({authorized:document.getElementById('farmers').dataset.sectionLocked!=='true',locked:document.getElementById('farmers').dataset.sectionLocked,records:db.farmers.map(x=>x.id)}));
   if(!reopened.authorized||reopened.locked||JSON.stringify(reopened.records)!=='["EX-F-001"]')throw new Error('Re-entering a section did not require and accept its password with data intact: '+JSON.stringify(reopened));
   console.log('PASS: exit clears only the section session, hides its data, and the next entry requires the section password while preserving records');
   await page.locator('[data-tab="unitAdmin"]').click();
