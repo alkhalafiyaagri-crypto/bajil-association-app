@@ -4920,7 +4920,14 @@ async function openProtectedSection(btn){
 ensureSectionAccessControls();
 nav.querySelectorAll('.tab[data-tab]').forEach(btn=>{btn.onclick=()=>openProtectedSection(btn)});
 let mainSectionPromptedForSession=false;
-const sectionVisibilityObserver=new MutationObserver(()=>{const visible=getComputedStyle(main).display!=='none'&&!!currentUser;if(!visible){mainSectionPromptedForSession=false;return;}if(mainSectionPromptedForSession)return;mainSectionPromptedForSession=true;const selected=nav.querySelector('.tab.active[data-tab]');const farmersTab=nav.querySelector('.tab[data-tab="farmers"]');const active=selected&&roleCanAccess(selected)?selected:(farmersTab&&roleCanAccess(farmersTab)?farmersTab:[...nav.querySelectorAll('.tab[data-tab]')].find(roleCanAccess));if(active){if(selected!==active){document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));active.classList.add('active');document.getElementById(active.dataset.tab)?.classList.add('active');}if(!authorizedUnits.has(active.dataset.tab))requestUnitAccess(active.dataset.tab);}});
+const sectionVisibilityObserver=new MutationObserver(()=>{
+ const visible=getComputedStyle(main).display!=='none'&&!!currentUser;
+ if(!visible){mainSectionPromptedForSession=false;return;}
+ if(mainSectionPromptedForSession)return;
+ mainSectionPromptedForSession=true;
+ /* Do not choose or unlock a department after main login. The user selects the desired section. */
+ document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));
+});
 sectionVisibilityObserver.observe(main,{attributes:true,attributeFilter:['style']});
 main.addEventListener('click',async e=>{
  const credential=e.target.closest('[data-unit-credentials]');
