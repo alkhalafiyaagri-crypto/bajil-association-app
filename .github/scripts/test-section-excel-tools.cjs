@@ -133,11 +133,14 @@ async function seedAdmin(page){
   await page.locator('#bajilUnitLoginForm button[type="submit"]').click();
   await page.locator('#users').waitFor({state:'visible'});
   const nextAdminPassword='Bajil-Main-Login-2026!';
+  const oldAdminHash=await page.evaluate(()=>db.users.find(x=>x.username==='الخلفية')?.passwordHash||'');
   await page.locator('#mainLoginPasswordForm [name="oldPassword"]').fill(TEST_ADMIN_PASSWORD);
   await page.locator('#mainLoginPasswordForm [name="newPassword"]').fill(nextAdminPassword);
   await page.locator('#mainLoginPasswordForm [name="confirmPassword"]').fill(nextAdminPassword);
   await page.locator('#mainLoginPasswordForm button[type="submit"]').click();
-  await page.waitForFunction(async password=>{const u=db.users.find(x=>x.username==='الخلفية');return !!u?.passwordHash&&await verifyUserPassword(u,password)},nextAdminPassword,{timeout:10000});
+  await page.waitForFunction(previousHash=>{const u=db.users.find(x=>x.username==='الخلفية');return !!u?.passwordHash&&u.passwordHash!==previousHash},oldAdminHash,{timeout:10000});
+  const passwordRecordValid=await page.evaluate(async password=>{const u=db.users.find(x=>x.username==='الخلفية');return !!u&&await verifyUserPassword(u,password)},nextAdminPassword);
+  if(!passwordRecordValid)throw new Error('Stored main-login password hash does not verify against the new password');
   const mainLoginChanged=await page.evaluate(()=>({username:currentUser.username,role:currentUser.role,hasHash:!!currentUser.passwordHash,hasPlaintext:typeof currentUser.password==='string'}));
   if(mainLoginChanged.username!=='الخلفية'||mainLoginChanged.role!=='admin'||!mainLoginChanged.hasHash||mainLoginChanged.hasPlaintext)throw new Error('Main login password change modified the wrong account or stored plaintext: '+JSON.stringify(mainLoginChanged));
   await page.evaluate(()=>window.logout());
