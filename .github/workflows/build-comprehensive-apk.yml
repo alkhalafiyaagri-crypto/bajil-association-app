@@ -597,3 +597,5 @@ jobs:
 # Rebuild after ensuring app visibility is restored outside the native beforeprint lifecycle.
 # Rebuild and validate the centered-logo invoice print redesign (A4 landscape, zero margins, no yellow notice).
 # Re-run tests for print-only removal of the yellow services notice and revised invoice header.
+
+# CI: rerun APK build after fixing the Chromium section-tools test syntax.
