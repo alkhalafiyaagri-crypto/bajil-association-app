@@ -12,14 +12,14 @@ run-name: Build Comprehensive APK - ${{ github.sha }}
 on:
   workflow_dispatch:
   push:
-    branches: [ main, fix/v39-section-excel-schema-print-cards, feat/all-program-sections-authentication ]
+    branches: [ main, fix/v39-section-excel-schema-print-cards, feat/all-program-sections-authentication, feat/per-section-excel-backup-and-lock ]
     paths:
       - 'second-program/**'
       - 'source-uploads/**'
       - '.github/scripts/**'
       - '.github/workflows/build-comprehensive-apk.yml'
   pull_request:
-    branches: [ main ]
+    branches: [ main, fix/v39-section-excel-schema-print-cards ]
     paths:
       - 'second-program/**'
       - 'source-uploads/**'
@@ -525,6 +525,7 @@ jobs:
             sleep 1
           done
           node .github/scripts/test-login-ui.cjs
+          node .github/scripts/test-section-excel-tools.cjs
           kill "$(cat /tmp/bajil-http.pid)" || true
       - name: Upload real Chromium print-layout evidence
         if: always()
