@@ -4540,7 +4540,7 @@ sectionPriority.forEach(id=>{const el=tabById.get(id);if(el)nav.appendChild(el)}
 [...nav.querySelectorAll('.tab[data-tab]')].forEach(el=>{if(!sectionPriority.includes(el.dataset.tab))nav.appendChild(el)});
 
 async function openUnit(id,btn){if(!currentUser||!roleCanAccess(btn))return;if(currentUser.passwordResetRequired){alert('يجب تغيير كلمة مرور المدير أولاً لحماية الحساب.');return;}if(!await requestUnitAccess(id))return;document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById(id).classList.add('active');const tools=document.querySelector('[data-unit-tools="'+id+'"]');if(tools)tools.style.display='flex';}
-function renderDepartmentUnits(){units.forEach(u=>{const active=document.activeElement;const panel=document.getElementById(u.id);if(panel){const fresh=document.createElement('div');fresh.innerHTML=renderUnit(u);const newPanel=fresh.firstElementChild;if(panel.classList.contains('active'))newPanel.classList.add('active');panel.replaceWith(newPanel);}})}
+function renderDepartmentUnits(){units.forEach(u=>{const panel=document.getElementById(u.id);if(panel){const wasActive=panel.classList.contains('active');const fresh=document.createElement('div');fresh.innerHTML=renderUnit(u);const newPanel=fresh.firstElementChild;if(wasActive)newPanel.classList.add('active');panel.replaceWith(newPanel);}});if(typeof ensureSectionAccessControls==='function')ensureSectionAccessControls()}
 window.renderDepartmentUnits=renderDepartmentUnits;
 main.addEventListener('submit',e=>{const form=e.target.closest('form[data-unit-form]');if(!form)return;e.preventDefault();if(!currentUser||currentUser.role==='viewer')return alert('ليست لديك صلاحية لإضافة السجلات.');if(!authorizedUnits.has(form.dataset.unitForm))return alert('يجب تسجيل الدخول إلى هذا القسم أولاً.');const u=units.find(x=>x.id===form.dataset.unitForm);const data=Object.fromEntries(new FormData(form).entries());const idx=data._index;delete data._index;data.updatedAt=new Date().toISOString();const store=dbU();store[u.id]=store[u.id]||[];if(idx!==''&&Number.isInteger(Number(idx))&&store[u.id][Number(idx)])store[u.id][Number(idx)]={...store[u.id][Number(idx)],...data,updatedAt:new Date().toISOString()};else store[u.id].push({...data,id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),createdAt:new Date().toISOString()});form.reset();form.elements._index.value='';save();});
 main.addEventListener('click',e=>{const edit=e.target.closest('[data-unit-edit]'),del=e.target.closest('[data-unit-delete]'),reset=e.target.closest('[data-unit-reset]');if(reset){if(!authorizedUnits.has(reset.dataset.unitReset))return alert('يجب تسجيل الدخول إلى هذا القسم أولاً.');const f=document.getElementById('form_'+reset.dataset.unitReset);f.reset();f.elements._index.value='';return;}if(edit){if(!authorizedUnits.has(edit.dataset.unitEdit))return alert('يجب تسجيل الدخول إلى هذا القسم أولاً.');const u=units.find(x=>x.id===edit.dataset.unitEdit),r=dbU()[u.id][Number(edit.dataset.index)],f=document.getElementById('form_'+u.id);unitFields(u).forEach(x=>{if(f.elements[x[0]])f.elements[x[0]].value=r[x[0]]??''});f.elements._index.value=edit.dataset.index;f.scrollIntoView({behavior:'smooth',block:'start'});return;}if(del){if(!authorizedUnits.has(del.dataset.unitDelete))return alert('يجب تسجيل الدخول إلى هذا القسم أولاً.');if(!currentUser||currentUser.role==='viewer')return alert('ليست لديك صلاحية للحذف.');if(!confirm('هل تريد حذف هذا السجل؟'))return;const arr=dbU()[del.dataset.unitDelete]||[];arr.splice(Number(del.dataset.index),1);save();}});
@@ -4591,7 +4591,7 @@ function ensureUnitAuthUI(){
   try{
    if(await verifyUnitCredentials(p.id,username,password)){
     authorizedUnits.add(p.id);$('bajilUnitLoginError').style.display='none';$('bajilUnitLoginPassword').value='';finishUnitLogin(true);
-    const tools=document.querySelector('[data-unit-tools="'+p.id+'"]');if(tools)tools.style.display='flex';
+    unlockSectionPanel(p.id);const tools=document.querySelector('[data-unit-tools="'+p.id+'"]');if(tools)tools.style.display='flex';
    }else{$('bajilUnitLoginError').textContent='بيانات دخول هذا القسم غير صحيحة.';$('bajilUnitLoginError').style.display='block';}
   }catch(err){console.error('Department login failed:',err);$('bajilUnitLoginError').textContent='تعذر التحقق من بيانات القسم على هذا الجهاز.';$('bajilUnitLoginError').style.display='block';}
   finally{submit.disabled=false}
@@ -4658,24 +4658,230 @@ function showUnitCredentialEditor(id){
 }
 ensureUnitAuthUI();
 
+
+function sectionDataKeys(id){
+ const aliases={cash:['cashOps'],adminUnits:['adminMembers'],files:['fileLibrary'],beeUnit:['beeHives','beeOperations'],agServices:['agServices','agConsultations'],followup:['followup','incentives']};
+ const mapped=Object.entries(exportSectionMap||{}).filter(([,section])=>section===id).map(([key])=>key);
+ const keys=[...new Set([...(aliases[id]||[]),...mapped,...(Array.isArray(db[id])?[id]:[])])];
+ return keys.filter(key=>key!=='users'&&Array.isArray(db[key]));
+}
+function sectionDataSpecs(id){
+ const specs=[];
+ for(const key of sectionDataKeys(id)){
+  const rows=Array.isArray(db[key])?db[key]:[];
+  const columns=typeof getSectionExportColumns==='function'?getSectionExportColumns(key,rows):[...new Set(rows.flatMap(r=>Object.keys(r||{})))];
+  specs.push({dataKey:key,rows,columns:columns.filter(k=>k&&!/password|secret|token|salt|hash|credential/i.test(k)),departmentUnit:false});
+ }
+ const unit=units.find(u=>u.id===id);
+ if(unit){
+  const rows=Array.isArray(dbU()[id])?dbU()[id]:[];
+  specs.push({dataKey:'departmentUnits:'+id,rows,columns:unit.fields.map(f=>f[0]).filter(k=>!/^(_index|updatedAt)$/i.test(k)),departmentUnit:true,unit});
+ }
+ return specs;
+}
+function cleanSectionRecord(value){
+ if(Array.isArray(value))return value.map(cleanSectionRecord);
+ if(value&&typeof value==='object'){
+  const out={};
+  Object.entries(value).forEach(([key,v])=>{if(!/password|secret|token|salt|hash|credential/i.test(key))out[key]=cleanSectionRecord(v)});
+  return out;
+ }
+ return value;
+}
+function sectionCellValue(value){
+ if(value===undefined||value===null)return '';
+ if(value instanceof Date)return value.toISOString().slice(0,10);
+ if(typeof value==='object')return JSON.stringify(value);
+ return value;
+}
+function sectionSheetLabel(key,unit){
+ if(unit)return unit.name;
+ const labels={farmers:'المزارعون',crops:'المحاصيل',contracts:'الزراعة التعاقدية',loans:'القروض',agServices:'مركز الخدمات الزراعية',agConsultations:'الاستشارات الزراعية',inventory:'المخزون',movements:'حركات المخزون',finance:'الحسابات',cashOps:'الصندوق',journal:'دفتر اليومية',livestock:'الثروة الحيوانية',followup:'المتابعة',incentives:'الحوافز',adminMembers:'الهيئة الإدارية والوحدات',vetRecords:'العيادة البيطرية',milkDeliveries:'توريد الألبان',milkSales:'تسويق الألبان',poultryPurchases:'شراء الدواجن',poultrySales:'بيع الدواجن',beeHives:'مناحل النحل',beeOperations:'عمليات النحل',seedBankMoves:'بنك البذور',dieselMoves:'الديزل',mechOps:'الميكنة',fileLibrary:'فهرس الملفات',marketingOps:'التسويق',communityInitiatives:'المبادرات المجتمعية',finDirectorOrders:'المدير المالي',finAccountantEntries:'المحاسب المالي',auditLog:'سجل الرقابة'};
+ return labels[key]||key;
+}
+function updateSectionToolStatus(id,authorized){
+ const tools=document.querySelector('[data-unit-tools="'+id+'"]');
+ if(!tools)return;
+ tools.style.display='flex';
+ const status=tools.querySelector('[data-section-status]');
+ if(status)status.textContent=authorized?'حالة القسم: تم تسجيل الدخول':'حالة القسم: مغلق — يلزم إدخال كلمة المرور';
+}
+function unlockSectionPanel(id){
+ const panel=document.getElementById(id);
+ if(!panel)return;
+ delete panel.dataset.sectionLocked;
+ const notice=panel.querySelector('[data-section-lock-notice]');
+ if(notice)notice.remove();
+ updateSectionToolStatus(id,true);
+}
+function lockSectionPanel(id){
+ const panel=document.getElementById(id);
+ if(!panel)return;
+ panel.dataset.sectionLocked='true';
+ let notice=panel.querySelector('[data-section-lock-notice]');
+ if(!notice){
+  notice=document.createElement('div');notice.dataset.sectionLockNotice='true';notice.className='notice noprint';
+  notice.textContent='تم إغلاق هذا القسم ومسح جلسة الدخول. بياناته محفوظة كما هي. اضغط على تبويب القسم وأدخل كلمة المرور عند العودة.';
+  const tools=panel.querySelector('[data-unit-tools]'),heading=panel.querySelector(':scope > h2');
+  if(tools)tools.insertAdjacentElement('afterend',notice);else if(heading)heading.insertAdjacentElement('afterend',notice);else panel.insertBefore(notice,panel.firstChild);
+ }
+ updateSectionToolStatus(id,false);
+}
+function lockAllSections(){
+ nav.querySelectorAll('.tab[data-tab]').forEach(tab=>lockSectionPanel(tab.dataset.tab));
+}
 function ensureSectionAccessControls(){
+ const styleId='bajil-section-lock-style';
+ if(!document.getElementById(styleId)){
+  const style=document.createElement('style');style.id=styleId;
+  style.textContent='.panel[data-section-locked="true"]>:not(h2):not([data-unit-tools]):not([data-section-lock-notice]){display:none!important}.panel[data-section-locked="true"]>[data-unit-tools],.panel[data-section-locked="true"]>[data-section-lock-notice]{display:flex!important}.panel[data-section-locked="true"]>[data-section-lock-notice]{display:block!important}';
+  document.head.appendChild(style);
+ }
  nav.querySelectorAll('.tab[data-tab]').forEach(tab=>{
   const id=tab.dataset.tab,panel=document.getElementById(id);
-  if(!panel||panel.querySelector('[data-unit-tools]'))return;
-  const tools=document.createElement('div');
-  tools.className='bajil-unit-auth-tools noprint';
-  tools.dataset.unitTools=id;
-  tools.style.display=authorizedUnits.has(id)?'flex':'none';
-  const message=document.createElement('span');message.textContent='تم التحقق من دخول هذا القسم.';
-  const button=document.createElement('button');button.type='button';button.className='light small';button.dataset.unitCredentials=id;button.textContent='تغيير بيانات دخول القسم';
-  tools.append(message,button);panel.insertBefore(tools,panel.firstChild);
+  if(!panel)return;
+  let tools=panel.querySelector('[data-unit-tools]');
+  if(!tools){
+   tools=document.createElement('div');tools.className='bajil-unit-auth-tools noprint';tools.dataset.unitTools=id;
+   const heading=panel.querySelector(':scope > h2');
+   if(heading)heading.insertAdjacentElement('afterend',tools);else panel.insertBefore(tools,panel.firstChild);
+  }
+  tools.style.display='flex';
+  let status=tools.querySelector('[data-section-status]');
+  if(!status){status=document.createElement('span');status.dataset.sectionStatus='true';tools.insertBefore(status,tools.firstChild)}
+  let credential=tools.querySelector('[data-unit-credentials]');
+  if(!credential){credential=document.createElement('button');credential.type='button';credential.className='light small';credential.dataset.unitCredentials=id;credential.textContent='تغيير اسم المستخدم وكلمة المرور';tools.appendChild(credential)}
+  else credential.textContent='تغيير اسم المستخدم وكلمة المرور';
+  if(!tools.querySelector('[data-section-export]')){
+   const exp=document.createElement('button');exp.type='button';exp.className='light small';exp.dataset.sectionExport=id;exp.textContent='تصدير Excel لهذا القسم';tools.appendChild(exp);
+  }
+  if(!tools.querySelector('[data-section-import-file]')){
+   const label=document.createElement('label');label.className='filebtn light small';label.textContent='استيراد Excel لهذا القسم';
+   const input=document.createElement('input');input.type='file';input.accept='.xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel';input.hidden=true;input.dataset.sectionImportFile=id;
+   label.appendChild(input);tools.appendChild(label);
+  }
+  if(!tools.querySelector('[data-section-exit]')){
+   const exit=document.createElement('button');exit.type='button';exit.className='danger small';exit.dataset.sectionExit=id;exit.textContent='خروج من القسم';tools.appendChild(exit);
+  }
+  if(authorizedUnits.has(id))unlockSectionPanel(id);else lockSectionPanel(id);
  });
 }
+function exportSectionWorkbook(id){
+ if(!authorizedUnits.has(id))return alert('يجب تسجيل الدخول إلى هذا القسم أولاً.');
+ if(!window.XLSX)return alert('مكتبة Excel غير متاحة؛ لم يتم إنشاء ملف ناقص.');
+ const specs=sectionDataSpecs(id);
+ if(!specs.length)return alert('لا توجد جداول بيانات قابلة للتصدير في هذا القسم. لم يتم لمس بيانات الأقسام الأخرى.');
+ try{
+  const wb=XLSX.utils.book_new(),meta=[];
+  for(let i=0;i<specs.length;i++){
+   const spec=specs[i],rows=spec.rows.map(cleanSectionRecord),columns=[...new Set([...spec.columns,...rows.flatMap(r=>Object.keys(r||{}))])].filter(k=>k&&!/password|secret|token|salt|hash|credential/i.test(k));
+   const originalKeys=[...new Set(rows.flatMap(r=>Object.keys(r||{})))].filter(k=>!/password|secret|token|salt|hash|credential/i.test(k));
+   const sheetName=('S'+(i+1)+'_'+spec.dataKey.replace(/[^A-Za-z0-9_]/g,'_')).slice(0,31);
+   const header=columns.map(k=>spec.departmentUnit?(spec.unit.fields.find(f=>f[0]===k)?.[1]||k):getSectionExportHeader(spec.dataKey,k));
+   const data=[header.concat(['_BAJIL_RECORD_JSON'])];
+   rows.forEach(row=>{
+    const json=JSON.stringify(row);
+    if(json.length>32000)throw Error('يوجد سجل كبير جداً لا يمكن حفظه بأمان في خلية Excel ضمن '+sectionSheetLabel(spec.dataKey,spec.unit));
+    data.push(columns.map(k=>sectionCellValue(row[k])).concat([json]));
+   });
+   const ws=XLSX.utils.aoa_to_sheet(data);if(typeof styleExportSheet==='function')styleExportSheet(ws);
+   ws['!cols']=[...columns.map(()=>({wch:18})),{wch:2,hidden:true}];
+   XLSX.utils.book_append_sheet(wb,ws,sheetName);
+   meta.push({format:'bajil-section-excel',version:1,sectionId:id,dataKey:spec.dataKey,sheetName,columns:JSON.stringify(columns),originalKeys:JSON.stringify(originalKeys),recordColumn:'_BAJIL_RECORD_JSON',recordCount:rows.length,departmentUnit:spec.departmentUnit?'true':'false'});
+  }
+  const metaSheet='_BAJIL_META';
+  const metaWs=XLSX.utils.json_to_sheet(meta);XLSX.utils.book_append_sheet(wb,metaWs,metaSheet);
+  wb.Workbook=wb.Workbook||{};wb.Workbook.Sheets=wb.Workbook.Sheets||wb.SheetNames.map(name=>({name}));
+  const metaIndex=wb.SheetNames.indexOf(metaSheet);if(wb.Workbook.Sheets[metaIndex])wb.Workbook.Sheets[metaIndex].Hidden=1;
+  XLSX.writeFile(wb,'بيانات_'+id+'_'+today()+'.xlsx',{bookType:'xlsx',compression:true});
+ }catch(err){alert('تعذر تصدير بيانات القسم: '+err.message)}
+}
+function coerceSectionImportCell(value,previous){
+ if(value===undefined)return previous;
+ if(typeof previous==='number'&&value!==''){const n=Number(value);return Number.isFinite(n)?n:value}
+ if(typeof previous==='boolean')return value===true||String(value).toLowerCase()==='true'||String(value)==='1';
+ if(previous&&typeof previous==='object'&&typeof value==='string'){try{return JSON.parse(value)}catch(_){return previous}}
+ return value instanceof Date?value.toISOString().slice(0,10):value;
+}
+async function importSectionWorkbook(id,file){
+ if(!authorizedUnits.has(id))return alert('يجب تسجيل الدخول إلى هذا القسم أولاً.');
+ if(!file)return;
+ if(!window.XLSX)return alert('مكتبة Excel غير متاحة؛ لم يتم استيراد أي بيانات.');
+ try{
+  const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:false});
+  const metaSheet=wb.Sheets['_BAJIL_META'];
+  if(!metaSheet)throw Error('هذا الملف ليس نسخة Excel احتياطية صادرة من قسم في منظومة باجل.');
+  const metadata=XLSX.utils.sheet_to_json(metaSheet,{defval:''});
+  if(!metadata.length||metadata.some(m=>m.format!=='bajil-section-excel'||Number(m.version)!==1||m.sectionId!==id))throw Error('ملف Excel غير مطابق لهذا القسم. لم يتم تغيير أي بيانات.');
+  const specs=sectionDataSpecs(id),allowed=new Set(specs.map(x=>x.dataKey)),seen=new Set(),changes=[];
+  for(const meta of metadata){
+   const key=String(meta.dataKey||'');
+   if(!key||!allowed.has(key)||seen.has(key))throw Error('يحتوي الملف على جدول غير مسموح لهذا القسم: '+key);
+   seen.add(key);
+   const columns=JSON.parse(meta.columns||'[]'),originalKeys=JSON.parse(meta.originalKeys||'[]');
+   if(!Array.isArray(columns)||!Array.isArray(originalKeys)||columns.some(k=>typeof k!=='string'||/password|secret|token|salt|hash|credential/i.test(k)))throw Error('بنية أعمدة غير آمنة في ملف القسم.');
+   const ws=wb.Sheets[meta.sheetName];if(!ws)throw Error('ورقة Excel مفقودة: '+meta.sheetName);
+   const matrix=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:true,blankrows:false});
+   if(!matrix.length)throw Error('ورقة Excel فارغة أو تالفة: '+meta.sheetName);
+   const recordCount=Math.max(0,Number(meta.recordCount)||0),records=[];
+   for(let ri=1;ri<matrix.length;ri++){
+    const row=matrix[ri]||[],recordJson=row[columns.length];
+    const hasVisible=columns.some((k,ci)=>row[ci]!==''&&row[ci]!==undefined&&row[ci]!==null);
+    if(!hasVisible&&!recordJson)continue;
+    let record={};
+    if(recordJson){
+     try{record=JSON.parse(String(recordJson))}catch(_){throw Error('تعذر قراءة سجل محفوظ داخل ورقة '+meta.sheetName+'، الصف '+(ri+1))}
+     if(!record||typeof record!=='object'||Array.isArray(record))throw Error('سجل غير صالح في ورقة '+meta.sheetName);
+    }else if(ri<=recordCount)throw Error('فُقدت بيانات الاستعادة الأصلية المخفية في ورقة '+meta.sheetName+'؛ لم يتم استيراد ملف قد يؤدي إلى فقدان حقول.');
+    for(let ci=0;ci<columns.length;ci++){
+     const field=columns[ci],value=row[ci];
+     if(originalKeys.includes(field)||value!==''&&value!==undefined&&value!==null)record[field]=coerceSectionImportCell(value,record[field]);
+    }
+    record=cleanSectionRecord(record);
+    records.push(record);
+   }
+   if(meta.departmentUnit==='true'){
+    if(key!=='departmentUnits:'+id||!units.some(u=>u.id===id))throw Error('ملف وحدة تنظيمية لا يطابق هوية القسم.');
+   }else if(key.startsWith('departmentUnits:'))throw Error('معرّف وحدة غير مطابق للقسم الحالي.');
+   changes.push({key,records,departmentUnit:meta.departmentUnit==='true',recordCount});
+  }
+  if(!changes.length)throw Error('لا توجد جداول قابلة للاستعادة داخل الملف.');
+  const total=changes.reduce((n,x)=>n+x.records.length,0);
+  if(!confirm('سيتم استبدال بيانات قسم '+(unitName(id))+' فقط ('+total+' سجل). ستظل بيانات الأقسام الأخرى وحسابات الدخول كما هي. هل تريد المتابعة؟'))return;
+  const snapshots=[];
+  try{
+   for(const change of changes){
+    if(change.departmentUnit){const store=dbU();snapshots.push({key:change.key,value:store[id]});store[id]=change.records}
+    else{snapshots.push({key:change.key,value:db[change.key]});db[change.key]=change.records}
+   }
+   localStorage.setItem(DBKEY,JSON.stringify(db));
+   if(typeof renderAll==='function')renderAll();
+   if(typeof renderDepartmentUnits==='function')renderDepartmentUnits();
+   alert('تم استرجاع '+total+' سجل إلى قسم '+unitName(id)+' فقط. لم تتغير بيانات الأقسام الأخرى أو حسابات الدخول.');
+  }catch(err){
+   snapshots.forEach(item=>{if(item.key.startsWith('departmentUnits:'))dbU()[id]=item.value;else db[item.key]=item.value});
+   try{localStorage.setItem(DBKEY,JSON.stringify(db))}catch(_){}
+   throw err;
+  }
+ }catch(err){console.error('Section Excel import failed:',err);alert('تعذر استيراد ملف هذا القسم: '+err.message+' لم يتم تعديل الأقسام الأخرى.')}
+}
+async function requireSectionSession(id){
+ if(authorizedUnits.has(id))return true;
+ return await requestUnitAccess(id);
+}
+function exitProtectedSection(id){
+ if(!authorizedUnits.has(id))return alert('هذا القسم مغلق بالفعل.');
+ authorizedUnits.delete(id);
+ lockSectionPanel(id);
+ alert('تم الخروج من قسم '+unitName(id)+' ومسح جلسة الدخول. بيانات القسم لم تُحذف ولم تتغير.');
+}
+
 async function openProtectedSection(btn){
  if(!currentUser||!roleCanAccess(btn))return;
  const id=btn.dataset.tab;
  if(currentUser.passwordResetRequired&&id!=='settings'){alert('يجب تغيير كلمة مرور المدير أولاً لحماية الحساب.');return;}
  if(!await requestUnitAccess(id))return;
+ unlockSectionPanel(id);
  document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));
  btn.classList.add('active');
  const panel=document.getElementById(id);if(panel)panel.classList.add('active');
@@ -4688,10 +4894,23 @@ nav.querySelectorAll('.tab[data-tab]').forEach(btn=>{btn.onclick=()=>openProtect
 let mainSectionPromptedForSession=false;
 const sectionVisibilityObserver=new MutationObserver(()=>{const visible=getComputedStyle(main).display!=='none'&&!!currentUser;if(!visible){mainSectionPromptedForSession=false;return;}if(mainSectionPromptedForSession)return;mainSectionPromptedForSession=true;const selected=nav.querySelector('.tab.active[data-tab]');const farmersTab=nav.querySelector('.tab[data-tab="farmers"]');const active=selected&&roleCanAccess(selected)?selected:(farmersTab&&roleCanAccess(farmersTab)?farmersTab:[...nav.querySelectorAll('.tab[data-tab]')].find(roleCanAccess));if(active){if(selected!==active){document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));active.classList.add('active');document.getElementById(active.dataset.tab)?.classList.add('active');}if(!authorizedUnits.has(active.dataset.tab))requestUnitAccess(active.dataset.tab);}});
 sectionVisibilityObserver.observe(main,{attributes:true,attributeFilter:['style']});
-main.addEventListener('click',e=>{const button=e.target.closest('[data-unit-credentials]');if(button){e.preventDefault();showUnitCredentialEditor(button.dataset.unitCredentials)}});
+main.addEventListener('click',async e=>{
+ const credential=e.target.closest('[data-unit-credentials]');
+ if(credential){e.preventDefault();const id=credential.dataset.unitCredentials;if(await requireSectionSession(id))showUnitCredentialEditor(id);return}
+ const exp=e.target.closest('[data-section-export]');
+ if(exp){e.preventDefault();const id=exp.dataset.sectionExport;if(await requireSectionSession(id))exportSectionWorkbook(id);return}
+ const exit=e.target.closest('[data-section-exit]');
+ if(exit){e.preventDefault();exitProtectedSection(exit.dataset.sectionExit);return}
+ const reenter=e.target.closest('[data-section-reenter]');
+ if(reenter){e.preventDefault();const tab=nav.querySelector('.tab[data-tab="'+reenter.dataset.sectionReenter+'"]');if(tab)openProtectedSection(tab);return}
+});
+main.addEventListener('change',async e=>{
+ const fileInput=e.target.closest('[data-section-import-file]');
+ if(fileInput){const id=fileInput.dataset.sectionImportFile,file=fileInput.files&&fileInput.files[0];if(file&&await requireSectionSession(id))await importSectionWorkbook(id,file);fileInput.value='';return}
+});
 const originalAssociationLogout=window.logout;
-if(typeof originalAssociationLogout==='function')window.logout=function(){authorizedUnits.clear();finishUnitLogin(false);const editor=$('bajilUnitCredentialOverlay');if(editor)editor.style.display='none';return originalAssociationLogout.apply(this,arguments)};
-window.addEventListener('bajil:units-ready',()=>{document.querySelectorAll('[data-unit-tools]').forEach(el=>{el.style.display=authorizedUnits.has(el.dataset.unitTools)?'flex':'none'});ensureSectionAccessControls()});
+if(typeof originalAssociationLogout==='function')window.logout=function(){authorizedUnits.clear();lockAllSections();finishUnitLogin(false);const editor=$('bajilUnitCredentialOverlay');if(editor)editor.style.display='none';return originalAssociationLogout.apply(this,arguments)};
+window.addEventListener('bajil:units-ready',()=>{ensureSectionAccessControls();document.querySelectorAll('[data-unit-tools]').forEach(el=>updateSectionToolStatus(el.dataset.unitTools,authorizedUnits.has(el.dataset.unitTools)))});
 
 })();
 </script></body></html>
