@@ -117,11 +117,14 @@ async function seedPreviouslyConfiguredAdmin(page){
     await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');
     await page.locator('#bajilUnitLoginForm button[type="submit"]').click();
     await page.locator('#'+id).waitFor({state:'visible',timeout:5000});
-    if(!(await page.locator('[data-unit-tools="'+id+'"]').isVisible()))throw new Error('Missing section-specific credential control for '+id);
+    const toolsVisible=await page.locator('[data-unit-tools="'+id+'"]').isVisible();
+    const credentialControl=await page.locator('[data-unit-credentials="'+id+'"]').count();
+    if(!toolsVisible)throw new Error('Missing section tools for '+id);
+    if(['users','settings'].includes(id)?credentialControl!==0:credentialControl!==1)throw new Error('Section credential-change control does not match the restricted-section policy for '+id+': '+credentialControl);
     checkedSections.push(id);
   }
   if(checkedSections.length!==42)throw new Error('Expected 42 protected top-level sections, tested '+checkedSections.length+': '+checkedSections.join(','));
-  console.log('PASS: all 42 top-level program sections independently require nayef/nawafnayef and expose only their own credential-change control');
+  console.log('PASS: all 42 top-level program sections independently require nayef/nawafnayef with credential-change controls hidden only in users/settings');
   // The generic section credential editor also works outside the ten organizational-unit panels.
   await page.locator('[data-tab="finance"]').click();
   await page.locator('[data-unit-credentials="finance"]').click();
