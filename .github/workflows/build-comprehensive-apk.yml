@@ -611,3 +611,5 @@ jobs:
 # CI: verify optional password changes do not redirect users after successful login.
 
 # CI: validate optional password updates do not block section navigation.
+
+# CI: verify password-change forms remain optional until explicitly opened.
