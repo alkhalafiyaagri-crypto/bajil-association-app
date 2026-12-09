@@ -49,6 +49,48 @@ async function seedPreviouslyConfiguredAdmin(page){
   const renamedLabels=await page.evaluate(()=>({accountingTab:document.querySelector('[data-tab="smartAccounting"]')?.textContent.trim(),accountingButton:[...document.querySelectorAll('#financialUnitMaster button')].find(b=>b.getAttribute('onclick')?.includes("goToFinTab('smartAccounting')"))?.textContent.trim(),accountingHeading:document.querySelector('#smartAccounting h2')?.textContent.trim(),filesTab:document.querySelector('[data-tab="files"]')?.textContent.trim(),filesHeading:document.querySelector('#files h2')?.textContent.trim()}));
   if(renamedLabels.accountingTab!=='النظام المحاسبي الآلي'||renamedLabels.accountingButton!=='النظام المحاسبي الآلي'||!renamedLabels.accountingHeading?.startsWith('النظام المحاسبي الآلي')||renamedLabels.filesTab!=='مركز الملفات والتوزيع الآلي'||renamedLabels.filesHeading!=='مركز الملفات والرفع والتوزيع الآلي'||Object.values(renamedLabels).some(v=>String(v||'').includes('الذكي')))throw new Error('Automatic system labels are not consistently updated: '+JSON.stringify(renamedLabels));
   console.log('PASS: accounting and file-distribution labels use الآلي consistently in navigation, shortcut and section headings');
+  // Each organizational unit has an independent sub-login; changing one unit never changes another.
+  await page.locator('[data-tab="unitAdmin"]').click();
+  await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});
+  await page.locator('#bajilUnitLoginUsername').fill('nayef');
+  await page.locator('#bajilUnitLoginPassword').fill('incorrect-section-password');
+  await page.locator('#bajilUnitLoginForm button[type="submit"]').click();
+  await page.locator('#bajilUnitLoginError').waitFor({state:'visible'});
+  if(await page.locator('#unitAdmin').isVisible())throw new Error('A department opened with an incorrect password');
+  await page.locator('#bajilUnitLoginUsername').fill('nayef');
+  await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');
+  await page.locator('#bajilUnitLoginForm button[type="submit"]').click();
+  await page.locator('#unitAdmin').waitFor({state:'visible'});
+  if(!(await page.locator('[data-unit-tools="unitAdmin"]').isVisible()))throw new Error('Authenticated department head cannot see department-only credential controls');
+  await page.locator('[data-tab="unitPlanning"]').click();
+  await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});
+  await page.locator('#bajilUnitLoginUsername').fill('nayef');
+  await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');
+  await page.locator('#bajilUnitLoginForm button[type="submit"]').click();
+  await page.locator('#unitPlanning').waitFor({state:'visible'});
+  await page.locator('[data-tab="unitAdmin"]').click();
+  await page.locator('[data-unit-credentials="unitAdmin"]').click();
+  await page.locator('#bajilUnitCredentialOverlay').waitFor({state:'visible'});
+  await page.locator('#bajilUnitCurrentUsername').fill('nayef');
+  await page.locator('#bajilUnitCurrentPassword').fill('nawafnayef');
+  await page.locator('#bajilUnitNewUsername').fill('unit-admin-custom');
+  await page.locator('#bajilUnitNewPassword').fill('Unit-Head-2026');
+  await page.locator('#bajilUnitConfirmPassword').fill('Unit-Head-2026');
+  await page.locator('#bajilUnitCredentialForm button[type="submit"]').click();
+  await page.waitForFunction(()=>db.departmentCredentials?.unitAdmin?.username==='unit-admin-custom'&&!!db.departmentCredentials.unitAdmin.passwordHash&&!db.departmentCredentials.unitAdmin.password);
+  const unitIsolation=await page.evaluate(()=>({admin:db.departmentCredentials.unitAdmin?.username,planning:db.departmentCredentials.unitPlanning||null,plain:db.departmentCredentials.unitAdmin?.password,hash:!!db.departmentCredentials.unitAdmin?.passwordHash,mainLoginUnchanged:getComputedStyle(document.querySelector('#login')).display==='none'&&document.querySelector('#loginUser')?.value==='الخلفية'&&document.querySelector('#loginPass')?.value===''}));
+  if(unitIsolation.admin!=='unit-admin-custom'||unitIsolation.planning!==null||unitIsolation.plain!==undefined||!unitIsolation.hash||!unitIsolation.mainLoginUnchanged)throw new Error('Department credential change leaked across sections or affected the main login: '+JSON.stringify(unitIsolation));
+  // Reload clears department sessions. The permanent default must still work after custom credentials are saved.
+  await page.reload({waitUntil:'load'});await page.waitForTimeout(100);await seedPreviouslyConfiguredAdmin(page);
+  await page.locator('#loginUser').fill('الخلفية');await page.locator('#loginPass').fill(TEST_ADMIN_PASSWORD);await page.locator('#loginSubmitButton').click();await page.locator('#app').waitFor({state:'visible',timeout:8000});
+  await page.locator('[data-tab="unitAdmin"]').click();await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});
+  await page.locator('#bajilUnitLoginUsername').fill('nayef');await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');await page.locator('#bajilUnitLoginForm button[type="submit"]').click();await page.locator('#unitAdmin').waitFor({state:'visible'});
+  // Verify the replacement credential also works, independently of the permanent fallback.
+  await page.reload({waitUntil:'load'});await page.waitForTimeout(100);await seedPreviouslyConfiguredAdmin(page);
+  await page.locator('#loginUser').fill('الخلفية');await page.locator('#loginPass').fill(TEST_ADMIN_PASSWORD);await page.locator('#loginSubmitButton').click();await page.locator('#app').waitFor({state:'visible',timeout:8000});
+  await page.locator('[data-tab="unitAdmin"]').click();await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});
+  await page.locator('#bajilUnitLoginUsername').fill('unit-admin-custom');await page.locator('#bajilUnitLoginPassword').fill('Unit-Head-2026');await page.locator('#bajilUnitLoginForm button[type="submit"]').click();await page.locator('#unitAdmin').waitFor({state:'visible'});
+  console.log('PASS: department sessions are isolated; custom credentials are hashed and both permanent default and replacement credentials work without changing main login');
   await page.locator('[data-tab="followup"]').click();
   const followupSchema=await page.evaluate(()=>{const select=document.querySelector('#followupForm select[name="department"]');return{options:[...select.options].map(o=>({text:o.textContent.trim(),value:o.value})),nav:[...document.querySelectorAll('.tab[data-tab]')].map(b=>b.textContent.trim()),helper:document.querySelector('#followupForm .field small')?.textContent||''}});
   const expectedDepartments=['المزارعون','المحاصيل والتقارير','قسم المتابعة','الزراعة التعاقدية','القروض والتمويل','المخزون','بنك البذور','مركز الخدمات الزراعية','الثروة الحيوانية','العيادة البيطرية','تجميع وتسويق الألبان','الدواجن ومسلخ الدواجن','وحدة النحل وإنتاج العسل','وحدة الديزل والميكنة','الوحدة المالية (المركز المالي الشامل)','الوحدة المالية: قسم المدير المالي','وحدة التسويق بالجمعية','وحدة المبادرات المجتمعية','الهيئة الإدارية والوحدات'];
