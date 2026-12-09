@@ -4554,7 +4554,7 @@ window.dispatchEvent(new Event('bajil:units-ready'));
 const UNIT_DEFAULT_USERNAME='nayef';
 const UNIT_DEFAULT_PASSWORD_SHA256='023a1e1a9c67b14ad4ef9c5d22086003effaf07b6e266800713b06eb393aabd5';
 let pendingUnitLogin=null;
-const unitName=id=>units.find(u=>u.id===id)?.name||id;
+const unitName=id=>units.find(u=>u.id===id)?.name||nav.querySelector('.tab[data-tab="'+CSS.escape(id)+'"]')?.textContent.trim()||id;
 function ensureUnitAuthUI(){
  if(document.getElementById('bajilUnitLoginOverlay'))return;
  const style=document.createElement('style');
@@ -4657,10 +4657,40 @@ function showUnitCredentialEditor(id){
  editor.style.display='flex';$('bajilUnitCurrentUsername').focus();
 }
 ensureUnitAuthUI();
+
+function ensureSectionAccessControls(){
+ nav.querySelectorAll('.tab[data-tab]').forEach(tab=>{
+  const id=tab.dataset.tab,panel=document.getElementById(id);
+  if(!panel||panel.querySelector('[data-unit-tools]'))return;
+  const tools=document.createElement('div');
+  tools.className='bajil-unit-auth-tools noprint';
+  tools.dataset.unitTools=id;
+  tools.style.display=authorizedUnits.has(id)?'flex':'none';
+  const message=document.createElement('span');message.textContent='تم التحقق من دخول هذا القسم.';
+  const button=document.createElement('button');button.type='button';button.className='light small';button.dataset.unitCredentials=id;button.textContent='تغيير بيانات دخول القسم';
+  tools.append(message,button);panel.insertBefore(tools,panel.firstChild);
+ });
+}
+async function openProtectedSection(btn){
+ if(!currentUser||!roleCanAccess(btn))return;
+ const id=btn.dataset.tab;
+ if(currentUser.passwordResetRequired&&id!=='settings'){alert('يجب تغيير كلمة مرور المدير أولاً لحماية الحساب.');return;}
+ if(!await requestUnitAccess(id))return;
+ document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');
+ const panel=document.getElementById(id);if(panel)panel.classList.add('active');
+ const tools=document.querySelector('[data-unit-tools="'+id+'"]');if(tools)tools.style.display='flex';
+ if(id==='files'&&typeof renderFileLibrary==='function')renderFileLibrary();
+}
+
+ensureSectionAccessControls();
+nav.querySelectorAll('.tab[data-tab]').forEach(btn=>{btn.onclick=()=>openProtectedSection(btn)});
+const sectionVisibilityObserver=new MutationObserver(()=>{if(getComputedStyle(main).display!=='none'&&currentUser){const active=nav.querySelector('.tab.active[data-tab]')||nav.querySelector('.tab[data-tab]');if(active&&!authorizedUnits.has(active.dataset.tab))requestUnitAccess(active.dataset.tab);}});
+sectionVisibilityObserver.observe(main,{attributes:true,attributeFilter:['style']});
 main.addEventListener('click',e=>{const button=e.target.closest('[data-unit-credentials]');if(button){e.preventDefault();showUnitCredentialEditor(button.dataset.unitCredentials)}});
 const originalAssociationLogout=window.logout;
 if(typeof originalAssociationLogout==='function')window.logout=function(){authorizedUnits.clear();finishUnitLogin(false);const editor=$('bajilUnitCredentialOverlay');if(editor)editor.style.display='none';return originalAssociationLogout.apply(this,arguments)};
-window.addEventListener('bajil:units-ready',()=>{document.querySelectorAll('[data-unit-tools]').forEach(el=>{el.style.display=authorizedUnits.has(el.dataset.unitTools)?'flex':'none'})});
+window.addEventListener('bajil:units-ready',()=>{document.querySelectorAll('[data-unit-tools]').forEach(el=>{el.style.display=authorizedUnits.has(el.dataset.unitTools)?'flex':'none'});ensureSectionAccessControls()});
 
 })();
 </script></body></html>
