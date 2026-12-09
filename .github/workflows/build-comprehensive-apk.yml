@@ -605,3 +605,5 @@ jobs:
 # CI: rerun Chromium checks after correcting the test harness Node scope.
 
 # CI: use single-shot PBKDF2 verification in main-login Chromium regression.
+
+# CI: rebuild after removing section import and relocating main-login forms into account toolbars.
