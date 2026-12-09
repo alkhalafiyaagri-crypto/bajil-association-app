@@ -7,7 +7,7 @@ async function seedAdmin(page){
  const credential=await page.evaluate(async password=>await createPasswordRecord(password),TEST_ADMIN_PASSWORD);
  await page.evaluate(({key,credential})=>{
   const data=JSON.parse(localStorage.getItem(key)||'{}');
-  data.users=[{username:'الخلفية',role:'admin',active:true,...credential}];
+  data.users=[{username:'الخلفية',role:'admin',active:true,passwordResetRequired:true,...credential}];
   localStorage.setItem(key,JSON.stringify(data));
  },{key:DBKEY,credential});
  await page.reload({waitUntil:'load'});
@@ -15,6 +15,8 @@ async function seedAdmin(page){
  await page.locator('#loginPass').fill(TEST_ADMIN_PASSWORD);
  await page.locator('#loginSubmitButton').click();
  await page.locator('#app').waitFor({state:'visible',timeout:8000});
+ const loginLanding=await page.evaluate(()=>({settingsTabActive:document.querySelector('.tab[data-tab="settings"]')?.classList.contains('active'),settingsPanelActive:document.querySelector('#settings')?.classList.contains('active'),resetFlagPreserved:!!db.users.find(x=>x.username==='الخلفية')?.passwordResetRequired}));
+ if(loginLanding.settingsTabActive||loginLanding.settingsPanelActive||!loginLanding.resetFlagPreserved)throw new Error('Login redirected to password settings instead of normal home, or changed the account reset flag: '+JSON.stringify(loginLanding));
  await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible',timeout:5000});
  await page.locator('#bajilUnitLoginUsername').fill('nayef');
  await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');
