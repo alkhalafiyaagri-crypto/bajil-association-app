@@ -401,7 +401,7 @@ async function seedPreviouslyConfiguredAdmin(page){
   if(!sectionBrandPrint.ok||!sectionBrandPrint.logoFirst||!sectionBrandPrint.logoLoaded||!sectionBrandPrint.headingAfterLogo||!sectionBrandPrint.greenAfterHeading||!sectionBrandPrint.brandStatic||!sectionBrandPrint.contentImmediatelyAfterGreen||!sectionBrandPrint.zeroGap||!sectionBrandPrint.pageTop)throw new Error('Section print header order or zero-gap layout failed: '+JSON.stringify(sectionBrandPrint));
   console.log('PASS: selected section title and table start directly below the association logo without a blank area');
 
-  await page.locator('[data-tab="crops"]').click();
+  await enterSection('crops');
   await page.evaluate(()=>{
     db.farmers=[{id:'PRINT-001',name:'مزارع اختبار الطباعة'}];
     db.crops=[{key:'PRINT-CROP-1',farmerId:'PRINT-001',type:'ذرة بيضاء',area:6,seed:60,yield:0,season:'2026',date:'2026-12-08'}];
