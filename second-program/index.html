@@ -4505,6 +4505,7 @@ const units=[
 ];
 const nav=document.getElementById('tabs'),main=document.getElementById('app');
 if(!nav||!main)return;
+const authorizedUnits=new Set();
 const escU=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const firstExistingTab=nav.querySelector('.tab');
 const legacyFieldAliases={
@@ -4552,7 +4553,6 @@ window.dispatchEvent(new Event('bajil:units-ready'));
    The specified default credential is a permanent fallback; department replacements use salted PBKDF2 hashes. */
 const UNIT_DEFAULT_USERNAME='nayef';
 const UNIT_DEFAULT_PASSWORD_SHA256='023a1e1a9c67b14ad4ef9c5d22086003effaf07b6e266800713b06eb393aabd5';
-const authorizedUnits=new Set();
 let pendingUnitLogin=null;
 const unitName=id=>units.find(u=>u.id===id)?.name||id;
 function ensureUnitAuthUI(){
@@ -4657,6 +4657,7 @@ function showUnitCredentialEditor(id){
  editor.style.display='flex';$('bajilUnitCurrentUsername').focus();
 }
 ensureUnitAuthUI();
+main.addEventListener('click',e=>{const button=e.target.closest('[data-unit-credentials]');if(button){e.preventDefault();showUnitCredentialEditor(button.dataset.unitCredentials)}});
 const originalAssociationLogout=window.logout;
 if(typeof originalAssociationLogout==='function')window.logout=function(){authorizedUnits.clear();finishUnitLogin(false);const editor=$('bajilUnitCredentialOverlay');if(editor)editor.style.display='none';return originalAssociationLogout.apply(this,arguments)};
 window.addEventListener('bajil:units-ready',()=>{document.querySelectorAll('[data-unit-tools]').forEach(el=>{el.style.display=authorizedUnits.has(el.dataset.unitTools)?'flex':'none'})});
