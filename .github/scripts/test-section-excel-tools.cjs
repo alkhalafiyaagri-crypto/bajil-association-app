@@ -140,7 +140,6 @@ async function seedAdmin(page){
   await page.waitForFunction(async password=>{const u=db.users.find(x=>x.username==='الخلفية');return !!u?.passwordHash&&await verifyUserPassword(u,password)},nextAdminPassword,{timeout:10000});
   const mainLoginChanged=await page.evaluate(()=>({username:currentUser.username,role:currentUser.role,hasHash:!!currentUser.passwordHash,hasPlaintext:typeof currentUser.password==='string'}));
   if(mainLoginChanged.username!=='الخلفية'||mainLoginChanged.role!=='admin'||!mainLoginChanged.hasHash||mainLoginChanged.hasPlaintext)throw new Error('Main login password change modified the wrong account or stored plaintext: '+JSON.stringify(mainLoginChanged));
-  window.__testMainLoginPassword=nextAdminPassword;
   await page.evaluate(()=>window.logout());
   await page.locator('#login').waitFor({state:'visible'});
   await page.locator('#loginUser').fill('الخلفية');
