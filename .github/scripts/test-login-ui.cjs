@@ -46,6 +46,14 @@ async function seedPreviouslyConfiguredAdmin(page){
   const state=await page.evaluate(()=>({loginDisplay:getComputedStyle(document.querySelector('#login')).display,appDisplay:getComputedStyle(document.querySelector('#app')).display,error:document.querySelector('#loginError')?.textContent,loginType:typeof login,user:document.querySelector('#loginUser')?.value,passLength:document.querySelector('#loginPass')?.value.length}));
   if(state.appDisplay==='none'||state.loginDisplay!=='none')throw new Error('Real UI click did not complete login: '+JSON.stringify(state)+'; console='+consoleErrors.join(' | ')+'; pageErrors='+pageErrors.join(' | '));
   console.log('PASS: real rendered login button click opens the app with the previously configured administrator account');
+  // The first active panel (farmers) is protected too; the main login alone does not bypass its section login.
+  await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});
+  await page.locator('#bajilUnitLoginUsername').fill('nayef');
+  await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');
+  await page.locator('#bajilUnitLoginForm button[type="submit"]').click();
+  await page.locator('#farmers').waitFor({state:'visible'});
+  if(!(await page.locator('[data-unit-tools="farmers"]').isVisible()))throw new Error('The default farmers section did not receive its own authenticated session');
+  console.log('PASS: the default first section also requires its own independent login after the unchanged main login');
   const renamedLabels=await page.evaluate(()=>({accountingTab:document.querySelector('[data-tab="smartAccounting"]')?.textContent.trim(),accountingButton:[...document.querySelectorAll('#financialUnitMaster button')].find(b=>b.getAttribute('onclick')?.includes("goToFinTab('smartAccounting')"))?.textContent.trim(),accountingHeading:document.querySelector('#smartAccounting h2')?.textContent.trim(),filesTab:document.querySelector('[data-tab="files"]')?.textContent.trim(),filesHeading:document.querySelector('#files h2')?.textContent.trim()}));
   if(renamedLabels.accountingTab!=='النظام المحاسبي الآلي'||renamedLabels.accountingButton!=='النظام المحاسبي الآلي'||!renamedLabels.accountingHeading?.startsWith('النظام المحاسبي الآلي')||renamedLabels.filesTab!=='مركز الملفات والتوزيع الآلي'||renamedLabels.filesHeading!=='مركز الملفات والرفع والتوزيع الآلي'||Object.values(renamedLabels).some(v=>String(v||'').includes('الذكي')))throw new Error('Automatic system labels are not consistently updated: '+JSON.stringify(renamedLabels));
   console.log('PASS: accounting and file-distribution labels use الآلي consistently in navigation, shortcut and section headings');
@@ -91,6 +99,39 @@ async function seedPreviouslyConfiguredAdmin(page){
   await page.locator('[data-tab="unitAdmin"]').click();await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});
   await page.locator('#bajilUnitLoginUsername').fill('unit-admin-custom');await page.locator('#bajilUnitLoginPassword').fill('Unit-Head-2026');await page.locator('#bajilUnitLoginForm button[type="submit"]').click();await page.locator('#unitAdmin').waitFor({state:'visible'});
   console.log('PASS: department sessions are isolated; custom credentials are hashed and both permanent default and replacement credentials work without changing main login');
+  // Re-login to clear all per-section sessions, then prove every top-level section (32 existing + 10 added units) is protected.
+  await page.reload({waitUntil:'load'});await page.waitForTimeout(100);await seedPreviouslyConfiguredAdmin(page);
+  await page.locator('#loginUser').fill('الخلفية');await page.locator('#loginPass').fill(TEST_ADMIN_PASSWORD);await page.locator('#loginSubmitButton').click();await page.locator('#app').waitFor({state:'visible',timeout:8000});
+  await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});
+  await page.locator('#bajilUnitLoginUsername').fill('nayef');await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');await page.locator('#bajilUnitLoginForm button[type="submit"]').click();await page.locator('#farmers').waitFor({state:'visible'});
+  const allSectionIds=await page.locator('.tab[data-tab]').evaluateAll(tabs=>tabs.map(tab=>tab.dataset.tab));
+  let checkedSections=['farmers'];
+  for(const id of allSectionIds){
+    if(id==='farmers')continue;
+    await page.locator('[data-tab="'+id+'"]').click();
+    await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible',timeout:5000});
+    await page.locator('#bajilUnitLoginUsername').fill('nayef');
+    await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');
+    await page.locator('#bajilUnitLoginForm button[type="submit"]').click();
+    await page.locator('#'+id).waitFor({state:'visible',timeout:5000});
+    if(!(await page.locator('[data-unit-tools="'+id+'"]').isVisible()))throw new Error('Missing section-specific credential control for '+id);
+    checkedSections.push(id);
+  }
+  if(checkedSections.length!==42)throw new Error('Expected 42 protected top-level sections, tested '+checkedSections.length+': '+checkedSections.join(','));
+  console.log('PASS: all 42 top-level program sections independently require nayef/nawafnayef and expose only their own credential-change control');
+  // The generic section credential editor also works outside the ten organizational-unit panels.
+  await page.locator('[data-unit-credentials="finance"]').click();
+  await page.locator('#bajilUnitCredentialOverlay').waitFor({state:'visible'});
+  await page.locator('#bajilUnitCurrentUsername').fill('nayef');
+  await page.locator('#bajilUnitCurrentPassword').fill('nawafnayef');
+  await page.locator('#bajilUnitNewUsername').fill('finance-head-custom');
+  await page.locator('#bajilUnitNewPassword').fill('Finance-Head-2026');
+  await page.locator('#bajilUnitConfirmPassword').fill('Finance-Head-2026');
+  await page.locator('#bajilUnitCredentialForm button[type="submit"]').click();
+  await page.waitForFunction(()=>db.departmentCredentials?.finance?.username==='finance-head-custom'&&!!db.departmentCredentials.finance.passwordHash);
+  const financeIsolation=await page.evaluate(()=>({finance:db.departmentCredentials.finance.username,adminUnit:db.departmentCredentials.unitAdmin.username,planning:db.departmentCredentials.unitPlanning||null,plain:db.departmentCredentials.finance.password}));
+  if(financeIsolation.finance!=='finance-head-custom'||financeIsolation.adminUnit!=='unit-admin-custom'||financeIsolation.planning!==null||financeIsolation.plain!==undefined)throw new Error('Non-organizational section credentials were not isolated: '+JSON.stringify(financeIsolation));
+  console.log('PASS: a standard finance section can change only its own credentials; other sections and the default fallback remain separate');
   await page.locator('[data-tab="followup"]').click();
   const followupSchema=await page.evaluate(()=>{const select=document.querySelector('#followupForm select[name="department"]');return{options:[...select.options].map(o=>({text:o.textContent.trim(),value:o.value})),nav:[...document.querySelectorAll('.tab[data-tab]')].map(b=>b.textContent.trim()),helper:document.querySelector('#followupForm .field small')?.textContent||''}});
   const expectedDepartments=['المزارعون','المحاصيل والتقارير','قسم المتابعة','الزراعة التعاقدية','القروض والتمويل','المخزون','بنك البذور','مركز الخدمات الزراعية','الثروة الحيوانية','العيادة البيطرية','تجميع وتسويق الألبان','الدواجن ومسلخ الدواجن','وحدة النحل وإنتاج العسل','وحدة الديزل والميكنة','الوحدة المالية (المركز المالي الشامل)','الوحدة المالية: قسم المدير المالي','وحدة التسويق بالجمعية','وحدة المبادرات المجتمعية','الهيئة الإدارية والوحدات'];
