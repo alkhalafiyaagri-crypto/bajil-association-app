@@ -4755,24 +4755,29 @@ function ensureSectionAccessControls(){
   let credential=tools.querySelector('[data-unit-credentials]');
   if(systemManagedSection){
    if(credential)credential.remove();
+   tools.querySelectorAll('[data-section-export],[data-section-exit],[data-section-import-file],label.filebtn').forEach(control=>control.remove());
+   tools.style.flexDirection='column';tools.style.alignItems='stretch';tools.style.gap='10px';
+   const mainForm=document.getElementById(id==='users'?'mainLoginPasswordForm':'credentialsForm');
+   if(mainForm){
+    const formBox=mainForm.closest('.formbox')||mainForm;
+    if(id==='settings'&&!formBox.querySelector('h3')){const title=document.createElement('h3');title.textContent='تغيير بيانات الدخول الرئيسية للنظام';formBox.insertBefore(title,formBox.firstChild)}
+    formBox.classList.add('main-login-credentials-box');
+    if(formBox.parentElement!==tools)tools.appendChild(formBox);
+   }
   }else{
    if(!credential){credential=document.createElement('button');credential.type='button';credential.className='light small';credential.dataset.unitCredentials=id;credential.textContent='تغيير اسم المستخدم وكلمة المرور';tools.appendChild(credential)}
    else credential.textContent='تغيير اسم المستخدم وكلمة المرور';
-  }
-  if(systemManagedSection){
-   tools.querySelectorAll('[data-section-export],[data-section-exit]').forEach(control=>control.remove());
-  }else{
    if(!tools.querySelector('[data-section-export]')){
     const exp=document.createElement('button');exp.type='button';exp.className='light small';exp.dataset.sectionExport=id;exp.textContent='تصدير Excel لهذا القسم';tools.appendChild(exp);
    }
-  }
-  if(!tools.querySelector('[data-section-import-file]')){
-   const label=document.createElement('label');label.className='filebtn light small';label.textContent='استيراد Excel لهذا القسم';
-   const input=document.createElement('input');input.type='file';input.accept='.xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel';input.hidden=true;input.dataset.sectionImportFile=id;
-   label.appendChild(input);tools.appendChild(label);
-  }
-  if(!systemManagedSection&&!tools.querySelector('[data-section-exit]')){
-   const exit=document.createElement('button');exit.type='button';exit.className='danger small';exit.dataset.sectionExit=id;exit.textContent='خروج من القسم';tools.appendChild(exit);
+   if(!tools.querySelector('[data-section-import-file]')){
+    const label=document.createElement('label');label.className='filebtn light small';label.textContent='استيراد Excel لهذا القسم';
+    const input=document.createElement('input');input.type='file';input.accept='.xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel';input.hidden=true;input.dataset.sectionImportFile=id;
+    label.appendChild(input);tools.appendChild(label);
+   }
+   if(!tools.querySelector('[data-section-exit]')){
+    const exit=document.createElement('button');exit.type='button';exit.className='danger small';exit.dataset.sectionExit=id;exit.textContent='خروج من القسم';tools.appendChild(exit);
+   }
   }
   if(authorizedUnits.has(id))unlockSectionPanel(id);else lockSectionPanel(id);
  });
@@ -4917,7 +4922,7 @@ main.addEventListener('click',async e=>{
 });
 main.addEventListener('change',async e=>{
  const fileInput=e.target.closest('[data-section-import-file]');
- if(fileInput){const id=fileInput.dataset.sectionImportFile,file=fileInput.files&&fileInput.files[0];if(file&&await requireSectionSession(id))await importSectionWorkbook(id,file);fileInput.value='';return}
+ if(fileInput){const id=fileInput.dataset.sectionImportFile;if(id==='users'||id==='settings'){fileInput.value='';return}const file=fileInput.files&&fileInput.files[0];if(file&&await requireSectionSession(id))await importSectionWorkbook(id,file);fileInput.value='';return}
 });
 const originalAssociationLogout=window.logout;
 if(typeof originalAssociationLogout==='function')window.logout=function(){authorizedUnits.clear();lockAllSections();finishUnitLogin(false);const editor=$('bajilUnitCredentialOverlay');if(editor)editor.style.display='none';return originalAssociationLogout.apply(this,arguments)};
