@@ -39,12 +39,12 @@ async function seedAdmin(page){
    toolbars:document.querySelectorAll('[data-unit-tools]').length,
    complete:[...document.querySelectorAll('.tab[data-tab]')].every(t=>{
     const id=t.dataset.tab,bar=document.querySelector('[data-unit-tools="'+id+'"]');
-    return !!bar&&!!bar.querySelector('[data-unit-credentials="'+id+'"]')&&!!bar.querySelector('[data-section-export="'+id+'"]')&&!!bar.querySelector('[data-section-import-file="'+id+'"]')&&!!bar.querySelector('[data-section-exit="'+id+'"]');
+    return !!bar&&!!bar.querySelector('[data-unit-credentials="'+id+'"]')&&!!bar.querySelector('[data-section-import-file="'+id+'"]')&&(id==='users'?(!bar.querySelector('[data-section-export]')&&!bar.querySelector('[data-section-exit]')):(!!bar.querySelector('[data-section-export="'+id+'"]')&&!!bar.querySelector('[data-section-exit="'+id+'"]')));
    }),
    mainLoginHidden:getComputedStyle(document.querySelector('#login')).display==='none',
    mainLoginPassword:document.querySelector('#loginPass').value
   }));
-  if(ui.count!==42||ui.toolbars!==42||!ui.complete||!ui.mainLoginHidden||ui.mainLoginPassword!=='')throw new Error('Per-section controls are incomplete or main login changed: '+JSON.stringify(ui));
+  if(ui.count!==42||ui.toolbars!==42||!ui.complete||!document.querySelector('[data-unit-tools="users"] [data-unit-credentials="users"]')||!document.querySelector('[data-unit-tools="farmers"] [data-section-export="farmers"]')||!ui.mainLoginHidden||ui.mainLoginPassword!=='')throw new Error('Per-section controls are incomplete or main login changed: '+JSON.stringify(ui));
   console.log('PASS: all 42 sections have always-visible credential, section-only Excel export/import, and red exit controls; main login is unchanged');
   await page.evaluate(()=>{
    db.farmers=[{id:'EX-F-001',name:'مزارع التصدير',village:'قرية الاختبار',phone:'777000001'}];
