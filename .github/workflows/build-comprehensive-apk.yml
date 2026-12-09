@@ -613,3 +613,5 @@ jobs:
 # CI: validate optional password updates do not block section navigation.
 
 # CI: verify password-change forms remain optional until explicitly opened.
+
+# CI: verify main login lands on neutral home and requires explicit section selection.
