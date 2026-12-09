@@ -621,3 +621,5 @@ jobs:
 # Re-run full validation after updating the neutral-login Chromium regression test.
 
 # Re-run full Chromium regression and APK validation after updating the neutral-home login test.
+
+# Validate every re-login path uses explicit section selection before section authentication.
