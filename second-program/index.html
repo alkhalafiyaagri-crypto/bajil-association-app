@@ -4749,20 +4749,27 @@ function ensureSectionAccessControls(){
   tools.style.display='flex';
   let status=tools.querySelector('[data-section-status]');
   if(!status){status=document.createElement('span');status.dataset.sectionStatus='true';tools.insertBefore(status,tools.firstChild)}
+  const systemManagedSection=id==='users'||id==='settings';
   let credential=tools.querySelector('[data-unit-credentials]');
-  if(!credential){credential=document.createElement('button');credential.type='button';credential.className='light small';credential.dataset.unitCredentials=id;credential.textContent='تغيير اسم المستخدم وكلمة المرور';tools.appendChild(credential)}
-  else credential.textContent='تغيير اسم المستخدم وكلمة المرور';
-  if(id==='users'){
+  if(systemManagedSection){
+   if(credential)credential.remove();
+  }else{
+   if(!credential){credential=document.createElement('button');credential.type='button';credential.className='light small';credential.dataset.unitCredentials=id;credential.textContent='تغيير اسم المستخدم وكلمة المرور';tools.appendChild(credential)}
+   else credential.textContent='تغيير اسم المستخدم وكلمة المرور';
+  }
+  if(systemManagedSection){
    tools.querySelectorAll('[data-section-export],[data-section-exit]').forEach(control=>control.remove());
-  }else if(!tools.querySelector('[data-section-export]')){
-   const exp=document.createElement('button');exp.type='button';exp.className='light small';exp.dataset.sectionExport=id;exp.textContent='تصدير Excel لهذا القسم';tools.appendChild(exp);
+  }else{
+   if(!tools.querySelector('[data-section-export]')){
+    const exp=document.createElement('button');exp.type='button';exp.className='light small';exp.dataset.sectionExport=id;exp.textContent='تصدير Excel لهذا القسم';tools.appendChild(exp);
+   }
   }
   if(!tools.querySelector('[data-section-import-file]')){
    const label=document.createElement('label');label.className='filebtn light small';label.textContent='استيراد Excel لهذا القسم';
    const input=document.createElement('input');input.type='file';input.accept='.xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel';input.hidden=true;input.dataset.sectionImportFile=id;
    label.appendChild(input);tools.appendChild(label);
   }
-  if(id!=='users'&&!tools.querySelector('[data-section-exit]')){
+  if(!systemManagedSection&&!tools.querySelector('[data-section-exit]')){
    const exit=document.createElement('button');exit.type='button';exit.className='danger small';exit.dataset.sectionExit=id;exit.textContent='خروج من القسم';tools.appendChild(exit);
   }
   if(authorizedUnits.has(id))unlockSectionPanel(id);else lockSectionPanel(id);
