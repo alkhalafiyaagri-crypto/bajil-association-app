@@ -4554,7 +4554,7 @@ window.dispatchEvent(new Event('bajil:units-ready'));
 const UNIT_DEFAULT_USERNAME='nayef';
 const UNIT_DEFAULT_PASSWORD_SHA256='023a1e1a9c67b14ad4ef9c5d22086003effaf07b6e266800713b06eb393aabd5';
 let pendingUnitLogin=null;
-const unitName=id=>units.find(u=>u.id===id)?.name||nav.querySelector('.tab[data-tab="'+CSS.escape(id)+'"]')?.textContent.trim()||id;
+const unitName=id=>units.find(u=>u.id===id)?.name||[...nav.querySelectorAll('.tab[data-tab]')].find(tab=>tab.dataset.tab===id)?.textContent.trim()||id;
 function ensureUnitAuthUI(){
  if(document.getElementById('bajilUnitLoginOverlay'))return;
  const style=document.createElement('style');
