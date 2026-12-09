@@ -603,3 +603,5 @@ jobs:
 # CI: validate main-login password change controls in users and settings sections.
 
 # CI: rerun Chromium checks after correcting the test harness Node scope.
+
+# CI: use single-shot PBKDF2 verification in main-login Chromium regression.
