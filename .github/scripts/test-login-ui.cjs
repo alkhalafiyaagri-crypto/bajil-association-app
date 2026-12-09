@@ -53,6 +53,11 @@ async function seedPreviouslyConfiguredAdmin(page){
   await page.locator('[data-tab="unitAdmin"]').click();
   await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});
   await page.locator('#bajilUnitLoginUsername').fill('nayef');
+  await page.locator('#bajilUnitLoginPassword').fill('incorrect-section-password');
+  await page.locator('#bajilUnitLoginForm button[type="submit"]').click();
+  await page.locator('#bajilUnitLoginError').waitFor({state:'visible'});
+  if(await page.locator('#unitAdmin').isVisible())throw new Error('A department opened with an incorrect password');
+  await page.locator('#bajilUnitLoginUsername').fill('nayef');
   await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');
   await page.locator('#bajilUnitLoginForm button[type="submit"]').click();
   await page.locator('#unitAdmin').waitFor({state:'visible'});
