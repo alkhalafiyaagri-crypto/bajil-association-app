@@ -19,7 +19,7 @@ on:
       - '.github/scripts/**'
       - '.github/workflows/build-comprehensive-apk.yml'
   pull_request:
-    branches: [ main ]
+    branches: [ main, fix/v39-section-excel-schema-print-cards ]
     paths:
       - 'second-program/**'
       - 'source-uploads/**'
