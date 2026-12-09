@@ -1689,7 +1689,7 @@ function printHtml(html,title,options={}){
    const image=root.querySelector('.bajil-print-brand img');
    const invoke=()=>{if(window.BajilAndroid&&typeof window.BajilAndroid.printPage==='function')window.BajilAndroid.printPage();else window.print();};
    if(image&&!image.complete){image.addEventListener('load',invoke,{once:true});image.addEventListener('error',invoke,{once:true});}
-   else{requestAnimationFrame(()=>requestAnimationFrame(invoke));}
+   else{invoke();}
   };
   printWhenReady();
 }
