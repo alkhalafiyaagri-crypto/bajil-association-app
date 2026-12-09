@@ -134,6 +134,7 @@ async function seedAdmin(page){
   await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');
   await page.locator('#bajilUnitLoginForm button[type="submit"]').click();
   await page.locator('#users').waitFor({state:'visible'});
+  await page.locator('[data-main-login-password-toggle="users"]').click();
   const nextAdminPassword='Bajil-Main-Login-2026!';
   const oldAdminHash=await page.evaluate(()=>db.users.find(x=>x.username==='الخلفية')?.passwordHash||'');
   await page.locator('#mainLoginPasswordForm [name="oldPassword"]').fill(TEST_ADMIN_PASSWORD);
