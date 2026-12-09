@@ -43,7 +43,7 @@ async function seedAdmin(page){
     if(['users','settings'].includes(id))return !bar.querySelector('[data-unit-credentials],[data-section-export],[data-section-exit],[data-section-import-file]')&&!!bar.querySelector(id==='users'?'#mainLoginPasswordForm':'#credentialsForm');
     return !!bar.querySelector('[data-unit-credentials="'+id+'"]')&&!!bar.querySelector('[data-section-export="'+id+'"]')&&!!bar.querySelector('[data-section-import-file="'+id+'"]')&&!!bar.querySelector('[data-section-exit="'+id+'"]');
    }),
-   restrictedSectionsClean:['users','settings'].every(id=>{const bar=document.querySelector('[data-unit-tools="'+id+'"]');return !!bar&&!bar.querySelector('[data-unit-credentials]')&&!bar.querySelector('[data-section-export]')&&!bar.querySelector('[data-section-exit]')&&!!bar.querySelector('[data-section-import-file]')}),
+   restrictedSectionsClean:['users','settings'].every(id=>{const bar=document.querySelector('[data-unit-tools="'+id+'"]');return !!bar&&!bar.querySelector('[data-unit-credentials]')&&!bar.querySelector('[data-section-export]')&&!bar.querySelector('[data-section-exit]')&&!!bar.querySelector(id==='users'?'#mainLoginPasswordForm':'#credentialsForm')&&!bar.querySelector('[data-section-import-file]')}),
    farmersExportControl:!!document.querySelector('[data-unit-tools="farmers"] [data-section-export="farmers"]'),
    mainLoginHidden:getComputedStyle(document.querySelector('#login')).display==='none',
    mainLoginPassword:document.querySelector('#loginPass').value,
