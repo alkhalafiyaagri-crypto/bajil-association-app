@@ -4752,7 +4752,9 @@ function ensureSectionAccessControls(){
   let credential=tools.querySelector('[data-unit-credentials]');
   if(!credential){credential=document.createElement('button');credential.type='button';credential.className='light small';credential.dataset.unitCredentials=id;credential.textContent='تغيير اسم المستخدم وكلمة المرور';tools.appendChild(credential)}
   else credential.textContent='تغيير اسم المستخدم وكلمة المرور';
-  if(!tools.querySelector('[data-section-export]')){
+  if(id==='users'){
+   tools.querySelectorAll('[data-section-export],[data-section-exit]').forEach(control=>control.remove());
+  }else if(!tools.querySelector('[data-section-export]')){
    const exp=document.createElement('button');exp.type='button';exp.className='light small';exp.dataset.sectionExport=id;exp.textContent='تصدير Excel لهذا القسم';tools.appendChild(exp);
   }
   if(!tools.querySelector('[data-section-import-file]')){
@@ -4760,7 +4762,7 @@ function ensureSectionAccessControls(){
    const input=document.createElement('input');input.type='file';input.accept='.xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel';input.hidden=true;input.dataset.sectionImportFile=id;
    label.appendChild(input);tools.appendChild(label);
   }
-  if(!tools.querySelector('[data-section-exit]')){
+  if(id!=='users'&&!tools.querySelector('[data-section-exit]')){
    const exit=document.createElement('button');exit.type='button';exit.className='danger small';exit.dataset.sectionExit=id;exit.textContent='خروج من القسم';tools.appendChild(exit);
   }
   if(authorizedUnits.has(id))unlockSectionPanel(id);else lockSectionPanel(id);
