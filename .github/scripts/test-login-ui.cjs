@@ -28,6 +28,20 @@ const DBKEY='bajil_khalfiyah_v11', OLDKEY='bajil_khalfiyah_v10';
   const state=await page.evaluate(()=>({loginDisplay:getComputedStyle(document.querySelector('#login')).display,appDisplay:getComputedStyle(document.querySelector('#app')).display,error:document.querySelector('#loginError')?.textContent,loginType:typeof login,user:document.querySelector('#loginUser')?.value,passLength:document.querySelector('#loginPass')?.value.length}));
   if(state.appDisplay==='none'||state.loginDisplay!=='none')throw new Error('Real UI click did not complete login: '+JSON.stringify(state)+'; console='+consoleErrors.join(' | ')+'; pageErrors='+pageErrors.join(' | '));
   console.log('PASS: real rendered login button click opens the app on a fresh install');
+  // Main login must show the neutral home view: no department is chosen or unlocked automatically.
+  const neutralLanding=await page.evaluate(()=>({activeTabs:document.querySelectorAll('#tabs .tab.active[data-tab]').length,activePanels:document.querySelectorAll('#app .panel.active').length}));
+  if(neutralLanding.activeTabs!==0||neutralLanding.activePanels!==0)throw new Error('Main login automatically selected a department instead of showing the neutral home view: '+JSON.stringify(neutralLanding));
+  console.log('PASS: main login opens the neutral home view without selecting or prompting for any department');
+  // Only a deliberate click on a department tab may open that department's independent password prompt.
+  await page.locator('#tabs .tab[data-tab="farmers"]').click();
+  await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible',timeout:5000});
+  await page.locator('#bajilUnitLoginUsername').fill('nayef');
+  await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');
+  await page.locator('#bajilUnitLoginForm button[type="submit"]').click();
+  await page.locator('#farmers').waitFor({state:'visible',timeout:5000});
+  await page.locator('#bajilUnitLoginOverlay').waitFor({state:'hidden',timeout:5000});
+  if(!(await page.locator('[data-unit-tools="farmers"]').isVisible()))throw new Error('The selected farmers section did not open after its own successful login');
+  console.log('PASS: the user-selected farmers section opens only after its independent password is accepted');
   const visual=await page.evaluate(()=>({background:getComputedStyle(document.body).backgroundColor,cards:document.querySelectorAll('.kpis>.kpi').length,border:getComputedStyle(document.querySelector('.kpis>.kpi')).borderTopColor,radius:getComputedStyle(document.querySelector('.kpis>.kpi')).borderTopLeftRadius}));
   if(visual.background!=='rgb(201, 241, 202)'||visual.cards<20||visual.border!=='rgb(33, 132, 71)'||parseFloat(visual.radius)<16)throw new Error('Vivid green background or rounded green KPI cards are missing: '+JSON.stringify(visual));
   console.log('PASS: vivid green system background and 20+ rounded green-outline KPI cards');
