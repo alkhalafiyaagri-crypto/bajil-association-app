@@ -46,7 +46,12 @@ async function seedPreviouslyConfiguredAdmin(page){
   const state=await page.evaluate(()=>({loginDisplay:getComputedStyle(document.querySelector('#login')).display,appDisplay:getComputedStyle(document.querySelector('#app')).display,error:document.querySelector('#loginError')?.textContent,loginType:typeof login,user:document.querySelector('#loginUser')?.value,passLength:document.querySelector('#loginPass')?.value.length}));
   if(state.appDisplay==='none'||state.loginDisplay!=='none')throw new Error('Real UI click did not complete login: '+JSON.stringify(state)+'; console='+consoleErrors.join(' | ')+'; pageErrors='+pageErrors.join(' | '));
   console.log('PASS: real rendered login button click opens the app with the previously configured administrator account');
-  // The first active panel (farmers) is protected too; the main login alone does not bypass its section login.
+  // Main login must land on the neutral home view. No department is selected or prompted automatically.
+  const neutralLanding=await page.evaluate(()=>({activeTabs:document.querySelectorAll('.tab.active[data-tab]').length,activePanels:document.querySelectorAll('.panel.active').length}));
+  if(neutralLanding.activeTabs!==0||neutralLanding.activePanels!==0)throw new Error('Main login automatically selected a department instead of showing the neutral home view: '+JSON.stringify(neutralLanding));
+  console.log('PASS: main login opens the neutral home view without selecting or prompting for any department');
+  // A department password prompt appears only after the user explicitly selects that department.
+  await page.locator('[data-tab="farmers"]').click();
   await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});
   await page.locator('#bajilUnitLoginUsername').fill('nayef');
   await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');
