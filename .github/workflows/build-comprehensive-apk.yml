@@ -12,7 +12,7 @@ run-name: Build Comprehensive APK - ${{ github.sha }}
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [ main, fix/v39-section-excel-schema-print-cards ]
     paths:
       - 'second-program/**'
       - 'source-uploads/**'
