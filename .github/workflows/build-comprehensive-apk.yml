@@ -609,3 +609,5 @@ jobs:
 # CI: rebuild after removing section import and relocating main-login forms into account toolbars.
 
 # CI: verify optional password changes do not redirect users after successful login.
+
+# CI: validate optional password updates do not block section navigation.
