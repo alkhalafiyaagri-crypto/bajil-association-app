@@ -1766,7 +1766,7 @@ function logout(){$('app').style.display='none';$('login').style.display='flex';
 function roleName(r){return r==='admin'?'مدير النظام':r==='staff'?'مدخل بيانات':'مشاهد فقط'}
 function roleCanAccess(el){const roles=(el.dataset.roles||el.dataset.role||'').split(',').map(x=>x.trim()).filter(Boolean);return !roles.length||roles.includes(currentUser?.role)}
 function applyPermissions(){document.querySelectorAll('[data-role],[data-roles]').forEach(x=>x.classList.toggle('hidden',!roleCanAccess(x)));if(currentUser.role==='viewer')document.querySelectorAll('form').forEach(f=>f.classList.add('hidden'));else document.querySelectorAll('form').forEach(f=>f.classList.remove('hidden'))}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{if(!currentUser||!roleCanAccess(b))return;if(currentUser.passwordResetRequired&&b.dataset.tab!=='settings'){alert('يجب تغيير كلمة مرور المدير أولاً لحماية الحساب.');return;}document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active');if(b.dataset.tab==='files')renderFileLibrary()});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{if(!currentUser||!roleCanAccess(b))return;document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active');if(b.dataset.tab==='files')renderFileLibrary()});
 function resetForm(id){$(id).reset();$(id).querySelectorAll('input[type=hidden]').forEach(x=>x.value='');if($(id).elements.date)$(id).elements.date.value=today()}
 function nameOf(id){return db.farmers.find(x=>x.id===id)?.name||'—'}
 function refreshSelects(){document.querySelectorAll('.farmerOpts').forEach(s=>{let v=s.value;s.innerHTML='<option value="">اختر المزارع</option>'+db.farmers.map(f=>`<option value="${esc(f.id)}">${esc(f.id)} - ${esc(f.name)}</option>`).join('');s.value=v});document.querySelectorAll('.stockOpts').forEach(s=>{let v=s.value;s.innerHTML='<option value="">اختر الصنف من المخزون</option>'+db.inventory.map(x=>`<option value="${esc(x.code)}">${esc(x.code)} - ${esc(x.name)} (رصيد: ${x.qty} ${esc(x.unit||'')})</option>`).join('');s.value=v})}
@@ -4535,7 +4535,7 @@ const tabById=new Map([...nav.querySelectorAll('.tab[data-tab]')].map(el=>[el.da
 sectionPriority.forEach(id=>{const el=tabById.get(id);if(el)nav.appendChild(el)});
 [...nav.querySelectorAll('.tab[data-tab]')].forEach(el=>{if(!sectionPriority.includes(el.dataset.tab))nav.appendChild(el)});
 
-async function openUnit(id,btn){if(!currentUser||!roleCanAccess(btn))return;if(currentUser.passwordResetRequired){alert('يجب تغيير كلمة مرور المدير أولاً لحماية الحساب.');return;}if(!await requestUnitAccess(id))return;document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById(id).classList.add('active');const tools=document.querySelector('[data-unit-tools="'+id+'"]');if(tools)tools.style.display='flex';}
+async function openUnit(id,btn){if(!currentUser||!roleCanAccess(btn))return;if(!await requestUnitAccess(id))return;document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById(id).classList.add('active');const tools=document.querySelector('[data-unit-tools="'+id+'"]');if(tools)tools.style.display='flex';}
 function renderDepartmentUnits(){units.forEach(u=>{const panel=document.getElementById(u.id);if(panel){const wasActive=panel.classList.contains('active');const fresh=document.createElement('div');fresh.innerHTML=renderUnit(u);const newPanel=fresh.firstElementChild;if(wasActive)newPanel.classList.add('active');panel.replaceWith(newPanel);}});if(typeof ensureSectionAccessControls==='function')ensureSectionAccessControls()}
 window.renderDepartmentUnits=renderDepartmentUnits;
 main.addEventListener('submit',e=>{const form=e.target.closest('form[data-unit-form]');if(!form)return;e.preventDefault();if(!currentUser||currentUser.role==='viewer')return alert('ليست لديك صلاحية لإضافة السجلات.');if(!authorizedUnits.has(form.dataset.unitForm))return alert('يجب تسجيل الدخول إلى هذا القسم أولاً.');const u=units.find(x=>x.id===form.dataset.unitForm);const data=Object.fromEntries(new FormData(form).entries());const idx=data._index;delete data._index;data.updatedAt=new Date().toISOString();const store=dbU();store[u.id]=store[u.id]||[];if(idx!==''&&Number.isInteger(Number(idx))&&store[u.id][Number(idx)])store[u.id][Number(idx)]={...store[u.id][Number(idx)],...data,updatedAt:new Date().toISOString()};else store[u.id].push({...data,id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),createdAt:new Date().toISOString()});form.reset();form.elements._index.value='';save();});
@@ -4889,7 +4889,7 @@ function exitProtectedSection(id){
 async function openProtectedSection(btn){
  if(!currentUser||!roleCanAccess(btn))return;
  const id=btn.dataset.tab;
- if(currentUser.passwordResetRequired&&id!=='settings'){alert('يجب تغيير كلمة مرور المدير أولاً لحماية الحساب.');return;}
+ 
  if(!await requestUnitAccess(id))return;
  unlockSectionPanel(id);
  document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));
