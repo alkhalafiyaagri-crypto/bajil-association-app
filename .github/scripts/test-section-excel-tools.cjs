@@ -46,9 +46,11 @@ async function seedAdmin(page){
    restrictedSectionsClean:['users','settings'].every(id=>{const bar=document.querySelector('[data-unit-tools="'+id+'"]');return !!bar&&!bar.querySelector('[data-unit-credentials]')&&!bar.querySelector('[data-section-export]')&&!bar.querySelector('[data-section-exit]')&&!!bar.querySelector('[data-section-import-file]')}),
    farmersExportControl:!!document.querySelector('[data-unit-tools="farmers"] [data-section-export="farmers"]'),
    mainLoginHidden:getComputedStyle(document.querySelector('#login')).display==='none',
-   mainLoginPassword:document.querySelector('#loginPass').value
+   mainLoginPassword:document.querySelector('#loginPass').value,
+   mainLoginPasswordForm:!!document.querySelector('#mainLoginPasswordForm'),
+   settingsMainLoginForm:!!document.querySelector('#credentialsForm')
   }));
-  if(ui.count!==42||ui.toolbars!==42||!ui.complete||!ui.restrictedSectionsClean||!ui.farmersExportControl||!ui.mainLoginHidden||ui.mainLoginPassword!=='')throw new Error('Per-section controls are incomplete or main login changed: '+JSON.stringify(ui));
+  if(ui.count!==42||ui.toolbars!==42||!ui.complete||!ui.restrictedSectionsClean||!ui.farmersExportControl||!ui.mainLoginHidden||ui.mainLoginPassword!==''||!ui.mainLoginPasswordForm||!ui.settingsMainLoginForm)throw new Error('Per-section controls are incomplete or main login changed: '+JSON.stringify(ui));
   console.log('PASS: account settings and user permissions have no section Excel export, password-change control, or section exit; all other sections retain their controls and main login is unchanged');
   await page.evaluate(()=>{
    db.farmers=[{id:'EX-F-001',name:'مزارع التصدير',village:'قرية الاختبار',phone:'777000001'}];
@@ -124,7 +126,30 @@ async function seedAdmin(page){
   const unitRestore=await page.evaluate(()=>({admin:db.departmentUnits.unitAdmin?.[0]?.transactionNo,planning:db.departmentUnits.unitPlanning?.[0]?.projectName}));
   if(unitRestore.admin!=='UNIT-EX-001'||unitRestore.planning!=='بيانات أخرى لا تتغير')throw new Error('Organizational unit restore affected another unit: '+JSON.stringify(unitRestore));
   console.log('PASS: organizational unit Excel restore is isolated to that unit and preserves other unit data');
+  await page.locator('[data-tab="users"]').click();
+  await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});
+  await page.locator('#bajilUnitLoginUsername').fill('nayef');
+  await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');
+  await page.locator('#bajilUnitLoginForm button[type="submit"]').click();
+  await page.locator('#users').waitFor({state:'visible'});
+  const nextAdminPassword='Bajil-Main-Login-2026!';
+  await page.locator('#mainLoginPasswordForm [name="oldPassword"]').fill(TEST_ADMIN_PASSWORD);
+  await page.locator('#mainLoginPasswordForm [name="newPassword"]').fill(nextAdminPassword);
+  await page.locator('#mainLoginPasswordForm [name="confirmPassword"]').fill(nextAdminPassword);
+  await page.locator('#mainLoginPasswordForm button[type="submit"]').click();
+  await page.waitForFunction(async password=>{const u=db.users.find(x=>x.username==='الخلفية');return !!u?.passwordHash&&await verifyUserPassword(u,password)},nextAdminPassword,{timeout:10000});
+  const mainLoginChanged=await page.evaluate(()=>({username:currentUser.username,role:currentUser.role,hasHash:!!currentUser.passwordHash,hasPlaintext:typeof currentUser.password==='string'}));
+  if(mainLoginChanged.username!=='الخلفية'||mainLoginChanged.role!=='admin'||!mainLoginChanged.hasHash||mainLoginChanged.hasPlaintext)throw new Error('Main login password change modified the wrong account or stored plaintext: '+JSON.stringify(mainLoginChanged));
+  window.__testMainLoginPassword=nextAdminPassword;
+  await page.evaluate(()=>window.logout());
+  await page.locator('#login').waitFor({state:'visible'});
+  await page.locator('#loginUser').fill('الخلفية');
+  await page.locator('#loginPass').fill(nextAdminPassword);
+  await page.locator('#loginSubmitButton').click();
+  await page.locator('#app').waitFor({state:'visible',timeout:10000});
+  await page.waitForFunction(()=>currentUser?.username==='الخلفية');
+  console.log('PASS: new user-section fields update only the main administrator login using PBKDF2; the main login accepts the new password');
   if(pageErrors.length)throw new Error('Browser JavaScript errors: '+pageErrors.join(' | '));
-  console.log('PASS: no uncaught browser JavaScript errors during section Excel, import, lock and restore tests');
+  console.log('PASS: no uncaught browser JavaScript errors during section Excel, import, lock, restore and main-login password tests');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
