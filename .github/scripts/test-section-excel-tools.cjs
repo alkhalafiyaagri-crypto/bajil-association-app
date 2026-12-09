@@ -15,8 +15,10 @@ async function seedAdmin(page){
  await page.locator('#loginPass').fill(TEST_ADMIN_PASSWORD);
  await page.locator('#loginSubmitButton').click();
  await page.locator('#app').waitFor({state:'visible',timeout:8000});
- const loginLanding=await page.evaluate(()=>({settingsTabActive:document.querySelector('.tab[data-tab="settings"]')?.classList.contains('active'),settingsPanelActive:document.querySelector('#settings')?.classList.contains('active'),resetFlagPreserved:!!db.users.find(x=>x.username==='الخلفية')?.passwordResetRequired}));
- if(loginLanding.settingsTabActive||loginLanding.settingsPanelActive||!loginLanding.resetFlagPreserved)throw new Error('Login redirected to password settings instead of normal home, or changed the account reset flag: '+JSON.stringify(loginLanding));
+ const loginLanding=await page.evaluate(()=>({activeTabs:document.querySelectorAll('.tab.active[data-tab]').length,activePanels:document.querySelectorAll('.panel.active').length,resetFlagPreserved:!!db.users.find(x=>x.username==='الخلفية')?.passwordResetRequired}));
+ if(loginLanding.activeTabs!==0||loginLanding.activePanels!==0||!loginLanding.resetFlagPreserved)throw new Error('Main login must open the neutral home view without selecting or opening any department: '+JSON.stringify(loginLanding));
+ console.log('PASS: main login opens the home interface with no department selected and does not force entry to Farmers or another section');
+ await page.locator('[data-tab="farmers"]').click();
  await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible',timeout:5000});
  await page.locator('#bajilUnitLoginUsername').fill('nayef');
  await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');
