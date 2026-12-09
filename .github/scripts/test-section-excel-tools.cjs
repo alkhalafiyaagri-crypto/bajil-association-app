@@ -41,13 +41,13 @@ async function seedAdmin(page){
     const id=t.dataset.tab,bar=document.querySelector('[data-unit-tools="'+id+'"]');
     return !!bar&&!!bar.querySelector('[data-unit-credentials="'+id+'"]')&&!!bar.querySelector('[data-section-import-file="'+id+'"]')&&(id==='users'?(!bar.querySelector('[data-section-export]')&&!bar.querySelector('[data-section-exit]')):(!!bar.querySelector('[data-section-export="'+id+'"]')&&!!bar.querySelector('[data-section-exit="'+id+'"]')));
    }),
-   usersCredentialControl:!!document.querySelector('[data-unit-tools="users"] [data-unit-credentials="users"]'),
+   restrictedSectionsClean:['users','settings'].every(id=>{const bar=document.querySelector('[data-unit-tools="'+id+'"]');return !!bar&&!bar.querySelector('[data-unit-credentials]')&&!bar.querySelector('[data-section-export]')&&!bar.querySelector('[data-section-exit]')&&!!bar.querySelector('[data-section-import-file]')}),
    farmersExportControl:!!document.querySelector('[data-unit-tools="farmers"] [data-section-export="farmers"]'),
    mainLoginHidden:getComputedStyle(document.querySelector('#login')).display==='none',
    mainLoginPassword:document.querySelector('#loginPass').value
   }));
-  if(ui.count!==42||ui.toolbars!==42||!ui.complete||!ui.usersCredentialControl||!ui.farmersExportControl||!ui.mainLoginHidden||ui.mainLoginPassword!=='')throw new Error('Per-section controls are incomplete or main login changed: '+JSON.stringify(ui));
-  console.log('PASS: users and permissions has no system-level Excel export or section exit; all other sections retain their controls and main login is unchanged');
+  if(ui.count!==42||ui.toolbars!==42||!ui.complete||!ui.restrictedSectionsClean||!ui.farmersExportControl||!ui.mainLoginHidden||ui.mainLoginPassword!=='')throw new Error('Per-section controls are incomplete or main login changed: '+JSON.stringify(ui));
+  console.log('PASS: account settings and user permissions have no section Excel export, password-change control, or section exit; all other sections retain their controls and main login is unchanged');
   await page.evaluate(()=>{
    db.farmers=[{id:'EX-F-001',name:'مزارع التصدير',village:'قرية الاختبار',phone:'777000001'}];
    db.crops=[{key:'KEEP-CROP-001',farmerId:'OLD-FARMER',type:'الذرة',area:3,seed:10,yield:100,season:'2026',date:'2026-12-09'}];
