@@ -599,3 +599,5 @@ jobs:
 # Re-run tests for print-only removal of the yellow services notice and revised invoice header.
 
 # CI: rerun APK build after fixing the Chromium section-tools test syntax.
+
+# CI: validate main-login password change controls in users and settings sections.
