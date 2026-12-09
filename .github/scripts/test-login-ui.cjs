@@ -52,6 +52,7 @@ async function seedPreviouslyConfiguredAdmin(page){
   await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');
   await page.locator('#bajilUnitLoginForm button[type="submit"]').click();
   await page.locator('#farmers').waitFor({state:'visible'});
+  await page.locator('#bajilUnitLoginOverlay').waitFor({state:'hidden'});
   if(!(await page.locator('[data-unit-tools="farmers"]').isVisible()))throw new Error('The default farmers section did not receive its own authenticated session');
   console.log('PASS: the default first section also requires its own independent login after the unchanged main login');
   const renamedLabels=await page.evaluate(()=>({accountingTab:document.querySelector('[data-tab="smartAccounting"]')?.textContent.trim(),accountingButton:[...document.querySelectorAll('#financialUnitMaster button')].find(b=>b.getAttribute('onclick')?.includes("goToFinTab('smartAccounting')"))?.textContent.trim(),accountingHeading:document.querySelector('#smartAccounting h2')?.textContent.trim(),filesTab:document.querySelector('[data-tab="files"]')?.textContent.trim(),filesHeading:document.querySelector('#files h2')?.textContent.trim()}));
