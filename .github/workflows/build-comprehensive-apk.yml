@@ -619,3 +619,5 @@ jobs:
 # CI: ensure protected department login appears only after a deliberate tab click.
 
 # Re-run full validation after updating the neutral-login Chromium regression test.
+
+# Re-run full Chromium regression and APK validation after updating the neutral-home login test.
