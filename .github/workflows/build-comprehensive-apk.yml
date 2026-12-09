@@ -617,3 +617,5 @@ jobs:
 # CI: verify main login lands on neutral home and requires explicit section selection.
 
 # CI: ensure protected department login appears only after a deliberate tab click.
+
+# Re-run full validation after updating the neutral-login Chromium regression test.
