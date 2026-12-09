@@ -4756,6 +4756,24 @@ function ensureSectionAccessControls(){
     const formBox=mainForm.closest('.formbox')||mainForm;
     if(id==='settings'&&!formBox.querySelector('h3')){const title=document.createElement('h3');title.textContent='تغيير بيانات الدخول الرئيسية للنظام';formBox.insertBefore(title,formBox.firstChild)}
     formBox.classList.add('main-login-credentials-box');
+    const toggleSelector='[data-main-login-password-toggle="'+id+'"]';
+    let toggle=tools.querySelector(toggleSelector);
+    if(!toggle){
+     toggle=document.createElement('button');toggle.type='button';toggle.className='light small';toggle.dataset.mainLoginPasswordToggle=id;
+     toggle.textContent='تغيير كلمة مرور واجهة الدخول الرئيسية (اختياري)';
+     toggle.setAttribute('aria-expanded','false');
+     toggle.addEventListener('click',()=>{
+      const opening=formBox.hidden;
+      formBox.hidden=!opening;
+      toggle.setAttribute('aria-expanded',String(opening));
+      toggle.textContent=opening?'إخفاء نموذج تغيير كلمة المرور':'تغيير كلمة مرور واجهة الدخول الرئيسية (اختياري)';
+     });
+     tools.appendChild(toggle);
+    }
+    if(!formBox.dataset.optionalPasswordChangeInitialized){
+     formBox.hidden=true;
+     formBox.dataset.optionalPasswordChangeInitialized='true';
+    }
     if(formBox.parentElement!==tools)tools.appendChild(formBox);
    }
   }else{
