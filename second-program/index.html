@@ -4685,7 +4685,8 @@ async function openProtectedSection(btn){
 
 ensureSectionAccessControls();
 nav.querySelectorAll('.tab[data-tab]').forEach(btn=>{btn.onclick=()=>openProtectedSection(btn)});
-const sectionVisibilityObserver=new MutationObserver(()=>{if(getComputedStyle(main).display!=='none'&&currentUser){const active=nav.querySelector('.tab.active[data-tab]')||nav.querySelector('.tab[data-tab]');if(active&&!authorizedUnits.has(active.dataset.tab))requestUnitAccess(active.dataset.tab);}});
+let mainSectionPromptedForSession=false;
+const sectionVisibilityObserver=new MutationObserver(()=>{const visible=getComputedStyle(main).display!=='none'&&!!currentUser;if(!visible){mainSectionPromptedForSession=false;return;}if(mainSectionPromptedForSession)return;mainSectionPromptedForSession=true;const active=nav.querySelector('.tab.active[data-tab]')||nav.querySelector('.tab[data-tab]');if(active&&!authorizedUnits.has(active.dataset.tab))requestUnitAccess(active.dataset.tab);});
 sectionVisibilityObserver.observe(main,{attributes:true,attributeFilter:['style']});
 main.addEventListener('click',e=>{const button=e.target.closest('[data-unit-credentials]');if(button){e.preventDefault();showUnitCredentialEditor(button.dataset.unitCredentials)}});
 const originalAssociationLogout=window.logout;
