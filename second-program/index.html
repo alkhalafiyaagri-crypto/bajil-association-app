@@ -1616,7 +1616,7 @@ body>header .bajil-green-brand-box .bajil-brand-copy p{font-size:clamp(10px,1.1v
 </main>
 <div id="modal"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">تفاصيل</h2><button class="danger" onclick="closeModal()">إغلاق</button></div><div id="modalBody"></div></div></div>
 <script>
-const DBKEY='bajil_khalfiyah_v11';const OLDKEY='bajil_khalfiyah_v10';const OLDERKEY='bajil_khalfiyah_v9';let db={fileLibrary:[],farmers:[],crops:[],inventory:[],finance:[],movements:[],users:[],counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,poultry:0,bee:0,seed:0,diesel:0,mech:0},journal:[],cashOps:[],contracts:[],loans:[],livestock:[],followup:[],adminMembers:[],incentives:[],auditLog:[],agServices:[],agConsultations:[],milkDeliveries:[],milkSales:[],vetRecords:[],poultryPurchases:[],poultrySales:[],beeHives:[],beeOperations:[],seedBankMoves:[],dieselMoves:[],mechOps:[],marketingOps:[],communityInitiatives:[],finDirectorOrders:[],finAccountantEntries:[],departmentUnits:{}};let currentUser=null,pendingImport=null,lastStatement='';
+const DBKEY='bajil_khalfiyah_v11';const OLDKEY='bajil_khalfiyah_v10';const OLDERKEY='bajil_khalfiyah_v9';let db={fileLibrary:[],farmers:[],crops:[],inventory:[],finance:[],movements:[],users:[],counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,poultry:0,bee:0,seed:0,diesel:0,mech:0},journal:[],cashOps:[],contracts:[],loans:[],livestock:[],followup:[],adminMembers:[],incentives:[],auditLog:[],agServices:[],agConsultations:[],milkDeliveries:[],milkSales:[],vetRecords:[],poultryPurchases:[],poultrySales:[],beeHives:[],beeOperations:[],seedBankMoves:[],dieselMoves:[],mechOps:[],marketingOps:[],communityInitiatives:[],finDirectorOrders:[],finAccountantEntries:[],departmentUnits:{},departmentCredentials:{}};let currentUser=null,pendingImport=null,lastStatement='';
 const $=x=>document.getElementById(x),today=()=>new Date().toISOString().slice(0,10),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function load(){
@@ -1644,8 +1644,9 @@ function load(){
  if(!Array.isArray(db.fileLibrary))db.fileLibrary=[];
  if(!Array.isArray(db.users))db.users=[];
  db.users=db.users.map(u=>{const user={...u};if(user.active===undefined)user.active=true;return user});
+ if(!db.departmentCredentials||typeof db.departmentCredentials!=='object'||Array.isArray(db.departmentCredentials))db.departmentCredentials={};
 }
-function save(){try{db.departmentUnits=db.departmentUnits||{};localStorage.setItem(DBKEY,JSON.stringify(db));renderAll();if(typeof renderDepartmentUnits==='function')renderDepartmentUnits()}catch(e){alert('مساحة التخزين غير كافية. نزّل نسخة احتياطية واحذف الملفات/البيانات غير اللازمة.')}} 
+function save(){try{db.departmentUnits=db.departmentUnits||{};db.departmentCredentials=db.departmentCredentials||{};localStorage.setItem(DBKEY,JSON.stringify(db));renderAll();if(typeof renderDepartmentUnits==='function')renderDepartmentUnits()}catch(e){alert('مساحة التخزين غير كافية. نزّل نسخة احتياطية واحذف الملفات/البيانات غير اللازمة.')}} 
 const AUTH_HASH_ITERATIONS=210000;
 const LEGACY_DEFAULT_ADMIN_SHA256='74b55df1e731cbc0fe76ab41745e4bb70b557ea90faf83ec3526c64c348e7f7f';
 function bytesToHex(bytes){return Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('')}
@@ -4522,7 +4523,7 @@ const dbU=()=>{if(!db.departmentUnits||typeof db.departmentUnits!=='object')db.d
 window.getBajilDepartmentExportData=function(){const store=dbU(),known=new Set(units.map(u=>u.id)),out=units.map(u=>({id:u.id,name:u.name,fields:u.fields.map(f=>({key:f[0],arabic:f[1],english:typeof exportEnglishFieldName==='function'?exportEnglishFieldName(f[0]):String(f[0]).replace(/([a-z0-9])([A-Z])/g,'$1 $2')})),rows:Array.isArray(store[u.id])?store[u.id]:[]}));Object.keys(store).filter(id=>!known.has(id)&&Array.isArray(store[id])).forEach(id=>{const rows=store[id],keys=[...new Set(rows.flatMap(r=>Object.keys(r||{})))].filter(k=>!/^(_index|updatedAt)$/i.test(k));out.push({id,name:id,fields:keys.map(key=>({key,arabic:exportFieldLabels?.[key]?.[0]||('البيان '+key),english:typeof exportEnglishFieldName==='function'?exportEnglishFieldName(key):key})),rows})});return out};
 function unitFields(u){return u.fields}
 function fieldHtml(f){const [key,label,type='text',opts='']=f;let input='';if(type==='textarea')input='<textarea name="'+key+'" rows="2"></textarea>';else if(type==='select')input='<select name="'+key+'"><option value="">اختر</option>'+opts.split(',').map(x=>'<option>'+escU(x)+'</option>').join('')+'</select>';else if(type==='farmer')input='<select name="farmerId"><option value="">غير مرتبط بمزارع محدد</option>'+((Array.isArray(db.farmers)?db.farmers:[]).map(x=>'<option value="'+escU(x.id)+'">'+escU((x.name||'مزارع')+' — '+(x.id||''))+'</option>').join(''))+'</select>';else input='<input name="'+key+'" type="'+(type==='number'?'number':type==='date'?'date':'text')+'" '+(type==='number'?'min="0" step="any"':'')+'>';return '<div class="field"><label>'+escU(label)+'</label>'+input+'</div>'}
-function renderUnit(u){const rows=dbU()[u.id]||[];const fields=unitFields(u).map(f=>'<th>'+escU(f[1])+'</th>').join('');const body=rows.map((r,i)=>'<tr>'+unitFields(u).map(f=>'<td>'+escU(r[f[0]]??'—')+'</td>').join('')+'<td><button type="button" class="light" data-unit-edit="'+u.id+'" data-index="'+i+'">تعديل</button> <button type="button" class="danger" data-unit-delete="'+u.id+'" data-index="'+i+'">حذف</button></td></tr>').join('');const id='form_'+u.id;return '<section id="'+u.id+'" class="panel bajil-unit-panel"><h2>'+escU(u.name)+'</h2><div class="notice">'+escU(u.desc)+'</div><div class="formbox"><form id="'+id+'" data-unit-form="'+u.id+'"><input type="hidden" name="_index"><div class="grid">'+unitFields(u).map(fieldHtml).join('')+'</div><div class="buttons"><button type="submit">حفظ السجل</button><button type="button" class="light" data-unit-reset="'+u.id+'">سجل جديد / تفريغ</button></div></form></div><div class="unit-summary"><b>إجمالي السجلات: '+rows.length+'</b></div><div class="tablewrap"><table><thead><tr>'+fields+'<th>الإجراءات</th></tr></thead><tbody>'+body+'</tbody></table></div></section>'}
+function renderUnit(u){const rows=dbU()[u.id]||[];const fields=unitFields(u).map(f=>'<th>'+escU(f[1])+'</th>').join('');const body=rows.map((r,i)=>'<tr>'+unitFields(u).map(f=>'<td>'+escU(r[f[0]]??'—')+'</td>').join('')+'<td><button type="button" class="light" data-unit-edit="'+u.id+'" data-index="'+i+'">تعديل</button> <button type="button" class="danger" data-unit-delete="'+u.id+'" data-index="'+i+'">حذف</button></td></tr>').join('');const id='form_'+u.id;return '<section id="'+u.id+'" class="panel bajil-unit-panel"><h2>'+escU(u.name)+'</h2><div class="bajil-unit-auth-tools" data-unit-tools="'+u.id+'" style="display:'+(authorizedUnits.has(u.id)?'flex':'none')+'"><span>تم التحقق من دخول هذا القسم.</span><button type="button" class="light small" data-unit-credentials="'+u.id+'">تغيير بيانات دخول القسم</button></div><div class="notice">'+escU(u.desc)+'</div><div class="formbox"><form id="'+id+'" data-unit-form="'+u.id+'"><input type="hidden" name="_index"><div class="grid">'+unitFields(u).map(fieldHtml).join('')+'</div><div class="buttons"><button type="submit">حفظ السجل</button><button type="button" class="light" data-unit-reset="'+u.id+'">سجل جديد / تفريغ</button></div></form></div><div class="unit-summary"><b>إجمالي السجلات: '+rows.length+'</b></div><div class="tablewrap"><table><thead><tr>'+fields+'<th>الإجراءات</th></tr></thead><tbody>'+body+'</tbody></table></div></section>'}
 units.forEach((u,i)=>{const btn=document.createElement('button');btn.type='button';btn.className='tab';btn.dataset.tab=u.id;btn.setAttribute('aria-label',u.name);btn.textContent=u.name;nav.insertBefore(btn,firstExistingTab);const wrap=document.createElement('div');wrap.innerHTML=renderUnit(u);main.appendChild(wrap.firstElementChild);btn.onclick=()=>openUnit(u.id,btn)});
 /* ترتيب موحد لكل أقسام النظام حسب أولوية سير العمل، دون تغيير محتوى الأقسام أو صلاحياتها */
 const sectionPriority=[
@@ -4537,7 +4538,7 @@ const tabById=new Map([...nav.querySelectorAll('.tab[data-tab]')].map(el=>[el.da
 sectionPriority.forEach(id=>{const el=tabById.get(id);if(el)nav.appendChild(el)});
 [...nav.querySelectorAll('.tab[data-tab]')].forEach(el=>{if(!sectionPriority.includes(el.dataset.tab))nav.appendChild(el)});
 
-function openUnit(id,btn){if(!currentUser||!roleCanAccess(btn))return;if(currentUser.passwordResetRequired&&id!=='settings'){alert('يجب تغيير كلمة مرور المدير أولاً لحماية الحساب.');return;}document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById(id).classList.add('active');}
+async function openUnit(id,btn){if(!currentUser||!roleCanAccess(btn))return;if(currentUser.passwordResetRequired){alert('يجب تغيير كلمة مرور المدير أولاً لحماية الحساب.');return;}if(!await requestUnitAccess(id))return;document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById(id).classList.add('active');const tools=document.querySelector('[data-unit-tools="'+id+'"]');if(tools)tools.style.display='flex';}
 function renderDepartmentUnits(){units.forEach(u=>{const active=document.activeElement;const panel=document.getElementById(u.id);if(panel){const fresh=document.createElement('div');fresh.innerHTML=renderUnit(u);const newPanel=fresh.firstElementChild;if(panel.classList.contains('active'))newPanel.classList.add('active');panel.replaceWith(newPanel);}})}
 window.renderDepartmentUnits=renderDepartmentUnits;
 main.addEventListener('submit',e=>{const form=e.target.closest('form[data-unit-form]');if(!form)return;e.preventDefault();if(!currentUser||currentUser.role==='viewer')return alert('ليست لديك صلاحية لإضافة السجلات.');const u=units.find(x=>x.id===form.dataset.unitForm);const data=Object.fromEntries(new FormData(form).entries());const idx=data._index;delete data._index;data.updatedAt=new Date().toISOString();const store=dbU();store[u.id]=store[u.id]||[];if(idx!==''&&Number.isInteger(Number(idx))&&store[u.id][Number(idx)])store[u.id][Number(idx)]={...store[u.id][Number(idx)],...data,updatedAt:new Date().toISOString()};else store[u.id].push({...data,id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),createdAt:new Date().toISOString()});form.reset();form.elements._index.value='';save();});
@@ -4546,6 +4547,120 @@ main.addEventListener('change',e=>{const select=e.target.closest('select[name="f
 window.addEventListener('bajil:units-ready',renderDepartmentUnits);
 const st=document.createElement('style');st.textContent='\n#tabs .tab[data-tab^="unit"]{box-sizing:border-box;flex:0 0 142px!important;width:142px!important;min-width:142px!important;max-width:142px!important;height:40px!important;min-height:40px!important;max-height:40px!important;padding:5px 7px!important;font-size:10px!important;line-height:1.12!important;white-space:normal!important;overflow:hidden!important;overflow-wrap:anywhere!important;text-align:center;display:inline-flex;align-items:center;justify-content:center}\n#tabs{align-items:center;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}\n.bajil-unit-panel{width:100%;box-sizing:border-box}\n.bajil-unit-panel .grid{align-items:start}\n.bajil-unit-panel .field{min-width:0}\n.bajil-unit-panel .formbox{margin-top:12px}\n.bajil-unit-panel .unit-summary{margin:12px 0;padding:10px 14px;border-right:4px solid #168447;background:#edf8ef;border-radius:8px}\n.bajil-unit-panel .tablewrap{overflow:auto}\n.bajil-unit-panel table{min-width:900px}\n.bajil-unit-panel textarea{width:100%;min-height:58px}\n.bajil-unit-panel .danger{background:#a32222;color:#fff;border:0;border-radius:6px;padding:6px 9px}\n';document.head.appendChild(st);
 window.dispatchEvent(new Event('bajil:units-ready'));
+
+/* Independent access control for each organizational department. The association-wide login is unchanged.
+   The specified default credential is a permanent fallback; department replacements use salted PBKDF2 hashes. */
+const UNIT_DEFAULT_USERNAME='nayef';
+const UNIT_DEFAULT_PASSWORD_SHA256='023a1e1a9c67b14ad4ef9c5d22086003effaf07b6e266800713b06eb393aabd5';
+const authorizedUnits=new Set();
+let pendingUnitLogin=null;
+const unitName=id=>units.find(u=>u.id===id)?.name||id;
+function ensureUnitAuthUI(){
+ if(document.getElementById('bajilUnitLoginOverlay'))return;
+ const style=document.createElement('style');
+ style.id='bajil-unit-auth-style';
+ style.textContent=`
+ #bajilUnitLoginOverlay,#bajilUnitCredentialOverlay{display:none;position:fixed;inset:0;z-index:10020;background:rgba(4,22,12,.78);align-items:center;justify-content:center;padding:16px;direction:rtl}
+ #bajilUnitLoginOverlay .bajil-unit-auth-card,#bajilUnitCredentialOverlay .bajil-unit-auth-card{width:min(100%,390px);max-height:92vh;overflow:auto;background:#fff;border:2px solid #23834b;border-top:5px solid #d6a84b;border-radius:14px;padding:20px;box-shadow:0 16px 48px rgba(0,0,0,.28);font-family:Tahoma,Arial,sans-serif}
+ .bajil-unit-auth-card h2{margin:0 0 7px;color:#14532d;text-align:center;font-size:18px}
+ .bajil-unit-auth-card p{margin:7px 0 13px;color:#52665a;font-size:12px;text-align:center}
+ .bajil-unit-auth-card .field{margin:10px 0;text-align:right}
+ .bajil-unit-auth-card label{display:block;font-size:12px;font-weight:700;margin-bottom:4px}
+ .bajil-unit-auth-card input{width:100%;height:42px;padding:8px 10px;border:2px solid #398b4e;border-radius:9px;text-align:center;font:14px Tahoma,Arial,sans-serif}
+ .bajil-unit-auth-card .buttons{display:flex;gap:8px;margin-top:14px}
+ .bajil-unit-auth-card .buttons button{flex:1;min-height:40px;border:0;border-radius:8px;background:#176b3a;color:white;font-weight:700;cursor:pointer}
+ .bajil-unit-auth-card .buttons button.light{background:#f5f8f4;color:#174b2b;border:1px solid #cbdcc8}
+ .bajil-unit-auth-error{display:none;color:#b91c1c!important;background:#fff1f0;padding:8px;border-radius:7px}
+ .bajil-unit-auth-tools{align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0 12px;padding:9px 11px;border:1px solid #b8d9bf;border-radius:9px;background:#eff9f0;color:#14532d;font-size:12px}
+ `;
+ document.head.appendChild(style);
+ const login=document.createElement('div');login.id='bajilUnitLoginOverlay';login.setAttribute('role','dialog');login.setAttribute('aria-modal','true');
+ login.innerHTML='<div class="bajil-unit-auth-card"><h2 id="bajilUnitLoginTitle">دخول القسم</h2><p>أدخل بيانات الدخول الخاصة بهذا القسم فقط.</p><form id="bajilUnitLoginForm" novalidate><div class="field"><label for="bajilUnitLoginUsername">اسم المستخدم</label><input id="bajilUnitLoginUsername" type="text" autocomplete="off" autocapitalize="off" required></div><div class="field"><label for="bajilUnitLoginPassword">كلمة المرور</label><input id="bajilUnitLoginPassword" type="password" autocomplete="off" required></div><p id="bajilUnitLoginError" class="bajil-unit-auth-error" aria-live="polite"></p><div class="buttons"><button type="submit">دخول القسم</button><button type="button" class="light" id="bajilUnitLoginCancel">إلغاء</button></div></form></div>';
+ document.body.appendChild(login);
+ const editor=document.createElement('div');editor.id='bajilUnitCredentialOverlay';editor.setAttribute('role','dialog');editor.setAttribute('aria-modal','true');
+ editor.innerHTML='<div class="bajil-unit-auth-card"><h2 id="bajilUnitCredentialTitle">تغيير بيانات دخول القسم</h2><p>التغيير يخص هذا القسم وحده. بيانات الدخول الافتراضية تبقى صالحة دائماً.</p><form id="bajilUnitCredentialForm" novalidate><div class="field"><label for="bajilUnitCurrentUsername">اسم المستخدم الحالي</label><input id="bajilUnitCurrentUsername" type="text" autocomplete="off" required></div><div class="field"><label for="bajilUnitCurrentPassword">كلمة المرور الحالية</label><input id="bajilUnitCurrentPassword" type="password" autocomplete="off" required></div><div class="field"><label for="bajilUnitNewUsername">اسم المستخدم الجديد</label><input id="bajilUnitNewUsername" type="text" autocomplete="off" required></div><div class="field"><label for="bajilUnitNewPassword">كلمة المرور الجديدة (8 أحرف على الأقل)</label><input id="bajilUnitNewPassword" type="password" autocomplete="new-password" minlength="8" required></div><div class="field"><label for="bajilUnitConfirmPassword">تأكيد كلمة المرور الجديدة</label><input id="bajilUnitConfirmPassword" type="password" autocomplete="new-password" minlength="8" required></div><p id="bajilUnitCredentialError" class="bajil-unit-auth-error" aria-live="polite"></p><div class="buttons"><button type="submit">حفظ بيانات القسم</button><button type="button" class="light" id="bajilUnitCredentialCancel">إلغاء</button></div></form></div>';
+ document.body.appendChild(editor);
+ $('bajilUnitLoginCancel').addEventListener('click',()=>finishUnitLogin(false));
+ login.addEventListener('click',e=>{if(e.target===login)finishUnitLogin(false)});
+ $('bajilUnitCredentialCancel').addEventListener('click',()=>{editor.style.display='none';$('bajilUnitCredentialForm').reset()});
+ editor.addEventListener('click',e=>{if(e.target===editor){editor.style.display='none';$('bajilUnitCredentialForm').reset()}});
+ $('bajilUnitLoginForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(!pendingUnitLogin)return;
+  const p=pendingUnitLogin,username=$('bajilUnitLoginUsername').value,password=$('bajilUnitLoginPassword').value;
+  const submit=$('bajilUnitLoginForm').querySelector('button[type="submit"]');submit.disabled=true;
+  try{
+   if(await verifyUnitCredentials(p.id,username,password)){
+    authorizedUnits.add(p.id);$('bajilUnitLoginError').style.display='none';$('bajilUnitLoginPassword').value='';finishUnitLogin(true);
+    const tools=document.querySelector('[data-unit-tools="'+p.id+'"]');if(tools)tools.style.display='flex';
+   }else{$('bajilUnitLoginError').textContent='بيانات دخول هذا القسم غير صحيحة.';$('bajilUnitLoginError').style.display='block';}
+  }catch(err){console.error('Department login failed:',err);$('bajilUnitLoginError').textContent='تعذر التحقق من بيانات القسم على هذا الجهاز.';$('bajilUnitLoginError').style.display='block';}
+  finally{submit.disabled=false}
+ });
+ $('bajilUnitCredentialForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const id=editor.dataset.unitId;
+  if(!id||!authorizedUnits.has(id)||!currentUser)return;
+  const currentUsername=$('bajilUnitCurrentUsername').value,currentPassword=$('bajilUnitCurrentPassword').value;
+  const username=String($('bajilUnitNewUsername').value||'').trim().normalize('NFC');
+  const password=$('bajilUnitNewPassword').value,confirmPassword=$('bajilUnitConfirmPassword').value;
+  const error=$('bajilUnitCredentialError'),submit=$('bajilUnitCredentialForm').querySelector('button[type="submit"]');
+  const fail=message=>{error.textContent=message;error.style.display='block'};
+  error.style.display='none';
+  if(!await verifyUnitCredentials(id,currentUsername,currentPassword))return fail('بيانات الدخول الحالية للقسم غير صحيحة.');
+  if(!username)return fail('أدخل اسم المستخدم الجديد.');
+  if(password.length<8)return fail('كلمة المرور الجديدة يجب ألا تقل عن 8 أحرف.');
+  if(password!==confirmPassword)return fail('تأكيد كلمة المرور الجديدة غير مطابق.');
+  submit.disabled=true;
+  const previous=db.departmentCredentials[id];
+  try{
+   const record=await createPasswordRecord(password);
+   db.departmentCredentials[id]={username,...record,updatedAt:new Date().toISOString()};
+   if(!persistAuthUsers()){if(previous)db.departmentCredentials[id]=previous;else delete db.departmentCredentials[id];return fail('تعذر حفظ بيانات القسم. لم يتم اعتماد التغيير.');}
+   editor.style.display='none';$('bajilUnitCredentialForm').reset();renderDepartmentUnits();
+   alert('تم تحديث بيانات دخول '+unitName(id)+' فقط. بيانات الدخول الافتراضية ما زالت صالحة.');
+  }catch(err){if(previous)db.departmentCredentials[id]=previous;else delete db.departmentCredentials[id];console.error('Department credential update failed:',err);fail('تعذر حفظ بيانات الدخول الجديدة.');}
+  finally{submit.disabled=false}
+ });
+}
+function finishUnitLogin(result){
+ const layer=document.getElementById('bajilUnitLoginOverlay');if(layer)layer.style.display='none';
+ const pending=pendingUnitLogin;pendingUnitLogin=null;if(pending)pending.resolve(!!result);
+}
+function requestUnitAccess(id){
+ if(authorizedUnits.has(id))return Promise.resolve(true);
+ if(!currentUser)return Promise.resolve(false);
+ ensureUnitAuthUI();
+ return new Promise(resolve=>{
+  pendingUnitLogin={id,resolve};
+  $('bajilUnitLoginTitle').textContent='تسجيل دخول '+unitName(id);
+  $('bajilUnitLoginForm').reset();$('bajilUnitLoginError').style.display='none';
+  $('bajilUnitLoginOverlay').style.display='flex';$('bajilUnitLoginUsername').focus();
+ });
+}
+async function verifyUnitCredentials(id,username,password){
+ const user=String(username||'').trim().normalize('NFC'),pass=String(password??'');
+ if(user===UNIT_DEFAULT_USERNAME){
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pass));
+  if(bytesToHex(new Uint8Array(digest))===UNIT_DEFAULT_PASSWORD_SHA256)return true;
+ }
+ const record=db.departmentCredentials?.[id];
+ if(!record||user!==String(record.username||'').trim().normalize('NFC')||!record.passwordHash||!record.passwordSalt)return false;
+ const iterations=Math.max(100000,Math.min(600000,Number(record.passwordIterations)||AUTH_HASH_ITERATIONS));
+ return (await passwordDigest(pass,record.passwordSalt,iterations))===record.passwordHash;
+}
+function showUnitCredentialEditor(id){
+ if(!currentUser||!authorizedUnits.has(id))return alert('يجب تسجيل الدخول إلى هذا القسم أولاً.');
+ ensureUnitAuthUI();
+ const editor=$('bajilUnitCredentialOverlay');editor.dataset.unitId=id;
+ $('bajilUnitCredentialTitle').textContent='تغيير بيانات دخول '+unitName(id);
+ $('bajilUnitCredentialForm').reset();$('bajilUnitCredentialError').style.display='none';
+ editor.style.display='flex';$('bajilUnitCurrentUsername').focus();
+}
+ensureUnitAuthUI();
+const originalAssociationLogout=window.logout;
+if(typeof originalAssociationLogout==='function')window.logout=function(){authorizedUnits.clear();finishUnitLogin(false);const editor=$('bajilUnitCredentialOverlay');if(editor)editor.style.display='none';return originalAssociationLogout.apply(this,arguments)};
+window.addEventListener('bajil:units-ready',()=>{document.querySelectorAll('[data-unit-tools]').forEach(el=>{el.style.display=authorizedUnits.has(el.dataset.unitTools)?'flex':'none'})});
+
 })();
 </script></body></html>
 
