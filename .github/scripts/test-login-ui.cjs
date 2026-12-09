@@ -92,11 +92,13 @@ async function seedPreviouslyConfiguredAdmin(page){
   // Reload clears department sessions. The permanent default must still work after custom credentials are saved.
   await page.reload({waitUntil:'load'});await page.waitForTimeout(100);await seedPreviouslyConfiguredAdmin(page);
   await page.locator('#loginUser').fill('الخلفية');await page.locator('#loginPass').fill(TEST_ADMIN_PASSWORD);await page.locator('#loginSubmitButton').click();await page.locator('#app').waitFor({state:'visible',timeout:8000});
+  await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});await page.locator('#bajilUnitLoginUsername').fill('nayef');await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');await page.locator('#bajilUnitLoginForm button[type="submit"]').click();await page.locator('#farmers').waitFor({state:'visible'});await page.locator('#bajilUnitLoginOverlay').waitFor({state:'hidden'});
   await page.locator('[data-tab="unitAdmin"]').click();await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});
   await page.locator('#bajilUnitLoginUsername').fill('nayef');await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');await page.locator('#bajilUnitLoginForm button[type="submit"]').click();await page.locator('#unitAdmin').waitFor({state:'visible'});
   // Verify the replacement credential also works, independently of the permanent fallback.
   await page.reload({waitUntil:'load'});await page.waitForTimeout(100);await seedPreviouslyConfiguredAdmin(page);
   await page.locator('#loginUser').fill('الخلفية');await page.locator('#loginPass').fill(TEST_ADMIN_PASSWORD);await page.locator('#loginSubmitButton').click();await page.locator('#app').waitFor({state:'visible',timeout:8000});
+  await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});await page.locator('#bajilUnitLoginUsername').fill('nayef');await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');await page.locator('#bajilUnitLoginForm button[type="submit"]').click();await page.locator('#farmers').waitFor({state:'visible'});await page.locator('#bajilUnitLoginOverlay').waitFor({state:'hidden'});
   await page.locator('[data-tab="unitAdmin"]').click();await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});
   await page.locator('#bajilUnitLoginUsername').fill('unit-admin-custom');await page.locator('#bajilUnitLoginPassword').fill('Unit-Head-2026');await page.locator('#bajilUnitLoginForm button[type="submit"]').click();await page.locator('#unitAdmin').waitFor({state:'visible'});
   console.log('PASS: department sessions are isolated; custom credentials are hashed and both permanent default and replacement credentials work without changing main login');
