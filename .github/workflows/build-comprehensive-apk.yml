@@ -7,6 +7,7 @@
 # Rebuild current centered one-line association header revision v9
 # CI trigger commit for the verified header build.
 # Re-triggered for the latest one-line header source revision on 2026-12-02.
+# CI: rebuild after account and permissions controls removal.
 name: Build Android APK - Comprehensive Association System
 run-name: Build Comprehensive APK - ${{ github.sha }}
 on:
