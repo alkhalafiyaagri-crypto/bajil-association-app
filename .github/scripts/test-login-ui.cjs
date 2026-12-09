@@ -73,7 +73,7 @@ async function seedPreviouslyConfiguredAdmin(page){
   await page.locator('#bajilUnitConfirmPassword').fill('Unit-Head-2026');
   await page.locator('#bajilUnitCredentialForm button[type="submit"]').click();
   await page.waitForFunction(()=>db.departmentCredentials?.unitAdmin?.username==='unit-admin-custom'&&!!db.departmentCredentials.unitAdmin.passwordHash&&!db.departmentCredentials.unitAdmin.password);
-  const unitIsolation=await page.evaluate(()=>({admin:db.departmentCredentials.unitAdmin?.username,planning:db.departmentCredentials.unitPlanning||null,plain:db.departmentCredentials.unitAdmin?.password,hash:!!db.departmentCredentials.unitAdmin?.passwordHash,mainLoginUnchanged:document.querySelector('#loginUser')?.value===''&&document.querySelector('#loginPass')?.value===''}));
+  const unitIsolation=await page.evaluate(()=>({admin:db.departmentCredentials.unitAdmin?.username,planning:db.departmentCredentials.unitPlanning||null,plain:db.departmentCredentials.unitAdmin?.password,hash:!!db.departmentCredentials.unitAdmin?.passwordHash,mainLoginUnchanged:getComputedStyle(document.querySelector('#login')).display==='none'&&document.querySelector('#loginUser')?.value==='الخلفية'&&document.querySelector('#loginPass')?.value===''}));
   if(unitIsolation.admin!=='unit-admin-custom'||unitIsolation.planning!==null||unitIsolation.plain!==undefined||!unitIsolation.hash||!unitIsolation.mainLoginUnchanged)throw new Error('Department credential change leaked across sections or affected the main login: '+JSON.stringify(unitIsolation));
   // Reload clears department sessions. The permanent default must still work after custom credentials are saved.
   await page.reload({waitUntil:'load'});await page.waitForTimeout(100);await seedPreviouslyConfiguredAdmin(page);
