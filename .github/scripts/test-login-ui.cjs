@@ -38,6 +38,11 @@ async function seedPreviouslyConfiguredAdmin(page){
   const loginFrame=await page.evaluate(()=>({top:document.querySelector('#login').getBoundingClientRect().top,height:document.querySelector('#login').getBoundingClientRect().height,viewport:innerHeight,padding:getComputedStyle(document.body).paddingTop,cardMargin:getComputedStyle(document.querySelector('#login .loginbox')).marginTop}));
   if(loginFrame.top!==0||loginFrame.height<loginFrame.viewport||loginFrame.padding!=='0px'||loginFrame.cardMargin!=='0px')throw new Error('Login screen still has an unwanted top gap: '+JSON.stringify(loginFrame));
   console.log('PASS: login green background fills the complete mobile viewport with zero top margin');
+
+  const loginStyle=await page.evaluate(()=>{const card=document.querySelector('#login .loginbox'),user=document.querySelector('#loginUser'),pass=document.querySelector('#loginPass'),label=document.querySelector('#loginUser').previousElementSibling;return{cardWidth:card.getBoundingClientRect().width,cardBorder:getComputedStyle(card).borderTopColor,labelAlign:getComputedStyle(label).textAlign,userWidth:user.getBoundingClientRect().width,passWidth:pass.getBoundingClientRect().width,userBorder:getComputedStyle(user).borderTopColor,userHeight:user.getBoundingClientRect().height,passHeight:pass.getBoundingClientRect().height}});
+  if(loginStyle.cardWidth>302||loginStyle.cardBorder!=='rgb(22, 101, 52)'||loginStyle.labelAlign!=='center'||loginStyle.userWidth>222||loginStyle.passWidth>222||loginStyle.userHeight>36||loginStyle.passHeight>36||loginStyle.userBorder!=='rgb(35, 131, 75)')throw new Error('Compact green framed login layout failed: '+JSON.stringify(loginStyle));
+  console.log('PASS: compact green login card, centered labels, compact inputs and clear green input borders');
+
   await seedPreviouslyConfiguredAdmin(page);
   await page.locator('#loginUser').fill('الخلفية');
   await page.locator('#loginPass').fill(TEST_ADMIN_PASSWORD);
@@ -176,6 +181,11 @@ async function seedPreviouslyConfiguredAdmin(page){
   const printSource=await page.evaluate(()=>String(printHtml));
   if(!printSource.includes('bajil-print-brand')||!printSource.includes('شعار الجمعية')||!printSource.includes('A4 landscape'))throw new Error('Individual document print header does not include association logo and landscape page setup');
   console.log('PASS: centered association title/subtitle, preserved 86x58 logo content in 90x62 outer frame, and logo on individual printouts');
+
+  const printStyles=await page.evaluate(()=>{const css=document.querySelector('#bajil-compact-green-login-and-universal-landscape-print')?.textContent||'';return{hasLandscape:/@page\\s*\\{\\s*size:A4 landscape/.test(css),hasFixedTables:/table-layout:fixed/.test(css),wrapsCells:/overflow-wrap:anywhere/.test(css),keepsLogo:css.includes('#bajil-section-print-root')&&css.includes('#bajil-invoice-print-root')}});
+  if(!printStyles.hasLandscape||!printStyles.hasFixedTables||!printStyles.wrapsCells||!printStyles.keepsLogo)throw new Error('Universal landscape table print stylesheet is incomplete: '+JSON.stringify(printStyles));
+  console.log('PASS: all-section A4 landscape print rules constrain table width, wrap long cells and preserve branded print roots');
+
   await page.evaluate(()=>{db.farmers=[{id:'KEEP-CSV',name:'مزارع النسخة الاحتياطية'}]});
   await page.locator('[data-tab="files"]').click();
   await page.locator('#associationFiles').setInputFiles({name:'كشف المزارعين.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4 test association file')});
