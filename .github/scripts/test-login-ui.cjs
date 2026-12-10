@@ -283,6 +283,28 @@ async function seedPreviouslyConfiguredAdmin(page){
   const sectionPrint=await page.evaluate(()=>{const root=document.getElementById('bajil-section-print-root');const logo=root?.querySelector('.bajil-print-logo');const heading=root?.querySelector('.bajil-print-heading');const brand=root?.querySelector('.bajil-print-brand');const content=root?.querySelector('.bajil-section-print-content');return{root:!!root,logoFirst:!!logo&&root.firstElementChild===logo,headingAfterLogo:!!logo&&logo.nextElementSibling===heading,brandAfterHeading:!!heading&&heading.nextElementSibling===brand,brandStatic:!!brand&&getComputedStyle(brand).position==='static',contentAfterBrand:!!brand&&brand.nextElementSibling===content,zeroTopGap:!!content&&getComputedStyle(content.querySelector('h2')).marginTop==='0px',pageSize:document.getElementById('bajil-section-print-style')?.textContent.includes('@page{size:A4 landscape;margin:0}')}});
   if(!sectionPrint.root||!sectionPrint.logoFirst||!sectionPrint.headingAfterLogo||!sectionPrint.brandAfterHeading||!sectionPrint.brandStatic||!sectionPrint.contentAfterBrand||!sectionPrint.zeroTopGap||!sectionPrint.pageSize)throw new Error('Section print must place centered logo, association heading, green strip and table content in order with zero page margins: '+JSON.stringify(sectionPrint));
   console.log('PASS: section print uses centered logo, association heading, green strip, immediate table content and zero page margins');
+  await page.locator('[data-tab="farmers"]').click();
+  const farmersLandscape=await page.evaluate(()=>{
+    db.farmers=[{id:'PRINT-FARMER-001',name:'مزارع طباعة تجريبي أول',village:'الخلفية'},{id:'PRINT-FARMER-002',name:'مزارع طباعة تجريبي ثان',village:'باجل'}];
+    renderFarmers();
+    const previous=window.print;window.BajilAndroid=undefined;window.print=()=>{};
+    const ok=printAssociationSection();
+    const root=document.getElementById('bajil-section-print-root');
+    const table=root?.querySelector('#farmerRows')?.closest('table');
+    const body=root?.querySelector('#farmerRows');
+    const rows=body?[...body.querySelectorAll('tr')]:[];
+    const values=body?.innerText||'';
+    const style=document.getElementById('bajil-section-print-style');
+    const result={ok,table:!!table,rowCount:rows.length,first:values.includes('PRINT-FARMER-001'),second:values.includes('PRINT-FARMER-002'),forcedTableCss:!!style?.textContent.includes('tbody{display:table-row-group!important')};
+    window.dispatchEvent(new Event('beforeprint'));
+    const visible=!!table&&getComputedStyle(table).display==='table'&&getComputedStyle(body).display==='table-row-group'&&rows.every(row=>getComputedStyle(row).display==='table-row');
+    result.visibleInPrint=visible;
+    window.dispatchEvent(new Event('afterprint'));window.print=previous;
+    return result;
+  });
+  if(!farmersLandscape.ok||!farmersLandscape.table||farmersLandscape.rowCount!==2||!farmersLandscape.first||!farmersLandscape.second||!farmersLandscape.forcedTableCss||!farmersLandscape.visibleInPrint)throw new Error('FARMERS LANDSCAPE PRINT REGRESSION: all farmer rows and table elements must remain visible in print media: '+JSON.stringify(farmersLandscape));
+  console.log('PASS: landscape farmer print contains all live farmer rows and forces table visibility in print media');
+
   await page.locator('[data-tab="agServices"]').click();
   const serviceLedgerPrint=await page.evaluate(()=>{const source=document.querySelector('#agServices .notice');const originalPrint=window.print;window.print=()=>{};const result=printAssociationSection();const root=document.getElementById('bajil-section-print-root');const content=root?.querySelector('.bajil-section-print-content');const out={result,noticeRemoved:!content?.querySelector('.notice'),tableKept:!!content?.querySelector('#agServiceRows')||!!content?.querySelector('table'),sourceNoticePreserved:!!source&&source.isConnected};window.dispatchEvent(new Event('afterprint'));window.print=originalPrint;return out});
   if(!serviceLedgerPrint.result||!serviceLedgerPrint.noticeRemoved||!serviceLedgerPrint.tableKept||!serviceLedgerPrint.sourceNoticePreserved)throw new Error('Printed agricultural services ledger must omit the yellow notice while preserving its table and on-screen notice: '+JSON.stringify(serviceLedgerPrint));
