@@ -1859,13 +1859,14 @@ function printAssociationSection(){
  window.addEventListener('afterprint',cleanup,{once:true});
  setTimeout(cleanup,120000);
  const image=root.querySelector('.bajil-print-logo img');
- const printNow=()=>{if(window.BajilAndroid&&typeof window.BajilAndroid.printPage==='function')window.BajilAndroid.printPage();else window.print()};
- if(image&&!(image.complete&&image.naturalWidth>0)){
-  let started=false;const once=()=>{if(started)return;started=true;printNow()};
-  image.addEventListener('load',once,{once:true});image.addEventListener('error',once,{once:true});
-  if(typeof image.decode==='function')image.decode().then(once).catch(()=>{});
-  setTimeout(once,1500);
- }else printNow();
+ // The source logo is already loaded in the application header. The cloned print image
+ // uses the same URL/cache; invoke printing synchronously so a late image decode cannot
+ // leave the print button inert or outlive the user gesture. Print engines wait for
+ // document images before producing the page; native Android routes through PrintManager.
+ if(image&&logoEl?.complete&&logoEl.naturalWidth>0)image.src=logoEl.currentSrc||logoEl.src;
+ if(window.BajilAndroid&&typeof window.BajilAndroid.printPage==='function')window.BajilAndroid.printPage();
+ else if(typeof window.print==='function')window.print();
+ else {alert('خدمة الطباعة غير متاحة على هذا الجهاز');return false}
  return true;
 }
 function printHtml(html,title,options={}){
