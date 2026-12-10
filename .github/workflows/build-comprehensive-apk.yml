@@ -643,3 +643,5 @@ jobs:
 # Rerun full Chromium and Android build after correcting normalized CSS rule assertion.
 
 # Re-run after making the section print test wait for logo load/decode readiness.
+
+# V41: verify compact green login and landscape print visibility for all department tables.
