@@ -49,6 +49,7 @@ async function seedAdmin(page){
   console.log('PASS: agricultural services stock field uses the concise label without the parenthetical instruction');
   const dueDateLabel=await page.locator('#agServices label').filter({hasText:'تاريخ الاستحقاق'}).first().textContent();
   if(dueDateLabel.trim()!=='تاريخ الاستحقاق')throw new Error('Services due-date label still contains instructional wording: '+dueDateLabel);
+  await seedAdmin(page);
   const financialTabs=await page.evaluate(()=>['financialUnitMaster','finDirector','finAccountant'].map(id=>{
    const el=document.querySelector('#tabs .tab[data-tab="'+id+'"]');
    if(!el)return {id,missing:true};
@@ -60,7 +61,6 @@ async function seedAdmin(page){
   if(financialTabs.some(x=>x.missing||x.height!==40||x.cssHeight!=='40px'||x.whiteSpace!=='normal'||x.lineCount<1||x.lineCount>2||x.scrollHeight>x.clientHeight+1))throw new Error('Financial section titles do not fit inside their unchanged 40px rectangles: '+JSON.stringify(financialTabs));
   console.log('PASS: all three long financial section names wrap inside their existing 40px rectangles without clipping');
 
-  await seedAdmin(page);
   await page.evaluate(()=>{
    const panel=document.querySelector('#app .panel.active');
    const wrap=document.createElement('div');wrap.className='tablewrap';
