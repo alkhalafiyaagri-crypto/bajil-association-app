@@ -647,3 +647,5 @@ jobs:
 # V41: verify compact green login and landscape print visibility for all department tables.
 
 # Re-run CI with explicit computed-style diagnostics for the compact login fields.
+
+# Retry full Chromium and APK validation after fixing login input selector specificity.
