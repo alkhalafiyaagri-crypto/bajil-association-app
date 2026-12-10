@@ -16,7 +16,7 @@ run-name: Build Comprehensive APK - ${{ github.sha }}
 on:
   workflow_dispatch:
   push:
-    branches: [ main, fix/v39-section-excel-schema-print-cards, feat/all-program-sections-authentication, feat/per-section-excel-backup-and-lock, fix/users-permissions-system-level-controls, fix/account-users-hide-section-controls ]
+    branches: [ main, fix/compact-department-login-only, fix/v39-section-excel-schema-print-cards, feat/all-program-sections-authentication, feat/per-section-excel-backup-and-lock, fix/users-permissions-system-level-controls, fix/account-users-hide-section-controls ]
     paths:
       - 'second-program/**'
       - 'source-uploads/**'
