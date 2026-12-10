@@ -639,3 +639,5 @@ jobs:
 # Re-run Chromium UI regression after making the CSSOM focus-rule check serialization-safe.
 
 # Re-run full browser regression after switching search focus verification to source CSS text.
+
+# Rerun full Chromium and Android build after correcting normalized CSS rule assertion.
