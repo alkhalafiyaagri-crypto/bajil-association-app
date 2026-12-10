@@ -625,3 +625,5 @@ jobs:
 # Validate every re-login path uses explicit section selection before section authentication.
 
 # Rebuild and verify A4 landscape single-page invoices, green search borders and refreshed green system canvas.
+
+# Final validation includes the unrestricted one-page invoice scale floor and full 55-row retention test.
