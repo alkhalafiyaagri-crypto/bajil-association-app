@@ -24,3 +24,12 @@ console.log('PASS: internal account fields are compact with green borders');
 console.log('PASS: main login markup, handler and submit binding remain present and untouched by the new CSS');
 console.log('PASS: all application sections remain present (' + panels + ')');
 console.log('PASS: A4 landscape print styles expand the active panel and table without clipping');
+
+assert(/data-tab="settings" data-role="admin"/.test(html), 'Account settings tab must be administrator-only');
+assert(/<section id="settings" class="panel" data-role="admin">/.test(html), 'Account settings panel must be administrator-only');
+assert(/credentialsForm'\)\.onsubmit=e=>\{e\.preventDefault\(\);if\(!currentUser\|\|currentUser\.role!=='admin'\)/.test(html), 'Credential update handler must reject non-administrator roles');
+assert(/f\.elements\.username\.value='';f\.elements\.password\.value='';/.test(html), 'Stored username and password must never be prefilled into account edit fields');
+assert(/data-tab="files"/.test(html) && /id="associationFiles"/.test(html), 'Data-entry file upload center must remain available');
+assert(/id="printAppButton"/.test(html), 'Print control must remain available');
+console.log('PASS: only administrators can open account settings or change credentials');
+console.log('PASS: account editing never pre-fills stored credentials; upload and print controls remain available');
