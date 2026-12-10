@@ -1858,7 +1858,7 @@ function printAssociationSection(){
  window.addEventListener('beforeprint',hideBodyForPrint);
  window.addEventListener('afterprint',cleanup,{once:true});
  setTimeout(cleanup,120000);
- const image=root.querySelector('.bajil-print-brand img');
+ const image=root.querySelector('.bajil-print-logo img');
  const printNow=()=>{if(window.BajilAndroid&&typeof window.BajilAndroid.printPage==='function')window.BajilAndroid.printPage();else window.print()};
  if(image&&!(image.complete&&image.naturalWidth>0)){
   let started=false;const once=()=>{if(started)return;started=true;printNow()};
