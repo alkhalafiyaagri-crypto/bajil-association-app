@@ -627,3 +627,5 @@ jobs:
 # Rebuild and verify A4 landscape single-page invoices, green search borders and refreshed green system canvas.
 
 # Final validation includes the unrestricted one-page invoice scale floor and full 55-row retention test.
+
+# Verify final Chromium assertions against the actual rendered green canvas and focused search input.
