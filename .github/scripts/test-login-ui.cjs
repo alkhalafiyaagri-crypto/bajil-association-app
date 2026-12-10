@@ -270,6 +270,9 @@ async function seedPreviouslyConfiguredAdmin(page){
   const nativeInvoicePrint=await page.evaluate(()=>{let calls=0;window.BajilAndroid={printPage(){calls++}};window.alert=()=>{};printHtml('<h2>فاتورة Android</h2>','فاتورة Android');const result={nativeCalls:calls,visible:!!document.getElementById('bajil-invoice-print-root')};window.__closeBajilPrint?.();delete window.BajilAndroid;return result});
   if(nativeInvoicePrint.nativeCalls!==1||!nativeInvoicePrint.visible)throw new Error('Android invoice print did not route to the native print bridge: '+JSON.stringify(nativeInvoicePrint));
   console.log('PASS: invoice print action routes to Android native PrintManager when running in the APK');
+  // Explicitly select the section before testing its section-specific print action; main login intentionally lands on a neutral home view.
+  await page.locator('[data-tab="farmers"]').click();
+  await page.locator('#farmers').waitFor({state:'visible'});
   await page.locator('#printAppButton').click();
   // Section printing waits for the association logo to load/decode before invoking the browser or Android print bridge.
   await page.waitForFunction(()=>window.__printCalls===1,{timeout:2500}).catch(()=>{});
