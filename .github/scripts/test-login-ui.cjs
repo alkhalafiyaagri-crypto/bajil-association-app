@@ -38,6 +38,9 @@ async function seedPreviouslyConfiguredAdmin(page){
   const loginFrame=await page.evaluate(()=>({top:document.querySelector('#login').getBoundingClientRect().top,height:document.querySelector('#login').getBoundingClientRect().height,viewport:innerHeight,padding:getComputedStyle(document.body).paddingTop,cardMargin:getComputedStyle(document.querySelector('#login .loginbox')).marginTop}));
   if(loginFrame.top!==0||loginFrame.height<loginFrame.viewport||loginFrame.padding!=='0px'||loginFrame.cardMargin!=='0px')throw new Error('Login screen still has an unwanted top gap: '+JSON.stringify(loginFrame));
   console.log('PASS: login green background fills the complete mobile viewport with zero top margin');
+  const compactLogin=await page.evaluate(()=>{const box=document.querySelector('#login .loginbox'),labels=[...document.querySelectorAll('#login .loginbox label')],inputs=[...document.querySelectorAll('#login .loginbox input')];const b=box&&getComputedStyle(box),lb=labels.map(x=>getComputedStyle(x)),ins=inputs.map(x=>getComputedStyle(x));return{boxWidth:box?.getBoundingClientRect().width,boxBorder:b?.borderTopWidth,boxBorderColor:b?.borderTopColor,labelsCentered:lb.length===2&&lb.every(x=>x.textAlign==='center'),inputsSmall:ins.length===2&&ins.every(x=>parseFloat(x.width)<=210),inputsGreen:ins.length===2&&ins.every(x=>x.borderTopWidth==='2px'&&x.borderTopColor==='rgb(35, 131, 75)'),inputsCentered:ins.length===2&&ins.every(x=>x.textAlign==='center')}});
+  if(compactLogin.boxWidth>300||compactLogin.boxBorder!=='4px'||compactLogin.boxBorderColor!=='rgb(35, 131, 75)'||!compactLogin.labelsCentered||!compactLogin.inputsSmall||!compactLogin.inputsGreen||!compactLogin.inputsCentered)throw new Error('Compact green login design regression: '+JSON.stringify(compactLogin));
+  console.log('PASS: compact green-framed login, centered labels and small green-bordered inputs verified');
   await seedPreviouslyConfiguredAdmin(page);
   await page.locator('#loginUser').fill('الخلفية');
   await page.locator('#loginPass').fill(TEST_ADMIN_PASSWORD);
@@ -130,6 +133,26 @@ async function seedPreviouslyConfiguredAdmin(page){
   }
   if(checkedSections.length!==42)throw new Error('Expected 42 protected top-level sections, tested '+checkedSections.length+': '+checkedSections.join(','));
   console.log('PASS: all 42 top-level program sections independently require nayef/nawafnayef with credential-change controls hidden only in users/settings');
+  // Exercise the shared landscape print document for every top-level section that contains a visible table.
+  const printCoverage=[];
+  for(const id of allSectionIds){
+    await page.locator('[data-tab="'+id+'"]').click();
+    const report=await page.evaluate(()=>{
+      const panel=document.querySelector('#app .panel.active');
+      const sourceTables=[...panel.querySelectorAll('table')].filter(t=>{const c=getComputedStyle(t);return c.display!=='none'&&c.visibility!=='hidden'&&t.getClientRects().length>0});
+      if(!sourceTables.length)return{skip:true,sourceTables:0};
+      const old=window.print;window.BajilAndroid=undefined;window.print=()=>{};
+      const ok=printAssociationSection();
+      const root=document.getElementById('bajil-section-print-root');
+      const tables=[...(root?.querySelectorAll('table')||[])];
+      window.dispatchEvent(new Event('beforeprint'));
+      const result={ok,sourceTables:sourceTables.length,printTables:tables.length,logo:!!root?.querySelector('.bajil-print-logo img'),heading:!!root?.querySelector('.bajil-print-heading h1'),landscape:!!document.getElementById('bajil-section-print-style')?.textContent.includes('@page{size:A4 landscape;margin:0}'),tablesVisible:tables.length>0&&tables.every(t=>getComputedStyle(t).display==='table'&&getComputedStyle(t).visibility==='visible'),bodiesVisible:tables.every(t=>[...t.querySelectorAll('tbody')].every(b=>getComputedStyle(b).display==='table-row-group'&&getComputedStyle(b).visibility==='visible')),cellsVisible:tables.every(t=>[...t.querySelectorAll('th,td')].every(c=>getComputedStyle(c).display==='table-cell'&&getComputedStyle(c).visibility==='visible'))};
+      window.dispatchEvent(new Event('afterprint'));window.print=old;return result;
+    });
+    if(!report.skip){if(!report.ok||!report.logo||!report.heading||!report.landscape||!report.tablesVisible||!report.bodiesVisible||!report.cellsVisible)throw new Error('Landscape print regression in section '+id+': '+JSON.stringify(report));printCoverage.push(id)}
+  }
+  if(!printCoverage.includes('farmers'))throw new Error('Farmer table was not included in all-section landscape print coverage');
+  console.log('PASS: shared landscape print visibility, logo/header, table rows and cells verified across '+printCoverage.length+' sections: '+printCoverage.join(', '));
   // The generic section credential editor also works outside the ten organizational-unit panels.
   await page.locator('[data-tab="finance"]').click();
   await page.locator('[data-unit-credentials="finance"]').click();
