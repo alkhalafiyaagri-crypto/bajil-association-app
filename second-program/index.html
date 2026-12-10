@@ -1906,12 +1906,11 @@ function printHtml(html,title,options={}){
   document.title=title+' - جمعية باجل';
   if(options.onePage){
    const content=root.querySelector('.bajil-print-content');
-   const invoiceTop=root.querySelector('.bajil-invoice-logo')?.parentElement===root?root.querySelector('.bajil-invoice-logo').parentElement:null;
    const headerHeight=[...root.children].filter(el=>el!==content&&!el.classList.contains('bajil-print-close')&&!el.classList.contains('bajil-print-save-note')).reduce((sum,el)=>sum+el.getBoundingClientRect().height,0);
    // A4 landscape is 210mm high. Reserve 5mm for printer rounding and fit the entire header + table, never clipping rows.
    const availableHeight=205*(96/25.4),availableWidth=Math.max(root.clientWidth,1);
    const contentHeight=Math.max(content?.scrollHeight||0,1),contentWidth=Math.max(content?.scrollWidth||0,1);
-   const heightScale=Math.max(.35,(availableHeight-headerHeight-8)/contentHeight);
+   const heightScale=Math.max(.05,(availableHeight-headerHeight-8)/contentHeight);
    const widthScale=availableWidth/contentWidth;
    const zoom=Math.min(1,heightScale,widthScale);
    root.style.setProperty('--bajil-print-zoom',String(zoom));
