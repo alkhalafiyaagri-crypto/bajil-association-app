@@ -484,3 +484,5 @@ async function seedPreviouslyConfiguredAdmin(page){
   console.log('PASS: no uncaught browser JavaScript errors during real UI login');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1);});
+
+// v42: Chromium flow waits for the default Farmers auth overlay; no click-through is attempted.
