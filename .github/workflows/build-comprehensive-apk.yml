@@ -645,3 +645,5 @@ jobs:
 # Re-run after making the section print test wait for logo load/decode readiness.
 
 # V41: verify compact green login and landscape print visibility for all department tables.
+
+# Re-run CI with explicit computed-style diagnostics for the compact login fields.
