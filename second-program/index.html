@@ -4591,11 +4591,15 @@ function ensureUnitAuthUI(){
  style.textContent=`
  #bajilUnitLoginOverlay,#bajilUnitCredentialOverlay{display:none;position:fixed;inset:0;z-index:10020;background:rgba(4,22,12,.78);align-items:center;justify-content:center;padding:16px;direction:rtl}
  #bajilUnitLoginOverlay .bajil-unit-auth-card,#bajilUnitCredentialOverlay .bajil-unit-auth-card{width:min(100%,390px);max-height:92vh;overflow:auto;background:#fff;border:2px solid #23834b;border-top:5px solid #d6a84b;border-radius:14px;padding:20px;box-shadow:0 16px 48px rgba(0,0,0,.28);font-family:Tahoma,Arial,sans-serif}
- .bajil-unit-auth-card h2{margin:0 0 7px;color:#14532d;text-align:center;font-size:18px}
- .bajil-unit-auth-card p{margin:7px 0 13px;color:#52665a;font-size:12px;text-align:center}
- .bajil-unit-auth-card .field{margin:10px 0;text-align:right}
- .bajil-unit-auth-card label{display:block;font-size:12px;font-weight:700;margin-bottom:4px}
- .bajil-unit-auth-card input{width:100%;height:42px;padding:8px 10px;border:2px solid #398b4e;border-radius:9px;text-align:center;font:14px Tahoma,Arial,sans-serif}
+ .bajil-unit-auth-card{box-sizing:border-box!important;width:min(88vw,300px)!important;max-width:300px!important;max-height:88vh!important;padding:12px 14px!important;border:2px solid #23834b!important;border-top:4px solid #176b3a!important;border-radius:13px!important;background:#fff!important}
+ .bajil-unit-auth-card h2{margin:0 0 6px;color:#14532d;text-align:center;font-size:14px}
+ .bajil-unit-auth-card p{margin:5px 0 8px;color:#52665a;font-size:10px;text-align:center}
+ .bajil-unit-auth-card .field{margin:6px 0!important;text-align:center!important}
+ .bajil-unit-auth-card label{display:block!important;text-align:center!important;font-size:11px!important;font-weight:700;margin:0 0 3px!important;color:#14532d}
+ .bajil-unit-auth-card input{position:relative;z-index:1;display:block;box-sizing:border-box;width:100%;height:32px;min-height:32px;padding:4px 8px;border:2px solid #398b4e;border-radius:7px;text-align:center;font:12px Tahoma,Arial,sans-serif}
+ .bajil-unit-auth-card .buttons{gap:7px;margin-top:9px}
+ .bajil-unit-auth-card .buttons button{min-height:33px;padding:5px 8px;font-size:11px}
+ @media(max-width:360px){#bajilUnitLoginOverlay,#bajilUnitCredentialOverlay{padding:10px}.bajil-unit-auth-card{width:min(90vw,280px)!important;padding:10px 12px!important}}
  .bajil-unit-auth-card .buttons{display:flex;gap:8px;margin-top:14px}
  .bajil-unit-auth-card .buttons button{flex:1;min-height:40px;border:0;border-radius:8px;background:#176b3a;color:white;font-weight:700;cursor:pointer}
  .bajil-unit-auth-card .buttons button.light{background:#f5f8f4;color:#174b2b;border:1px solid #cbdcc8}
