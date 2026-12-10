@@ -649,3 +649,5 @@ jobs:
 # Re-run CI with explicit computed-style diagnostics for the compact login fields.
 
 # Retry full Chromium and APK validation after fixing login input selector specificity.
+
+# Validate ID-specific main-login input styles and all-section landscape print coverage.
