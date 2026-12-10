@@ -1,3 +1,4 @@
+# Full Android build rerun after selecting the populated table in Chromium print regression.
 # Re-run complete APK validation after correcting the Chromium print-style assertion.
 # Re-run full APK verification for the compact department-login revision.
 # Rebuild after logo-centered section header, zero whitespace and A4 landscape print regression repair.
