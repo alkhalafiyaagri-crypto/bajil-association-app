@@ -629,3 +629,5 @@ jobs:
 # Final validation includes the unrestricted one-page invoice scale floor and full 55-row retention test.
 
 # Verify final Chromium assertions against the actual rendered green canvas and focused search input.
+
+# Rerun after tightening the floating-point comparison in the invoice fit test.
