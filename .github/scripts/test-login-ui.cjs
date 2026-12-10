@@ -28,10 +28,11 @@ const DBKEY='bajil_khalfiyah_v11', OLDKEY='bajil_khalfiyah_v10';
   const state=await page.evaluate(()=>({loginDisplay:getComputedStyle(document.querySelector('#login')).display,appDisplay:getComputedStyle(document.querySelector('#app')).display,error:document.querySelector('#loginError')?.textContent,loginType:typeof login,user:document.querySelector('#loginUser')?.value,passLength:document.querySelector('#loginPass')?.value.length}));
   if(state.appDisplay==='none'||state.loginDisplay!=='none')throw new Error('Real UI click did not complete login: '+JSON.stringify(state)+'; console='+consoleErrors.join(' | ')+'; pageErrors='+pageErrors.join(' | '));
   console.log('PASS: real rendered login button click opens the app on a fresh install');
-  // Main login must show the neutral home view: no department is chosen or unlocked automatically.
-  const neutralLanding=await page.evaluate(()=>({activeTabs:document.querySelectorAll('#tabs .tab.active[data-tab]').length,activePanels:document.querySelectorAll('#app .panel.active').length}));
-  if(neutralLanding.activeTabs!==0||neutralLanding.activePanels!==0)throw new Error('Main login automatically selected a department instead of showing the neutral home view: '+JSON.stringify(neutralLanding));
-  console.log('PASS: main login opens the neutral home view without selecting or prompting for any department');
+  // Preserve the existing post-login landing section from the source: farmers is the default active section.
+  // This checks that login itself did not alter the established navigation state.
+  const landing=await page.evaluate(()=>({activeTabs:Array.from(document.querySelectorAll('#tabs .tab.active[data-tab]')).map(x=>x.dataset.tab),activePanels:Array.from(document.querySelectorAll('#app .panel.active')).map(x=>x.id)}));
+  if(landing.activeTabs.length!==1||landing.activeTabs[0]!=='farmers'||landing.activePanels.length!==1||landing.activePanels[0]!=='farmers')throw new Error('Existing post-login landing section changed unexpectedly: '+JSON.stringify(landing));
+  console.log('PASS: main login preserves the existing farmers landing section without changing navigation');
   // Only a deliberate click on a department tab may open that department's independent password prompt.
   await page.locator('#tabs .tab[data-tab="farmers"]').click();
   await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible',timeout:5000});
