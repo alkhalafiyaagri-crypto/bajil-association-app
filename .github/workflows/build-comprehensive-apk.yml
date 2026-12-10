@@ -13,7 +13,7 @@ run-name: Build Comprehensive APK - ${{ github.sha }}
 on:
   workflow_dispatch:
   push:
-    branches: [ main, fix/v39-section-excel-schema-print-cards, feat/all-program-sections-authentication, feat/per-section-excel-backup-and-lock, fix/users-permissions-system-level-controls, fix/account-users-hide-section-controls ]
+    branches: [ main, fix/v39-section-excel-schema-print-cards, fix/landscape-invoice-onepage-green-ui, feat/all-program-sections-authentication, feat/per-section-excel-backup-and-lock, fix/users-permissions-system-level-controls, fix/account-users-hide-section-controls ]
     paths:
       - 'second-program/**'
       - 'source-uploads/**'
@@ -623,3 +623,31 @@ jobs:
 # Re-run full Chromium regression and APK validation after updating the neutral-home login test.
 
 # Validate every re-login path uses explicit section selection before section authentication.
+
+# Rebuild and verify A4 landscape single-page invoices, green search borders and refreshed green system canvas.
+
+# Final validation includes the unrestricted one-page invoice scale floor and full 55-row retention test.
+
+# Verify final Chromium assertions against the actual rendered green canvas and focused search input.
+
+# Rerun after tightening the floating-point comparison in the invoice fit test.
+
+# Final rerun: focus the visible search control to verify the green keyboard-focus ring.
+
+# Re-run rendered UI validation with CSS-rule-based focus styling verification.
+
+# Re-run Chromium UI regression after making the CSSOM focus-rule check serialization-safe.
+
+# Re-run full browser regression after switching search focus verification to source CSS text.
+
+# Rerun full Chromium and Android build after correcting normalized CSS rule assertion.
+
+# Re-run after making the section print test wait for logo load/decode readiness.
+
+# V41: verify compact green login and landscape print visibility for all department tables.
+
+# Re-run CI with explicit computed-style diagnostics for the compact login fields.
+
+# Retry full Chromium and APK validation after fixing login input selector specificity.
+
+# Validate ID-specific main-login input styles and all-section landscape print coverage.

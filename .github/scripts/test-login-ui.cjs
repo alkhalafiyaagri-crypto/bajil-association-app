@@ -38,6 +38,9 @@ async function seedPreviouslyConfiguredAdmin(page){
   const loginFrame=await page.evaluate(()=>({top:document.querySelector('#login').getBoundingClientRect().top,height:document.querySelector('#login').getBoundingClientRect().height,viewport:innerHeight,padding:getComputedStyle(document.body).paddingTop,cardMargin:getComputedStyle(document.querySelector('#login .loginbox')).marginTop}));
   if(loginFrame.top!==0||loginFrame.height<loginFrame.viewport||loginFrame.padding!=='0px'||loginFrame.cardMargin!=='0px')throw new Error('Login screen still has an unwanted top gap: '+JSON.stringify(loginFrame));
   console.log('PASS: login green background fills the complete mobile viewport with zero top margin');
+  const compactLogin=await page.evaluate(()=>{const box=document.querySelector('#login .loginbox'),labels=[...document.querySelectorAll('#loginFields label')],inputs=[...document.querySelectorAll('#loginFields input')];const b=box&&getComputedStyle(box),lb=labels.map(x=>getComputedStyle(x)),ins=inputs.map(x=>getComputedStyle(x));return{boxWidth:box?.getBoundingClientRect().width,boxBorder:b?.borderTopWidth,boxBorderColor:b?.borderTopColor,labelsCentered:lb.length===2&&lb.every(x=>x.textAlign==='center'),inputsSmall:ins.length===2&&ins.every(x=>parseFloat(x.width)<=210),inputsGreen:ins.length===2&&ins.every(x=>x.borderTopWidth==='2px'&&x.borderTopColor==='rgb(35, 131, 75)'),inputsCentered:ins.length===2&&ins.every(x=>x.textAlign==='center'),inputDetails:ins.map(x=>({width:x.width,borderTopWidth:x.borderTopWidth,borderTopColor:x.borderTopColor,borderLeftWidth:x.borderLeftWidth,borderLeftColor:x.borderLeftColor,textAlign:x.textAlign}))}});
+  if(compactLogin.boxWidth>300||compactLogin.boxBorder!=='4px'||compactLogin.boxBorderColor!=='rgb(35, 131, 75)'||!compactLogin.labelsCentered||!compactLogin.inputsSmall||!compactLogin.inputsGreen||!compactLogin.inputsCentered)throw new Error('Compact green login design regression: '+JSON.stringify(compactLogin));
+  console.log('PASS: compact green-framed login, centered labels and small green-bordered inputs verified');
   await seedPreviouslyConfiguredAdmin(page);
   await page.locator('#loginUser').fill('الخلفية');
   await page.locator('#loginPass').fill(TEST_ADMIN_PASSWORD);
@@ -130,6 +133,26 @@ async function seedPreviouslyConfiguredAdmin(page){
   }
   if(checkedSections.length!==42)throw new Error('Expected 42 protected top-level sections, tested '+checkedSections.length+': '+checkedSections.join(','));
   console.log('PASS: all 42 top-level program sections independently require nayef/nawafnayef with credential-change controls hidden only in users/settings');
+  // Exercise the shared landscape print document for every top-level section that contains a visible table.
+  const printCoverage=[];
+  for(const id of allSectionIds){
+    await page.locator('[data-tab="'+id+'"]').click();
+    const report=await page.evaluate(()=>{
+      const panel=document.querySelector('#app .panel.active');
+      const sourceTables=[...panel.querySelectorAll('table')].filter(t=>{const c=getComputedStyle(t);return c.display!=='none'&&c.visibility!=='hidden'&&t.getClientRects().length>0});
+      if(!sourceTables.length)return{skip:true,sourceTables:0};
+      const old=window.print;window.BajilAndroid=undefined;window.print=()=>{};
+      const ok=printAssociationSection();
+      const root=document.getElementById('bajil-section-print-root');
+      const tables=[...(root?.querySelectorAll('table')||[])];
+      window.dispatchEvent(new Event('beforeprint'));
+      const result={ok,sourceTables:sourceTables.length,printTables:tables.length,logo:!!root?.querySelector('.bajil-print-logo img'),heading:!!root?.querySelector('.bajil-print-heading h1'),landscape:!!document.getElementById('bajil-section-print-style')?.textContent.includes('@page{size:A4 landscape;margin:0}'),tablesVisible:tables.length>0&&tables.every(t=>getComputedStyle(t).display==='table'&&getComputedStyle(t).visibility==='visible'),bodiesVisible:tables.every(t=>[...t.querySelectorAll('tbody')].every(b=>getComputedStyle(b).display==='table-row-group'&&getComputedStyle(b).visibility==='visible')),cellsVisible:tables.every(t=>[...t.querySelectorAll('th,td')].every(c=>getComputedStyle(c).display==='table-cell'&&getComputedStyle(c).visibility==='visible'))};
+      window.dispatchEvent(new Event('afterprint'));window.print=old;return result;
+    });
+    if(!report.skip){if(!report.ok||!report.logo||!report.heading||!report.landscape||!report.tablesVisible||!report.bodiesVisible||!report.cellsVisible)throw new Error('Landscape print regression in section '+id+': '+JSON.stringify(report));printCoverage.push(id)}
+  }
+  if(!printCoverage.includes('farmers'))throw new Error('Farmer table was not included in all-section landscape print coverage');
+  console.log('PASS: shared landscape print visibility, logo/header, table rows and cells verified across '+printCoverage.length+' sections: '+printCoverage.join(', '));
   // The generic section credential editor also works outside the ten organizational-unit panels.
   await page.locator('[data-tab="finance"]').click();
   await page.locator('[data-unit-credentials="finance"]').click();
@@ -258,18 +281,53 @@ async function seedPreviouslyConfiguredAdmin(page){
   const cleanInvoice=await page.evaluate(()=>{let calls=0;const originalPrint=window.print;window.print=()=>{calls++};printHtml('<p>تعليمات أعلى الفاتورة يجب حذفها</p><section class="kpis"><div class="kpi">بطاقة مؤشرات لا تطبع</div></section><div class="notice">تنبيه أصفر لا يطبع</div><h2>بيانات الفاتورة المحفوظة</h2><p>اسم المزارع: مزارع الاختبار</p><table><tbody><tr><td>الكمية</td><td>25</td></tr></tbody></table>','فاتورة صفحة واحدة',{onePage:true,invoiceOnly:true});const root=document.getElementById('bajil-invoice-print-root'),content=root?.querySelector('.bajil-print-content');const result={calls,removedCards:!content?.querySelector('.kpis,.kpi'),invoiceOnly:root?.classList.contains('bajil-invoice-only'),keptFarmer:content?.innerText.includes('مزارع الاختبار'),keptTable:!!content?.querySelector('table'),onePage:root?.classList.contains('bajil-one-page'),zoom:content?.style.zoom,logo:!!root?.querySelector('.bajil-invoice-logo img'),logoFirst:root?.firstElementChild?.classList.contains('bajil-invoice-logo'),headingAfterLogo:root?.querySelector('.bajil-invoice-logo')?.nextElementSibling?.classList.contains('bajil-invoice-heading'),greenAfterHeading:root?.querySelector('.bajil-invoice-heading')?.nextElementSibling?.classList.contains('bajil-invoice-green-strip'),yellowNoticeRemoved:!content?.querySelector('.notice'),noPreLogoText:!content?.innerText.includes('تعليمات أعلى الفاتورة'),landscapeNoMargins:document.getElementById('bajil-invoice-print-style')?.textContent.includes('@page{size:A4 landscape;margin:0}')};window.__closeBajilPrint?.();window.print=originalPrint;return result});
   if(cleanInvoice.calls!==1||!cleanInvoice.removedCards||!cleanInvoice.invoiceOnly||!cleanInvoice.keptFarmer||!cleanInvoice.keptTable||!cleanInvoice.onePage||!cleanInvoice.zoom||!cleanInvoice.logo||!cleanInvoice.logoFirst||!cleanInvoice.headingAfterLogo||!cleanInvoice.greenAfterHeading||!cleanInvoice.yellowNoticeRemoved||!cleanInvoice.noPreLogoText||!cleanInvoice.landscapeNoMargins)throw new Error('Invoice KPI removal/one-page layout regression: '+JSON.stringify(cleanInvoice));
   console.log('PASS: invoice excludes KPI cards, preserves farmer and table data, retains logo, and enables one-page landscape layout');
+  const onePageFit=await page.evaluate(()=>{const rows=Array.from({length:55},(_,i)=>'<tr><td>فاتورة صف '+i+'</td><td>مزارع اختبار '+i+'</td><td>كمية '+(i+1)+'</td><td>إجمالي '+((i+1)*125)+'</td></tr>').join('');window.print=()=>{};printHtml('<h2>فاتورة طويلة لاختبار صفحة واحدة</h2><table><thead><tr><th>البيان</th><th>المزارع</th><th>الكمية</th><th>الإجمالي</th></tr></thead><tbody>'+rows+'</tbody></table>','فاتورة طويلة',{onePage:true,invoiceOnly:true});const root=document.getElementById('bajil-invoice-print-root'),content=root?.querySelector('.bajil-print-content');const scale=Number(root?.dataset.printFitScale||0);const result={scale,contentZoom:Number(content?.style.zoom||0),headerHeight:root?.querySelector('.bajil-invoice-logo')?.getBoundingClientRect().height||0,rows:content?.querySelectorAll('tbody tr').length||0,landscape:document.getElementById('bajil-invoice-print-style')?.textContent.includes('@page{size:A4 landscape;margin:0}')};window.__closeBajilPrint?.();return result});
+  if(!(onePageFit.scale>0&&onePageFit.scale<1)||Math.abs(onePageFit.contentZoom-onePageFit.scale)>.001||onePageFit.rows!==55||onePageFit.headerHeight<=0||!onePageFit.landscape)throw new Error('Long invoice did not scale all rows and header to one A4 landscape page: '+JSON.stringify(onePageFit));
+  console.log('PASS: long invoice scales its full header and all 55 rows to fit one landscape A4 page without dropping data: '+JSON.stringify(onePageFit));
+  const greenUi=await page.evaluate(()=>{const search=document.createElement('input');search.type='search';search.className='search';search.setAttribute('aria-label','اختبار حقل البحث');document.body.appendChild(search);const before=getComputedStyle(search);const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('').replace(/\\s/g,'');const focusRule=css.includes('input.search:focus,.search:focus{outline:none!important;border-color:#0b6b32!important;box-shadow:0 0 0 3px rgba(35,131,75,.20)!important}');const result={body:getComputedStyle(document.body).backgroundColor,borderWidth:before.borderTopWidth,borderColor:before.borderTopColor,focusRule};search.remove();return result});
+  if(greenUi.body!=='rgb(201, 241, 202)'||greenUi.borderWidth!=='2px'||greenUi.borderColor!=='rgb(35, 131, 75)'||!greenUi.focusRule)throw new Error('Green system background/search field styling failed: '+JSON.stringify(greenUi));
+  console.log('PASS: green system canvas and clear green search border/focus ring are applied');
   const normalReport=await page.evaluate(()=>{const originalPrint=window.print;window.print=()=>{};printHtml('<section class="kpis"><div class="kpi">بطاقات تقرير عادي يجب ألا تطبع</div></section><div class="summary-card">ملخص</div><p>محتوى التقرير</p>','تقرير عادي');const content=document.querySelector('#bajil-invoice-print-root .bajil-print-content');const result={cardsRemoved:!content?.querySelector('.kpis,.kpi,.summary-card'),reportKept:content?.innerText.includes('محتوى التقرير'),invoiceOnly:document.getElementById('bajil-invoice-print-root')?.classList.contains('bajil-invoice-only')};window.__closeBajilPrint?.();window.print=originalPrint;return result});
   if(!normalReport.cardsRemoved||!normalReport.reportKept||normalReport.invoiceOnly)throw new Error('Non-invoice report card exclusion failed: '+JSON.stringify(normalReport));
   console.log('PASS: dashboard/statistic cards are removed from all reports, not only invoices');
   const nativeInvoicePrint=await page.evaluate(()=>{let calls=0;window.BajilAndroid={printPage(){calls++}};window.alert=()=>{};printHtml('<h2>فاتورة Android</h2>','فاتورة Android');const result={nativeCalls:calls,visible:!!document.getElementById('bajil-invoice-print-root')};window.__closeBajilPrint?.();delete window.BajilAndroid;return result});
   if(nativeInvoicePrint.nativeCalls!==1||!nativeInvoicePrint.visible)throw new Error('Android invoice print did not route to the native print bridge: '+JSON.stringify(nativeInvoicePrint));
   console.log('PASS: invoice print action routes to Android native PrintManager when running in the APK');
+  // Explicitly select the section before testing its section-specific print action; main login intentionally lands on a neutral home view.
+  await page.locator('[data-tab="farmers"]').click();
+  await page.locator('#farmers').waitFor({state:'visible'});
+  // Exercise the Android-native route explicitly. The app correctly prefers BajilAndroid.printPage
+  // inside the APK, so spying on window.print alone can miss a successful native print invocation.
+  await page.evaluate(()=>{window.__printCalls=0;window.__sectionPrintPreviousBridge=window.BajilAndroid;window.BajilAndroid={printPage(){window.__printCalls++}}});
   await page.locator('#printAppButton').click();
-  const printCalls=await page.evaluate(()=>window.__printCalls);
-  if(printCalls!==1)throw new Error('Print button did not invoke the print dialog handler');
+  await page.waitForFunction(()=>window.__printCalls===1,{timeout:2500}).catch(()=>{});
+  const printCalls=await page.evaluate(()=>{const calls=window.__printCalls;if(window.__sectionPrintPreviousBridge===undefined)delete window.BajilAndroid;else window.BajilAndroid=window.__sectionPrintPreviousBridge;delete window.__sectionPrintPreviousBridge;return calls});
+  if(printCalls!==1)throw new Error('Print button did not invoke either the Android native print bridge or browser print handler');
   const sectionPrint=await page.evaluate(()=>{const root=document.getElementById('bajil-section-print-root');const logo=root?.querySelector('.bajil-print-logo');const heading=root?.querySelector('.bajil-print-heading');const brand=root?.querySelector('.bajil-print-brand');const content=root?.querySelector('.bajil-section-print-content');return{root:!!root,logoFirst:!!logo&&root.firstElementChild===logo,headingAfterLogo:!!logo&&logo.nextElementSibling===heading,brandAfterHeading:!!heading&&heading.nextElementSibling===brand,brandStatic:!!brand&&getComputedStyle(brand).position==='static',contentAfterBrand:!!brand&&brand.nextElementSibling===content,zeroTopGap:!!content&&getComputedStyle(content.querySelector('h2')).marginTop==='0px',pageSize:document.getElementById('bajil-section-print-style')?.textContent.includes('@page{size:A4 landscape;margin:0}')}});
   if(!sectionPrint.root||!sectionPrint.logoFirst||!sectionPrint.headingAfterLogo||!sectionPrint.brandAfterHeading||!sectionPrint.brandStatic||!sectionPrint.contentAfterBrand||!sectionPrint.zeroTopGap||!sectionPrint.pageSize)throw new Error('Section print must place centered logo, association heading, green strip and table content in order with zero page margins: '+JSON.stringify(sectionPrint));
   console.log('PASS: section print uses centered logo, association heading, green strip, immediate table content and zero page margins');
+  await page.locator('[data-tab="farmers"]').click();
+  const farmersLandscape=await page.evaluate(()=>{
+    db.farmers=[{id:'PRINT-FARMER-001',name:'مزارع طباعة تجريبي أول',village:'الخلفية'},{id:'PRINT-FARMER-002',name:'مزارع طباعة تجريبي ثان',village:'باجل'}];
+    renderFarmers();
+    const previous=window.print;window.BajilAndroid=undefined;window.print=()=>{};
+    const ok=printAssociationSection();
+    const root=document.getElementById('bajil-section-print-root');
+    const table=root?.querySelector('#farmerRows')?.closest('table');
+    const body=root?.querySelector('#farmerRows');
+    const rows=body?[...body.querySelectorAll('tr')]:[];
+    const values=body?.innerText||'';
+    const style=document.getElementById('bajil-section-print-style');
+    const result={ok,table:!!table,rowCount:rows.length,first:values.includes('PRINT-FARMER-001'),second:values.includes('PRINT-FARMER-002'),forcedTableCss:!!style?.textContent.includes('tbody{display:table-row-group!important')};
+    window.dispatchEvent(new Event('beforeprint'));
+    const visible=!!table&&getComputedStyle(table).display==='table'&&getComputedStyle(body).display==='table-row-group'&&rows.every(row=>getComputedStyle(row).display==='table-row');
+    result.visibleInPrint=visible;
+    window.dispatchEvent(new Event('afterprint'));window.print=previous;
+    return result;
+  });
+  if(!farmersLandscape.ok||!farmersLandscape.table||farmersLandscape.rowCount!==2||!farmersLandscape.first||!farmersLandscape.second||!farmersLandscape.forcedTableCss||!farmersLandscape.visibleInPrint)throw new Error('FARMERS LANDSCAPE PRINT REGRESSION: all farmer rows and table elements must remain visible in print media: '+JSON.stringify(farmersLandscape));
+  console.log('PASS: landscape farmer print contains all live farmer rows and forces table visibility in print media');
+
   await page.locator('[data-tab="agServices"]').click();
   const serviceLedgerPrint=await page.evaluate(()=>{const source=document.querySelector('#agServices .notice');const originalPrint=window.print;window.print=()=>{};const result=printAssociationSection();const root=document.getElementById('bajil-section-print-root');const content=root?.querySelector('.bajil-section-print-content');const out={result,noticeRemoved:!content?.querySelector('.notice'),tableKept:!!content?.querySelector('#agServiceRows')||!!content?.querySelector('table'),sourceNoticePreserved:!!source&&source.isConnected};window.dispatchEvent(new Event('afterprint'));window.print=originalPrint;return out});
   if(!serviceLedgerPrint.result||!serviceLedgerPrint.noticeRemoved||!serviceLedgerPrint.tableKept||!serviceLedgerPrint.sourceNoticePreserved)throw new Error('Printed agricultural services ledger must omit the yellow notice while preserving its table and on-screen notice: '+JSON.stringify(serviceLedgerPrint));
