@@ -637,3 +637,5 @@ jobs:
 # Re-run rendered UI validation with CSS-rule-based focus styling verification.
 
 # Re-run Chromium UI regression after making the CSSOM focus-rule check serialization-safe.
+
+# Re-run full browser regression after switching search focus verification to source CSS text.
