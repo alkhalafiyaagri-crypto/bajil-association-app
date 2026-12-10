@@ -15,10 +15,14 @@ async function seedAdmin(page){
  await page.locator('#loginPass').fill(TEST_ADMIN_PASSWORD);
  await page.locator('#loginSubmitButton').click();
  await page.locator('#app').waitFor({state:'visible',timeout:8000});
- const loginLanding=await page.evaluate(()=>({activeTabs:document.querySelectorAll('.tab.active[data-tab]').length,activePanels:document.querySelectorAll('.panel.active').length,resetFlagPreserved:!!db.users.find(x=>x.username==='الخلفية')?.passwordResetRequired}));
- if(loginLanding.activeTabs!==0||loginLanding.activePanels!==0||!loginLanding.resetFlagPreserved)throw new Error('Main login must open the neutral home view without selecting or opening any department: '+JSON.stringify(loginLanding));
- console.log('PASS: main login opens the home interface with no department selected and does not force entry to Farmers or another section');
- await page.locator('[data-tab="farmers"]').click();
+ const loginLanding=await page.evaluate(()=>({settingsTabActive:document.querySelector('.tab[data-tab="settings"]')?.classList.contains('active'),settingsPanelActive:document.querySelector('#settings')?.classList.contains('active'),resetFlagPreserved:!!db.users.find(x=>x.username==='الخلفية')?.passwordResetRequired}));
+ if(loginLanding.settingsTabActive||loginLanding.settingsPanelActive||!loginLanding.resetFlagPreserved)throw new Error('Login redirected to password settings instead of the normal application home, or changed the account reset flag: '+JSON.stringify(loginLanding));
+ await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible',timeout:5000});
+ await page.locator('#bajilUnitLoginUsername').fill('nayef');
+ await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');
+ await page.locator('#bajilUnitLoginForm button[type="submit"]').click();
+ await page.locator('#farmers').waitFor({state:'visible'});
+ console.log('PASS: main login preserves the previous home/section behavior and the section password is still required');
  await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible',timeout:5000});
  await page.locator('#bajilUnitLoginUsername').fill('nayef');
  await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');
@@ -37,7 +41,29 @@ async function seedAdmin(page){
   await page.route('https://**',route=>route.abort());
   await page.setViewportSize({width:390,height:844});
   await page.goto('http://127.0.0.1:8765/index.html',{waitUntil:'load'});
+  const loginVisual=await page.evaluate(()=>{
+   const card=document.querySelector('#login .loginbox'),user=document.querySelector('#login #loginUser'),pass=document.querySelector('#login #loginPass'),label=document.querySelector('#login label');
+   if(!card||!user||!pass||!label)return null;
+   const c=getComputedStyle(card),u=getComputedStyle(user),l=getComputedStyle(label);
+   return {width:card.getBoundingClientRect().width,border:c.borderTopColor,borderWidth:c.borderTopWidth,inputHeight:user.getBoundingClientRect().height,inputBorder:getComputedStyle(user).borderTopColor,labelAlign:l.textAlign,inputsCentered:u.textAlign};
+  });
+  if(!loginVisual||loginVisual.width>302||loginVisual.inputHeight>35||loginVisual.labelAlign!=='center'||loginVisual.inputsCentered!=='center'||!loginVisual.border.includes('35, 131, 74'))throw new Error('Compact green-framed main login visual check failed: '+JSON.stringify(loginVisual));
+  console.log('PASS: compact centered main login card, green border, centered labels and compact green-bordered inputs');
   await seedAdmin(page);
+  await page.evaluate(()=>{
+   const panel=document.querySelector('#app .panel.active');
+   const wrap=document.createElement('div');wrap.className='tablewrap';
+   const table=document.createElement('table');table.innerHTML='<thead><tr>'+Array.from({length:14},(_,i)=>'<th>حقل طويل رقم '+(i+1)+'</th>').join('')+'</tr></thead><tbody><tr>'+Array.from({length:14},(_,i)=>'<td>بيانات طويلة للاختبار '+(i+1)+'</td>').join('')+'</tr></tbody>';
+   wrap.appendChild(table);panel.appendChild(wrap);
+   window.print=()=>{};printAssociationSection();
+  });
+  const printVisual=await page.evaluate(()=>{
+   const root=document.getElementById('bajil-section-print-root'),table=root?.querySelector('table'),cell=table?.querySelector('td'),css=document.getElementById('bajil-section-print-style')?.textContent||'';
+   return {root:!!root,landscape:/size:A4 landscape/.test(css),tableLayout:table?.style.tableLayout,fontSize:table?.style.fontSize,wrap:cell?.style.overflowWrap,repeatHeader:/table-header-group/.test(css)};
+  });
+  if(!printVisual.root||!printVisual.landscape||printVisual.tableLayout!=='fixed'||!printVisual.fontSize||printVisual.wrap!=='anywhere')throw new Error('Landscape print layout/wrapping check failed: '+JSON.stringify(printVisual));
+  await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+  console.log('PASS: section print is A4 landscape and 14-column tables fit by wrapping and adaptive font sizing');
   const ui=await page.evaluate(()=>({
    count:document.querySelectorAll('.tab[data-tab]').length,
    toolbars:document.querySelectorAll('[data-unit-tools]').length,

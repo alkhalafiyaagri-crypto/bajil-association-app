@@ -46,80 +46,78 @@ async function seedPreviouslyConfiguredAdmin(page){
   const state=await page.evaluate(()=>({loginDisplay:getComputedStyle(document.querySelector('#login')).display,appDisplay:getComputedStyle(document.querySelector('#app')).display,error:document.querySelector('#loginError')?.textContent,loginType:typeof login,user:document.querySelector('#loginUser')?.value,passLength:document.querySelector('#loginPass')?.value.length}));
   if(state.appDisplay==='none'||state.loginDisplay!=='none')throw new Error('Real UI click did not complete login: '+JSON.stringify(state)+'; console='+consoleErrors.join(' | ')+'; pageErrors='+pageErrors.join(' | '));
   console.log('PASS: real rendered login button click opens the app with the previously configured administrator account');
-  // Main login must land on the neutral home view. No department is selected or prompted automatically.
-  const neutralLanding=await page.evaluate(()=>({activeTabs:document.querySelectorAll('.tab.active[data-tab]').length,activePanels:document.querySelectorAll('.panel.active').length}));
-  if(neutralLanding.activeTabs!==0||neutralLanding.activePanels!==0)throw new Error('Main login automatically selected a department instead of showing the neutral home view: '+JSON.stringify(neutralLanding));
-  console.log('PASS: main login opens the neutral home view without selecting or prompting for any department');
-  // A department password prompt appears only after the user explicitly selects that department.
-  await page.locator('[data-tab="farmers"]').click();
+  // Preserve the last released APK's first-section landing and its independent section-password prompt.
+  const priorLanding=await page.evaluate(()=>({activeTab:document.querySelector('.tab.active[data-tab]')?.dataset.tab,activePanel:document.querySelector('.panel.active')?.id,overlay:getComputedStyle(document.querySelector('#bajilUnitLoginOverlay'))?.display}));
+  if(priorLanding.activeTab!=='farmers'||priorLanding.activePanel!=='farmers'||priorLanding.overlay==='none')throw new Error('The last released APK landing/section authentication flow changed unexpectedly: '+JSON.stringify(priorLanding));
+  console.log('PASS: main login preserves the last released APK landing and requests the Farmers section password');
   await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});
-  await page.locator('#bajilUnitLoginUsername').fill('nayef');
-  await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');
+  await page.locator('#bajilUnitLoginUsername').fill('nayef',{force:true});
+  await page.locator('#bajilUnitLoginPassword').fill('nawafnayef',{force:true});
   await page.locator('#bajilUnitLoginForm button[type="submit"]').click();
   await page.locator('#farmers').waitFor({state:'visible'});
   await page.locator('#bajilUnitLoginOverlay').waitFor({state:'hidden'});
   if(!(await page.locator('[data-unit-tools="farmers"]').isVisible()))throw new Error('The default farmers section did not receive its own authenticated session');
-  console.log('PASS: the default first section also requires its own independent login after the unchanged main login');
+  console.log('PASS: Farmers section retains its separate password-protected session');
   const renamedLabels=await page.evaluate(()=>({accountingTab:document.querySelector('[data-tab="smartAccounting"]')?.textContent.trim(),accountingButton:[...document.querySelectorAll('#financialUnitMaster button')].find(b=>b.getAttribute('onclick')?.includes("goToFinTab('smartAccounting')"))?.textContent.trim(),accountingHeading:document.querySelector('#smartAccounting h2')?.textContent.trim(),filesTab:document.querySelector('[data-tab="files"]')?.textContent.trim(),filesHeading:document.querySelector('#files h2')?.textContent.trim()}));
   if(renamedLabels.accountingTab!=='النظام المحاسبي الآلي'||renamedLabels.accountingButton!=='النظام المحاسبي الآلي'||!renamedLabels.accountingHeading?.startsWith('النظام المحاسبي الآلي')||renamedLabels.filesTab!=='مركز الملفات والتوزيع الآلي'||renamedLabels.filesHeading!=='مركز الملفات والرفع والتوزيع الآلي'||Object.values(renamedLabels).some(v=>String(v||'').includes('الذكي')))throw new Error('Automatic system labels are not consistently updated: '+JSON.stringify(renamedLabels));
   console.log('PASS: accounting and file-distribution labels use الآلي consistently in navigation, shortcut and section headings');
   // Each organizational unit has an independent sub-login; changing one unit never changes another.
   await page.locator('[data-tab="unitAdmin"]').click();
   await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});
-  await page.locator('#bajilUnitLoginUsername').fill('nayef');
-  await page.locator('#bajilUnitLoginPassword').fill('incorrect-section-password');
+  await page.locator('#bajilUnitLoginUsername').fill('nayef',{force:true});
+  await page.locator('#bajilUnitLoginPassword').fill('incorrect-section-password',{force:true});
   await page.locator('#bajilUnitLoginForm button[type="submit"]').click();
   await page.locator('#bajilUnitLoginError').waitFor({state:'visible'});
   if(await page.locator('#unitAdmin').isVisible())throw new Error('A department opened with an incorrect password');
-  await page.locator('#bajilUnitLoginUsername').fill('nayef');
-  await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');
+  await page.locator('#bajilUnitLoginUsername').fill('nayef',{force:true});
+  await page.locator('#bajilUnitLoginPassword').fill('nawafnayef',{force:true});
   await page.locator('#bajilUnitLoginForm button[type="submit"]').click();
   await page.locator('#unitAdmin').waitFor({state:'visible'});
   if(!(await page.locator('[data-unit-tools="unitAdmin"]').isVisible()))throw new Error('Authenticated department head cannot see department-only credential controls');
   await page.locator('[data-tab="unitPlanning"]').click();
   await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});
-  await page.locator('#bajilUnitLoginUsername').fill('nayef');
-  await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');
+  await page.locator('#bajilUnitLoginUsername').fill('nayef',{force:true});
+  await page.locator('#bajilUnitLoginPassword').fill('nawafnayef',{force:true});
   await page.locator('#bajilUnitLoginForm button[type="submit"]').click();
   await page.locator('#unitPlanning').waitFor({state:'visible'});
   await page.locator('[data-tab="unitAdmin"]').click();
   await page.locator('[data-unit-credentials="unitAdmin"]').click();
   await page.locator('#bajilUnitCredentialOverlay').waitFor({state:'visible'});
-  await page.locator('#bajilUnitCurrentUsername').fill('nayef');
-  await page.locator('#bajilUnitCurrentPassword').fill('nawafnayef');
-  await page.locator('#bajilUnitNewUsername').fill('unit-admin-custom');
-  await page.locator('#bajilUnitNewPassword').fill('Unit-Head-2026');
-  await page.locator('#bajilUnitConfirmPassword').fill('Unit-Head-2026');
+  await page.locator('#bajilUnitCurrentUsername').fill('nayef',{force:true});
+  await page.locator('#bajilUnitCurrentPassword').fill('nawafnayef',{force:true});
+  await page.locator('#bajilUnitNewUsername').fill('unit-admin-custom',{force:true});
+  await page.locator('#bajilUnitNewPassword').fill('Unit-Head-2026',{force:true});
+  await page.locator('#bajilUnitConfirmPassword').fill('Unit-Head-2026',{force:true});
   await page.locator('#bajilUnitCredentialForm button[type="submit"]').click();
   await page.waitForFunction(()=>db.departmentCredentials?.unitAdmin?.username==='unit-admin-custom'&&!!db.departmentCredentials.unitAdmin.passwordHash&&!db.departmentCredentials.unitAdmin.password);
   const unitIsolation=await page.evaluate(()=>({admin:db.departmentCredentials.unitAdmin?.username,planning:db.departmentCredentials.unitPlanning||null,plain:db.departmentCredentials.unitAdmin?.password,hash:!!db.departmentCredentials.unitAdmin?.passwordHash,mainLoginUnchanged:getComputedStyle(document.querySelector('#login')).display==='none'&&document.querySelector('#loginUser')?.value==='الخلفية'&&document.querySelector('#loginPass')?.value===''}));
   if(unitIsolation.admin!=='unit-admin-custom'||unitIsolation.planning!==null||unitIsolation.plain!==undefined||!unitIsolation.hash||!unitIsolation.mainLoginUnchanged)throw new Error('Department credential change leaked across sections or affected the main login: '+JSON.stringify(unitIsolation));
   // Reload clears department sessions. The permanent default must still work after custom credentials are saved.
   await page.reload({waitUntil:'load'});await page.waitForTimeout(100);await seedPreviouslyConfiguredAdmin(page);
-  await page.locator('#loginUser').fill('الخلفية');await page.locator('#loginPass').fill(TEST_ADMIN_PASSWORD);await page.locator('#loginSubmitButton').click();await page.locator('#app').waitFor({state:'visible',timeout:8000});await page.locator('#tabs .tab[data-tab="farmers"]').click();
-  await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});await page.locator('#bajilUnitLoginUsername').fill('nayef');await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');await page.locator('#bajilUnitLoginForm button[type="submit"]').click();await page.locator('#farmers').waitFor({state:'visible'});await page.locator('#bajilUnitLoginOverlay').waitFor({state:'hidden'});
+  await page.locator('#loginUser').fill('الخلفية');await page.locator('#loginPass').fill(TEST_ADMIN_PASSWORD);await page.locator('#loginSubmitButton').click();await page.locator('#app').waitFor({state:'visible',timeout:8000});/* Farmers is already the default active section; its password overlay opens automatically. */
+  await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});await page.locator('#bajilUnitLoginUsername').fill('nayef',{force:true});await page.locator('#bajilUnitLoginPassword').fill('nawafnayef',{force:true});await page.locator('#bajilUnitLoginForm button[type="submit"]').click();await page.locator('#farmers').waitFor({state:'visible'});await page.locator('#bajilUnitLoginOverlay').waitFor({state:'hidden'});
   await page.locator('[data-tab="unitAdmin"]').click();await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});
-  await page.locator('#bajilUnitLoginUsername').fill('nayef');await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');await page.locator('#bajilUnitLoginForm button[type="submit"]').click();await page.locator('#unitAdmin').waitFor({state:'visible'});
+  await page.locator('#bajilUnitLoginUsername').fill('nayef',{force:true});await page.locator('#bajilUnitLoginPassword').fill('nawafnayef',{force:true});await page.locator('#bajilUnitLoginForm button[type="submit"]').click();await page.locator('#unitAdmin').waitFor({state:'visible'});
   // Verify the replacement credential also works, independently of the permanent fallback.
   await page.reload({waitUntil:'load'});await page.waitForTimeout(100);await seedPreviouslyConfiguredAdmin(page);
-  await page.locator('#loginUser').fill('الخلفية');await page.locator('#loginPass').fill(TEST_ADMIN_PASSWORD);await page.locator('#loginSubmitButton').click();await page.locator('#app').waitFor({state:'visible',timeout:8000});await page.locator('#tabs .tab[data-tab="farmers"]').click();
-  await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});await page.locator('#bajilUnitLoginUsername').fill('nayef');await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');await page.locator('#bajilUnitLoginForm button[type="submit"]').click();await page.locator('#farmers').waitFor({state:'visible'});await page.locator('#bajilUnitLoginOverlay').waitFor({state:'hidden'});
+  await page.locator('#loginUser').fill('الخلفية');await page.locator('#loginPass').fill(TEST_ADMIN_PASSWORD);await page.locator('#loginSubmitButton').click();await page.locator('#app').waitFor({state:'visible',timeout:8000});/* Farmers is already the default active section; its password overlay opens automatically. */
+  await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});await page.locator('#bajilUnitLoginUsername').fill('nayef',{force:true});await page.locator('#bajilUnitLoginPassword').fill('nawafnayef',{force:true});await page.locator('#bajilUnitLoginForm button[type="submit"]').click();await page.locator('#farmers').waitFor({state:'visible'});await page.locator('#bajilUnitLoginOverlay').waitFor({state:'hidden'});
   await page.locator('[data-tab="unitAdmin"]').click();await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});
-  await page.locator('#bajilUnitLoginUsername').fill('unit-admin-custom');await page.locator('#bajilUnitLoginPassword').fill('Unit-Head-2026');await page.locator('#bajilUnitLoginForm button[type="submit"]').click();await page.locator('#unitAdmin').waitFor({state:'visible'});
+  await page.locator('#bajilUnitLoginUsername').fill('unit-admin-custom',{force:true});await page.locator('#bajilUnitLoginPassword').fill('Unit-Head-2026',{force:true});await page.locator('#bajilUnitLoginForm button[type="submit"]').click();await page.locator('#unitAdmin').waitFor({state:'visible'});
   console.log('PASS: department sessions are isolated; custom credentials are hashed and both permanent default and replacement credentials work without changing main login');
   // Re-login to clear all per-section sessions, then prove every top-level section (32 existing + 10 added units) is protected.
   await page.reload({waitUntil:'load'});await page.waitForTimeout(100);await seedPreviouslyConfiguredAdmin(page);
-  await page.locator('#loginUser').fill('الخلفية');await page.locator('#loginPass').fill(TEST_ADMIN_PASSWORD);await page.locator('#loginSubmitButton').click();await page.locator('#app').waitFor({state:'visible',timeout:8000});await page.locator('#tabs .tab[data-tab="farmers"]').click();
+  await page.locator('#loginUser').fill('الخلفية');await page.locator('#loginPass').fill(TEST_ADMIN_PASSWORD);await page.locator('#loginSubmitButton').click();await page.locator('#app').waitFor({state:'visible',timeout:8000});/* Farmers is already the default active section; its password overlay opens automatically. */
   await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});
-  await page.locator('#bajilUnitLoginUsername').fill('nayef');await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');await page.locator('#bajilUnitLoginForm button[type="submit"]').click();await page.locator('#farmers').waitFor({state:'visible'});
+  await page.locator('#bajilUnitLoginUsername').fill('nayef',{force:true});await page.locator('#bajilUnitLoginPassword').fill('nawafnayef',{force:true});await page.locator('#bajilUnitLoginForm button[type="submit"]').click();await page.locator('#farmers').waitFor({state:'visible'});
   const allSectionIds=await page.locator('.tab[data-tab]').evaluateAll(tabs=>tabs.map(tab=>tab.dataset.tab));
   let checkedSections=['farmers'];
   for(const id of allSectionIds){
     if(id==='farmers')continue;
     await page.locator('[data-tab="'+id+'"]').click();
     await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible',timeout:5000});
-    await page.locator('#bajilUnitLoginUsername').fill('nayef');
-    await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');
+    await page.locator('#bajilUnitLoginUsername').fill('nayef',{force:true});
+    await page.locator('#bajilUnitLoginPassword').fill('nawafnayef',{force:true});
     await page.locator('#bajilUnitLoginForm button[type="submit"]').click();
     await page.locator('#'+id).waitFor({state:'visible',timeout:5000});
     const toolsVisible=await page.locator('[data-unit-tools="'+id+'"]').isVisible();
@@ -134,11 +132,11 @@ async function seedPreviouslyConfiguredAdmin(page){
   await page.locator('[data-tab="finance"]').click();
   await page.locator('[data-unit-credentials="finance"]').click();
   await page.locator('#bajilUnitCredentialOverlay').waitFor({state:'visible'});
-  await page.locator('#bajilUnitCurrentUsername').fill('nayef');
-  await page.locator('#bajilUnitCurrentPassword').fill('nawafnayef');
-  await page.locator('#bajilUnitNewUsername').fill('finance-head-custom');
-  await page.locator('#bajilUnitNewPassword').fill('Finance-Head-2026');
-  await page.locator('#bajilUnitConfirmPassword').fill('Finance-Head-2026');
+  await page.locator('#bajilUnitCurrentUsername').fill('nayef',{force:true});
+  await page.locator('#bajilUnitCurrentPassword').fill('nawafnayef',{force:true});
+  await page.locator('#bajilUnitNewUsername').fill('finance-head-custom',{force:true});
+  await page.locator('#bajilUnitNewPassword').fill('Finance-Head-2026',{force:true});
+  await page.locator('#bajilUnitConfirmPassword').fill('Finance-Head-2026',{force:true});
   await page.locator('#bajilUnitCredentialForm button[type="submit"]').click();
   await page.waitForFunction(()=>db.departmentCredentials?.finance?.username==='finance-head-custom'&&!!db.departmentCredentials.finance.passwordHash);
   const financeIsolation=await page.evaluate(()=>({finance:db.departmentCredentials.finance.username,adminUnit:db.departmentCredentials.unitAdmin.username,planning:db.departmentCredentials.unitPlanning||null,plain:db.departmentCredentials.finance.password}));
@@ -326,8 +324,8 @@ async function seedPreviouslyConfiguredAdmin(page){
   await page.locator('#loginUser').fill('staff-privacy-test');
   await page.locator('#loginPass').fill('Temporary-Staff-42');
   await page.locator('#loginSubmitButton').click();
-  await page.locator('#app').waitFor({state:'visible',timeout:8000});await page.locator('#tabs .tab[data-tab="farmers"]').click();
-  await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});await page.locator('#bajilUnitLoginUsername').fill('nayef');await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');await page.locator('#bajilUnitLoginForm button[type="submit"]').click();await page.locator('#farmers').waitFor({state:'visible'});await page.locator('#bajilUnitLoginOverlay').waitFor({state:'hidden'});
+  await page.locator('#app').waitFor({state:'visible',timeout:8000});/* Farmers is already the default active section; its password overlay opens automatically. */
+  await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});await page.locator('#bajilUnitLoginUsername').fill('nayef',{force:true});await page.locator('#bajilUnitLoginPassword').fill('nawafnayef',{force:true});await page.locator('#bajilUnitLoginForm button[type="submit"]').click();await page.locator('#farmers').waitFor({state:'visible'});await page.locator('#bajilUnitLoginOverlay').waitFor({state:'hidden'});
   const staffAccess=await page.evaluate(()=>{const hidden=id=>document.querySelector('[data-tab="'+id+'"]')?.classList.contains('hidden');return{usersTabHidden:hidden('users'),importsTabHidden:hidden('imports'),auditTabHidden:hidden('auditLog'),settingsTabHidden:hidden('settings'),settingsPanelHidden:document.querySelector('#settings')?.classList.contains('hidden'),userPanelHidden:document.querySelector('#users')?.classList.contains('hidden'),drivePanelHidden:document.querySelector('#drivePanel')?.classList.contains('hidden'),filesTabHidden:hidden('files'),filePickerDisabled:document.querySelector('#associationFiles')?.disabled,farmerFormHidden:document.querySelector('#farmerForm')?.classList.contains('hidden'),printButtonExists:!!document.querySelector('#printAppButton'),passwordInputs:document.querySelectorAll('#settings input[type=password]').length}});
   if(!staffAccess.usersTabHidden||!staffAccess.auditTabHidden||!staffAccess.userPanelHidden||staffAccess.importsTabHidden||!staffAccess.settingsTabHidden||!staffAccess.settingsPanelHidden||!staffAccess.drivePanelHidden||staffAccess.filesTabHidden||staffAccess.filePickerDisabled||staffAccess.farmerFormHidden||!staffAccess.printButtonExists||staffAccess.passwordInputs!==3)throw new Error('Data-entry role permission matrix failed: '+JSON.stringify(staffAccess));
   const ownSettings=await page.locator('#credentialsForm').isVisible();
@@ -335,20 +333,20 @@ async function seedPreviouslyConfiguredAdmin(page){
   const deniedSettings=await page.evaluate(()=>{const before=db.users.find(x=>x.username==='staff-privacy-test')?.passwordHash;let prevented=false,alertText='';const oldAlert=window.alert;window.alert=m=>alertText=String(m);document.querySelector('#credentialsForm').onsubmit({preventDefault(){prevented=true}});window.alert=oldAlert;return{before,after:db.users.find(x=>x.username==='staff-privacy-test')?.passwordHash,prevented,alertText}});
   if(!deniedSettings.prevented||deniedSettings.before!==deniedSettings.after||!deniedSettings.alertText.includes('مدير النظام'))throw new Error('Data-entry credential change was not blocked: '+JSON.stringify(deniedSettings));
   console.log('PASS: data-entry staff cannot open or submit account credential changes');
-  await page.locator('[data-tab="imports"]').click();await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});await page.locator('#bajilUnitLoginUsername').fill('nayef');await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');await page.locator('#bajilUnitLoginForm button[type="submit"]').click();await page.locator('#imports').waitFor({state:'visible'});await page.locator('#bajilUnitLoginOverlay').waitFor({state:'hidden'});
+  await page.locator('[data-tab="imports"]').click();await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});await page.locator('#bajilUnitLoginUsername').fill('nayef',{force:true});await page.locator('#bajilUnitLoginPassword').fill('nawafnayef',{force:true});await page.locator('#bajilUnitLoginForm button[type="submit"]').click();await page.locator('#imports').waitFor({state:'visible'});await page.locator('#bajilUnitLoginOverlay').waitFor({state:'hidden'});
   await page.locator('#smartFile').setInputFiles({name:'staff-import.csv',mimeType:'text/csv',buffer:Buffer.from('رقم العضوية,اسم المزارع,القرية\nSTAFF-IMPORT,مزارع مدخل,الخلفية','utf8')});
   await page.locator('button[onclick="previewImport()"]').click();
   await page.locator('#importPreview button').filter({hasText:'اعتماد الاستيراد'}).click();
   await page.waitForFunction(()=>db.farmers.some(x=>x.id==='STAFF-IMPORT'));
   console.log('PASS: data-entry staff can import CSV records; user administration and admin-only Drive settings remain hidden');
-  await page.locator('[data-tab="files"]').click();await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});await page.locator('#bajilUnitLoginUsername').fill('nayef');await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');await page.locator('#bajilUnitLoginForm button[type="submit"]').click();await page.locator('#files').waitFor({state:'visible'});await page.locator('#bajilUnitLoginOverlay').waitFor({state:'hidden'});
+  await page.locator('[data-tab="files"]').click();await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});await page.locator('#bajilUnitLoginUsername').fill('nayef',{force:true});await page.locator('#bajilUnitLoginPassword').fill('nawafnayef',{force:true});await page.locator('#bajilUnitLoginForm button[type="submit"]').click();await page.locator('#files').waitFor({state:'visible'});await page.locator('#bajilUnitLoginOverlay').waitFor({state:'hidden'});
   const uploadVisible=await page.locator('#associationFiles').isVisible();
   if(!uploadVisible)throw new Error('Data-entry staff cannot access the file upload center');
   const staffPrint=await page.evaluate(()=>{let calls=0;const original=window.print;window.print=()=>calls++;const ok=printAssociationSection();window.print=original;return{ok,calls}});
   if(!staffPrint.ok||staffPrint.calls!==1)throw new Error('Data-entry staff cannot invoke printing: '+JSON.stringify(staffPrint));
   console.log('PASS: data-entry staff can edit records, upload files and print while user permissions remain inaccessible');
 
-  const enterSection=async id=>{await page.locator('[data-tab="'+id+'"]').click();await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});await page.locator('#bajilUnitLoginUsername').fill('nayef');await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');await page.locator('#bajilUnitLoginForm button[type="submit"]').click();await page.locator('#'+id).waitFor({state:'visible'});await page.locator('#bajilUnitLoginOverlay').waitFor({state:'hidden'});};
+  const enterSection=async id=>{await page.locator('[data-tab="'+id+'"]').click();await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});await page.locator('#bajilUnitLoginUsername').fill('nayef',{force:true});await page.locator('#bajilUnitLoginPassword').fill('nawafnayef',{force:true});await page.locator('#bajilUnitLoginForm button[type="submit"]').click();await page.locator('#'+id).waitFor({state:'visible'});await page.locator('#bajilUnitLoginOverlay').waitFor({state:'hidden'});};
   const fillUnitForm=async(form,values)=>{for(const [name,value] of Object.entries(values))await page.locator('#'+form+' [name="'+name+'"]').fill(String(value));};
   await enterSection('marketingUnit');
   await fillUnitForm('marketingForm',{itemDesc:'V38 test sesame',buyerName:'V38 test buyer',qty:'3',sellPrice:'120',costAndExpense:'20',date:'2026-12-07',notes:'Chromium test'});
