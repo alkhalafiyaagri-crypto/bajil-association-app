@@ -15,14 +15,15 @@ async function seedAdmin(page){
  await page.locator('#loginPass').fill(TEST_ADMIN_PASSWORD);
  await page.locator('#loginSubmitButton').click();
  await page.locator('#app').waitFor({state:'visible',timeout:8000});
- const loginLanding=await page.evaluate(()=>({settingsTabActive:document.querySelector('.tab[data-tab="settings"]')?.classList.contains('active'),settingsPanelActive:document.querySelector('#settings')?.classList.contains('active'),resetFlagPreserved:!!db.users.find(x=>x.username==='الخلفية')?.passwordResetRequired}));
- if(loginLanding.settingsTabActive||loginLanding.settingsPanelActive||!loginLanding.resetFlagPreserved)throw new Error('Login redirected to password settings instead of the normal application home, or changed the account reset flag: '+JSON.stringify(loginLanding));
+ const loginLanding=await page.evaluate(()=>({settingsTabActive:document.querySelector('.tab[data-tab="settings"]')?.classList.contains('active'),settingsPanelActive:document.querySelector('#settings')?.classList.contains('active'),activeTabs:document.querySelectorAll('.tab[data-tab].active').length,activePanels:document.querySelectorAll('#app .panel.active').length,sectionLoginVisible:getComputedStyle(document.querySelector('#bajilUnitLoginOverlay')).display!=='none',resetFlagPreserved:!!db.users.find(x=>x.username==='الخلفية')?.passwordResetRequired}));
+ if(loginLanding.settingsTabActive||loginLanding.settingsPanelActive||loginLanding.activeTabs!==0||loginLanding.activePanels!==0||loginLanding.sectionLoginVisible||!loginLanding.resetFlagPreserved)throw new Error('Login must leave every section closed until the user selects one: '+JSON.stringify(loginLanding));
+ await page.locator('[data-tab="farmers"]').click();
  await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible',timeout:5000});
  await page.locator('#bajilUnitLoginUsername').fill('nayef');
  await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');
  await page.locator('#bajilUnitLoginForm button[type="submit"]').click();
  await page.locator('#farmers').waitFor({state:'visible'});
- console.log('PASS: main login preserves the previous home/section behavior and the section password is still required');
+ console.log('PASS: main login leaves all sections closed; a section opens only after the user selects it and supplies its password');
 }
 (async()=>{
  const browser=await chromium.launch({headless:true});
@@ -43,6 +44,9 @@ async function seedAdmin(page){
   });
   if(!loginVisual||loginVisual.width>302||loginVisual.inputHeight!==38||loginVisual.borderWidth!=='4px'||loginVisual.labelAlign!=='center'||loginVisual.inputsCentered!=='center'||loginVisual.border!=='rgb(23, 107, 58)')throw new Error('Main login preservation regression failed: '+JSON.stringify(loginVisual));
   console.log('PASS: main login preserved unchanged with its original green frame, field sizing and centered labels');
+  const stockLabel=await page.locator('#agServices label').filter({hasText:'الصنف من المخزون'}).first().textContent();
+  if(stockLabel.trim()!=='الصنف من المخزون')throw new Error('Agricultural services stock field label still contains optional deduction instructions: '+stockLabel);
+  console.log('PASS: agricultural services stock field uses the concise label without the parenthetical instruction');
   await seedAdmin(page);
   await page.evaluate(()=>{
    const panel=document.querySelector('#app .panel.active');
@@ -90,6 +94,9 @@ async function seedAdmin(page){
   });
   if(requestedStyleVisual.credential!=='rgb(22, 131, 75)'||requestedStyleVisual.exportButton!=='rgb(22, 131, 75)'||requestedStyleVisual.importLabel!=='rgb(22, 131, 75)'||requestedStyleVisual.exitButton!=='rgb(217, 45, 53)'||requestedStyleVisual.searchBorder!=='rgb(37, 131, 75)'||requestedStyleVisual.phoneImportBorder!=='rgb(37, 131, 75)')throw new Error('Requested green/red controls or green field borders failed: '+JSON.stringify(requestedStyleVisual));
   console.log('PASS: department credential/export/import controls are green, exit is red, search fields and phone database import have green frames');
+  const typography=await page.evaluate(()=>({body:getComputedStyle(document.querySelector('#app')).fontSize,table:getComputedStyle(document.querySelector('#farmers table')).fontSize,field:getComputedStyle(document.querySelector('#farmers input')).fontSize,label:getComputedStyle(document.querySelector('#farmers label')).fontSize}));
+  if(typography.body!=='15px'||typography.table!=='13px'||typography.field!=='14px'||typography.label!=='13px')throw new Error('Application typography readability regression: '+JSON.stringify(typography));
+  console.log('PASS: application text, table cells, form fields and labels use the clearer Arabic typography sizes');
   await page.evaluate(()=>{
    db.farmers=[{id:'EX-F-001',name:'مزارع التصدير',village:'قرية الاختبار',phone:'777000001'}];
    db.crops=[{key:'KEEP-CROP-001',farmerId:'OLD-FARMER',type:'الذرة',area:3,seed:10,yield:100,season:'2026',date:'2026-12-09'}];
