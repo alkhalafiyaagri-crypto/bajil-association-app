@@ -46,12 +46,10 @@ async function seedPreviouslyConfiguredAdmin(page){
   const state=await page.evaluate(()=>({loginDisplay:getComputedStyle(document.querySelector('#login')).display,appDisplay:getComputedStyle(document.querySelector('#app')).display,error:document.querySelector('#loginError')?.textContent,loginType:typeof login,user:document.querySelector('#loginUser')?.value,passLength:document.querySelector('#loginPass')?.value.length}));
   if(state.appDisplay==='none'||state.loginDisplay!=='none')throw new Error('Real UI click did not complete login: '+JSON.stringify(state)+'; console='+consoleErrors.join(' | ')+'; pageErrors='+pageErrors.join(' | '));
   console.log('PASS: real rendered login button click opens the app with the previously configured administrator account');
-  // Main login must land on the neutral home view. No department is selected or prompted automatically.
-  const neutralLanding=await page.evaluate(()=>({activeTabs:document.querySelectorAll('.tab.active[data-tab]').length,activePanels:document.querySelectorAll('.panel.active').length}));
-  if(neutralLanding.activeTabs!==0||neutralLanding.activePanels!==0)throw new Error('Main login automatically selected a department instead of showing the neutral home view: '+JSON.stringify(neutralLanding));
-  console.log('PASS: main login opens the neutral home view without selecting or prompting for any department');
-  // A department password prompt appears only after the user explicitly selects that department.
-  await page.locator('[data-tab="farmers"]').click();
+  // Preserve the last released APK's first-section landing and its independent section-password prompt.
+  const priorLanding=await page.evaluate(()=>({activeTab:document.querySelector('.tab.active[data-tab]')?.dataset.tab,activePanel:document.querySelector('.panel.active')?.id,overlay:getComputedStyle(document.querySelector('#bajilUnitLoginOverlay'))?.display}));
+  if(priorLanding.activeTab!=='farmers'||priorLanding.activePanel!=='farmers'||priorLanding.overlay==='none')throw new Error('The last released APK landing/section authentication flow changed unexpectedly: '+JSON.stringify(priorLanding));
+  console.log('PASS: main login preserves the last released APK landing and requests the Farmers section password');
   await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});
   await page.locator('#bajilUnitLoginUsername').fill('nayef');
   await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');
@@ -59,7 +57,7 @@ async function seedPreviouslyConfiguredAdmin(page){
   await page.locator('#farmers').waitFor({state:'visible'});
   await page.locator('#bajilUnitLoginOverlay').waitFor({state:'hidden'});
   if(!(await page.locator('[data-unit-tools="farmers"]').isVisible()))throw new Error('The default farmers section did not receive its own authenticated session');
-  console.log('PASS: the default first section also requires its own independent login after the unchanged main login');
+  console.log('PASS: Farmers section retains its separate password-protected session');
   const renamedLabels=await page.evaluate(()=>({accountingTab:document.querySelector('[data-tab="smartAccounting"]')?.textContent.trim(),accountingButton:[...document.querySelectorAll('#financialUnitMaster button')].find(b=>b.getAttribute('onclick')?.includes("goToFinTab('smartAccounting')"))?.textContent.trim(),accountingHeading:document.querySelector('#smartAccounting h2')?.textContent.trim(),filesTab:document.querySelector('[data-tab="files"]')?.textContent.trim(),filesHeading:document.querySelector('#files h2')?.textContent.trim()}));
   if(renamedLabels.accountingTab!=='النظام المحاسبي الآلي'||renamedLabels.accountingButton!=='النظام المحاسبي الآلي'||!renamedLabels.accountingHeading?.startsWith('النظام المحاسبي الآلي')||renamedLabels.filesTab!=='مركز الملفات والتوزيع الآلي'||renamedLabels.filesHeading!=='مركز الملفات والرفع والتوزيع الآلي'||Object.values(renamedLabels).some(v=>String(v||'').includes('الذكي')))throw new Error('Automatic system labels are not consistently updated: '+JSON.stringify(renamedLabels));
   console.log('PASS: accounting and file-distribution labels use الآلي consistently in navigation, shortcut and section headings');
