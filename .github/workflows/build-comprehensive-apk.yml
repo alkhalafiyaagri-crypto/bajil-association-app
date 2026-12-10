@@ -626,3 +626,5 @@ jobs:
 # Re-run full Chromium regression and APK validation after updating the neutral-home login test.
 
 # Validate every re-login path uses explicit section selection before section authentication.
+
+# CI rerun: verify the green department controls, red exit button and green search/import frames.
