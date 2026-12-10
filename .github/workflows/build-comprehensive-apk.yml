@@ -632,3 +632,5 @@ jobs:
 # Rebuild APK and run Chromium regressions for manual section selection and improved Arabic typography.
 
 # Re-run Chromium login checks for explicit manual section selection after sign-in.
+
+# Rebuild after adjusting mobile typography to remain comfortably readable.
