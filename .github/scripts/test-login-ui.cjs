@@ -273,11 +273,13 @@ async function seedPreviouslyConfiguredAdmin(page){
   // Explicitly select the section before testing its section-specific print action; main login intentionally lands on a neutral home view.
   await page.locator('[data-tab="farmers"]').click();
   await page.locator('#farmers').waitFor({state:'visible'});
+  // Exercise the Android-native route explicitly. The app correctly prefers BajilAndroid.printPage
+  // inside the APK, so spying on window.print alone can miss a successful native print invocation.
+  await page.evaluate(()=>{window.__printCalls=0;window.__sectionPrintPreviousBridge=window.BajilAndroid;window.BajilAndroid={printPage(){window.__printCalls++}}});
   await page.locator('#printAppButton').click();
-  // Section printing waits for the association logo to load/decode before invoking the browser or Android print bridge.
   await page.waitForFunction(()=>window.__printCalls===1,{timeout:2500}).catch(()=>{});
-  const printCalls=await page.evaluate(()=>window.__printCalls);
-  if(printCalls!==1)throw new Error('Print button did not invoke the print dialog handler after logo readiness');
+  const printCalls=await page.evaluate(()=>{const calls=window.__printCalls;if(window.__sectionPrintPreviousBridge===undefined)delete window.BajilAndroid;else window.BajilAndroid=window.__sectionPrintPreviousBridge;delete window.__sectionPrintPreviousBridge;return calls});
+  if(printCalls!==1)throw new Error('Print button did not invoke either the Android native print bridge or browser print handler');
   const sectionPrint=await page.evaluate(()=>{const root=document.getElementById('bajil-section-print-root');const logo=root?.querySelector('.bajil-print-logo');const heading=root?.querySelector('.bajil-print-heading');const brand=root?.querySelector('.bajil-print-brand');const content=root?.querySelector('.bajil-section-print-content');return{root:!!root,logoFirst:!!logo&&root.firstElementChild===logo,headingAfterLogo:!!logo&&logo.nextElementSibling===heading,brandAfterHeading:!!heading&&heading.nextElementSibling===brand,brandStatic:!!brand&&getComputedStyle(brand).position==='static',contentAfterBrand:!!brand&&brand.nextElementSibling===content,zeroTopGap:!!content&&getComputedStyle(content.querySelector('h2')).marginTop==='0px',pageSize:document.getElementById('bajil-section-print-style')?.textContent.includes('@page{size:A4 landscape;margin:0}')}});
   if(!sectionPrint.root||!sectionPrint.logoFirst||!sectionPrint.headingAfterLogo||!sectionPrint.brandAfterHeading||!sectionPrint.brandStatic||!sectionPrint.contentAfterBrand||!sectionPrint.zeroTopGap||!sectionPrint.pageSize)throw new Error('Section print must place centered logo, association heading, green strip and table content in order with zero page margins: '+JSON.stringify(sectionPrint));
   console.log('PASS: section print uses centered logo, association heading, green strip, immediate table content and zero page margins');
