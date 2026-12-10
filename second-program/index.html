@@ -6,7 +6,7 @@
 <script src="./xlsx.full.min.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
-:root{--g:#14532d;--gd:#0b321c;--gold:#d97706;--bg:#f3f7f4;--line:#d5e0d8;--red:#b91c1c}
+:root{--g:#14532d;--gd:#0b321c;--gold:#d97706;--bg:#e3f6e5;--line:#c6e2cb;--red:#b91c1c}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#17251c;font-family:Tahoma,Arial,sans-serif;line-height:1.6}
 header{background:linear-gradient(120deg,var(--gd),var(--g));color:#fff;padding:17px 4%;border-bottom:4px solid #e9a321}header h1{font-size:19px;margin:0}header p{margin:4px 0 0;color:#d9f2df;font-size:12px}
 .wrap{max-width:1500px;margin:18px auto;padding:0 13px}.top,.actions,.tabs,.buttons{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.top{justify-content:space-between;margin-bottom:12px}
@@ -71,6 +71,12 @@ html,body{margin:0!important;padding:0!important;inset:auto!important;}
 body{padding-top:0!important;margin-top:0!important;}
 header{margin:0!important;position:relative!important;top:0!important;padding:5px 10px!important;}
 @media print{@page{size:A4 landscape;margin:10mm}html,body{width:100%!important;background:#fff!important}body,body *{text-align:center!important}header{background:#14532d!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}table{width:100%!important;min-width:0!important;border-collapse:collapse!important}th{background:#14532d!important;color:#fff!important;text-align:center!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}td,th{vertical-align:middle!important;text-align:center!important;padding:6px!important;word-break:break-word!important}tr{break-inside:avoid!important} .tablewrap{overflow:visible!important;border:0!important}.panel.active{display:block!important}}
+
+/* Requested green system canvas and clear accessible search controls. */
+body{background:#e3f6e5!important}
+input.search,.search{border:2px solid #23834b!important;border-radius:9px!important;background:#fff!important;box-shadow:0 1px 3px rgba(20,83,45,.10)!important;transition:border-color .16s ease,box-shadow .16s ease}
+input.search:focus,.search:focus{outline:none!important;border-color:#0b6b32!important;box-shadow:0 0 0 3px rgba(35,131,75,.20)!important}
+.panel,.loginbox,.modalbox,.formbox{color:#17251c}
 </style>
 <meta name="theme-color" content="#14532d"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1900,11 +1906,17 @@ function printHtml(html,title,options={}){
   document.title=title+' - جمعية باجل';
   if(options.onePage){
    const content=root.querySelector('.bajil-print-content');
-   const brandHeight=root.querySelector('.bajil-print-brand')?.getBoundingClientRect().height||0;
-   const availableHeight=190*(96/25.4),measuredHeight=Math.max((content?.scrollHeight||0)+brandHeight,1);
-   const zoom=Math.min(1,availableHeight/measuredHeight);
+   const invoiceTop=root.querySelector('.bajil-invoice-logo')?.parentElement===root?root.querySelector('.bajil-invoice-logo').parentElement:null;
+   const headerHeight=[...root.children].filter(el=>el!==content&&!el.classList.contains('bajil-print-close')&&!el.classList.contains('bajil-print-save-note')).reduce((sum,el)=>sum+el.getBoundingClientRect().height,0);
+   // A4 landscape is 210mm high. Reserve 5mm for printer rounding and fit the entire header + table, never clipping rows.
+   const availableHeight=205*(96/25.4),availableWidth=Math.max(root.clientWidth,1);
+   const contentHeight=Math.max(content?.scrollHeight||0,1),contentWidth=Math.max(content?.scrollWidth||0,1);
+   const heightScale=Math.max(.35,(availableHeight-headerHeight-8)/contentHeight);
+   const widthScale=availableWidth/contentWidth;
+   const zoom=Math.min(1,heightScale,widthScale);
    root.style.setProperty('--bajil-print-zoom',String(zoom));
-   if(content)content.style.zoom=String(zoom);
+   if(content){content.style.zoom=String(zoom);content.style.transformOrigin='top center';content.style.width='100%';content.style.maxWidth='100%';}
+   root.dataset.printFitScale=String(zoom);
   }
   window.__closeBajilPrint=function(){restoreBodyAfterPrint();window.removeEventListener('beforeprint',hideBodyForPrint);window.removeEventListener('afterprint',window.__closeBajilPrint);document.getElementById('bajil-invoice-print-root')?.remove();document.getElementById('bajil-invoice-print-style')?.remove();delete window.__closeBajilPrint;};
   window.addEventListener('afterprint',window.__closeBajilPrint,{once:true});
