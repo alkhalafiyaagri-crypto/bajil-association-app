@@ -628,3 +628,5 @@ jobs:
 # Validate every re-login path uses explicit section selection before section authentication.
 
 # CI rerun: verify the green department controls, red exit button and green search/import frames.
+
+# Rebuild APK and run Chromium regressions for manual section selection and improved Arabic typography.
