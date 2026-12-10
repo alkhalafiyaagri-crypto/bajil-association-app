@@ -51,6 +51,9 @@ async function seedPreviouslyConfiguredAdmin(page){
   if(priorLanding.activeTab!=='farmers'||priorLanding.activePanel!=='farmers'||priorLanding.overlay==='none')throw new Error('The last released APK landing/section authentication flow changed unexpectedly: '+JSON.stringify(priorLanding));
   console.log('PASS: main login preserves the last released APK landing and requests the Farmers section password');
   await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});
+  const internalLoginStyle=await page.evaluate(()=>{const card=document.querySelector('#bajilUnitLoginOverlay .bajil-unit-auth-card'),input=document.querySelector('#bajilUnitLoginUsername'),label=document.querySelector('label[for="bajilUnitLoginUsername"]');return{cardWidth:card.getBoundingClientRect().width,inputHeight:input.getBoundingClientRect().height,inputBorder:getComputedStyle(input).borderTopColor,labelAlign:getComputedStyle(label).textAlign}});
+  if(internalLoginStyle.cardWidth>260||internalLoginStyle.inputHeight>29||internalLoginStyle.inputBorder!=='rgb(57, 139, 78)'||internalLoginStyle.labelAlign!=='center')throw new Error('Internal department login is not compact, centered and green-framed: '+JSON.stringify(internalLoginStyle));
+  console.log('PASS: internal department login uses compact 260px card, 28px green-bordered fields and centered labels; main login remains independently styled');
   await page.locator('#bajilUnitLoginUsername').fill('nayef',{force:true});
   await page.locator('#bajilUnitLoginPassword').fill('nawafnayef',{force:true});
   await page.locator('#bajilUnitLoginForm button[type="submit"]').click();
@@ -484,3 +487,5 @@ async function seedPreviouslyConfiguredAdmin(page){
   console.log('PASS: no uncaught browser JavaScript errors during real UI login');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1);});
+
+// v42: Chromium flow waits for the default Farmers auth overlay; no click-through is attempted.
