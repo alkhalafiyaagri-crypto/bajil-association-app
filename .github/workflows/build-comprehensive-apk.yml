@@ -630,3 +630,5 @@ jobs:
 # CI rerun: verify the green department controls, red exit button and green search/import frames.
 
 # Rebuild APK and run Chromium regressions for manual section selection and improved Arabic typography.
+
+# Re-run Chromium login checks for explicit manual section selection after sign-in.
