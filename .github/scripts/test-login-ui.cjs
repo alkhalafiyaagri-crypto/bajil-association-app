@@ -38,6 +38,17 @@ async function seedPreviouslyConfiguredAdmin(page){
   const loginFrame=await page.evaluate(()=>({top:document.querySelector('#login').getBoundingClientRect().top,height:document.querySelector('#login').getBoundingClientRect().height,viewport:innerHeight,padding:getComputedStyle(document.body).paddingTop,cardMargin:getComputedStyle(document.querySelector('#login .loginbox')).marginTop}));
   if(loginFrame.top!==0||loginFrame.height<loginFrame.viewport||loginFrame.padding!=='0px'||loginFrame.cardMargin!=='0px')throw new Error('Login screen still has an unwanted top gap: '+JSON.stringify(loginFrame));
   console.log('PASS: login green background fills the complete mobile viewport with zero top margin');
+
+  const compactLogin=await page.evaluate(()=>{
+    const box=document.querySelector('#login .loginbox'),user=document.querySelector('#loginUser'),pass=document.querySelector('#loginPass');
+    const userLabel=user?.previousElementSibling,passLabel=pass?.previousElementSibling;
+    const center=e=>!!e&&getComputedStyle(e).textAlign==='center';
+    return {boxWidth:box?.getBoundingClientRect().width,boxBorder:getComputedStyle(box).borderTopColor,userBorder:getComputedStyle(user).borderTopWidth+' '+getComputedStyle(user).borderTopStyle+' '+getComputedStyle(user).borderTopColor,passBorder:getComputedStyle(pass).borderTopWidth+' '+getComputedStyle(pass).borderTopStyle+' '+getComputedStyle(pass).borderTopColor,userHeight:user?.getBoundingClientRect().height,passHeight:pass?.getBoundingClientRect().height,userLabelCentered:center(userLabel),passLabelCentered:center(passLabel)};
+  });
+  if(!(compactLogin.boxWidth<=278&&compactLogin.userHeight<=32&&compactLogin.passHeight<=32&&compactLogin.userBorder.startsWith('2px solid')&&compactLogin.passBorder.startsWith('2px solid')&&compactLogin.userLabelCentered&&compactLogin.passLabelCentered))
+    throw new Error('COMPACT GREEN LOGIN VISUAL REGRESSION: '+JSON.stringify(compactLogin));
+  console.log('PASS: compact centered login card, centered labels and clear green framed small inputs: '+JSON.stringify(compactLogin));
+
   await seedPreviouslyConfiguredAdmin(page);
   await page.locator('#loginUser').fill('الخلفية');
   await page.locator('#loginPass').fill(TEST_ADMIN_PASSWORD);
