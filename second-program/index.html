@@ -4175,12 +4175,12 @@ window.addEventListener('load',()=>{
 
 <style id="bajil-internal-modal-and-landscape-print-v1">
 /* Internal account/edit dialogs only. The main #login screen and its styles are intentionally untouched. */
-#modal .modalbox input[type="text"],
-#modal .modalbox input[type="password"],
-#modal .modalbox input[name="username"],
-#modal .modalbox input[name="oldPassword"],
-#modal .modalbox input[name="newPassword"],
-#modal .modalbox input[name="confirmPassword"]{
+#settings #credentialsForm input[type="text"],
+#settings #credentialsForm input[type="password"],
+#settings #credentialsForm input[name="username"],
+#settings #credentialsForm input[name="oldPassword"],
+#settings #credentialsForm input[name="newPassword"],
+#settings #credentialsForm input[name="confirmPassword"]{
   box-sizing:border-box!important;
   width:min(100%,280px)!important;
   min-width:0!important;
@@ -4192,20 +4192,20 @@ window.addEventListener('load',()=>{
   font-size:13px!important;
   text-align:center!important;
 }
-#modal .modalbox input[type="text"]:focus,
-#modal .modalbox input[type="password"]:focus{
+#settings #credentialsForm input[type="text"]:focus,
+#settings #credentialsForm input[type="password"]:focus{
   outline:2px solid rgba(33,132,71,.22)!important;
   border-color:#14532d!important;
 }
 @media(max-width:600px){
-  #modal{padding:8px!important}
-  #modal .modalbox{width:100%!important;max-width:100%!important;padding:12px!important;max-height:94dvh!important}
-  #modal .modalbox input[type="text"],
-  #modal .modalbox input[type="password"],
-  #modal .modalbox input[name="username"],
-  #modal .modalbox input[name="oldPassword"],
-  #modal .modalbox input[name="newPassword"],
-  #modal .modalbox input[name="confirmPassword"]{width:100%!important;max-width:260px!important}
+  #settings{padding:8px!important}
+  #settings #credentialsForm{width:100%!important;max-width:100%!important;padding:12px!important;max-height:94dvh!important}
+  #settings #credentialsForm input[type="text"],
+  #settings #credentialsForm input[type="password"],
+  #settings #credentialsForm input[name="username"],
+  #settings #credentialsForm input[name="oldPassword"],
+  #settings #credentialsForm input[name="newPassword"],
+  #settings #credentialsForm input[name="confirmPassword"]{width:100%!important;max-width:260px!important}
 }
 @page{size:A4 landscape;margin:5mm}
 @media print{
