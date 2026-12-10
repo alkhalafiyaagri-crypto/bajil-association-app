@@ -641,3 +641,5 @@ jobs:
 # Re-run full browser regression after switching search focus verification to source CSS text.
 
 # Rerun full Chromium and Android build after correcting normalized CSS rule assertion.
+
+# Re-run after making the section print test wait for logo load/decode readiness.
