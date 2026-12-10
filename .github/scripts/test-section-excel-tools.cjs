@@ -47,6 +47,19 @@ async function seedAdmin(page){
   const stockLabel=await page.locator('#agServices label').filter({hasText:'الصنف من المخزون'}).first().textContent();
   if(stockLabel.trim()!=='الصنف من المخزون')throw new Error('Agricultural services stock field label still contains optional deduction instructions: '+stockLabel);
   console.log('PASS: agricultural services stock field uses the concise label without the parenthetical instruction');
+  const dueDateLabel=await page.locator('#agServices label').filter({hasText:'تاريخ الاستحقاق'}).first().textContent();
+  if(dueDateLabel.trim()!=='تاريخ الاستحقاق')throw new Error('Services due-date label still contains instructional wording: '+dueDateLabel);
+  const financialTabs=await page.evaluate(()=>['financialUnitMaster','finDirector','finAccountant'].map(id=>{
+   const el=document.querySelector('#tabs .tab[data-tab="'+id+'"]');
+   if(!el)return {id,missing:true};
+   const css=getComputedStyle(el),r=el.getBoundingClientRect();
+   const range=document.createRange();range.selectNodeContents(el);
+   const lineRects=[...range.getClientRects()].filter(x=>x.width>0&&x.height>0);
+   return {id,height:r.height,cssHeight:css.height,whiteSpace:css.whiteSpace,fontSize:css.fontSize,lineCount:lineRects.length,scrollHeight:el.scrollHeight,clientHeight:el.clientHeight};
+  }));
+  if(financialTabs.some(x=>x.missing||x.height!==40||x.cssHeight!=='40px'||x.whiteSpace!=='normal'||x.lineCount<1||x.lineCount>2||x.scrollHeight>x.clientHeight+1))throw new Error('Financial section titles do not fit inside their unchanged 40px rectangles: '+JSON.stringify(financialTabs));
+  console.log('PASS: all three long financial section names wrap inside their existing 40px rectangles without clipping');
+
   await seedAdmin(page);
   await page.evaluate(()=>{
    const panel=document.querySelector('#app .panel.active');
