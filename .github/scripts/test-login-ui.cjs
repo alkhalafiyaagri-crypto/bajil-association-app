@@ -271,8 +271,10 @@ async function seedPreviouslyConfiguredAdmin(page){
   if(nativeInvoicePrint.nativeCalls!==1||!nativeInvoicePrint.visible)throw new Error('Android invoice print did not route to the native print bridge: '+JSON.stringify(nativeInvoicePrint));
   console.log('PASS: invoice print action routes to Android native PrintManager when running in the APK');
   await page.locator('#printAppButton').click();
+  // Section printing waits for the association logo to load/decode before invoking the browser or Android print bridge.
+  await page.waitForFunction(()=>window.__printCalls===1,{timeout:2500}).catch(()=>{});
   const printCalls=await page.evaluate(()=>window.__printCalls);
-  if(printCalls!==1)throw new Error('Print button did not invoke the print dialog handler');
+  if(printCalls!==1)throw new Error('Print button did not invoke the print dialog handler after logo readiness');
   const sectionPrint=await page.evaluate(()=>{const root=document.getElementById('bajil-section-print-root');const logo=root?.querySelector('.bajil-print-logo');const heading=root?.querySelector('.bajil-print-heading');const brand=root?.querySelector('.bajil-print-brand');const content=root?.querySelector('.bajil-section-print-content');return{root:!!root,logoFirst:!!logo&&root.firstElementChild===logo,headingAfterLogo:!!logo&&logo.nextElementSibling===heading,brandAfterHeading:!!heading&&heading.nextElementSibling===brand,brandStatic:!!brand&&getComputedStyle(brand).position==='static',contentAfterBrand:!!brand&&brand.nextElementSibling===content,zeroTopGap:!!content&&getComputedStyle(content.querySelector('h2')).marginTop==='0px',pageSize:document.getElementById('bajil-section-print-style')?.textContent.includes('@page{size:A4 landscape;margin:0}')}});
   if(!sectionPrint.root||!sectionPrint.logoFirst||!sectionPrint.headingAfterLogo||!sectionPrint.brandAfterHeading||!sectionPrint.brandStatic||!sectionPrint.contentAfterBrand||!sectionPrint.zeroTopGap||!sectionPrint.pageSize)throw new Error('Section print must place centered logo, association heading, green strip and table content in order with zero page margins: '+JSON.stringify(sectionPrint));
   console.log('PASS: section print uses centered logo, association heading, green strip, immediate table content and zero page margins');
