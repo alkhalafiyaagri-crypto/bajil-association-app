@@ -633,3 +633,5 @@ jobs:
 # Rerun after tightening the floating-point comparison in the invoice fit test.
 
 # Final rerun: focus the visible search control to verify the green keyboard-focus ring.
+
+# Re-run rendered UI validation with CSS-rule-based focus styling verification.
