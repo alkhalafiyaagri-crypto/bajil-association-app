@@ -767,6 +767,22 @@ html,body,button,input,select,textarea,table{font-family:Tahoma,Arial,"Noto Sans
 #app .kpi strong{font-size:16px!important;line-height:1.4!important}
 #app input::placeholder,#app textarea::placeholder{opacity:1;color:#65756b}
 @media(max-width:560px){#app .grid .field>label,#app .grid label,#app .field>label,#app label{font-size:13px!important}#app input,#app select,#app textarea{font-size:13px!important}#app table,#app th,#app td{font-size:13px!important}#app .notice,#app .muted,#app .badge{font-size:12px!important}}
+/* Financial section titles wrap inside their existing 40px navigation rectangles. */
+#tabs .tab[data-tab="financialUnitMaster"],
+#tabs .tab[data-tab="finDirector"],
+#tabs .tab[data-tab="finAccountant"]{
+ box-sizing:border-box!important;
+ height:40px!important;min-height:40px!important;max-height:40px!important;
+ padding:3px 5px!important;
+ white-space:normal!important;overflow:hidden!important;
+ overflow-wrap:normal!important;word-break:normal!important;
+ text-align:center!important;line-height:1.12!important;
+ font-size:10px!important;font-weight:800!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+}
+#tabs .tab[data-tab="financialUnitMaster"]{font-size:9.8px!important}
+#tabs .tab[data-tab="finDirector"],
+#tabs .tab[data-tab="finAccountant"]{font-size:10px!important}
 </style>
 </head><body>
 <div id="login"><form class="loginbox" id="associationLoginForm" novalidate><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><div id="loginFields"><div class="field"><label>اسم المستخدم</label><input id="loginUser" type="text" value="" autocomplete="off" autocapitalize="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button id="loginSubmitButton" type="button" style="width:100%">تسجيل الدخول</button><p class="muted">أدخل اسم المستخدم وكلمة المرور للوصول إلى المنظومة</p></div><div id="adminSetupBox" hidden><h3 style="font-size:14px;color:#14532d">تهيئة حساب المدير لأول تشغيل</h3><p class="muted">أنشئ كلمة مرور خاصة بك. لا توجد كلمة مرور افتراضية أو مفتاح دخول مخفي.</p><div class="field"><label>اسم المدير</label><input id="setupAdminUsername" type="text" value="الخلفية" autocomplete="off" required></div><div class="field"><label>كلمة مرور المدير الجديدة (8 أحرف على الأقل)</label><input id="setupAdminPassword" type="password" minlength="8" autocomplete="new-password" required></div><div class="field"><label>تأكيد كلمة المرور</label><input id="setupAdminConfirm" type="password" minlength="8" autocomplete="new-password" required></div><p id="setupAdminError" style="display:none;color:#b91c1c"></p><button id="setupAdminButton" type="button" style="width:100%">إنشاء حساب المدير الآمن</button></div></form></div>
@@ -1073,7 +1089,7 @@ html,body,button,input,select,textarea,table{font-family:Tahoma,Arial,"Noto Sans
 <div class="field"><label>الكمية *</label><input name="qty" type="number" min=".01" step=".01" value="1" required></div>
 <div class="field"><label>سعر الوحدة *</label><input name="unitPrice" type="number" min="0" step=".01" value="0" required></div>
 <div class="field"><label>نظام الدفع / التمويل *</label><select name="paymentMode" required><option value="قرض أبيض (بدون فوائد)">قرض أبيض (بدون فوائد)</option><option value="نقداً">نقداً</option><option value="آجل">آجل</option></select></div>
-<div class="field"><label>تاريخ الاستحقاق (للقرض الأبيض / الآجل)</label><input name="dueDate" type="date"></div>
+<div class="field"><label>تاريخ الاستحقاق</label><input name="dueDate" type="date"></div>
 <div class="field"><label>تاريخ الصرف *</label><input name="date" type="date" required></div>
 <div class="field"><label>ملاحظات / ضمانات</label><input name="notes"></div>
 </div><div class="buttons">
