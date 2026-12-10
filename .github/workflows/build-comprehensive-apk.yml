@@ -638,3 +638,5 @@ jobs:
 # Rebuild after finalizing readable mobile label typography regression.
 
 # Rebuild after financial navigation labels wrap within unchanged 40px buttons and services due-date text is simplified.
+
+# Rebuild after placing financial tab layout checks after successful app login.
