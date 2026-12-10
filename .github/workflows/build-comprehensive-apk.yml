@@ -634,3 +634,5 @@ jobs:
 # Re-run Chromium login checks for explicit manual section selection after sign-in.
 
 # Rebuild after adjusting mobile typography to remain comfortably readable.
+
+# Rebuild after finalizing readable mobile label typography regression.
