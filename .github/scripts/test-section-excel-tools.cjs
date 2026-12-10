@@ -47,8 +47,8 @@ async function seedAdmin(page){
    const c=getComputedStyle(card),u=getComputedStyle(user),l=getComputedStyle(label);
    return {width:card.getBoundingClientRect().width,border:c.borderTopColor,borderWidth:c.borderTopWidth,inputHeight:user.getBoundingClientRect().height,inputBorder:getComputedStyle(user).borderTopColor,labelAlign:l.textAlign,inputsCentered:u.textAlign};
   });
-  if(!loginVisual||loginVisual.width>302||loginVisual.inputHeight>35||loginVisual.labelAlign!=='center'||loginVisual.inputsCentered!=='center'||!loginVisual.border.includes('35, 131, 74'))throw new Error('Compact green-framed main login visual check failed: '+JSON.stringify(loginVisual));
-  console.log('PASS: compact centered main login card, green border, centered labels and compact green-bordered inputs');
+  if(!loginVisual||loginVisual.width>302||loginVisual.inputHeight!==38||loginVisual.borderWidth!=='4px'||loginVisual.labelAlign!=='center'||loginVisual.inputsCentered!=='center'||loginVisual.border!=='rgb(23, 107, 58)')throw new Error('Main login preservation regression failed: '+JSON.stringify(loginVisual));
+  console.log('PASS: main login preserved unchanged with its original green frame, field sizing and centered labels');
   await seedAdmin(page);
   await page.evaluate(()=>{
    const panel=document.querySelector('#app .panel.active');
