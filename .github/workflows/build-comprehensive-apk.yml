@@ -13,7 +13,7 @@ run-name: Build Comprehensive APK - ${{ github.sha }}
 on:
   workflow_dispatch:
   push:
-    branches: [ main, fix/v39-section-excel-schema-print-cards, feat/all-program-sections-authentication, feat/per-section-excel-backup-and-lock, fix/users-permissions-system-level-controls, fix/account-users-hide-section-controls ]
+    branches: [ main, fix/v39-section-excel-schema-print-cards, fix/landscape-invoice-onepage-green-ui, feat/all-program-sections-authentication, feat/per-section-excel-backup-and-lock, fix/users-permissions-system-level-controls, fix/account-users-hide-section-controls ]
     paths:
       - 'second-program/**'
       - 'source-uploads/**'
@@ -623,3 +623,5 @@ jobs:
 # Re-run full Chromium regression and APK validation after updating the neutral-home login test.
 
 # Validate every re-login path uses explicit section selection before section authentication.
+
+# Rebuild and verify A4 landscape single-page invoices, green search borders and refreshed green system canvas.
