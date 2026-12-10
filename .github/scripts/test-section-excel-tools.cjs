@@ -52,7 +52,7 @@ async function seedAdmin(page){
    window.print=()=>{};printAssociationSection();
   });
   const printVisual=await page.evaluate(()=>{
-   const root=document.getElementById('bajil-section-print-root'),table=root?.querySelector('table'),cell=table?.querySelector('td'),css=document.getElementById('bajil-section-print-style')?.textContent||'';
+   const root=document.getElementById('bajil-section-print-root'),table=root?[...root.querySelectorAll('table')].find(t=>t.querySelector('td')):null,cell=table?.querySelector('td'),css=document.getElementById('bajil-section-print-style')?.textContent||'';
    return {root:!!root,landscape:/size:A4 landscape/.test(css),tableLayout:table?.style.getPropertyValue('table-layout'),fontSize:table?.style.getPropertyValue('font-size'),wrap:cell?.style.getPropertyValue('overflow-wrap'),repeatHeader:/table-header-group/.test(css)};
   });
   if(!printVisual.root||!printVisual.landscape||printVisual.tableLayout!=='fixed'||!printVisual.fontSize||printVisual.wrap!=='anywhere')throw new Error('Landscape print layout/wrapping check failed: '+JSON.stringify(printVisual));
