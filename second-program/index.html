@@ -5005,7 +5005,90 @@ if(typeof originalAssociationLogout==='function')window.logout=function(){author
 window.addEventListener('bajil:units-ready',()=>{ensureSectionAccessControls();document.querySelectorAll('[data-unit-tools]').forEach(el=>updateSectionToolStatus(el.dataset.unitTools,authorizedUnits.has(el.dataset.unitTools)))});
 
 })();
-</script></body></html>
+</script>
+<style id="bajil-compact-green-login-and-universal-landscape-print">
+/* Login-only refinement: preserve all existing authentication markup and behavior. */
+#login .loginbox{
+ width:min(300px,calc(100vw - 28px))!important;
+ max-width:300px!important;
+ padding:13px 16px!important;
+ border:2px solid #23834b!important;
+ border-top:4px solid #166534!important;
+ border-radius:13px!important;
+ box-shadow:0 8px 24px rgba(11,50,28,.16)!important;
+}
+#login .loginbox .field{
+ width:100%!important;
+ margin:7px auto!important;
+ text-align:center!important;
+}
+#login .loginbox label{
+ display:block!important;
+ width:100%!important;
+ margin:0 0 4px!important;
+ text-align:center!important;
+ color:#14532d!important;
+ font-size:12px!important;
+ line-height:1.35!important;
+}
+#login .loginbox input{
+ display:block!important;
+ width:min(100%,220px)!important;
+ height:34px!important;
+ min-height:34px!important;
+ margin:0 auto!important;
+ padding:5px 9px!important;
+ border:2px solid #23834b!important;
+ border-radius:8px!important;
+ background:#fff!important;
+ color:#17251c!important;
+ text-align:center!important;
+ font-size:13px!important;
+ box-shadow:0 1px 3px rgba(20,83,45,.10)!important;
+}
+#login .loginbox input:focus{
+ outline:none!important;
+ border-color:#14532d!important;
+ box-shadow:0 0 0 3px rgba(35,131,75,.18)!important;
+}
+#login .loginbox button{
+ width:100%!important;
+ min-height:36px!important;
+ margin-top:3px!important;
+ border-radius:8px!important;
+}
+@media(max-width:360px){
+ #login .loginbox{padding:11px 12px!important}
+ #login .loginbox input{width:min(100%,205px)!important}
+}
+@media print{
+ @page{size:A4 landscape;margin:6mm}
+ #bajil-section-print-root,#bajil-invoice-print-root{width:100%!important;max-width:100%!important}
+ #bajil-section-print-root .bajil-section-print-content,
+ #bajil-invoice-print-root .bajil-print-content{width:100%!important;max-width:100%!important;overflow:visible!important}
+ #bajil-section-print-root table,
+ #bajil-invoice-print-root table{
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  table-layout:fixed!important;border-collapse:collapse!important;
+  font-size:7.5pt!important;
+ }
+ #bajil-section-print-root th,#bajil-section-print-root td,
+ #bajil-invoice-print-root th,#bajil-invoice-print-root td{
+  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+  overflow-wrap:anywhere!important;word-break:break-word!important;
+  line-height:1.12!important;padding:2.5px!important;
+ }
+ #bajil-section-print-root .tablewrap,
+ #bajil-invoice-print-root .tablewrap{
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  overflow:visible!important;height:auto!important;max-height:none!important;
+ }
+ #bajil-section-print-root thead,#bajil-invoice-print-root thead{display:table-header-group!important}
+ #bajil-section-print-root tr,#bajil-invoice-print-root tr{break-inside:avoid!important;page-break-inside:avoid!important}
+}
+</style>
+
+</body></html>
 
 <style id="bajil-restore-previous-logo-size">
 /* Restore the exact header logo dimensions used in the earlier V31 release */
