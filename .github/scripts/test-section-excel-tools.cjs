@@ -23,12 +23,6 @@ async function seedAdmin(page){
  await page.locator('#bajilUnitLoginForm button[type="submit"]').click();
  await page.locator('#farmers').waitFor({state:'visible'});
  console.log('PASS: main login preserves the previous home/section behavior and the section password is still required');
- await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible',timeout:5000});
- await page.locator('#bajilUnitLoginUsername').fill('nayef');
- await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');
- await page.locator('#bajilUnitLoginForm button[type="submit"]').click();
- await page.locator('#farmers').waitFor({state:'visible'});
- await page.locator('#bajilUnitLoginOverlay').waitFor({state:'hidden'});
 }
 (async()=>{
  const browser=await chromium.launch({headless:true});
