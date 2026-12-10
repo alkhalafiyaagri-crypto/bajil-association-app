@@ -352,7 +352,8 @@ header p{font-size:10px!important;margin-top:2px!important}
 #login .loginbox .field{margin:4px 0!important}
 #login .loginbox label{font-size:9px!important;margin-bottom:1px!important}
 #login .loginbox input{height:29px!important;min-height:29px!important;padding:3px 8px!important;font-size:11px!important;border:2px solid #25834b!important;border-radius:7px!important;background:#fbfffb!important}
-#login .loginbox input:focus{outline:none!important;border-color:#14532d!important;box-shadow:0 0 0 2px rgba(37,131,75,.18)!important}
+#login form#associationLoginForm.loginbox input#loginUser:focus,
+#login form#associationLoginForm.loginbox input#loginPass:focus{outline:none!important;border-color:#14532d!important;box-shadow:0 0 0 2px rgba(37,131,75,.18)!important}
 #login .loginbox button{height:30px!important;min-height:30px!important;padding:3px 8px!important;font-size:10px!important;margin-top:2px!important}
 #login #loginError{font-size:9px!important;line-height:1.2!important;margin:3px 0!important}
 @media(max-width:360px){#login .loginbox{width:min(100%,255px)!important;max-width:255px!important;padding:7px 9px!important}#login .brand-logo{max-height:34px!important}}
@@ -5031,11 +5032,14 @@ window.addEventListener('bajil:units-ready',()=>{ensureSectionAccessControls();d
  font-size:12px!important;
  line-height:1.35!important;
 }
-#login .loginbox input{
+#login form#associationLoginForm.loginbox input#loginUser,
+#login form#associationLoginForm.loginbox input#loginPass{
  display:block!important;
- width:min(100%,220px)!important;
+ width:220px!important;
+ max-width:100%!important;
  height:34px!important;
  min-height:34px!important;
+ max-height:34px!important;
  margin:0 auto!important;
  padding:5px 9px!important;
  border:2px solid #23834b!important;
@@ -5059,7 +5063,8 @@ window.addEventListener('bajil:units-ready',()=>{ensureSectionAccessControls();d
 }
 @media(max-width:360px){
  #login .loginbox{padding:11px 12px!important}
- #login .loginbox input{width:min(100%,205px)!important}
+ #login form#associationLoginForm.loginbox input#loginUser,
+ #login form#associationLoginForm.loginbox input#loginPass{width:205px!important}
 }
 @media print{
  @page{size:A4 landscape;margin:6mm}
