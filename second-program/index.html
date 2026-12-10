@@ -1652,7 +1652,7 @@ function printAssociationSection(){
    });
   });
  };
- preparePrintRows();
+ // Use the browser's native landscape pagination; avoid forced row heights and manual page breaks.
  // The finance print action prints vouchers/account statements. Hide only the global dashboard cards for this print job.
  financeDashboardCards.forEach(({el})=>el.style.setProperty('display','none','important'));
  const finishPrint=()=>{resetPrintRows();restoreFinanceDashboardCards()};
@@ -4172,5 +4172,54 @@ window.addEventListener('load',()=>{
  if(bridge()&&typeof bridge().printPage==='function')window.print=function(){bridge().printPage()};
 })();
 </script>
+
+<style id="bajil-internal-modal-and-landscape-print-v1">
+/* Internal account/edit dialogs only. The main #login screen and its styles are intentionally untouched. */
+#modal .modalbox input[type="text"],
+#modal .modalbox input[type="password"],
+#modal .modalbox input[name="username"],
+#modal .modalbox input[name="oldPassword"],
+#modal .modalbox input[name="newPassword"],
+#modal .modalbox input[name="confirmPassword"]{
+  box-sizing:border-box!important;
+  width:min(100%,280px)!important;
+  min-width:0!important;
+  min-height:36px!important;
+  padding:6px 9px!important;
+  border:2px solid #218447!important;
+  border-radius:8px!important;
+  background:#fbfffc!important;
+  font-size:13px!important;
+  text-align:center!important;
+}
+#modal .modalbox input[type="text"]:focus,
+#modal .modalbox input[type="password"]:focus{
+  outline:2px solid rgba(33,132,71,.22)!important;
+  border-color:#14532d!important;
+}
+@media(max-width:600px){
+  #modal{padding:8px!important}
+  #modal .modalbox{width:100%!important;max-width:100%!important;padding:12px!important;max-height:94dvh!important}
+  #modal .modalbox input[type="text"],
+  #modal .modalbox input[type="password"],
+  #modal .modalbox input[name="username"],
+  #modal .modalbox input[name="oldPassword"],
+  #modal .modalbox input[name="newPassword"],
+  #modal .modalbox input[name="confirmPassword"]{width:100%!important;max-width:260px!important}
+}
+@page{size:A4 landscape;margin:5mm}
+@media print{
+  html,body{width:100%!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important}
+  #app.wrap{display:block!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important}
+  #app .panel.active{display:block!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:2mm!important;overflow:visible!important;transform:none!important;break-inside:auto!important}
+  #app .panel.active .tablewrap{display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important;transform:none!important}
+  #app .panel.active table{display:table!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;table-layout:auto!important;border-collapse:collapse!important;transform:none!important}
+  #app .panel.active thead{display:table-header-group!important}
+  #app .panel.active tfoot{display:table-footer-group!important}
+  #app .panel.active tr{break-inside:avoid!important;page-break-inside:avoid!important}
+  #app .panel.active th,#app .panel.active td{box-sizing:border-box!important;max-width:none!important;padding:3px!important;line-height:1.2!important;text-align:center!important;vertical-align:middle!important;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important;word-break:break-word!important}
+}
+</style>
+
 </body></html>
 <!-- v23 strict zero-top-login, atomic restore/import, offline CSV and Excel, print, smart file categorization -->
