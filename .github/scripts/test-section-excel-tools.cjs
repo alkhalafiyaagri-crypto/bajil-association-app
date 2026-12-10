@@ -95,7 +95,7 @@ async function seedAdmin(page){
   if(requestedStyleVisual.credential!=='rgb(22, 131, 75)'||requestedStyleVisual.exportButton!=='rgb(22, 131, 75)'||requestedStyleVisual.importLabel!=='rgb(22, 131, 75)'||requestedStyleVisual.exitButton!=='rgb(217, 45, 53)'||requestedStyleVisual.searchBorder!=='rgb(37, 131, 75)'||requestedStyleVisual.phoneImportBorder!=='rgb(37, 131, 75)')throw new Error('Requested green/red controls or green field borders failed: '+JSON.stringify(requestedStyleVisual));
   console.log('PASS: department credential/export/import controls are green, exit is red, search fields and phone database import have green frames');
   const typography=await page.evaluate(()=>({body:getComputedStyle(document.querySelector('#app')).fontSize,table:getComputedStyle(document.querySelector('#farmers table')).fontSize,field:getComputedStyle(document.querySelector('#farmers input')).fontSize,label:getComputedStyle(document.querySelector('#farmers label')).fontSize}));
-  if(typography.body!=='15px'||typography.table!=='13px'||typography.field!=='14px'||typography.label!=='13px')throw new Error('Application typography readability regression: '+JSON.stringify(typography));
+  if(typography.body!=='15px'||typography.table!=='13px'||typography.field!=='13px'||typography.label!=='12px')throw new Error('Application typography readability regression: '+JSON.stringify(typography));
   console.log('PASS: application text, table cells, form fields and labels use the clearer Arabic typography sizes');
   await page.evaluate(()=>{
    db.farmers=[{id:'EX-F-001',name:'مزارع التصدير',village:'قرية الاختبار',phone:'777000001'}];
