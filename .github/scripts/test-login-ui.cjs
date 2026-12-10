@@ -318,6 +318,32 @@ async function seedPreviouslyConfiguredAdmin(page){
   if(printState.active!=='block'||printState.inactive!=='none')throw new Error('Print mode does not isolate the active panel: '+JSON.stringify(printState));
   await page.emulateMedia({media:'screen'});
   console.log('PASS: print mode shows only the active section');
+
+  // Exercise the same section-print pipeline against every registered panel, not only farmers.
+  const allSectionPrint=await page.evaluate(()=>{
+    const panels=Array.from(document.querySelectorAll('#app .panel'));
+    const previous=panels.find(p=>p.classList.contains('active'))?.id||null;
+    const results=[];
+    window.print=()=>{};
+    for(const panel of panels){
+      panels.forEach(p=>p.classList.remove('active'));
+      panel.classList.add('active');
+      const expectedTables=panel.querySelectorAll('table').length;
+      const ok=printAssociationSection();
+      const root=document.getElementById('bajil-section-print-root');
+      const content=root?.querySelector('.bajil-section-print-content');
+      const actualTables=content?.querySelectorAll('table').length||0;
+      const style=document.getElementById('bajil-section-print-style')?.textContent||'';
+      results.push({id:panel.id,ok:!!ok,content:!!content,expectedTables,actualTables,landscape:style.includes('@page{size:A4 landscape;margin:0}'),visibleTableRules:style.includes('display:table!important')});
+      window.dispatchEvent(new Event('afterprint'));
+    }
+    panels.forEach(p=>p.classList.toggle('active',p.id===previous));
+    return {panelCount:panels.length,results};
+  });
+  const failedSectionPrint=allSectionPrint.results.filter(x=>!x.ok||!x.content||x.expectedTables!==x.actualTables||!x.landscape||!x.visibleTableRules);
+  if(allSectionPrint.panelCount<15||failedSectionPrint.length)throw new Error('ALL-SECTIONS LANDSCAPE PRINT REGRESSION: '+JSON.stringify({panelCount:allSectionPrint.panelCount,failed:failedSectionPrint}));
+  console.log('PASS: all '+allSectionPrint.panelCount+' department panels preserve every table and use A4 landscape printing');
+
   const enter=await browser.newPage();
   await enter.route('https://**',route=>route.abort());
   await enter.goto('http://127.0.0.1:8765/index.html',{waitUntil:'load'});
