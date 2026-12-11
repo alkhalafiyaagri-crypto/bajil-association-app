@@ -642,3 +642,5 @@ jobs:
 # Rebuild after placing financial tab layout checks after successful app login.
 
 # CI trigger for one-row section toolbar and status-label removal regression tests.
+
+# CI rerun after broadening the department toolbar row selector and diagnostics.
