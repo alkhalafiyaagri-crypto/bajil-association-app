@@ -4803,7 +4803,7 @@ function sectionSheetLabel(key,unit){
 function updateSectionToolStatus(id,authorized){
  const tools=document.querySelector('[data-unit-tools="'+id+'"]');
  if(!tools)return;
- tools.style.display=authorized?'flex':'none';
+ tools.style.display='flex';
  // لا نعرض رسائل حالة الدخول؛ وجود أدوات القسم يعني أن المستخدم وصل إلى واجهته.
  tools.querySelectorAll('[data-section-status]').forEach(status=>status.remove());
 }
@@ -4835,7 +4835,7 @@ function ensureSectionAccessControls(){
  const styleId='bajil-section-lock-style';
  if(!document.getElementById(styleId)){
   const style=document.createElement('style');style.id=styleId;
-  style.textContent='.panel[data-section-locked="true"]>:not(h2):not([data-unit-tools]):not([data-section-lock-notice]){display:none!important}.panel[data-section-locked="true"]>[data-unit-tools]{display:none!important}.panel[data-section-locked="true"]>[data-section-lock-notice]{display:block!important}';
+  style.textContent='.panel[data-section-locked="true"]>:not(h2):not([data-unit-tools]):not([data-section-lock-notice]){display:none!important}.panel[data-section-locked="true"]>[data-unit-tools]{display:flex!important;visibility:hidden!important;height:0!important;min-height:0!important;max-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;pointer-events:none!important}.panel[data-section-locked="true"]>[data-section-lock-notice]{display:block!important}';
   document.head.appendChild(style);
  }
  nav.querySelectorAll('.tab[data-tab]').forEach(tab=>{
@@ -5141,7 +5141,7 @@ body{
 
 
 <style id="bajil-section-close-and-cash-tab-v1">
-.panel[data-section-locked="true"]>[data-unit-tools]{display:none!important}
+.panel[data-section-locked="true"]>[data-unit-tools]{visibility:hidden!important;height:0!important;min-height:0!important;max-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;pointer-events:none!important}
 @media print{[data-unit-tools],[data-section-lock-notice],.bajil-unit-auth-tools{display:none!important}}
 #tabs .tab[data-tab="cash"]{
  box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;
