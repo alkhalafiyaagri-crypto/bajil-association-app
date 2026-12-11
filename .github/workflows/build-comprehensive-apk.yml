@@ -648,3 +648,5 @@ jobs:
 # Run full validation and APK build for compact section toolbar labels and sizing.
 
 # Rebuild compact department toolbar after correcting Chromium layout assertions.
+
+# Rebuild and run full Chromium regression suite for the vivid green app background update.
