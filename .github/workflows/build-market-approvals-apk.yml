@@ -286,7 +286,7 @@ jobs:
           assert "--royal-emerald: #0a5c36" in s
           assert "BajilAndroid.saveFile" in s
           assert 'const PACKAGING_LIST = ["كرتون", "سلة", "بابور/سائب"]' in s
-          assert 'src: "./app-icon.png"' in s
+          assert "src: LEFT_LOGO_URI" in s
           assert "بسلة" not in s
           scripts=re.findall(r'<script\b[^>]*>([\s\S]*?)</script>',s,re.I)
           for i,script in enumerate(scripts):
