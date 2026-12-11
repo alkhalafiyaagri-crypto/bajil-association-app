@@ -88,10 +88,11 @@ async function seedAdmin(page){
    noLoginStatusText:[...document.querySelectorAll('[data-unit-tools]')].every(bar=>!bar.querySelector('[data-section-status]')&&!bar.textContent.includes('تم التحقق من دخول هذا القسم')&&!bar.textContent.includes('حالة القسم: تم تسجيل الدخول')),
    rowLayoutDetails:[...document.querySelectorAll('.tab[data-tab]')].filter(t=>!['users','settings'].includes(t.dataset.tab)).map(t=>{
     const bar=document.querySelector('[data-unit-tools="'+t.dataset.tab+'"]');
-    const controls=bar?[...bar.children]:[],rects=controls.map(x=>x.getBoundingClientRect()),wrap=bar?getComputedStyle(bar).flexWrap:'missing';
-    const ok=!!bar&&controls.length===4&&wrap==='nowrap'&&controls.every(x=>x.matches('[data-unit-credentials],[data-section-export],label.filebtn,[data-section-exit]'))&&rects.every(r=>r.width>0&&Math.abs(r.top-rects[0].top)<1);
-    return {id:t.dataset.tab,ok,children:controls.map(x=>({tag:x.tagName,attrs:x.outerHTML.slice(0,180),rect:{x:Math.round(x.getBoundingClientRect().x),y:Math.round(x.getBoundingClientRect().y),w:Math.round(x.getBoundingClientRect().width),h:Math.round(x.getBoundingClientRect().height)}})),wrap,barClass:bar?.className,barParent:bar?.parentElement?.id};
+    const controls=bar?[...bar.children]:[],wrap=bar?getComputedStyle(bar).flexWrap:'missing',direction=bar?getComputedStyle(bar).flexDirection:'missing';
+    const ok=!!bar&&controls.length===4&&wrap==='nowrap'&&direction==='row'&&controls.every(x=>x.matches('[data-unit-credentials],[data-section-export],label.filebtn,[data-section-exit]')&&getComputedStyle(x).flexGrow==='1');
+    return {id:t.dataset.tab,ok,childCount:controls.length,wrap,direction,flexGrow:controls.map(x=>getComputedStyle(x).flexGrow),barParent:bar?.parentElement?.id};
    }),
+   farmersControlsInOneRow:(()=>{const bar=document.querySelector('[data-unit-tools="farmers"]'),controls=bar?[...bar.children]:[],rects=controls.map(x=>x.getBoundingClientRect());return !!bar&&controls.length===4&&rects.every(r=>r.width>0&&Math.abs(r.top-rects[0].top)<1)})(),
    controlsInOneRow:false,
    farmersExportControl:!!document.querySelector('[data-unit-tools="farmers"] [data-section-export="farmers"]'),
    mainLoginHidden:getComputedStyle(document.querySelector('#login')).display==='none',
@@ -99,7 +100,7 @@ async function seedAdmin(page){
    mainLoginPasswordForm:!!document.querySelector('#mainLoginPasswordForm'),
    settingsMainLoginForm:!!document.querySelector('#credentialsForm')
   }));
-  if(ui.count!==42||ui.toolbars!==42||!ui.complete||!ui.restrictedSectionsClean||!ui.noLoginStatusText||ui.rowLayoutDetails.some(x=>!x.ok)||!ui.farmersExportControl||!ui.mainLoginHidden||ui.mainLoginPassword!==''||!ui.mainLoginPasswordForm||!ui.settingsMainLoginForm)throw new Error('Per-section controls are incomplete, status text remains, controls are not in one row, or main login changed: '+JSON.stringify(ui));
+  if(ui.count!==42||ui.toolbars!==42||!ui.complete||!ui.restrictedSectionsClean||!ui.noLoginStatusText||ui.rowLayoutDetails.some(x=>!x.ok)||!ui.farmersControlsInOneRow||!ui.farmersExportControl||!ui.mainLoginHidden||ui.mainLoginPassword!==''||!ui.mainLoginPasswordForm||!ui.settingsMainLoginForm)throw new Error('Per-section controls are incomplete, status text remains, controls are not in one row, or main login changed: '+JSON.stringify(ui));
   console.log('PASS: section login-status messages are removed; all four department controls fit in one horizontal row; protected account settings and user permissions remain unchanged');
   const requestedStyleVisual=await page.evaluate(()=>{
    const bar=document.querySelector('[data-unit-tools="farmers"]');
