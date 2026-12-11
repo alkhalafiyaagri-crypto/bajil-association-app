@@ -5048,13 +5048,13 @@ window.addEventListener('bajil:units-ready',()=>{ensureSectionAccessControls();d
 </script>
 <style id="bajil-section-toolbar-single-row-v1">
 /* أزرار القسم الأربعة في صف أفقي واحد، مع التفاف النص داخل كل مستطيل. */
-#app .bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"]){
+.bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"]){
  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
  align-items:stretch!important;justify-content:space-between!important;gap:5px!important;
  width:100%!important;min-width:0!important;padding:7px!important;
 }
-#app .bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"])>button,
-#app .bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"])>label.filebtn{
+.bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"])>button,
+.bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"])>label.filebtn{
  box-sizing:border-box!important;display:flex!important;flex:1 1 0!important;
  align-items:center!important;justify-content:center!important;
  width:0!important;min-width:0!important;max-width:none!important;
@@ -5064,11 +5064,11 @@ window.addEventListener('bajil:units-ready',()=>{ensureSectionAccessControls();d
  line-height:1.25!important;text-align:center!important;
  white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;
 }
-#app .bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"])>label.filebtn{cursor:pointer}
-#app .bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"])>label.filebtn>input{display:none!important}
+.bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"])>label.filebtn{cursor:pointer}
+.bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"])>label.filebtn>input{display:none!important}
 @media(min-width:600px){
- #app .bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"])>button,
- #app .bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"])>label.filebtn{font-size:11px!important;min-height:40px!important}
+ .bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"])>button,
+ .bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"])>label.filebtn{font-size:11px!important;min-height:40px!important}
 }
 </style>
 </body></html>
