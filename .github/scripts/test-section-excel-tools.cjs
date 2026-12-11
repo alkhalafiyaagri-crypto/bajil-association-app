@@ -89,7 +89,7 @@ async function seedAdmin(page){
    rowLayoutDetails:[...document.querySelectorAll('.tab[data-tab]')].filter(t=>!['users','settings'].includes(t.dataset.tab)).map(t=>{
     const bar=document.querySelector('[data-unit-tools="'+t.dataset.tab+'"]');
     const controls=bar?[...bar.children]:[],wrap=bar?getComputedStyle(bar).flexWrap:'missing',direction=bar?getComputedStyle(bar).flexDirection:'missing';
-    const ok=!!bar&&controls.length===4&&wrap==='nowrap'&&direction==='row'&&controls.every(x=>x.matches('[data-unit-credentials],[data-section-export],label.filebtn,[data-section-exit]')&&getComputedStyle(x).flexGrow==='1');
+    const ok=!!bar&&controls.length===4&&wrap==='nowrap'&&direction==='row'&&controls.every((x,i)=>x.matches('[data-unit-credentials],[data-section-export],label.filebtn,[data-section-exit]')&&getComputedStyle(x).flexGrow===['1.75','0.85','0.95','0.65'][i]);
     return {id:t.dataset.tab,ok,childCount:controls.length,wrap,direction,flexGrow:controls.map(x=>getComputedStyle(x).flexGrow),barParent:bar?.parentElement?.id};
    }),
    farmersControlsInOneRow:(()=>{const bar=document.querySelector('[data-unit-tools="farmers"]'),controls=bar?[...bar.children]:[],rects=controls.map(x=>x.getBoundingClientRect());return !!bar&&controls.length===4&&rects.every(r=>r.width>0&&Math.abs(r.top-rects[0].top)<1)})(),
