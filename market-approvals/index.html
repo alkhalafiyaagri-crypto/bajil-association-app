@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=1280, initial-scale=0.65, minimum-scale=0.25, maximum-scale=1, user-scalable=yes" />
 <meta name="theme-color" content="#0a5c36" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1159,6 +1159,22 @@
       border: 2px solid #0a5c36 !important;
     }
   }
+
+  /* Desktop-style workspace on mobile: wide fixed canvas and desktop grids */
+  html { min-width: 1100px; }
+  body { min-width: 1100px; width: 100%; overflow-x: auto; padding-bottom: 24px; }
+  .banner-shell { max-width: 1440px; }
+  .main-container { max-width: 1440px; width: calc(100% - 36px); }
+  @media (max-width: 1000px) {
+    .entry-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cargo-row { grid-template-columns: 1.8fr 1.2fr 1fr auto; }
+    .cargo-row .remove-wrap { grid-column: auto; }
+    .period-controls-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .focus-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
 </style>
 </head>
 <body>
