@@ -5075,6 +5075,25 @@ window.addEventListener('bajil:units-ready',()=>{ensureSectionAccessControls();d
  .bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"])>label.filebtn{padding:2px 3px!important;font-size:8px!important}
 }
 </style>
+
+<style id="bajil-vibrant-green-program-background-v1">
+/* خلفية البرنامج فقط: أخضر زاهي هادئ. لا تستهدف شاشة الدخول أو البطاقات أو الأقسام. */
+html{background-color:#a7f3b4!important}
+body{
+ min-height:100vh!important;
+ background-color:#a7f3b4!important;
+ background-image:
+  radial-gradient(ellipse at 14% 8%,rgba(255,255,255,.62) 0%,rgba(255,255,255,0) 38%),
+  radial-gradient(ellipse at 88% 92%,rgba(34,197,94,.24) 0%,rgba(34,197,94,0) 44%),
+  linear-gradient(135deg,#b9f6ca 0%,#86efac 43%,#d9f99d 100%)!important;
+ background-attachment:fixed!important;
+}
+#app.wrap{background:transparent!important}
+#app .panel{background:rgba(255,255,250,.98)!important}
+@media print{
+ html,body{background:#fff!important;background-image:none!important}
+}
+</style>
 </body></html>
 
 <style id="bajil-restore-previous-logo-size">
