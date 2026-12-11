@@ -1,0 +1,2855 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0a5c36" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="موافقات سوق حلقة باجل" />
+<title>موافقات سوق حلقة باجل — هيئة تطوير تهامة</title>
+<link id="pwaManifestLink" rel="manifest" />
+<link id="appleIconLink" rel="apple-touch-icon" />
+<script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+<style>
+  :root {
+    --royal-emerald: #0a5c36;
+    --royal-emerald-dark: #063d23;
+    --royal-emerald-bright: #107a48;
+    --royal-emerald-soft: #e4f5ea;
+    --field-ring: #1b8a4b;
+    --field-ring-soft: rgba(27, 138, 75, 0.22);
+
+    --royal-plum: #3c1854;
+    --royal-plum-dark: #250d36;
+
+    --royal-sapphire: #11386b;
+    --royal-gold: #c99628;
+
+    --page-bg: #dff2e5;
+    --surface: #f4fbf6;
+    --input-bg: #ffffff;
+    --text: #0f2419;
+    --muted: #456152;
+    --border: #259955;
+    --danger: #a82020;
+    --radius: 22px;
+    --pill-radius: 999px;
+    --shadow: 0 8px 22px rgba(13, 74, 40, 0.12);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background:
+      radial-gradient(circle at 14% 12%, rgba(92, 198, 126, 0.28), transparent 42%),
+      radial-gradient(circle at 86% 18%, rgba(46, 158, 91, 0.18), transparent 45%),
+      linear-gradient(180deg, #e5f5ea 0%, #d8efe0 55%, #cce8d6 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    line-height: 1.65;
+    padding-bottom: 84px;
+    min-height: 100vh;
+  }
+
+  .top-banner {
+    background: linear-gradient(135deg, #074729 0%, var(--royal-emerald) 55%, #0d6e3f 100%);
+    color: #ffffff;
+    padding: 14px 18px;
+    border-bottom: 4px solid var(--royal-gold);
+    box-shadow: 0 6px 18px rgba(8, 56, 30, 0.22);
+    position: sticky;
+    top: 0;
+    z-index: 60;
+  }
+
+  .banner-shell {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .banner-top-row {
+    display: grid;
+    grid-template-columns: 78px 1fr 78px;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .corner-emblem {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2.5px solid var(--royal-gold);
+    padding: 3px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .corner-emblem img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+    display: block;
+  }
+
+  .banner-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+  }
+
+  .center-authority-title {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #ffe8a3;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 232, 163, 0.5);
+    padding: 2px 18px;
+    border-radius: 999px;
+  }
+
+  .center-main-title {
+    font-size: 1.65rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+    line-height: 1.25;
+  }
+
+  .center-subtitle {
+    font-size: 0.8rem;
+    color: #e4f7ec;
+    max-width: 680px;
+  }
+
+  .banner-toolbar {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .theme-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .theme-pill-btn {
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    background: rgba(0, 0, 0, 0.2);
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .theme-pill-btn:hover,
+  .theme-pill-btn.active {
+    background: var(--royal-gold);
+    color: #161204;
+    border-color: #fff0bd;
+  }
+
+  .banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .btn {
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 8px 15px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--royal-emerald);
+    color: #ffffff;
+    box-shadow: 0 3px 8px rgba(8, 56, 30, 0.22);
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+
+  .btn:hover {
+    background: var(--royal-emerald-bright);
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-plum {
+    background: var(--royal-plum);
+  }
+  .btn-plum:hover {
+    background: #512170;
+  }
+
+  .btn-sapphire {
+    background: var(--royal-sapphire);
+  }
+  .btn-sapphire:hover {
+    background: #174b8f;
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, #c48b17 0%, #e0ab34 100%);
+    color: #151104;
+    border-color: #fff0bd;
+  }
+
+  .btn-danger {
+    background: var(--danger);
+    color: #ffffff;
+  }
+  .btn-danger:hover {
+    background: #851616;
+  }
+
+  .btn-sm {
+    padding: 6px 13px;
+    font-size: 0.78rem;
+  }
+
+  .main-container {
+    max-width: 920px;
+    margin: 18px auto 0;
+    padding: 0 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 24px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid #b7dfc5;
+  }
+
+  .section-head h2 {
+    font-size: 1.12rem;
+    font-weight: 900;
+    color: var(--royal-emerald);
+  }
+
+  .section-head p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .status-pill {
+    background: #ffffff;
+    color: var(--royal-emerald);
+    font-size: 0.78rem;
+    font-weight: 900;
+    padding: 5px 15px;
+    border-radius: 999px;
+    border: 2px solid var(--border);
+  }
+
+  .entry-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .entry-grid .field-full {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 600px) {
+    .entry-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .field label {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--text);
+    padding-right: 4px;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 10px 16px;
+    border: 2px solid var(--field-ring);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-family: inherit;
+    background-color: var(--input-bg);
+    color: var(--text);
+    box-shadow: inset 0 1px 3px rgba(16, 92, 49, 0.08);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .field textarea {
+    border-radius: 18px;
+    min-height: 78px;
+    resize: vertical;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: var(--royal-emerald-dark);
+    box-shadow: 0 0 0 4px var(--field-ring-soft);
+  }
+
+  .cargo-box {
+    background: #eaf7ee;
+    border: 2px solid var(--border);
+    border-radius: 22px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+
+  .cargo-box-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .cargo-box-top h3 {
+    font-size: 0.98rem;
+    font-weight: 900;
+    color: var(--royal-plum);
+  }
+
+  .templates-bar {
+    background: #ffffff;
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+
+  .templates-title {
+    font-size: 0.8rem;
+    font-weight: 900;
+    color: var(--royal-emerald);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .templates-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .template-btn {
+    color: #ffffff;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    transition: transform 0.12s ease, filter 0.15s ease;
+  }
+
+  .template-btn:nth-child(odd) {
+    background: var(--royal-emerald);
+  }
+  .template-btn:nth-child(even) {
+    background: var(--royal-plum);
+  }
+  .template-btn:nth-child(3n) {
+    background: var(--royal-sapphire);
+  }
+
+  .template-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  .fruits-panel {
+    background: #ffffff;
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .fruits-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .fruits-panel-head span {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--royal-sapphire);
+  }
+
+  .fruit-search {
+    padding: 7px 15px;
+    border: 2px solid var(--field-ring);
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-family: inherit;
+    background: #ffffff;
+    color: var(--text);
+    min-width: 190px;
+  }
+
+  .fruit-search:focus {
+    outline: none;
+    border-color: var(--royal-emerald-dark);
+    box-shadow: 0 0 0 3px var(--field-ring-soft);
+  }
+
+  .fruits-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-height: 150px;
+    overflow-y: auto;
+    padding: 4px 2px;
+  }
+
+  .fruit-chip {
+    background: #f5fbf7;
+    color: var(--royal-emerald);
+    border: 1.5px solid var(--field-ring);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.13s ease;
+  }
+
+  .fruit-chip:hover {
+    background: var(--royal-emerald-soft);
+  }
+
+  .fruit-chip.active {
+    background: var(--royal-plum);
+    color: #ffffff;
+    border-color: var(--royal-plum);
+  }
+
+  .cargo-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cargo-row {
+    display: grid;
+    grid-template-columns: 1.8fr 1.2fr 1fr auto;
+    gap: 10px;
+    align-items: end;
+    background: #ffffff;
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 12px;
+  }
+
+  @media (max-width: 720px) {
+    .cargo-row {
+      grid-template-columns: 1fr 1fr;
+    }
+    .cargo-row .remove-wrap {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: flex-end;
+    }
+  }
+
+  @media (max-width: 460px) {
+    .cargo-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .live-mix-bar {
+    margin-top: 12px;
+    padding: 9px 16px;
+    background: linear-gradient(135deg, var(--royal-emerald) 0%, var(--royal-sapphire) 100%);
+    color: #ffffff;
+    border: 2px solid var(--royal-gold);
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* قسم التقارير الدورية ورفع التقارير */
+  .period-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+
+  .period-tab-btn {
+    border: 2px solid var(--field-ring);
+    background: #ffffff;
+    color: var(--royal-emerald);
+    border-radius: 999px;
+    padding: 7px 15px;
+    font-size: 0.82rem;
+    font-weight: 900;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.14s ease;
+  }
+
+  .period-tab-btn:hover {
+    background: var(--royal-emerald-soft);
+  }
+
+  .period-tab-btn.active {
+    background: linear-gradient(135deg, var(--royal-emerald) 0%, var(--royal-plum) 100%);
+    color: #ffffff;
+    border-color: var(--royal-gold);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+  }
+
+  .period-controls-box {
+    background: #eaf7ee;
+    border: 2px solid var(--border);
+    border-radius: 22px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+
+  .period-controls-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    align-items: end;
+  }
+
+  @media (max-width: 680px) {
+    .period-controls-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .period-summary-banner {
+    background: #ffffff;
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .period-badge-title {
+    font-size: 1rem;
+    font-weight: 900;
+    color: var(--royal-plum);
+  }
+
+  .period-range-text {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--royal-emerald);
+  }
+
+  .upload-report-box {
+    background: #ffffff;
+    border: 2px dashed var(--royal-emerald);
+    border-radius: 22px;
+    padding: 14px;
+    margin-top: 14px;
+  }
+
+  .upload-report-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .upload-report-head h3 {
+    font-size: 0.96rem;
+    font-weight: 900;
+    color: var(--royal-sapphire);
+  }
+
+  .uploaded-reports-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .uploaded-report-item {
+    background: #f5fbf7;
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .uploaded-report-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .uploaded-report-title {
+    font-size: 0.88rem;
+    font-weight: 900;
+    color: var(--royal-emerald);
+  }
+
+  .uploaded-report-sub {
+    font-size: 0.76rem;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  @media (max-width: 560px) {
+    .kpi-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .kpi-card {
+    background: #ffffff;
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 14px 16px;
+  }
+
+  .kpi-title {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--muted);
+  }
+
+  .kpi-num {
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: var(--royal-emerald);
+    margin-top: 2px;
+    line-height: 1.2;
+  }
+
+  .kpi-card:nth-child(2) .kpi-num { color: var(--royal-plum); }
+  .kpi-card:nth-child(3) .kpi-num { color: var(--royal-sapphire); }
+  .kpi-card:nth-child(4) .kpi-num { color: #9a6d0b; }
+
+  .kpi-sub {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .mix-panel {
+    background: #eaf7ee;
+    border: 2px solid var(--border);
+    border-radius: 22px;
+    padding: 14px;
+    margin-bottom: 16px;
+  }
+
+  .mix-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .mix-panel-head h3 {
+    font-size: 0.96rem;
+    font-weight: 900;
+    color: var(--royal-plum);
+  }
+
+  .mix-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  @media (max-width: 560px) {
+    .mix-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .mix-template-card {
+    background: var(--royal-emerald);
+    color: #ffffff;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    padding: 13px 15px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+    transition: transform 0.14s ease, filter 0.15s ease;
+  }
+
+  .mix-template-card:nth-child(4n+2) {
+    background: var(--royal-plum);
+  }
+  .mix-template-card:nth-child(4n+3) {
+    background: var(--royal-sapphire);
+  }
+  .mix-template-card:nth-child(4n) {
+    background: linear-gradient(135deg, #5e1326 0%, #8c1d38 100%);
+  }
+
+  .mix-template-card:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  .mix-template-card.active-mix {
+    outline: 3px solid var(--royal-gold);
+  }
+
+  .mix-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .mix-card-title {
+    font-size: 0.94rem;
+    font-weight: 900;
+    color: #ffffff;
+  }
+
+  .mix-card-count {
+    font-size: 1.05rem;
+    font-weight: 900;
+    background: #ffffff;
+    color: var(--royal-emerald);
+    padding: 1px 10px;
+    border-radius: 999px;
+  }
+
+  .mix-card-desc {
+    font-size: 0.76rem;
+    color: #e7f6ee;
+    margin-bottom: 5px;
+  }
+
+  .mix-card-sub {
+    font-size: 0.75rem;
+    color: #ffe8a3;
+    font-weight: 800;
+  }
+
+  .focus-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  @media (max-width: 720px) {
+    .focus-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .focus-card {
+    background: #ffffff;
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 13px;
+  }
+
+  .focus-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1.5px dashed #b9dec6;
+  }
+
+  .focus-head h3 {
+    font-size: 0.92rem;
+    font-weight: 900;
+    color: var(--royal-emerald);
+  }
+
+  .tag-royal {
+    background: var(--royal-plum);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+
+  .metric-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px dashed #d8ece0;
+    font-size: 0.82rem;
+  }
+
+  .metric-row:last-child {
+    border-bottom: none;
+  }
+
+  .metric-badge {
+    background: var(--royal-emerald);
+    color: #ffffff;
+    font-weight: 800;
+    padding: 1px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+  }
+
+  .cum-section h3 {
+    font-size: 0.94rem;
+    font-weight: 900;
+    color: var(--royal-sapphire);
+    margin-bottom: 8px;
+  }
+
+  .cum-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 8px;
+  }
+
+  .cum-card {
+    background: #ffffff;
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    padding: 10px 13px;
+  }
+
+  .cum-crop {
+    font-weight: 900;
+    font-size: 0.84rem;
+    color: var(--royal-emerald);
+    margin-bottom: 4px;
+  }
+
+  .cum-packs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .pack-pill {
+    background: var(--royal-emerald-soft);
+    color: var(--royal-emerald);
+    border: 1.5px solid var(--field-ring);
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 0.74rem;
+    font-weight: 800;
+  }
+
+  .filters-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    background: #eaf7ee;
+    border: 2px solid var(--border);
+    border-radius: 22px;
+    padding: 13px;
+    margin-bottom: 12px;
+  }
+
+  @media (max-width: 560px) {
+    .filters-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .table-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--royal-emerald);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    background: #ffffff;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    background: #ffffff;
+  }
+
+  th {
+    background: linear-gradient(135deg, var(--royal-emerald) 0%, var(--royal-plum-dark) 100%);
+    color: #ffffff;
+    padding: 11px;
+    text-align: right;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 9px 11px;
+    border-bottom: 1px solid #d7ece0;
+    text-align: right;
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td {
+    background: #f5fbf7;
+  }
+
+  tr:hover td {
+    background: #e7f6ec;
+  }
+
+  .item-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 5px;
+  }
+
+  .item-chip {
+    display: inline-block;
+    background: var(--royal-emerald-soft);
+    color: var(--royal-emerald);
+    border: 1.5px solid var(--field-ring);
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+  }
+
+  .mix-chip {
+    display: inline-block;
+    background: var(--royal-plum);
+    color: #ffffff;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 800;
+  }
+
+  .action-btns {
+    display: flex;
+    gap: 5px;
+    flex-wrap: nowrap;
+  }
+
+  .empty-row {
+    text-align: center;
+    padding: 24px 12px !important;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 29, 15, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 100;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    background: #f4fbf6;
+    border-radius: 24px;
+    max-width: 680px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px;
+    border: 2.5px solid var(--border);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+  }
+
+  .voucher-top {
+    text-align: center;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+
+  .voucher-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 8px;
+    background: #ffffff;
+    border: 1.5px solid var(--border);
+    padding: 12px;
+    border-radius: 18px;
+    margin-bottom: 12px;
+    font-size: 0.86rem;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    left: 18px;
+    background: var(--royal-emerald);
+    color: #ffffff;
+    border: 2px solid var(--royal-gold);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    z-index: 120;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media print {
+    body {
+      background: #ffffff !important;
+      padding: 0 !important;
+      color: #000000 !important;
+    }
+    .no-print {
+      display: none !important;
+    }
+    .main-container {
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .card {
+      box-shadow: none !important;
+      border: 1px solid #88b89b !important;
+      break-inside: avoid;
+    }
+    body.printing-voucher .main-container,
+    body.printing-voucher .top-banner {
+      display: none !important;
+    }
+    body.printing-voucher .modal-backdrop {
+      position: static !important;
+      display: block !important;
+      background: transparent !important;
+      padding: 0 !important;
+    }
+    body.printing-voucher .modal-card {
+      max-width: 100% !important;
+      max-height: none !important;
+      box-shadow: none !important;
+      border: 2px solid #0a5c36 !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="top-banner no-print">
+  <div class="banner-shell">
+    <div class="banner-top-row">
+      <div class="corner-emblem" title="الجهة الزراعية والإرشادية">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnR3JhZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZjdmYmY4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2U4ZjNlYyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ29sZEdyYWQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Q4YTMyZSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM5ZTZkMDkiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSIyMzIiIGhlaWdodD0iMjMyIiByeD0iMjgiIGZpbGw9InVybCgjYmdHcmFkKSIgc3Ryb2tlPSJ1cmwoI2dvbGRHcmFkKSIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPHJlY3QgeD0iMTQiIHk9IjE0IiB3aWR0aD0iMjEyIiBoZWlnaHQ9IjIxMiIgcng9IjIwIiBmaWxsPSJub25lIiBzdHJva2U9IiMwYTVjMzYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iNiA0Ii8+CiAgPHRleHQgeD0iMTIwIiB5PSI0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlRhaG9tYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMTEyNDVhIj7Yp9mE2KzZhdmH2YjYsdmK2Kkg2KfZhNmK2YXZhtmK2Kk8L3RleHQ+CiAgPHRleHQgeD0iMTIwIiB5PSI2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlRhaG9tYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIuNSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwYTVjMzYiPtmI2LLYp9ix2Kkg2KfZhNiy2LHYp9i52Kkg2YjYp9mE2KvYsdmI2Kkg2KfZhNiz2YXZg9mK2Kk8L3RleHQ+CiAgPGxpbmUgeDE9IjM2IiB5MT0iNzYiIHgyPSIyMDQiIHkyPSI3NiIgc3Ryb2tlPSIjYzk5NjI4IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSIxMjAiIHk9Ijk4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iVGFob21hLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMy41IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzEwMjExOCI+2KfZhNmH2YrYptipINin2YTYudin2YXYqSDZhNiq2LfZiNmK2LEg2KrZh9in2YXYqTwvdGV4dD4KICA8dGV4dCB4PSIxMjAiIHk9IjEyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlRhaG9tYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMGE1YzM2Ij7Ypdiv2KfYsdipINin2YTYtNik2YjZhiDYp9mE2LLYsdin2LnZitipPC90ZXh0PgogIDx0ZXh0IHg9IjEyMCIgeT0iMTQxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iVGFob21hLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMS41IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzEwMjExOCI+2KfZhNiq2K7Yt9mK2Lcg2YjYp9mE2YXYqtin2KjYudipINmI2KfZhNiq2YLZitmK2YU8L3RleHQ+CiAgPGxpbmUgeDE9IjQ4IiB5MT0iMTUzIiB4Mj0iMTkyIiB5Mj0iMTUzIiBzdHJva2U9IiMwYTVjMzYiIHN0cm9rZS13aWR0aD0iMS41IiBvcGFjaXR5PSIwLjUiLz4KICA8dGV4dCB4PSIxMjAiIHk9IjE3NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlRhaG9tYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjM2MxODU0Ij7Yp9mE2YXZhti32YLYqSDYp9mE2LLYsdin2LnZitipINin2YTZiNiz2LfZiTwvdGV4dD4KICA8dGV4dCB4PSIxMjAiIHk9IjE5OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlRhaG9tYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIuNSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwYTVjMzYiPtmC2LPZhSDYp9mE2KXYsdi02KfYryDYp9mE2LLYsdin2LnZiiDZiNin2YTYqtiv2LHZitioPC90ZXh0Pgo8L3N2Zz4=" alt="شعار الجهة الزراعية والإرشادية" />
+      </div>
+
+      <div class="banner-stack">
+        <div class="center-authority-title">هيئة تطوير تهامة</div>
+        <h1 class="center-main-title">موافقات سوق حلقة باجل</h1>
+        <p class="center-subtitle">منظومة متكاملة لتسجيل الموافقات، التقارير الدورية (يومي، أسبوعي، شهري، ربعي، نصفي، سنوي)، ورفع التقارير</p>
+      </div>
+
+      <div class="corner-emblem" title="شعار هيئة تطوير تهامة">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9IndhdGVyRHJvcCIgY3g9IjM4JSIgY3k9IjMyJSIgcj0iNjglIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzZlYzZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjU1JSIgc3RvcC1jb2xvcj0iIzE5NzZkMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwYTM4NzUiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InJpbmdHb2xkIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZmYwYjMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiNkNGEwMjQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjOGY2MzA2Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJjYW5hbEdyYWQiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzIxOTZmMyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwYjNjNzgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxjaXJjbGUgY3g9IjEyMCIgY3k9IjEyMCIgcj0iMTE0IiBmaWxsPSIjMGIxMTE2IiBzdHJva2U9InVybCgjcmluZ0dvbGQpIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMjAiIHI9IjEwNSIgZmlsbD0iI2ZiZjNjZiIvPgogIDxjaXJjbGUgY3g9IjEyMCIgY3k9IjEyMCIgcj0iODAiIGZpbGw9IiNlZWY2ZmIiIHN0cm9rZT0iIzZkNTgyNyIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTY4IDE2OCBRNzIgMTM1IDY2IDEwNSIgc3Ryb2tlPSIjNWQ0MDM3IiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNNjYgMTA1IFE0NiA5MiAzNCAxMDggUTUwIDEwNSA2NiAxMDUgWiIgZmlsbD0iIzFiN2EzOCIvPgogIDxwYXRoIGQ9Ik02NiAxMDUgUTU4IDgwIDQyIDg0IFE1NiA5MiA2NiAxMDUgWiIgZmlsbD0iIzI1OTQ0NiIvPgogIDxwYXRoIGQ9Ik02NiAxMDUgUTg0IDgyIDEwMiA5MiBRODIgOTYgNjYgMTA1IFoiIGZpbGw9IiMxYjdhMzgiLz4KICA8cGF0aCBkPSJNNjYgMTA1IFE4OCAxMDIgOTggMTE4IFE4MiAxMTAgNjYgMTA1IFoiIGZpbGw9IiMyNTk0NDYiLz4KICA8cGF0aCBkPSJNODQgMTY4IEw4OCAxMzQgTTg4IDE0NCBMNzggMTM2IE04OCAxNDQgTDk4IDEzNiBNODggMTU0IEw3NyAxNDggTTg4IDE1NCBMOTkgMTQ4IiBzdHJva2U9IiMyZTdkMzIiIHN0cm9rZS13aWR0aD0iMi41IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMTIwIDQ0IEMxMjAgNDQgMTA0IDY2IDEwNCA3NiBDMTA0IDg1IDExMSA5MiAxMjAgOTIgQzEyOSA5MiAxMzYgODUgMTM2IDc2IEMxMzYgNjYgMTIwIDQ0IDEyMCA0NCBaIiBmaWxsPSJ1cmwoI3dhdGVyRHJvcCkiLz4KICA8cGF0aCBkPSJNMTIwIDkwIEMxMjAgOTAgOTUgMTIwIDk1IDEzNiBDOTUgMTUwIDEwNiAxNjEgMTIwIDE2MSBDMTM0IDE2MSAxNDUgMTUwIDE0NSAxMzYgQzE0NSAxMjAgMTIwIDkwIDEyMCA5MCBaIiBmaWxsPSJ1cmwoI3dhdGVyRHJvcCkiLz4KICA8ZWxsaXBzZSBjeD0iMTY0IiBjeT0iMTQ0IiByeD0iMTgiIHJ5PSIxMSIgZmlsbD0iIzhkNTgyOCIvPgogIDxwYXRoIGQ9Ik0xNDggMTM4IEwxMzggMTM0IEwxNDAgMTQ0IEwxNDggMTQ1IFoiIGZpbGw9IiM4ZDU4MjgiLz4KICA8cGF0aCBkPSJNMTUzIDE1MyBMMTUyIDE2NiBNMTYwIDE1NCBMMTYwIDE2NiBNMTcxIDE1NCBMMTcxIDE2NiBNMTc3IDE1MyBMMTc4IDE2NiIgc3Ryb2tlPSIjNWQzYTE4IiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDxyZWN0IHg9Ijg2IiB5PSIxNjQiIHdpZHRoPSI2OCIgaGVpZ2h0PSI4IiBmaWxsPSIjNTQ2ZTdhIiByeD0iMiIvPgogIDxwb2x5Z29uIHBvaW50cz0iMTA0LDE3MiAxMzYsMTcyIDE1MiwxOTkgODgsMTk5IiBmaWxsPSJ1cmwoI2NhbmFsR3JhZCkiLz4KICA8dGV4dCB4PSIxMjAiIHk9IjI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iVGFob21hLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwYTZiMmIiPtin2YTZh9mK2KbYqSDYp9mE2LnYp9mF2Kkg2YTYqti32YjZitixINiq2YfYp9mF2Kk8L3RleHQ+CiAgPHRleHQgeD0iMTIwIiB5PSIyMTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMS41IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzBhNmIyYiI+VGloYW1hIERldmVsb3BtZW50IEF1dGhvcml0eTwvdGV4dD4KPC9zdmc+" alt="شعار هيئة تطوير تهامة" />
+      </div>
+    </div>
+
+    <div class="banner-toolbar">
+      <div class="theme-switcher" aria-label="تبديل الأنماط">
+        <button type="button" class="theme-pill-btn active" onclick="setRoyalAccent('emerald', this)">النمط الأول</button>
+        <button type="button" class="theme-pill-btn" onclick="setRoyalAccent('plum', this)">النمط الثاني</button>
+        <button type="button" class="theme-pill-btn" onclick="setRoyalAccent('sapphire', this)">النمط الثالث</button>
+        <button type="button" class="theme-pill-btn" onclick="setRoyalAccent('crimson', this)">النمط الرابع</button>
+      </div>
+
+      <div class="banner-actions">
+        <button type="button" class="btn btn-gold btn-sm" id="installAppBtn" style="display:none;" onclick="triggerInstallApp()">تثبيت على الهاتف</button>
+        <button type="button" class="btn btn-sm" onclick="printStatsReport()">طباعة التقرير الحالي</button>
+        <button type="button" class="btn btn-plum btn-sm" onclick="exportPeriodicExcel()">تصدير Excel دوري</button>
+        <button type="button" class="btn btn-sapphire btn-sm" onclick="exportJsonData()">نسخ احتياطي JSON</button>
+        <label class="btn btn-gold btn-sm" style="cursor:pointer;">
+          استعادة JSON
+          <input type="file" id="jsonRestoreInput" accept=".json" style="display:none;" onchange="importJsonData(event)" />
+        </label>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="main-container">
+  <section class="card no-print" id="entrySection">
+    <div class="section-head">
+      <div>
+        <h2>أولاً: تسجيل موافقة جديدة</h2>
+        <p>إدخال رقم الموافقة ونوع المركبة والتاريخ، ثم اختيار القالب أو الفواكه وتحديد الكميات</p>
+      </div>
+      <span class="status-pill">حفظ تلقائي محلي</span>
+    </div>
+
+    <form id="approvalForm" onsubmit="handleSaveApproval(event)">
+      <div class="entry-grid">
+        <div class="field field-full">
+          <label for="approvalNumberInput">رقم الموافقة *</label>
+          <input type="text" id="approvalNumberInput" required placeholder="مثال: 1045 أو HB-2026-001" />
+        </div>
+
+        <div class="field">
+          <label for="vehicleType">نوع المركبة *</label>
+          <select id="vehicleType" required>
+            <option value="">-- اختر نوع المركبة --</option>
+            <option value="دينة">دينة</option>
+            <option value="هايلوكس">هايلوكس</option>
+            <option value="بابور">بابور</option>
+            <option value="لوري">لوري</option>
+            <option value="دباب">دباب</option>
+            <option value="باص">باص</option>
+            <option value="سيارة نقل صغيرة">سيارة نقل صغيرة</option>
+            <option value="قاطرة ومقطورة">قاطرة ومقطورة</option>
+            <option value="شاحنة متوسطة">شاحنة متوسطة</option>
+            <option value="شاحنة كبيرة">شاحنة كبيرة</option>
+            <option value="شاص">شاص</option>
+            <option value="فان نقل">فان نقل</option>
+            <option value="مركبة أخرى">مركبة أخرى</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="approvalDate">تاريخ الموافقة *</label>
+          <input type="date" id="approvalDate" required />
+        </div>
+      </div>
+
+      <div class="cargo-box">
+        <div class="cargo-box-top">
+          <h3>تفاصيل الحمولة الذكية (نظام مختلط — جميع الفواكه)</h3>
+          <button type="button" class="btn btn-plum btn-sm" onclick="addCargoRow()">+ إضافة صنف</button>
+        </div>
+
+        <div class="templates-bar">
+          <span class="templates-title">قوالب الحمولات المختلطة الجاهزة:</span>
+          <div class="templates-list">
+            <button type="button" class="template-btn" onclick="applyMixPreset(['شمام', 'حبحب'])">شمام + حبحب</button>
+            <button type="button" class="template-btn" onclick="applyMixPreset(['شمام', 'مانجو'])">شمام + مانجو</button>
+            <button type="button" class="template-btn" onclick="applyMixPreset(['حبحب', 'مانجو'])">حبحب + مانجو</button>
+            <button type="button" class="template-btn" onclick="applyMixPreset(['شمام', 'حبحب', 'مانجو'])">شمام + حبحب + مانجو</button>
+            <button type="button" class="template-btn" onclick="applyMixPreset(['موز', 'بابايا', 'مانجو'])">موز + بابايا + مانجو</button>
+            <button type="button" class="template-btn" onclick="applyMixPreset(['جوافة', 'رمان', 'عنب'])">جوافة + رمان + عنب</button>
+            <button type="button" class="template-btn" onclick="applyMixPreset(['برتقال', 'يوسفي', 'ليمون'])">برتقال + يوسفي + ليمون</button>
+          </div>
+        </div>
+
+        <div class="fruits-panel">
+          <div class="fruits-panel-head">
+            <span>إضافة سريعة لأي فاكهة من القائمة الكاملة (اضغط لإضافة أو إزالة):</span>
+            <input type="search" id="fruitChipSearch" class="fruit-search" placeholder="ابحث عن فاكهة..." oninput="renderFruitChips()" />
+          </div>
+          <div class="fruits-chips" id="fruitsChipsGrid"></div>
+        </div>
+
+        <div class="cargo-rows" id="cargoRowsContainer" oninput="updateLiveMixPreview(); renderFruitChips();" onchange="updateLiveMixPreview(); renderFruitChips();"></div>
+
+        <div class="live-mix-bar" id="liveMixPreview">
+          <span>تصنيف الحمولة الحالية:</span>
+          <span id="liveMixBadgeText">صنف مفرد</span>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="submit" class="btn">حفظ الموافقة</button>
+          <button type="button" class="btn btn-sapphire btn-sm" onclick="resetApprovalForm()">تفريغ النموذج</button>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <section class="card" id="dashboardSection">
+    <div class="section-head">
+      <div>
+        <h2>ثانياً: لوحة القيادة والتقارير الدورية ورفع التقارير</h2>
+        <p>اختر نوع التقرير (يومي، أسبوعي، شهري، ربعي، نصفي، سنوي) أو ارفع ملف/بيان تقرير مباشرة</p>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;" class="no-print">
+        <button type="button" class="btn btn-plum btn-sm" onclick="exportPeriodicExcel()">تصدير Excel للتقرير</button>
+        <button type="button" class="btn btn-sm" onclick="printStatsReport()">طباعة التقرير</button>
+      </div>
+    </div>
+
+    <div class="period-tabs no-print" role="tablist" aria-label="أنواع التقارير الدورية">
+      <button type="button" class="period-tab-btn active" data-period="daily" onclick="selectReportPeriod('daily', this)">تقرير يومي</button>
+      <button type="button" class="period-tab-btn" data-period="weekly" onclick="selectReportPeriod('weekly', this)">تقرير أسبوعي</button>
+      <button type="button" class="period-tab-btn" data-period="monthly" onclick="selectReportPeriod('monthly', this)">تقرير شهري</button>
+      <button type="button" class="period-tab-btn" data-period="quarterly" onclick="selectReportPeriod('quarterly', this)">تقرير ربعي</button>
+      <button type="button" class="period-tab-btn" data-period="semiannual" onclick="selectReportPeriod('semiannual', this)">تقرير نصفي</button>
+      <button type="button" class="period-tab-btn" data-period="annual" onclick="selectReportPeriod('annual', this)">تقرير سنوي</button>
+    </div>
+
+    <div class="period-controls-box no-print">
+      <div class="period-controls-grid" id="periodControlsGrid"></div>
+    </div>
+
+    <div class="period-summary-banner" id="periodSummaryBanner">
+      <div>
+        <div class="period-badge-title" id="periodActiveTitle">تقرير يومي</div>
+        <div class="period-range-text" id="periodActiveRange">الفترة الزمنية: --</div>
+      </div>
+      <span class="status-pill" id="periodRecordsPill">0 موافقة في الفترة</span>
+    </div>
+
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="mix-panel">
+      <div class="mix-panel-head">
+        <h3>قوالب تحليل الحمولات المختلطة (ضمن الفترة المحددة)</h3>
+        <button type="button" class="btn btn-plum btn-sm no-print" onclick="clearMixFilter()">إلغاء الفرز</button>
+      </div>
+      <div class="mix-grid" id="mixGrid"></div>
+    </div>
+
+    <div class="focus-grid" id="focusGrid"></div>
+
+    <div class="cum-section">
+      <h3>إجمالي كميات كل محصول بشكل تراكمي (ضمن الفترة المحددة)</h3>
+      <div class="cum-grid" id="cumulativeGrid"></div>
+    </div>
+
+    <div class="upload-report-box no-print" id="uploadReportSection">
+      <div class="upload-report-head">
+        <h3>رفع تقرير جديد (يومي / أسبوعي / شهري / ربعي / نصفي / سنوي)</h3>
+        <span class="status-pill" id="uploadedCountPill">0 تقرير مرفوع</span>
+      </div>
+
+      <form id="uploadReportForm" onsubmit="handleUploadReport(event)">
+        <div class="entry-grid">
+          <div class="field">
+            <label for="uploadReportType">نوع التقرير المرفوع *</label>
+            <select id="uploadReportType" required>
+              <option value="تقرير يومي">تقرير يومي</option>
+              <option value="تقرير أسبوعي">تقرير أسبوعي</option>
+              <option value="تقرير شهري">تقرير شهري</option>
+              <option value="تقرير ربعي">تقرير ربعي</option>
+              <option value="تقرير نصفي">تقرير نصفي</option>
+              <option value="تقرير سنوي">تقرير سنوي</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="uploadReportDate">تاريخ التقرير *</label>
+            <input type="date" id="uploadReportDate" required />
+          </div>
+
+          <div class="field field-full">
+            <label for="uploadReportTitle">عنوان / مرجع التقرير *</label>
+            <input type="text" id="uploadReportTitle" required placeholder="مثال: تقرير حركة الشمام والحبحب — الأسبوع الأول" />
+          </div>
+
+          <div class="field field-full">
+            <label for="uploadReportFile">إرفاق ملف تقرير (اختياري: Excel / CSV / PDF / صورة / نص)</label>
+            <input type="file" id="uploadReportFile" accept=".xlsx,.xls,.csv,.pdf,.txt,.json,.png,.jpg,.jpeg" />
+          </div>
+
+          <div class="field field-full">
+            <label for="uploadReportNotes">ملخص أو بيانات التقرير المرفوع *</label>
+            <textarea id="uploadReportNotes" required placeholder="اكتب ملخص التقرير أو الصق البيانات أو الملاحظات الميدانية..."></textarea>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="submit" class="btn btn-sapphire">رفع وحفظ التقرير</button>
+          <button type="button" class="btn btn-sm" onclick="attachCurrentPeriodSnapshotToUpload()">إدراج ملخص الفترة الحالية تلقائياً</button>
+        </div>
+      </form>
+
+      <div class="uploaded-reports-list" id="uploadedReportsList"></div>
+    </div>
+  </section>
+
+  <section class="card" id="recordsSection">
+    <div class="section-head">
+      <div>
+        <h2>ثالثاً: جدول السجلات والفرز المتقدم</h2>
+        <p>يعرض السجلات ضمن التقرير الدوري المختار مع إمكانية البحث برقم الموافقة أو الفرز حسب المركبة أو الصنف</p>
+      </div>
+      <button type="button" class="btn btn-sm no-print" onclick="clearAllFilters()">إعادة ضبط الفلاتر</button>
+    </div>
+
+    <div class="filters-grid no-print">
+      <div class="field">
+        <label for="filterApprovalNo">بحث برقم الموافقة</label>
+        <input type="search" id="filterApprovalNo" placeholder="اكتب رقم الموافقة للبحث..." oninput="renderRecordsTable()" />
+      </div>
+
+      <div class="field">
+        <label for="filterVehicle">نوع المركبة</label>
+        <select id="filterVehicle" onchange="renderRecordsTable()">
+          <option value="">كل المركبات</option>
+          <option value="دينة">دينة</option>
+          <option value="هايلوكس">هايلوكس</option>
+          <option value="بابور">بابور</option>
+          <option value="لوري">لوري</option>
+          <option value="دباب">دباب</option>
+          <option value="باص">باص</option>
+          <option value="سيارة نقل صغيرة">سيارة نقل صغيرة</option>
+          <option value="قاطرة ومقطورة">قاطرة ومقطورة</option>
+          <option value="شاحنة متوسطة">شاحنة متوسطة</option>
+          <option value="شاحنة كبيرة">شاحنة كبيرة</option>
+          <option value="شاص">شاص</option>
+          <option value="فان نقل">فان نقل</option>
+          <option value="مركبة أخرى">مركبة أخرى</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="filterCrop">الفاكهة / المحصول</label>
+        <select id="filterCrop" onchange="renderRecordsTable()">
+          <option value="">كل الفواكه والمحاصيل</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="filterPackaging">نوع التعبئة</label>
+        <select id="filterPackaging" onchange="renderRecordsTable()">
+          <option value="">كل أنواع التعبئة</option>
+          <option value="كرتون">كرتون</option>
+          <option value="بسلة">بسلة</option>
+          <option value="بابور/سائب">بابور/سائب</option>
+        </select>
+      </div>
+
+      <div class="field field-full" style="grid-column: 1 / -1;">
+        <label for="filterMix">الحمولات المختلطة</label>
+        <select id="filterMix" onchange="renderRecordsTable()">
+          <option value="">كل الموافقات</option>
+          <option value="any_multi">أي حمولة متعددة (2 فأكثر)</option>
+          <option value="shamam_habhab">شمام + حبحب معاً</option>
+          <option value="shamam_mango">شمام + مانجو معاً</option>
+          <option value="habhab_mango">حبحب + مانجو معاً</option>
+          <option value="triple_all">شمام + حبحب + مانجو معاً</option>
+          <option value="single_crop">صنف واحد فقط</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-meta">
+      <span id="recordsCountLabel">عدد الموافقات المعروضة: 0</span>
+      <span id="filteredCargoSummary"></span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>رقم الموافقة</th>
+            <th>التاريخ</th>
+            <th>نوع المركبة</th>
+            <th>تفاصيل الحمولة ونوع الخلطة</th>
+            <th>إجمالي الكميات</th>
+            <th class="no-print">الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="approvalsTbody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="voucherModal" onclick="if(event.target===this) closeVoucherModal()">
+  <div class="modal-card">
+    <div id="voucherContent"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;" class="no-print">
+      <button type="button" class="btn" onclick="printSingleVoucher()">طباعة هذه الموافقة</button>
+      <button type="button" class="btn btn-plum btn-sm" onclick="closeVoucherModal()">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toastEl"></div>
+
+<script>
+const STORAGE_KEY = "BAJIL_HALQ_APPROVALS_V7";
+const UPLOADED_REPORTS_KEY = "BAJIL_HALQ_UPLOADED_REPORTS_V8";
+const RIGHT_LOGO_URI = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnR3JhZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZjdmYmY4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2U4ZjNlYyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ29sZEdyYWQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Q4YTMyZSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM5ZTZkMDkiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSIyMzIiIGhlaWdodD0iMjMyIiByeD0iMjgiIGZpbGw9InVybCgjYmdHcmFkKSIgc3Ryb2tlPSJ1cmwoI2dvbGRHcmFkKSIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPHJlY3QgeD0iMTQiIHk9IjE0IiB3aWR0aD0iMjEyIiBoZWlnaHQ9IjIxMiIgcng9IjIwIiBmaWxsPSJub25lIiBzdHJva2U9IiMwYTVjMzYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iNiA0Ii8+CiAgPHRleHQgeD0iMTIwIiB5PSI0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlRhaG9tYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMTEyNDVhIj7Yp9mE2KzZhdmH2YjYsdmK2Kkg2KfZhNmK2YXZhtmK2Kk8L3RleHQ+CiAgPHRleHQgeD0iMTIwIiB5PSI2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlRhaG9tYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIuNSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwYTVjMzYiPtmI2LLYp9ix2Kkg2KfZhNiy2LHYp9i52Kkg2YjYp9mE2KvYsdmI2Kkg2KfZhNiz2YXZg9mK2Kk8L3RleHQ+CiAgPGxpbmUgeDE9IjM2IiB5MT0iNzYiIHgyPSIyMDQiIHkyPSI3NiIgc3Ryb2tlPSIjYzk5NjI4IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSIxMjAiIHk9Ijk4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iVGFob21hLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMy41IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzEwMjExOCI+2KfZhNmH2YrYptipINin2YTYudin2YXYqSDZhNiq2LfZiNmK2LEg2KrZh9in2YXYqTwvdGV4dD4KICA8dGV4dCB4PSIxMjAiIHk9IjEyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlRhaG9tYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMGE1YzM2Ij7Ypdiv2KfYsdipINin2YTYtNik2YjZhiDYp9mE2LLYsdin2LnZitipPC90ZXh0PgogIDx0ZXh0IHg9IjEyMCIgeT0iMTQxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iVGFob21hLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMS41IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzEwMjExOCI+2KfZhNiq2K7Yt9mK2Lcg2YjYp9mE2YXYqtin2KjYudipINmI2KfZhNiq2YLZitmK2YU8L3RleHQ+CiAgPGxpbmUgeDE9IjQ4IiB5MT0iMTUzIiB4Mj0iMTkyIiB5Mj0iMTUzIiBzdHJva2U9IiMwYTVjMzYiIHN0cm9rZS13aWR0aD0iMS41IiBvcGFjaXR5PSIwLjUiLz4KICA8dGV4dCB4PSIxMjAiIHk9IjE3NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlRhaG9tYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjM2MxODU0Ij7Yp9mE2YXZhti32YLYqSDYp9mE2LLYsdin2LnZitipINin2YTZiNiz2LfZiTwvdGV4dD4KICA8dGV4dCB4PSIxMjAiIHk9IjE5OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlRhaG9tYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIuNSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwYTVjMzYiPtmC2LPZhSDYp9mE2KXYsdi02KfYryDYp9mE2LLYsdin2LnZiiDZiNin2YTYqtiv2LHZitioPC90ZXh0Pgo8L3N2Zz4=";
+const LEFT_LOGO_URI = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9IndhdGVyRHJvcCIgY3g9IjM4JSIgY3k9IjMyJSIgcj0iNjglIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzZlYzZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjU1JSIgc3RvcC1jb2xvcj0iIzE5NzZkMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwYTM4NzUiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InJpbmdHb2xkIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZmYwYjMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiNkNGEwMjQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjOGY2MzA2Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJjYW5hbEdyYWQiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzIxOTZmMyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwYjNjNzgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxjaXJjbGUgY3g9IjEyMCIgY3k9IjEyMCIgcj0iMTE0IiBmaWxsPSIjMGIxMTE2IiBzdHJva2U9InVybCgjcmluZ0dvbGQpIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMjAiIHI9IjEwNSIgZmlsbD0iI2ZiZjNjZiIvPgogIDxjaXJjbGUgY3g9IjEyMCIgY3k9IjEyMCIgcj0iODAiIGZpbGw9IiNlZWY2ZmIiIHN0cm9rZT0iIzZkNTgyNyIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTY4IDE2OCBRNzIgMTM1IDY2IDEwNSIgc3Ryb2tlPSIjNWQ0MDM3IiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNNjYgMTA1IFE0NiA5MiAzNCAxMDggUTUwIDEwNSA2NiAxMDUgWiIgZmlsbD0iIzFiN2EzOCIvPgogIDxwYXRoIGQ9Ik02NiAxMDUgUTU4IDgwIDQyIDg0IFE1NiA5MiA2NiAxMDUgWiIgZmlsbD0iIzI1OTQ0NiIvPgogIDxwYXRoIGQ9Ik02NiAxMDUgUTg0IDgyIDEwMiA5MiBRODIgOTYgNjYgMTA1IFoiIGZpbGw9IiMxYjdhMzgiLz4KICA8cGF0aCBkPSJNNjYgMTA1IFE4OCAxMDIgOTggMTE4IFE4MiAxMTAgNjYgMTA1IFoiIGZpbGw9IiMyNTk0NDYiLz4KICA8cGF0aCBkPSJNODQgMTY4IEw4OCAxMzQgTTg4IDE0NCBMNzggMTM2IE04OCAxNDQgTDk4IDEzNiBNODggMTU0IEw3NyAxNDggTTg4IDE1NCBMOTkgMTQ4IiBzdHJva2U9IiMyZTdkMzIiIHN0cm9rZS13aWR0aD0iMi41IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMTIwIDQ0IEMxMjAgNDQgMTA0IDY2IDEwNCA3NiBDMTA0IDg1IDExMSA5MiAxMjAgOTIgQzEyOSA5MiAxMzYgODUgMTM2IDc2IEMxMzYgNjYgMTIwIDQ0IDEyMCA0NCBaIiBmaWxsPSJ1cmwoI3dhdGVyRHJvcCkiLz4KICA8cGF0aCBkPSJNMTIwIDkwIEMxMjAgOTAgOTUgMTIwIDk1IDEzNiBDOTUgMTUwIDEwNiAxNjEgMTIwIDE2MSBDMTM0IDE2MSAxNDUgMTUwIDE0NSAxMzYgQzE0NSAxMjAgMTIwIDkwIDEyMCA5MCBaIiBmaWxsPSJ1cmwoI3dhdGVyRHJvcCkiLz4KICA8ZWxsaXBzZSBjeD0iMTY0IiBjeT0iMTQ0IiByeD0iMTgiIHJ5PSIxMSIgZmlsbD0iIzhkNTgyOCIvPgogIDxwYXRoIGQ9Ik0xNDggMTM4IEwxMzggMTM0IEwxNDAgMTQ0IEwxNDggMTQ1IFoiIGZpbGw9IiM4ZDU4MjgiLz4KICA8cGF0aCBkPSJNMTUzIDE1MyBMMTUyIDE2NiBNMTYwIDE1NCBMMTYwIDE2NiBNMTcxIDE1NCBMMTcxIDE2NiBNMTc3IDE1MyBMMTc4IDE2NiIgc3Ryb2tlPSIjNWQzYTE4IiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDxyZWN0IHg9Ijg2IiB5PSIxNjQiIHdpZHRoPSI2OCIgaGVpZ2h0PSI4IiBmaWxsPSIjNTQ2ZTdhIiByeD0iMiIvPgogIDxwb2x5Z29uIHBvaW50cz0iMTA0LDE3MiAxMzYsMTcyIDE1MiwxOTkgODgsMTk5IiBmaWxsPSJ1cmwoI2NhbmFsR3JhZCkiLz4KICA8dGV4dCB4PSIxMjAiIHk9IjI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iVGFob21hLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwYTZiMmIiPtin2YTZh9mK2KbYqSDYp9mE2LnYp9mF2Kkg2YTYqti32YjZitixINiq2YfYp9mF2Kk8L3RleHQ+CiAgPHRleHQgeD0iMTIwIiB5PSIyMTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMS41IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzBhNmIyYiI+VGloYW1hIERldmVsb3BtZW50IEF1dGhvcml0eTwvdGV4dD4KPC9zdmc+";
+
+const PERIOD_LABELS = {
+  daily: "تقرير يومي",
+  weekly: "تقرير أسبوعي",
+  monthly: "تقرير شهري",
+  quarterly: "تقرير ربعي",
+  semiannual: "تقرير نصفي",
+  annual: "تقرير سنوي"
+};
+
+let activePeriodType = "daily";
+
+function setupInstallability() {
+  const appleIcon = document.getElementById("appleIconLink");
+  if (appleIcon) appleIcon.href = LEFT_LOGO_URI;
+
+  const manifestObj = {
+    name: "موافقات سوق حلقة باجل — هيئة تطوير تهامة",
+    short_name: "موافقات حلقة باجل",
+    start_url: "./",
+    scope: "./",
+    display: "standalone",
+    orientation: "portrait",
+    background_color: "#dff2e5",
+    theme_color: "#0a5c36",
+    dir: "rtl",
+    lang: "ar",
+    icons: [
+      {
+        src: LEFT_LOGO_URI,
+        sizes: "240x240",
+        type: "image/svg+xml",
+        purpose: "any"
+      },
+      {
+        src: RIGHT_LOGO_URI,
+        sizes: "240x240",
+        type: "image/svg+xml",
+        purpose: "any"
+      }
+    ]
+  };
+
+  const manifestLink = document.getElementById("pwaManifestLink");
+  if (manifestLink) {
+    const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+    manifestLink.href = URL.createObjectURL(blob);
+  }
+
+  if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost")) {
+    const swCode = `
+      const CACHE_NAME = "bajil-halq-v8";
+      self.addEventListener("install", e => {
+        e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(["./"])).catch(() => {}));
+        self.skipWaiting();
+      });
+      self.addEventListener("activate", e => {
+        e.waitUntil(self.clients.claim());
+      });
+      self.addEventListener("fetch", e => {
+        if (e.request.method !== "GET") return;
+        e.respondWith(
+          caches.match(e.request).then(cached => cached || fetch(e.request).catch(() => cached))
+        );
+      });
+    `;
+    const swBlob = new Blob([swCode], { type: "application/javascript" });
+    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+  }
+}
+
+let deferredInstallPrompt = null;
+
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const btn = document.getElementById("installAppBtn");
+  if (btn) btn.style.display = "inline-flex";
+});
+
+function triggerInstallApp() {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then(() => {
+      deferredInstallPrompt = null;
+      const btn = document.getElementById("installAppBtn");
+      if (btn) btn.style.display = "none";
+    });
+  } else {
+    showToast("افتح قائمة المتصفح في الهاتف واختر: تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية");
+  }
+}
+
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  const btn = document.getElementById("installAppBtn");
+  if (btn) btn.style.display = "none";
+  showToast("تم تثبيت البرنامج على الهاتف بنجاح");
+});
+
+const ALL_FRUITS = [
+  "شمام", "حبحب", "مانجو", "موز", "جوافة", "بابايا", "تمر", "رطب", "بلح",
+  "عنب", "رمان", "تين", "تين شوكي", "برتقال", "يوسفي", "ليمون", "ليمون حامض",
+  "جريب فروت", "نارنج", "كباد", "بوملي", "تفاح", "كمثرى", "خوخ", "مشمش",
+  "برقوق", "بخارى", "كرز", "سفرجل", "نكتارين", "بطيخ", "بطيخ أصفر", "قاوون",
+  "فراولة", "توت", "توت أزرق", "توت أسود", "توت بري", "أناناس", "كيوي", "أفوكادو",
+  "قشطة", "جوز الهند", "نارجيل", "تمر هندي", "حمر", "نبق", "سدر", "عنبروت",
+  "ليتشي", "رامبوتان", "فاكهة التنين", "باشن فروت", "كاكا", "خرما", "زيتون",
+  "لوز أخضر", "فستق أخضر", "جوز", "كستناء", "صبير"
+];
+
+const OTHER_CROPS = [
+  "طماطم", "خيار", "بصل", "بطاطس", "جزر", "فلفل", "باذنجان", "كوسة",
+  "بامية", "ملوخية", "فاصوليا", "ذرة", "سمسم"
+];
+
+const PACKAGING_LIST = ["كرتون", "بسلة", "بابور/سائب"];
+
+const ACCENT_PALETTES = {
+  emerald: { primary: "#0a5c36", bright: "#107a48", dark: "#063d23", ring: "#1b8a4b", label: "النمط الأول" },
+  plum: { primary: "#471c63", bright: "#5d2680", dark: "#2b0f3d", ring: "#1b8a4b", label: "النمط الثاني" },
+  sapphire: { primary: "#123d75", bright: "#19529c", dark: "#092345", ring: "#1b8a4b", label: "النمط الثالث" },
+  crimson: { primary: "#6e162b", bright: "#8c1e39", dark: "#420b18", ring: "#1b8a4b", label: "النمط الرابع" }
+};
+
+function setRoyalAccent(key, btnEl) {
+  const pal = ACCENT_PALETTES[key];
+  if (!pal) return;
+  document.documentElement.style.setProperty("--royal-emerald", pal.primary);
+  document.documentElement.style.setProperty("--royal-emerald-bright", pal.bright);
+  document.documentElement.style.setProperty("--royal-emerald-dark", pal.dark);
+  document.documentElement.style.setProperty("--field-ring", pal.ring);
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute("content", pal.primary);
+  document.querySelectorAll(".theme-pill-btn").forEach(b => b.classList.remove("active"));
+  if (btnEl) btnEl.classList.add("active");
+  showToast("تم التبديل إلى: " + pal.label);
+}
+
+function getTodayDate() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function formatIsoDate(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function loadApprovals() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("BAJIL_HALQ_APPROVALS_V6") || localStorage.getItem("BAJIL_HALQ_APPROVALS_V5");
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (err) {
+    return [];
+  }
+}
+
+function loadUploadedReports() {
+  try {
+    const raw = localStorage.getItem(UPLOADED_REPORTS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (err) {
+    return [];
+  }
+}
+
+let approvals = loadApprovals();
+let uploadedReports = loadUploadedReports();
+
+function saveApprovals(toastMessage) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(approvals));
+  renderDashboard();
+  renderRecordsTable();
+  if (toastMessage) showToast(toastMessage);
+}
+
+function saveUploadedReports(toastMessage) {
+  localStorage.setItem(UPLOADED_REPORTS_KEY, JSON.stringify(uploadedReports));
+  renderUploadedReportsList();
+  if (toastMessage) showToast(toastMessage);
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toastEl");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove("show"), 2700);
+}
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderPeriodControls() {
+  const grid = document.getElementById("periodControlsGrid");
+  const today = getTodayDate();
+  const curYear = new Date().getFullYear();
+  const curMonth = `${curYear}-${String(new Date().getMonth() + 1).padStart(2, "0")}`;
+  const curQuarter = Math.floor(new Date().getMonth() / 3) + 1;
+  const curHalf = new Date().getMonth() < 6 ? "H1" : "H2";
+
+  if (activePeriodType === "daily") {
+    grid.innerHTML = `
+      <div class="field">
+        <label for="periodDayInput">تاريخ التقرير اليومي</label>
+        <input type="date" id="periodDayInput" value="${today}" onchange="onPeriodParamChange()" />
+      </div>
+      <div class="field">
+        <label>نطاق التقرير</label>
+        <input type="text" readonly value="يوم واحد محدد" />
+      </div>
+      <div class="field">
+        <button type="button" class="btn btn-sm" onclick="document.getElementById('periodDayInput').value='${today}'; onPeriodParamChange();">اليوم الحالي</button>
+      </div>
+    `;
+  } else if (activePeriodType === "weekly") {
+    grid.innerHTML = `
+      <div class="field">
+        <label for="periodWeekStartInput">تاريخ بداية الأسبوع (7 أيام)</label>
+        <input type="date" id="periodWeekStartInput" value="${today}" onchange="onPeriodParamChange()" />
+      </div>
+      <div class="field">
+        <label>مدة الفترة</label>
+        <input type="text" readonly value="7 أيام متتالية" />
+      </div>
+      <div class="field">
+        <button type="button" class="btn btn-sm" onclick="document.getElementById('periodWeekStartInput').value='${today}'; onPeriodParamChange();">أسبوع اليوم</button>
+      </div>
+    `;
+  } else if (activePeriodType === "monthly") {
+    grid.innerHTML = `
+      <div class="field">
+        <label for="periodMonthInput">شهر التقرير</label>
+        <input type="month" id="periodMonthInput" value="${curMonth}" onchange="onPeriodParamChange()" />
+      </div>
+      <div class="field">
+        <label>مدة الفترة</label>
+        <input type="text" readonly value="شهر ميلادي كامل" />
+      </div>
+      <div class="field">
+        <button type="button" class="btn btn-sm" onclick="document.getElementById('periodMonthInput').value='${curMonth}'; onPeriodParamChange();">الشهر الحالي</button>
+      </div>
+    `;
+  } else if (activePeriodType === "quarterly") {
+    grid.innerHTML = `
+      <div class="field">
+        <label for="periodQuarterSelect">الربع السنوي</label>
+        <select id="periodQuarterSelect" onchange="onPeriodParamChange()">
+          <option value="Q1" ${curQuarter === 1 ? "selected" : ""}>الربع الأول (يناير - مارس)</option>
+          <option value="Q2" ${curQuarter === 2 ? "selected" : ""}>الربع الثاني (أبريل - يونيو)</option>
+          <option value="Q3" ${curQuarter === 3 ? "selected" : ""}>الربع الثالث (يوليو - سبتمبر)</option>
+          <option value="Q4" ${curQuarter === 4 ? "selected" : ""}>الربع الرابع (أكتوبر - ديسمبر)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="periodYearInput">السنة</label>
+        <input type="number" id="periodYearInput" min="2000" max="2099" value="${curYear}" onchange="onPeriodParamChange()" />
+      </div>
+      <div class="field">
+        <button type="button" class="btn btn-sm" onclick="document.getElementById('periodYearInput').value=${curYear}; onPeriodParamChange();">السنة الحالية</button>
+      </div>
+    `;
+  } else if (activePeriodType === "semiannual") {
+    grid.innerHTML = `
+      <div class="field">
+        <label for="periodHalfSelect">النصف السنوي</label>
+        <select id="periodHalfSelect" onchange="onPeriodParamChange()">
+          <option value="H1" ${curHalf === "H1" ? "selected" : ""}>النصف الأول (يناير - يونيو)</option>
+          <option value="H2" ${curHalf === "H2" ? "selected" : ""}>النصف الثاني (يوليو - ديسمبر)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="periodYearInput">السنة</label>
+        <input type="number" id="periodYearInput" min="2000" max="2099" value="${curYear}" onchange="onPeriodParamChange()" />
+      </div>
+      <div class="field">
+        <button type="button" class="btn btn-sm" onclick="document.getElementById('periodYearInput').value=${curYear}; onPeriodParamChange();">السنة الحالية</button>
+      </div>
+    `;
+  } else {
+    grid.innerHTML = `
+      <div class="field">
+        <label for="periodYearInput">سنة التقرير السنوي</label>
+        <input type="number" id="periodYearInput" min="2000" max="2099" value="${curYear}" onchange="onPeriodParamChange()" />
+      </div>
+      <div class="field">
+        <label>نطاق التقرير</label>
+        <input type="text" readonly value="سنة كاملة (يناير - ديسمبر)" />
+      </div>
+      <div class="field">
+        <button type="button" class="btn btn-sm" onclick="document.getElementById('periodYearInput').value=${curYear}; onPeriodParamChange();">السنة الحالية</button>
+      </div>
+    `;
+  }
+  updatePeriodBannerText();
+}
+
+function getActivePeriodRange() {
+  const today = getTodayDate();
+  const curYear = new Date().getFullYear();
+
+  if (activePeriodType === "daily") {
+    const d = document.getElementById("periodDayInput")?.value || today;
+    return { startDate: d, endDate: d, label: `التاريخ: ${d}` };
+  }
+  if (activePeriodType === "weekly") {
+    const startStr = document.getElementById("periodWeekStartInput")?.value || today;
+    const parts = startStr.split("-").map(Number);
+    const startObj = new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
+    const endObj = new Date(startObj);
+    endObj.setDate(startObj.getDate() + 6);
+    const endStr = formatIsoDate(endObj);
+    return { startDate: startStr, endDate: endStr, label: `من ${startStr} إلى ${endStr}` };
+  }
+  if (activePeriodType === "monthly") {
+    const mVal = document.getElementById("periodMonthInput")?.value || today.slice(0, 7);
+    const [yStr, mStr] = mVal.split("-");
+    const y = Number(yStr) || curYear;
+    const m = Number(mStr) || 1;
+    const startStr = `${y}-${String(m).padStart(2, "0")}-01`;
+    const lastDay = new Date(y, m, 0).getDate();
+    const endStr = `${y}-${String(m).padStart(2, "0")}-${String(lastDay).padStart(2, "0")}`;
+    return { startDate: startStr, endDate: endStr, label: `الشهر: ${mVal} (${startStr} إلى ${endStr})` };
+  }
+  if (activePeriodType === "quarterly") {
+    const q = document.getElementById("periodQuarterSelect")?.value || "Q1";
+    const y = Number(document.getElementById("periodYearInput")?.value) || curYear;
+    const ranges = {
+      Q1: [`${y}-01-01`, `${y}-03-31`, `الربع الأول ${y}`],
+      Q2: [`${y}-04-01`, `${y}-06-30`, `الربع الثاني ${y}`],
+      Q3: [`${y}-07-01`, `${y}-09-30`, `الربع الثالث ${y}`],
+      Q4: [`${y}-10-01`, `${y}-12-31`, `الربع الرابع ${y}`]
+    };
+    const r = ranges[q] || ranges.Q1;
+    return { startDate: r[0], endDate: r[1], label: `${r[2]} (${r[0]} إلى ${r[1]})` };
+  }
+  if (activePeriodType === "semiannual") {
+    const h = document.getElementById("periodHalfSelect")?.value || "H1";
+    const y = Number(document.getElementById("periodYearInput")?.value) || curYear;
+    if (h === "H2") {
+      return { startDate: `${y}-07-01`, endDate: `${y}-12-31`, label: `النصف الثاني ${y} (${y}-07-01 إلى ${y}-12-31)` };
+    }
+    return { startDate: `${y}-01-01`, endDate: `${y}-06-30`, label: `النصف الأول ${y} (${y}-01-01 إلى ${y}-06-30)` };
+  }
+  const y = Number(document.getElementById("periodYearInput")?.value) || curYear;
+  return { startDate: `${y}-01-01`, endDate: `${y}-12-31`, label: `السنة الكاملة ${y} (${y}-01-01 إلى ${y}-12-31)` };
+}
+
+function getApprovalsInActivePeriod() {
+  const range = getActivePeriodRange();
+  return approvals.filter(rec => {
+    const d = rec.approvalDate || "";
+    if (!d) return false;
+    return d >= range.startDate && d <= range.endDate;
+  });
+}
+
+function updatePeriodBannerText() {
+  const range = getActivePeriodRange();
+  const count = getApprovalsInActivePeriod().length;
+  const titleEl = document.getElementById("periodActiveTitle");
+  const rangeEl = document.getElementById("periodActiveRange");
+  const pillEl = document.getElementById("periodRecordsPill");
+  if (titleEl) titleEl.textContent = PERIOD_LABELS[activePeriodType] || "تقرير دوري";
+  if (rangeEl) rangeEl.textContent = `الفترة الزمنية: ${range.label}`;
+  if (pillEl) pillEl.textContent = `${count.toLocaleString("ar-YE")} موافقة في الفترة`;
+}
+
+function selectReportPeriod(periodKey, btnEl) {
+  if (!PERIOD_LABELS[periodKey]) return;
+  activePeriodType = periodKey;
+  document.querySelectorAll(".period-tab-btn").forEach(b => b.classList.remove("active"));
+  if (btnEl) btnEl.classList.add("active");
+  renderPeriodControls();
+  renderDashboard();
+  renderRecordsTable();
+  showToast("تم عرض: " + PERIOD_LABELS[periodKey]);
+}
+
+function onPeriodParamChange() {
+  updatePeriodBannerText();
+  renderDashboard();
+  renderRecordsTable();
+}
+
+function buildCropOptionsHtml(selectedCrop) {
+  const fruitOpts = ALL_FRUITS.map(c =>
+    `<option value="${escapeHtml(c)}" ${c === selectedCrop ? "selected" : ""}>${escapeHtml(c)}</option>`
+  ).join("");
+  const otherOpts = OTHER_CROPS.map(c =>
+    `<option value="${escapeHtml(c)}" ${c === selectedCrop ? "selected" : ""}>${escapeHtml(c)}</option>`
+  ).join("");
+  return `
+    <optgroup label="جميع الفواكه (${ALL_FRUITS.length} صنف)">${fruitOpts}</optgroup>
+    <optgroup label="خضروات ومحاصيل أخرى (${OTHER_CROPS.length} صنف)">${otherOpts}</optgroup>
+  `;
+}
+
+function populateCropSelects() {
+  const filterCrop = document.getElementById("filterCrop");
+  if (filterCrop) {
+    const current = filterCrop.value;
+    filterCrop.innerHTML = `<option value="">كل الفواكه والمحاصيل</option>` + buildCropOptionsHtml(current);
+    filterCrop.value = current;
+  }
+}
+
+function getActiveFormCrops() {
+  const rows = Array.from(document.querySelectorAll("#cargoRowsContainer .cargo-row"));
+  return rows.map(r => r.querySelector(".cargo-crop")?.value || "").filter(Boolean);
+}
+
+function renderFruitChips() {
+  const grid = document.getElementById("fruitsChipsGrid");
+  if (!grid) return;
+  const q = (document.getElementById("fruitChipSearch")?.value || "").trim().toLowerCase();
+  const activeSet = new Set(getActiveFormCrops());
+
+  const list = q ? ALL_FRUITS.filter(f => f.toLowerCase().includes(q)) : ALL_FRUITS;
+  if (list.length === 0) {
+    grid.innerHTML = `<span style="font-size:0.82rem;color:var(--muted);">لا توجد فاكهة مطابقة</span>`;
+    return;
+  }
+  grid.innerHTML = list.map(fruit => {
+    const isSel = activeSet.has(fruit);
+    return `<button type="button" class="fruit-chip ${isSel ? "active" : ""}" onclick="toggleFruitInCargo('${escapeHtml(fruit)}')">${isSel ? "✓ " : "+ "}${escapeHtml(fruit)}</button>`;
+  }).join("");
+}
+
+function toggleFruitInCargo(fruitName) {
+  const container = document.getElementById("cargoRowsContainer");
+  const rows = Array.from(container.querySelectorAll(".cargo-row"));
+  const existingRow = rows.find(r => r.querySelector(".cargo-crop")?.value === fruitName);
+
+  if (existingRow) {
+    if (rows.length > 1) {
+      existingRow.remove();
+      updateRemoveButtonsState();
+      updateLiveMixPreview();
+      renderFruitChips();
+      showToast("تمت إزالة " + fruitName);
+    } else {
+      showToast("يجب أن يبقى صنف واحد على الأقل");
+    }
+    return;
+  }
+
+  const defaultPack = fruitName === "مانجو" ? "بسلة" : "كرتون";
+  addCargoRow(fruitName, defaultPack, "");
+  showToast("تمت إضافة " + fruitName);
+}
+
+function createCargoRowElement(defaultCrop = "شمام", defaultPack = "كرتون", defaultQty = "") {
+  const row = document.createElement("div");
+  row.className = "cargo-row";
+
+  const cropOptions = buildCropOptionsHtml(defaultCrop);
+  const packOptions = PACKAGING_LIST.map(p =>
+    `<option value="${escapeHtml(p)}" ${p === defaultPack ? "selected" : ""}>${escapeHtml(p)}</option>`
+  ).join("");
+
+  row.innerHTML = `
+    <div class="field">
+      <label>نوع الفاكهة / المحصول *</label>
+      <select class="cargo-crop" required>${cropOptions}</select>
+    </div>
+    <div class="field">
+      <label>نوع التعبئة *</label>
+      <select class="cargo-pack" required>${packOptions}</select>
+    </div>
+    <div class="field">
+      <label>الكمية *</label>
+      <input type="number" class="cargo-qty" min="0.01" step="any" required value="${escapeHtml(defaultQty)}" placeholder="الكمية" />
+    </div>
+    <div class="remove-wrap">
+      <button type="button" class="btn btn-danger btn-sm" onclick="removeCargoRow(this)">حذف</button>
+    </div>
+  `;
+  return row;
+}
+
+function addCargoRow(defaultCrop = "", defaultPack = "كرتون", defaultQty = "") {
+  const container = document.getElementById("cargoRowsContainer");
+  const used = new Set(getActiveFormCrops());
+  const nextAvail = ALL_FRUITS.find(f => !used.has(f)) || ALL_FRUITS[container.children.length % ALL_FRUITS.length];
+  const chosenCrop = defaultCrop || nextAvail;
+  container.appendChild(createCargoRowElement(chosenCrop, defaultPack, defaultQty));
+  updateRemoveButtonsState();
+  updateLiveMixPreview();
+  renderFruitChips();
+}
+
+function applyMixPreset(cropsArr) {
+  const container = document.getElementById("cargoRowsContainer");
+  container.innerHTML = "";
+  cropsArr.forEach((crop, idx) => {
+    const pack = crop === "مانجو" ? "بسلة" : (idx === 0 ? "كرتون" : "بابور/سائب");
+    container.appendChild(createCargoRowElement(crop, pack, ""));
+  });
+  updateRemoveButtonsState();
+  updateLiveMixPreview();
+  renderFruitChips();
+  showToast("تم تطبيق القالب: " + cropsArr.join(" + "));
+}
+
+function getDistinctCropsFromItems(items) {
+  const set = new Set();
+  (items || []).forEach(it => {
+    if (it && it.crop) set.add(it.crop);
+  });
+  return Array.from(set);
+}
+
+function classifyRecordMix(items) {
+  const distinct = getDistinctCropsFromItems(items);
+  const hasShamam = distinct.includes("شمام");
+  const hasHabhab = distinct.includes("حبحب");
+  const hasMango = distinct.includes("مانجو");
+
+  if (distinct.length > 1) {
+    return {
+      isMulti: true,
+      distinctCrops: distinct,
+      hasShamam,
+      hasHabhab,
+      hasMango,
+      summaryLabel: `حمولة مختلطة (${distinct.join(" + ")})`
+    };
+  }
+  return {
+    isMulti: false,
+    distinctCrops: distinct,
+    hasShamam,
+    hasHabhab,
+    hasMango,
+    summaryLabel: distinct.length === 1 ? `صنف مفرد (${distinct[0]})` : "غير محدد"
+  };
+}
+
+function updateLiveMixPreview() {
+  const badge = document.getElementById("liveMixBadgeText");
+  if (!badge) return;
+  const rows = Array.from(document.querySelectorAll("#cargoRowsContainer .cargo-row"));
+  const items = rows.map(r => ({
+    crop: r.querySelector(".cargo-crop")?.value || "",
+    packaging: r.querySelector(".cargo-pack")?.value || "",
+    qty: Number(r.querySelector(".cargo-qty")?.value) || 0
+  }));
+  badge.textContent = classifyRecordMix(items).summaryLabel;
+}
+
+function removeCargoRow(btn) {
+  const container = document.getElementById("cargoRowsContainer");
+  if (container.children.length <= 1) {
+    showToast("يجب أن تحتوي الموافقة على صنف واحد على الأقل");
+    return;
+  }
+  btn.closest(".cargo-row").remove();
+  updateRemoveButtonsState();
+  updateLiveMixPreview();
+  renderFruitChips();
+}
+
+function updateRemoveButtonsState() {
+  const rows = document.querySelectorAll("#cargoRowsContainer .cargo-row");
+  rows.forEach(r => {
+    const delBtn = r.querySelector(".remove-wrap button");
+    if (delBtn) delBtn.disabled = rows.length === 1;
+  });
+}
+
+function resetApprovalForm() {
+  document.getElementById("approvalForm").reset();
+  document.getElementById("approvalDate").value = getTodayDate();
+  const searchEl = document.getElementById("fruitChipSearch");
+  if (searchEl) searchEl.value = "";
+  const container = document.getElementById("cargoRowsContainer");
+  container.innerHTML = "";
+  addCargoRow("شمام", "كرتون", "");
+}
+
+function handleSaveApproval(event) {
+  event.preventDefault();
+  const voucherNo = document.getElementById("approvalNumberInput").value.trim();
+  const vehicleType = document.getElementById("vehicleType").value.trim();
+  const approvalDate = document.getElementById("approvalDate").value || getTodayDate();
+
+  if (!voucherNo || !vehicleType) {
+    showToast("يرجى إدخال رقم الموافقة واختيار نوع المركبة");
+    return;
+  }
+
+  const rowEls = document.querySelectorAll("#cargoRowsContainer .cargo-row");
+  const items = [];
+
+  for (const r of rowEls) {
+    const crop = r.querySelector(".cargo-crop")?.value?.trim();
+    const packaging = r.querySelector(".cargo-pack")?.value?.trim();
+    const qty = Number(r.querySelector(".cargo-qty")?.value);
+
+    if (!crop || !packaging || !Number.isFinite(qty) || qty <= 0) {
+      showToast("يرجى إدخال الفاكهة والتعبئة وكمية صحيحة أكبر من صفر");
+      return;
+    }
+    items.push({ crop, packaging, qty });
+  }
+
+  approvals.unshift({
+    id: "app_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+    voucherNo,
+    approvalDate,
+    vehicleType,
+    items,
+    createdAt: new Date().toISOString()
+  });
+
+  saveApprovals("تم حفظ الموافقة رقم " + voucherNo);
+  resetApprovalForm();
+}
+
+function deleteApproval(id) {
+  if (!confirm("هل أنت متأكد من حذف هذه الموافقة نهائياً؟")) return;
+  approvals = approvals.filter(a => a.id !== id);
+  saveApprovals("تم حذف الموافقة");
+}
+
+function isBaboorPack(pack) {
+  return pack === "بابور" || pack === "بابور/سائب";
+}
+
+function hasCropWithPack(items, cropName, packMatcher) {
+  return (items || []).some(it => it.crop === cropName && packMatcher(it.packaging));
+}
+
+function computeSmartAnalytics(list) {
+  const totalApprovals = list.length;
+  let multiCropVehicles = 0;
+
+  let shamamAndHabhabTogether = 0;
+  let shamamAndMangoTogether = 0;
+  let habhabAndMangoTogether = 0;
+  let tripleFruitsTogether = 0;
+
+  let shamamHabhabQty = 0;
+  let shamamMangoQty = 0;
+  let habhabMangoQty = 0;
+
+  let shamamCartonCount = 0;
+  let shamamBaboorCount = 0;
+
+  let habhabCartonCount = 0;
+  let habhabBaboorCount = 0;
+
+  let mangoCartonCount = 0;
+  let mangoBasketCount = 0;
+
+  let triplePackComboCount = 0;
+
+  const cumulative = {};
+  const dynamicMixMap = {};
+
+  list.forEach(rec => {
+    const items = rec.items || [];
+    const distinct = getDistinctCropsFromItems(items);
+    const recQty = items.reduce((s, it) => s + (Number(it.qty) || 0), 0);
+
+    if (distinct.length > 1) {
+      multiCropVehicles++;
+      const sortedKey = [...distinct].sort((a, b) => a.localeCompare(b, "ar")).join(" + ");
+      if (!dynamicMixMap[sortedKey]) {
+        dynamicMixMap[sortedKey] = { count: 0, qty: 0 };
+      }
+      dynamicMixMap[sortedKey].count++;
+      dynamicMixMap[sortedKey].qty += recQty;
+    }
+
+    const hasShamam = distinct.includes("شمام");
+    const hasHabhab = distinct.includes("حبحب");
+    const hasMango = distinct.includes("مانجو");
+
+    if (hasShamam && hasHabhab) {
+      shamamAndHabhabTogether++;
+      shamamHabhabQty += recQty;
+    }
+    if (hasShamam && hasMango) {
+      shamamAndMangoTogether++;
+      shamamMangoQty += recQty;
+    }
+    if (hasHabhab && hasMango) {
+      habhabAndMangoTogether++;
+      habhabMangoQty += recQty;
+    }
+    if (hasShamam && hasHabhab && hasMango) {
+      tripleFruitsTogether++;
+    }
+
+    const shamamCarton = hasCropWithPack(items, "شمام", p => p === "كرتون");
+    const shamamBaboor = hasCropWithPack(items, "شمام", isBaboorPack);
+    if (shamamCarton) shamamCartonCount++;
+    if (shamamBaboor) shamamBaboorCount++;
+
+    const habhabCarton = hasCropWithPack(items, "حبحب", p => p === "كرتون");
+    const habhabBaboor = hasCropWithPack(items, "حبحب", isBaboorPack);
+    if (habhabCarton) habhabCartonCount++;
+    if (habhabBaboor) habhabBaboorCount++;
+
+    const mangoCarton = hasCropWithPack(items, "مانجو", p => p === "كرتون");
+    const mangoBasket = hasCropWithPack(items, "مانجو", p => p === "بسلة");
+    if (mangoCarton) mangoCartonCount++;
+    if (mangoBasket) mangoBasketCount++;
+
+    if ((shamamCarton || shamamBaboor) && (mangoCarton || mangoBasket) && (habhabCarton || habhabBaboor)) {
+      triplePackComboCount++;
+    }
+
+    items.forEach(it => {
+      const crop = it.crop || "غير محدد";
+      const pack = it.packaging || "غير محدد";
+      const qty = Number(it.qty) || 0;
+      if (!cumulative[crop]) cumulative[crop] = { total: 0, packs: {} };
+      cumulative[crop].total += qty;
+      cumulative[crop].packs[pack] = (cumulative[crop].packs[pack] || 0) + qty;
+    });
+  });
+
+  return {
+    totalApprovals,
+    multiCropVehicles,
+    shamamAndHabhabTogether,
+    shamamAndMangoTogether,
+    habhabAndMangoTogether,
+    tripleFruitsTogether,
+    shamamHabhabQty,
+    shamamMangoQty,
+    habhabMangoQty,
+    shamamCartonCount,
+    shamamBaboorCount,
+    habhabCartonCount,
+    habhabBaboorCount,
+    mangoCartonCount,
+    mangoBasketCount,
+    triplePackComboCount,
+    cumulative,
+    dynamicMixMap
+  };
+}
+
+function selectMixFilter(mixKey) {
+  const sel = document.getElementById("filterMix");
+  if (!sel) return;
+  sel.value = sel.value === mixKey ? "" : mixKey;
+  renderDashboard();
+  renderRecordsTable();
+  document.getElementById("recordsSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function clearMixFilter() {
+  const sel = document.getElementById("filterMix");
+  if (sel) sel.value = "";
+  renderDashboard();
+  renderRecordsTable();
+}
+
+function renderDashboard() {
+  updatePeriodBannerText();
+  const periodList = getApprovalsInActivePeriod();
+  const s = computeSmartAnalytics(periodList);
+  const activeMix = document.getElementById("filterMix")?.value || "";
+  const pName = PERIOD_LABELS[activePeriodType] || "تقرير دوري";
+
+  document.getElementById("kpiGrid").innerHTML = `
+    <div class="kpi-card">
+      <div class="kpi-title">إجمالي الموافقات (${escapeHtml(pName)})</div>
+      <div class="kpi-num">${s.totalApprovals.toLocaleString("ar-YE")}</div>
+      <div class="kpi-sub">موافقة موثقة ضمن الفترة المختارة</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-title">المركبات ذات الحمولات المختلطة</div>
+      <div class="kpi-num">${s.multiCropVehicles.toLocaleString("ar-YE")}</div>
+      <div class="kpi-sub">مركبات تحمل أكثر من صنف</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-title">شمام وحبحب معاً في نفس الموافقة</div>
+      <div class="kpi-num">${s.shamamAndHabhabTogether.toLocaleString("ar-YE")}</div>
+      <div class="kpi-sub">إجمالي الموافقات التي جمعت الصنفين</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-title">إحصائيات مركبة (شمام + مانجو + حبحب)</div>
+      <div class="kpi-num">${s.triplePackComboCount.toLocaleString("ar-YE")}</div>
+      <div class="kpi-sub">(شمام: كرتون/بابور) + (مانجو: كرتون/بسلة) + (حبحب: كرتون/بابور)</div>
+    </div>
+  `;
+
+  const extraMixesHtml = Object.entries(s.dynamicMixMap)
+    .filter(([key]) => !["حبحب + شمام", "شمام + مانجو", "حبحب + مانجو", "حبحب + شمام + مانجو"].includes(key))
+    .map(([key, info]) => `
+      <div class="mix-template-card" onclick="selectMixFilter('any_multi')">
+        <div class="mix-card-top">
+          <span class="mix-card-title">${escapeHtml(key)}</span>
+          <span class="mix-card-count">${info.count.toLocaleString("ar-YE")}</span>
+        </div>
+        <div class="mix-card-desc">قالب حمولة مختلطة مسجلة</div>
+        <div class="mix-card-sub">إجمالي الكميات: ${info.qty.toLocaleString("ar-YE")}</div>
+      </div>
+    `).join("");
+
+  document.getElementById("mixGrid").innerHTML = `
+    <div class="mix-template-card ${activeMix === "shamam_habhab" ? "active-mix" : ""}" onclick="selectMixFilter('shamam_habhab')">
+      <div class="mix-card-top">
+        <span class="mix-card-title">شمام + حبحب</span>
+        <span class="mix-card-count">${s.shamamAndHabhabTogether.toLocaleString("ar-YE")}</span>
+      </div>
+      <div class="mix-card-desc">مركبات تحمل شمام وحبحب معاً</div>
+      <div class="mix-card-sub">إجمالي الكميات: ${s.shamamHabhabQty.toLocaleString("ar-YE")}</div>
+    </div>
+
+    <div class="mix-template-card ${activeMix === "shamam_mango" ? "active-mix" : ""}" onclick="selectMixFilter('shamam_mango')">
+      <div class="mix-card-top">
+        <span class="mix-card-title">شمام + مانجو</span>
+        <span class="mix-card-count">${s.shamamAndMangoTogether.toLocaleString("ar-YE")}</span>
+      </div>
+      <div class="mix-card-desc">مركبات تحمل شمام ومانجو معاً</div>
+      <div class="mix-card-sub">إجمالي الكميات: ${s.shamamMangoQty.toLocaleString("ar-YE")}</div>
+    </div>
+
+    <div class="mix-template-card ${activeMix === "habhab_mango" ? "active-mix" : ""}" onclick="selectMixFilter('habhab_mango')">
+      <div class="mix-card-top">
+        <span class="mix-card-title">حبحب + مانجو</span>
+        <span class="mix-card-count">${s.habhabAndMangoTogether.toLocaleString("ar-YE")}</span>
+      </div>
+      <div class="mix-card-desc">مركبات تحمل حبحب ومانجو معاً</div>
+      <div class="mix-card-sub">إجمالي الكميات: ${s.habhabMangoQty.toLocaleString("ar-YE")}</div>
+    </div>
+
+    <div class="mix-template-card ${activeMix === "triple_all" ? "active-mix" : ""}" onclick="selectMixFilter('triple_all')">
+      <div class="mix-card-top">
+        <span class="mix-card-title">شمام + حبحب + مانجو</span>
+        <span class="mix-card-count">${s.tripleFruitsTogether.toLocaleString("ar-YE")}</span>
+      </div>
+      <div class="mix-card-desc">مركبات تجمع الأصناف الثلاثة معاً</div>
+      <div class="mix-card-sub">اضغط لفرز هذه الموافقات</div>
+    </div>
+    ${extraMixesHtml}
+  `;
+
+  document.getElementById("focusGrid").innerHTML = `
+    <div class="focus-card">
+      <div class="focus-head">
+        <h3>إحصائيات الشمام</h3>
+        <span class="tag-royal">التعبئة</span>
+      </div>
+      <div class="metric-row">
+        <span>موافقات شمام (كرتون)</span>
+        <span class="metric-badge">${s.shamamCartonCount.toLocaleString("ar-YE")}</span>
+      </div>
+      <div class="metric-row">
+        <span>موافقات شمام (بابور)</span>
+        <span class="metric-badge">${s.shamamBaboorCount.toLocaleString("ar-YE")}</span>
+      </div>
+    </div>
+
+    <div class="focus-card">
+      <div class="focus-head">
+        <h3>إحصائيات الحبحب</h3>
+        <span class="tag-royal">التعبئة</span>
+      </div>
+      <div class="metric-row">
+        <span>موافقات حبحب (كرتون)</span>
+        <span class="metric-badge">${s.habhabCartonCount.toLocaleString("ar-YE")}</span>
+      </div>
+      <div class="metric-row">
+        <span>موافقات حبحب (بابور)</span>
+        <span class="metric-badge">${s.habhabBaboorCount.toLocaleString("ar-YE")}</span>
+      </div>
+    </div>
+
+    <div class="focus-card">
+      <div class="focus-head">
+        <h3>إحصائيات المانجو</h3>
+        <span class="tag-royal">التعبئة</span>
+      </div>
+      <div class="metric-row">
+        <span>موافقات مانجو (كرتون)</span>
+        <span class="metric-badge">${s.mangoCartonCount.toLocaleString("ar-YE")}</span>
+      </div>
+      <div class="metric-row">
+        <span>موافقات مانجو (بسلة)</span>
+        <span class="metric-badge">${s.mangoBasketCount.toLocaleString("ar-YE")}</span>
+      </div>
+    </div>
+  `;
+
+  const cumEntries = Object.entries(s.cumulative).sort((a, b) => b[1].total - a[1].total);
+  const cumGrid = document.getElementById("cumulativeGrid");
+  if (cumEntries.length === 0) {
+    cumGrid.innerHTML = `<div class="cum-card"><div class="cum-crop">لا توجد كميات مسجلة في هذه الفترة</div></div>`;
+  } else {
+    cumGrid.innerHTML = cumEntries.map(([crop, info]) => {
+      const chips = Object.entries(info.packs)
+        .map(([pack, qty]) => `<span class="pack-pill">${escapeHtml(pack)}: ${Number(qty).toLocaleString("ar-YE")}</span>`)
+        .join("");
+      return `
+        <div class="cum-card">
+          <div class="cum-crop">${escapeHtml(crop)} — الإجمالي: ${Number(info.total).toLocaleString("ar-YE")}</div>
+          <div class="cum-packs">${chips}</div>
+        </div>
+      `;
+    }).join("");
+  }
+}
+
+function attachCurrentPeriodSnapshotToUpload() {
+  const range = getActivePeriodRange();
+  const list = getApprovalsInActivePeriod();
+  const s = computeSmartAnalytics(list);
+  const pLabel = PERIOD_LABELS[activePeriodType] || "تقرير دوري";
+  document.getElementById("uploadReportType").value = pLabel;
+  document.getElementById("uploadReportTitle").value = `${pLabel} — ${range.label}`;
+  const cumText = Object.entries(s.cumulative)
+    .map(([crop, info]) => `${crop}: ${info.total}`)
+    .join(" | ") || "لا توجد كميات";
+  document.getElementById("uploadReportNotes").value =
+    `نوع التقرير: ${pLabel} | الفترة: ${range.label} | إجمالي الموافقات: ${s.totalApprovals} | حمولات مختلطة: ${s.multiCropVehicles} | شمام+حبحب: ${s.shamamAndHabhabTogether} | المحاصيل: ${cumText}`;
+  showToast("تم إدراج ملخص الفترة الحالية في نموذج الرفع");
+}
+
+function handleUploadReport(event) {
+  event.preventDefault();
+  const reportType = document.getElementById("uploadReportType").value;
+  const reportDate = document.getElementById("uploadReportDate").value || getTodayDate();
+  const title = document.getElementById("uploadReportTitle").value.trim();
+  const notes = document.getElementById("uploadReportNotes").value.trim();
+  const fileInput = document.getElementById("uploadReportFile");
+  const fileObj = fileInput?.files?.[0] || null;
+
+  if (!title || !notes) {
+    showToast("يرجى إدخال عنوان التقرير وملخصه");
+    return;
+  }
+
+  const finalizeSave = (fileDataUrl, fileName, fileSize) => {
+    uploadedReports.unshift({
+      id: "rep_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      reportType,
+      reportDate,
+      title,
+      notes,
+      fileName: fileName || "",
+      fileSize: fileSize || 0,
+      fileDataUrl: fileDataUrl || "",
+      uploadedAt: new Date().toISOString()
+    });
+    try {
+      saveUploadedReports("تم رفع وحفظ " + reportType + " بنجاح");
+    } catch (err) {
+      uploadedReports[0].fileDataUrl = "";
+      saveUploadedReports("تم حفظ بيانات التقرير (تم تجاوز حد حجم الملف المرفق محلياً)");
+    }
+    document.getElementById("uploadReportForm").reset();
+    document.getElementById("uploadReportDate").value = getTodayDate();
+  };
+
+  if (fileObj) {
+    if (fileObj.size > 1500000) {
+      finalizeSave("", fileObj.name, fileObj.size);
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = e => finalizeSave(e.target.result || "", fileObj.name, fileObj.size);
+    reader.onerror = () => finalizeSave("", fileObj.name, fileObj.size);
+    reader.readAsDataURL(fileObj);
+  } else {
+    finalizeSave("", "", 0);
+  }
+}
+
+function deleteUploadedReport(id) {
+  if (!confirm("هل تريد حذف هذا التقرير المرفوع؟")) return;
+  uploadedReports = uploadedReports.filter(r => r.id !== id);
+  saveUploadedReports("تم حذف التقرير المرفوع");
+}
+
+function downloadAttachedReportFile(id) {
+  const rep = uploadedReports.find(r => r.id === id);
+  if (!rep) return;
+  if (rep.fileDataUrl) {
+    const a = document.createElement("a");
+    a.href = rep.fileDataUrl;
+    a.download = rep.fileName || (rep.title + ".bin");
+    a.click();
+    showToast("جاري تنزيل الملف المرفق...");
+  } else {
+    const txt = `نوع التقرير: ${rep.reportType}
+التاريخ: ${rep.reportDate}
+العنوان: ${rep.title}
+الملف المرفق: ${rep.fileName || "لا يوجد"}
+
+الملخص:
+${rep.notes}`;
+    const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${rep.title.replace(/[^؀-ۿ\w\-]+/g, "_") || "report"}.txt`;
+    a.click();
+    showToast("تم تنزيل ملخص التقرير");
+  }
+}
+
+function renderUploadedReportsList() {
+  const listEl = document.getElementById("uploadedReportsList");
+  const pillEl = document.getElementById("uploadedCountPill");
+  if (pillEl) pillEl.textContent = `${uploadedReports.length.toLocaleString("ar-YE")} تقرير مرفوع`;
+  if (!listEl) return;
+
+  if (uploadedReports.length === 0) {
+    listEl.innerHTML = `<div class="uploaded-report-item"><span class="uploaded-report-sub">لم يتم رفع تقارير بعد. استخدم النموذج أعلاه لرفع تقرير يومي أو أسبوعي أو شهري أو ربعي أو نصفي أو سنوي.</span></div>`;
+    return;
+  }
+
+  listEl.innerHTML = uploadedReports.map(rep => {
+    const fileBadge = rep.fileName ? ` • مرفق: ${escapeHtml(rep.fileName)}` : "";
+    return `
+      <div class="uploaded-report-item">
+        <div class="uploaded-report-meta">
+          <div class="uploaded-report-title">[${escapeHtml(rep.reportType)}] ${escapeHtml(rep.title)}</div>
+          <div class="uploaded-report-sub">التاريخ: ${escapeHtml(rep.reportDate)}${fileBadge}</div>
+          <div class="uploaded-report-sub" style="color:var(--text);margin-top:3px;">${escapeHtml(rep.notes)}</div>
+        </div>
+        <div class="action-btns">
+          <button type="button" class="btn btn-sapphire btn-sm" onclick="downloadAttachedReportFile('${rep.id}')">تنزيل</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteUploadedReport('${rep.id}')">حذف</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function getFilteredApprovals() {
+  const periodBase = getApprovalsInActivePeriod();
+  const approvalNoQ = (document.getElementById("filterApprovalNo")?.value || "").trim().toLowerCase();
+  const vehicleF = (document.getElementById("filterVehicle")?.value || "").trim();
+  const cropF = (document.getElementById("filterCrop")?.value || "").trim();
+  const packF = (document.getElementById("filterPackaging")?.value || "").trim();
+  const mixF = (document.getElementById("filterMix")?.value || "").trim();
+
+  return periodBase.filter(rec => {
+    const items = rec.items || [];
+    const mixInfo = classifyRecordMix(items);
+
+    if (approvalNoQ) {
+      const hay = `${rec.voucherNo || ""}`.toLowerCase();
+      if (!hay.includes(approvalNoQ)) return false;
+    }
+
+    if (vehicleF && rec.vehicleType !== vehicleF) {
+      return false;
+    }
+
+    if (cropF && packF) {
+      const matchBoth = items.some(it => {
+        const packOk = packF === "بابور" || packF === "بابور/سائب"
+          ? isBaboorPack(it.packaging)
+          : it.packaging === packF;
+        return it.crop === cropF && packOk;
+      });
+      if (!matchBoth) return false;
+    } else if (cropF) {
+      if (!items.some(it => it.crop === cropF)) return false;
+    } else if (packF) {
+      const matchPack = items.some(it =>
+        packF === "بابور" || packF === "بابور/سائب" ? isBaboorPack(it.packaging) : it.packaging === packF
+      );
+      if (!matchPack) return false;
+    }
+
+    if (mixF === "any_multi" && !mixInfo.isMulti) return false;
+    if (mixF === "single_crop" && mixInfo.isMulti) return false;
+    if (mixF === "shamam_habhab" && !(mixInfo.hasShamam && mixInfo.hasHabhab)) return false;
+    if (mixF === "shamam_mango" && !(mixInfo.hasShamam && mixInfo.hasMango)) return false;
+    if (mixF === "habhab_mango" && !(mixInfo.hasHabhab && mixInfo.hasMango)) return false;
+    if (mixF === "triple_all" && !(mixInfo.hasShamam && mixInfo.hasHabhab && mixInfo.hasMango)) return false;
+
+    return true;
+  });
+}
+
+function clearAllFilters() {
+  document.getElementById("filterApprovalNo").value = "";
+  document.getElementById("filterVehicle").value = "";
+  document.getElementById("filterCrop").value = "";
+  document.getElementById("filterPackaging").value = "";
+  document.getElementById("filterMix").value = "";
+  renderDashboard();
+  renderRecordsTable();
+}
+
+function renderRecordsTable() {
+  const filtered = getFilteredApprovals();
+  const periodCount = getApprovalsInActivePeriod().length;
+  const pLabel = PERIOD_LABELS[activePeriodType] || "تقرير دوري";
+  const tbody = document.getElementById("approvalsTbody");
+  const countLabel = document.getElementById("recordsCountLabel");
+  const summaryLabel = document.getElementById("filteredCargoSummary");
+
+  countLabel.textContent = `عدد الموافقات المعروضة: ${filtered.length} (ضمن ${pLabel}: ${periodCount} من إجمالي ${approvals.length})`;
+
+  let totalUnitsQty = 0;
+  filtered.forEach(r => (r.items || []).forEach(it => { totalUnitsQty += Number(it.qty) || 0; }));
+  summaryLabel.textContent = filtered.length > 0 ? `مجموع الكميات في النتائج: ${totalUnitsQty.toLocaleString("ar-YE")}` : "";
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="7" class="empty-row">لا توجد موافقات مطابقة لمعايير التقرير الدوري والفرز الحالية.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map((rec, idx) => {
+    const items = rec.items || [];
+    const mixInfo = classifyRecordMix(items);
+    const totalQty = items.reduce((acc, it) => acc + (Number(it.qty) || 0), 0);
+
+    const chipsHtml = items.map(it =>
+      `<span class="item-chip">${escapeHtml(it.crop)} • ${escapeHtml(it.packaging)} (${Number(it.qty).toLocaleString("ar-YE")})</span>`
+    ).join("");
+
+    const mixChipHtml = `<span class="mix-chip">${escapeHtml(mixInfo.summaryLabel)}</span>`;
+
+    return `
+      <tr>
+        <td>${idx + 1}</td>
+        <td><strong>${escapeHtml(rec.voucherNo)}</strong></td>
+        <td>${escapeHtml(rec.approvalDate)}</td>
+        <td>${escapeHtml(rec.vehicleType)}</td>
+        <td>
+          <div class="item-tags">${chipsHtml}</div>
+          <div>${mixChipHtml}</div>
+        </td>
+        <td><strong>${totalQty.toLocaleString("ar-YE")}</strong></td>
+        <td class="no-print">
+          <div class="action-btns">
+            <button type="button" class="btn btn-sm" onclick="openVoucherModal('${rec.id}')">طباعة</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteApproval('${rec.id}')">حذف</button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function openVoucherModal(id) {
+  const rec = approvals.find(a => a.id === id);
+  if (!rec) return;
+
+  const items = rec.items || [];
+  const mixInfo = classifyRecordMix(items);
+  const totalQty = items.reduce((sum, it) => sum + (Number(it.qty) || 0), 0);
+  const rowsHtml = items.map((it, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td>${escapeHtml(it.crop)}</td>
+      <td>${escapeHtml(it.packaging)}</td>
+      <td>${Number(it.qty).toLocaleString("ar-YE")}</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("voucherContent").innerHTML = `
+    <div class="voucher-top">
+      <div style="font-size:0.9rem;font-weight:800;color:var(--royal-plum);">هيئة تطوير تهامة</div>
+      <h2 style="font-size:1.38rem;font-weight:900;color:var(--royal-emerald);">موافقات سوق حلقة باجل</h2>
+      <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:0.88rem;">
+        <div><strong>رقم الموافقة:</strong> ${escapeHtml(rec.voucherNo)}</div>
+        <div><strong>التاريخ:</strong> ${escapeHtml(rec.approvalDate)}</div>
+      </div>
+    </div>
+
+    <div class="voucher-grid">
+      <div><strong>رقم الموافقة:</strong> ${escapeHtml(rec.voucherNo)}</div>
+      <div><strong>نوع المركبة:</strong> ${escapeHtml(rec.vehicleType)}</div>
+      <div><strong>تصنيف الحمولة:</strong> ${escapeHtml(mixInfo.summaryLabel)}</div>
+      <div><strong>إجمالي الكميات:</strong> ${totalQty.toLocaleString("ar-YE")}</div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>الفاكهة / المحصول</th>
+          <th>نوع التعبئة</th>
+          <th>الكمية</th>
+        </tr>
+      </thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+
+    <div style="display:flex;justify-content:space-between;margin-top:26px;font-size:0.88rem;color:var(--muted);">
+      <div>توقيع الموظف المختص: .........................</div>
+      <div>ختم سوق حلقة باجل: .........................</div>
+    </div>
+  `;
+
+  document.getElementById("voucherModal").classList.add("open");
+}
+
+function closeVoucherModal() {
+  document.getElementById("voucherModal").classList.remove("open");
+  document.body.classList.remove("printing-voucher");
+}
+
+function printSingleVoucher() {
+  document.body.classList.add("printing-voucher");
+  window.print();
+  setTimeout(() => document.body.classList.remove("printing-voucher"), 400);
+}
+
+function printStatsReport() {
+  document.body.classList.remove("printing-voucher");
+  window.print();
+}
+
+function exportPeriodicExcel() {
+  if (typeof XLSX === "undefined") {
+    showToast("مكتبة Excel غير متاحة حالياً، استخدم نسخ JSON الاحتياطي");
+    return;
+  }
+  const pLabel = PERIOD_LABELS[activePeriodType] || "تقرير دوري";
+  const range = getActivePeriodRange();
+  const list = getApprovalsInActivePeriod();
+  const rows = [];
+  list.forEach(rec => {
+    const mixInfo = classifyRecordMix(rec.items || []);
+    (rec.items || []).forEach(it => {
+      rows.push({
+        "نوع التقرير": pLabel,
+        "الفترة": range.label,
+        "رقم الموافقة": rec.voucherNo,
+        "تاريخ الموافقة": rec.approvalDate,
+        "نوع المركبة": rec.vehicleType,
+        "تصنيف الحمولة": mixInfo.summaryLabel,
+        "الفاكهة / المحصول": it.crop,
+        "نوع التعبئة": it.packaging,
+        "الكمية": Number(it.qty) || 0
+      });
+    });
+  });
+
+  const wb = XLSX.utils.book_new();
+  const ws = XLSX.utils.json_to_sheet(rows.length ? rows : [{
+    "نوع التقرير": pLabel,
+    "الفترة": range.label,
+    "رقم الموافقة": "",
+    "تاريخ الموافقة": "",
+    "نوع المركبة": "",
+    "تصنيف الحمولة": "",
+    "الفاكهة / المحصول": "",
+    "نوع التعبئة": "",
+    "الكمية": 0
+  }]);
+  XLSX.utils.book_append_sheet(wb, ws, pLabel.slice(0, 30));
+  XLSX.writeFile(wb, `${pLabel.replace(/\s+/g, "_")}_${getTodayDate()}.xlsx`);
+  showToast("تم تصدير " + pLabel + " إلى Excel بنجاح");
+}
+
+function exportJsonData() {
+  const payload = {
+    approvals,
+    uploadedReports,
+    exportedAt: new Date().toISOString()
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "bajil_halq_approvals_v8_" + getTodayDate() + ".json";
+  link.click();
+  showToast("تم تنزيل نسخة JSON الاحتياطية");
+}
+
+function importJsonData(event) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (Array.isArray(data)) {
+        approvals = data;
+        saveApprovals("تمت استعادة " + data.length + " موافقة بنجاح");
+      } else if (data && Array.isArray(data.approvals)) {
+        approvals = data.approvals;
+        if (Array.isArray(data.uploadedReports)) {
+          uploadedReports = data.uploadedReports;
+          localStorage.setItem(UPLOADED_REPORTS_KEY, JSON.stringify(uploadedReports));
+          renderUploadedReportsList();
+        }
+        saveApprovals("تمت استعادة " + approvals.length + " موافقة والتقارير بنجاح");
+      } else {
+        showToast("صيغة ملف JSON غير صالحة");
+      }
+    } catch (err) {
+      showToast("تعذر قراءة ملف JSON");
+    }
+    event.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+setupInstallability();
+populateCropSelects();
+document.getElementById("approvalDate").value = getTodayDate();
+document.getElementById("uploadReportDate").value = getTodayDate();
+addCargoRow("شمام", "كرتون", "");
+renderPeriodControls();
+renderUploadedReportsList();
+renderDashboard();
+renderRecordsTable();
+</script>
+
+<script>
+(() => {
+  const originalClick = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function () {
+    const href = this.href || "";
+    if (href.startsWith("blob:") && this.download && window.BajilAndroid && window.BajilAndroid.saveFile) {
+      const filename = this.download || "bajil-export.bin";
+      fetch(href).then(r => r.blob()).then(blob => {
+        const reader = new FileReader();
+        reader.onload = () => window.BajilAndroid.saveFile(filename, blob.type || "application/octet-stream", String(reader.result).split(",")[1] || "");
+        reader.readAsDataURL(blob);
+      }).catch(() => originalClick.call(this));
+      return;
+    }
+    return originalClick.call(this);
+  };
+  const browserPrint = window.print.bind(window);
+  window.print = function () {
+    if (window.BajilAndroid && window.BajilAndroid.printPage) window.BajilAndroid.printPage();
+    else browserPrint();
+  };
+})();
+</script>
+
+</body>
+</html>
