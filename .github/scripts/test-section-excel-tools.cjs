@@ -93,7 +93,7 @@ async function seedAdmin(page){
     return {id:t.dataset.tab,ok,childCount:controls.length,wrap,direction,flexGrow:controls.map(x=>getComputedStyle(x).flexGrow),barParent:bar?.parentElement?.id};
    }),
    farmersControlsInOneRow:(()=>{const bar=document.querySelector('[data-unit-tools="farmers"]'),controls=bar?[...bar.children]:[],rects=controls.map(x=>x.getBoundingClientRect());return !!bar&&controls.length===4&&rects.every(r=>r.width>0&&Math.abs(r.top-rects[0].top)<1)})(),
-   controlsInOneRow:false,
+   controlsInOneRow:[...document.querySelectorAll('.tab[data-tab]')].filter(t=>!['users','settings'].includes(t.dataset.tab)).every(t=>{const bar=document.querySelector('[data-unit-tools="'+t.dataset.tab+'"]'),r=[...(bar?.children||[])].map(x=>x.getBoundingClientRect());return r.length===4&&r.every(x=>x.width>0&&Math.abs(x.top-r[0].top)<1)}),
    farmersExportControl:!!document.querySelector('[data-unit-tools="farmers"] [data-section-export="farmers"]'),
    mainLoginHidden:getComputedStyle(document.querySelector('#login')).display==='none',
    mainLoginPassword:document.querySelector('#loginPass').value,
