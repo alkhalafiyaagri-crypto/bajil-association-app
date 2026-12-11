@@ -4604,7 +4604,7 @@ const dbU=()=>{if(!db.departmentUnits||typeof db.departmentUnits!=='object')db.d
 window.getBajilDepartmentExportData=function(){const store=dbU(),known=new Set(units.map(u=>u.id)),out=units.map(u=>({id:u.id,name:u.name,fields:u.fields.map(f=>({key:f[0],arabic:f[1],english:typeof exportEnglishFieldName==='function'?exportEnglishFieldName(f[0]):String(f[0]).replace(/([a-z0-9])([A-Z])/g,'$1 $2')})),rows:Array.isArray(store[u.id])?store[u.id]:[]}));Object.keys(store).filter(id=>!known.has(id)&&Array.isArray(store[id])).forEach(id=>{const rows=store[id],keys=[...new Set(rows.flatMap(r=>Object.keys(r||{})))].filter(k=>!/^(_index|updatedAt)$/i.test(k));out.push({id,name:id,fields:keys.map(key=>({key,arabic:exportFieldLabels?.[key]?.[0]||('البيان '+key),english:typeof exportEnglishFieldName==='function'?exportEnglishFieldName(key):key})),rows})});return out};
 function unitFields(u){return u.fields}
 function fieldHtml(f){const [key,label,type='text',opts='']=f;let input='';if(type==='textarea')input='<textarea name="'+key+'" rows="2"></textarea>';else if(type==='select')input='<select name="'+key+'"><option value="">اختر</option>'+opts.split(',').map(x=>'<option>'+escU(x)+'</option>').join('')+'</select>';else if(type==='farmer')input='<select name="farmerId"><option value="">غير مرتبط بمزارع محدد</option>'+((Array.isArray(db.farmers)?db.farmers:[]).map(x=>'<option value="'+escU(x.id)+'">'+escU((x.name||'مزارع')+' — '+(x.id||''))+'</option>').join(''))+'</select>';else input='<input name="'+key+'" type="'+(type==='number'?'number':type==='date'?'date':'text')+'" '+(type==='number'?'min="0" step="any"':'')+'>';return '<div class="field"><label>'+escU(label)+'</label>'+input+'</div>'}
-function renderUnit(u){const rows=dbU()[u.id]||[];const fields=unitFields(u).map(f=>'<th>'+escU(f[1])+'</th>').join('');const body=rows.map((r,i)=>'<tr>'+unitFields(u).map(f=>'<td>'+escU(r[f[0]]??'—')+'</td>').join('')+'<td><button type="button" class="light" data-unit-edit="'+u.id+'" data-index="'+i+'">تعديل</button> <button type="button" class="danger" data-unit-delete="'+u.id+'" data-index="'+i+'">حذف</button></td></tr>').join('');const id='form_'+u.id;return '<section id="'+u.id+'" class="panel bajil-unit-panel"><h2>'+escU(u.name)+'</h2><div class="bajil-unit-auth-tools noprint" data-unit-tools="'+u.id+'" style="display:'+(authorizedUnits.has(u.id)?'flex':'none')+'"><span>تم التحقق من دخول هذا القسم.</span><button type="button" class="light small" data-unit-credentials="'+u.id+'">تغيير بيانات دخول القسم</button></div><div class="notice">'+escU(u.desc)+'</div><div class="formbox"><form id="'+id+'" data-unit-form="'+u.id+'"><input type="hidden" name="_index"><div class="grid">'+unitFields(u).map(fieldHtml).join('')+'</div><div class="buttons"><button type="submit">حفظ السجل</button><button type="button" class="light" data-unit-reset="'+u.id+'">سجل جديد / تفريغ</button></div></form></div><div class="unit-summary"><b>إجمالي السجلات: '+rows.length+'</b></div><div class="tablewrap"><table><thead><tr>'+fields+'<th>الإجراءات</th></tr></thead><tbody>'+body+'</tbody></table></div></section>'}
+function renderUnit(u){const rows=dbU()[u.id]||[];const fields=unitFields(u).map(f=>'<th>'+escU(f[1])+'</th>').join('');const body=rows.map((r,i)=>'<tr>'+unitFields(u).map(f=>'<td>'+escU(r[f[0]]??'—')+'</td>').join('')+'<td><button type="button" class="light" data-unit-edit="'+u.id+'" data-index="'+i+'">تعديل</button> <button type="button" class="danger" data-unit-delete="'+u.id+'" data-index="'+i+'">حذف</button></td></tr>').join('');const id='form_'+u.id;return '<section id="'+u.id+'" class="panel bajil-unit-panel"><h2>'+escU(u.name)+'</h2><div class="bajil-unit-auth-tools noprint" data-unit-tools="'+u.id+'" style="display:'+(authorizedUnits.has(u.id)?'flex':'none')+'"><button type="button" class="light small" data-unit-credentials="'+u.id+'">تغيير اسم المستخدم وكلمة المرور</button></div><div class="notice">'+escU(u.desc)+'</div><div class="formbox"><form id="'+id+'" data-unit-form="'+u.id+'"><input type="hidden" name="_index"><div class="grid">'+unitFields(u).map(fieldHtml).join('')+'</div><div class="buttons"><button type="submit">حفظ السجل</button><button type="button" class="light" data-unit-reset="'+u.id+'">سجل جديد / تفريغ</button></div></form></div><div class="unit-summary"><b>إجمالي السجلات: '+rows.length+'</b></div><div class="tablewrap"><table><thead><tr>'+fields+'<th>الإجراءات</th></tr></thead><tbody>'+body+'</tbody></table></div></section>'}
 units.forEach((u,i)=>{const btn=document.createElement('button');btn.type='button';btn.className='tab';btn.dataset.tab=u.id;btn.setAttribute('aria-label',u.name);btn.textContent=u.name;nav.insertBefore(btn,firstExistingTab);const wrap=document.createElement('div');wrap.innerHTML=renderUnit(u);main.appendChild(wrap.firstElementChild);btn.onclick=()=>openUnit(u.id,btn)});
 /* ترتيب موحد لكل أقسام النظام حسب أولوية سير العمل، دون تغيير محتوى الأقسام أو صلاحياتها */
 const sectionPriority=[
@@ -4804,8 +4804,8 @@ function updateSectionToolStatus(id,authorized){
  const tools=document.querySelector('[data-unit-tools="'+id+'"]');
  if(!tools)return;
  tools.style.display='flex';
- const status=tools.querySelector('[data-section-status]');
- if(status)status.textContent=authorized?'حالة القسم: تم تسجيل الدخول':'حالة القسم: مغلق — يلزم إدخال كلمة المرور';
+ // لا نعرض رسائل حالة الدخول؛ وجود أدوات القسم يعني أن المستخدم وصل إلى واجهته.
+ tools.querySelectorAll('[data-section-status]').forEach(status=>status.remove());
 }
 function unlockSectionPanel(id){
  const panel=document.getElementById(id);
@@ -4848,8 +4848,8 @@ function ensureSectionAccessControls(){
    if(heading)heading.insertAdjacentElement('afterend',tools);else panel.insertBefore(tools,panel.firstChild);
   }
   tools.style.display='flex';
-  let status=tools.querySelector('[data-section-status]');
-  if(!status){status=document.createElement('span');status.dataset.sectionStatus='true';tools.insertBefore(status,tools.firstChild)}
+  // إزالة أي رسائل حالة قديمة من شريط أدوات القسم.
+  tools.querySelectorAll('[data-section-status]').forEach(status=>status.remove());
   const systemManagedSection=id==='users'||id==='settings';
   let credential=tools.querySelector('[data-unit-credentials]');
   if(systemManagedSection){
@@ -5045,7 +5045,33 @@ if(typeof originalAssociationLogout==='function')window.logout=function(){author
 window.addEventListener('bajil:units-ready',()=>{ensureSectionAccessControls();document.querySelectorAll('[data-unit-tools]').forEach(el=>updateSectionToolStatus(el.dataset.unitTools,authorizedUnits.has(el.dataset.unitTools)))});
 
 })();
-</script></body></html>
+</script>
+<style id="bajil-section-toolbar-single-row-v1">
+/* أزرار القسم الأربعة في صف أفقي واحد، مع التفاف النص داخل كل مستطيل. */
+#app .bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"]){
+ display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ align-items:stretch!important;justify-content:space-between!important;gap:5px!important;
+ width:100%!important;min-width:0!important;padding:7px!important;
+}
+#app .bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"])>button,
+#app .bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"])>label.filebtn{
+ box-sizing:border-box!important;display:flex!important;flex:1 1 0!important;
+ align-items:center!important;justify-content:center!important;
+ width:0!important;min-width:0!important;max-width:none!important;
+ min-height:42px!important;height:auto!important;max-height:none!important;
+ margin:0!important;padding:5px 4px!important;
+ border-radius:8px!important;font-size:clamp(8px,2.6vw,11px)!important;
+ line-height:1.25!important;text-align:center!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;
+}
+#app .bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"])>label.filebtn{cursor:pointer}
+#app .bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"])>label.filebtn>input{display:none!important}
+@media(min-width:600px){
+ #app .bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"])>button,
+ #app .bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"])>label.filebtn{font-size:11px!important;min-height:40px!important}
+}
+</style>
+</body></html>
 
 <style id="bajil-restore-previous-logo-size">
 /* Restore the exact header logo dimensions used in the earlier V31 release */
