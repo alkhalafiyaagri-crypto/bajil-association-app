@@ -1,0 +1,295 @@
+name: Build Halq Bajil Approvals APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'market-approvals/**'
+      - '.github/workflows/build-market-approvals-apk.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Accept licenses and install Android platform
+        run: |
+          yes | sdkmanager --licenses || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Extract Android project
+        run: |
+          test -s source-project.zip
+          unzip -q source-project.zip
+          test -d bajil_android_project/app/src/main
+
+      - name: Install the approvals HTML and offline Excel library
+        shell: bash
+        run: |
+          set -e
+          APP="bajil_android_project/app/src/main"
+          mkdir -p "$APP/assets"
+          cp market-approvals/index.html "$APP/assets/index.html"
+          curl -L --fail --silent --show-error "https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js" -o "$APP/assets/xlsx.full.min.js"
+          test -s "$APP/assets/xlsx.full.min.js"
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p=Path("bajil_android_project/app/src/main/assets/index.html")
+          s=p.read_text(encoding="utf-8")
+          s,n=re.subn(r'<script src="https://cdn\.sheetjs\.com/xlsx-0\.20\.2/package/dist/xlsx\.full\.min\.js"></script>',
+                      '<script src="./xlsx.full.min.js"></script>',s,count=1)
+          if n != 1: raise SystemExit("Expected SheetJS script reference was not found.")
+          p.write_text(s,encoding="utf-8")
+          print("Offline Excel library connected.")
+          PY
+
+      - name: Configure separate Android app identity
+        shell: bash
+        run: |
+          set -e
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, xml.etree.ElementTree as ET
+          app=Path("bajil_android_project/app")
+          candidates=list(app.glob("build.gradle*"))
+          if not candidates: raise SystemExit("App Gradle file not found.")
+          gradle=next((p for p in candidates if p.name=="build.gradle"),candidates[0])
+          s=gradle.read_text(encoding="utf-8")
+          s,n=re.subn(r'applicationId\s+["\\'][^"\\']+["\\']',
+                      'applicationId "ye.org.bajil.marketapprovals"',s,count=1)
+          if n != 1: raise SystemExit("Could not set unique Android applicationId.")
+          gradle.write_text(s,encoding="utf-8")
+          manifest=app/"src/main/AndroidManifest.xml"
+          ET.register_namespace("android","http://schemas.android.com/apk/res/android")
+          tree=ET.parse(manifest); root=tree.getroot()
+          application=root.find("application")
+          if application is None: raise SystemExit("Android application node missing.")
+          ns="{http://schemas.android.com/apk/res/android}"
+          application.set(ns+"label","موافقات سوق حلقة باجل")
+          application.set(ns+"hardwareAccelerated","true")
+          for activity in application.findall("activity"):
+            if activity.get(ns+"name","").endswith("MainActivity"):
+              activity.set(ns+"screenOrientation","portrait")
+              activity.set(ns+"configChanges","orientation|screenSize|keyboardHidden")
+          tree.write(manifest,encoding="utf-8",xml_declaration=True)
+          print("Unique package identity and Arabic app label configured.")
+          PY
+
+      - name: Configure native WebView, file upload, downloads and printing
+        shell: bash
+        run: |
+          set -e
+          MAIN="bajil_android_project/app/src/main/java/ye/org/bajil/association/MainActivity.java"
+          mkdir -p "$(dirname "$MAIN")"
+          cat > "$MAIN" <<'JAVA'
+          package ye.org.bajil.association;
+          import android.app.Activity;
+          import android.content.ContentValues;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.graphics.Color;
+          import android.net.Uri;
+          import android.os.Build;
+          import android.os.Bundle;
+          import android.os.Environment;
+          import android.print.PrintAttributes;
+          import android.print.PrintManager;
+          import android.provider.MediaStore;
+          import android.webkit.JavascriptInterface;
+          import android.webkit.ValueCallback;
+          import android.webkit.WebChromeClient;
+          import android.webkit.WebResourceRequest;
+          import android.webkit.WebResourceResponse;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+          import android.widget.Toast;
+          import androidx.webkit.WebViewAssetLoader;
+          import java.io.OutputStream;
+          import java.io.IOException;
+
+          public class MainActivity extends Activity {
+            private static final int PICK_FILE=4101, CREATE_FILE=4102;
+            private WebView web;
+            private ValueCallback<Uri[]> fileCallback;
+            private byte[] pendingBytes;
+            private String pendingName="export.bin";
+            private String pendingMime="application/octet-stream";
+
+            @Override public void onCreate(Bundle state) {
+              super.onCreate(state);
+              getWindow().setStatusBarColor(Color.rgb(10,92,54));
+              getWindow().setNavigationBarColor(Color.rgb(6,61,35));
+              web=new WebView(this);
+              web.setBackgroundColor(Color.rgb(223,242,229));
+              setContentView(web);
+              WebSettings settings=web.getSettings();
+              settings.setJavaScriptEnabled(true);
+              settings.setDomStorageEnabled(true);
+              settings.setDatabaseEnabled(true);
+              settings.setAllowFileAccess(false);
+              settings.setAllowContentAccess(true);
+              settings.setJavaScriptCanOpenWindowsAutomatically(false);
+              settings.setSupportMultipleWindows(false);
+              web.addJavascriptInterface(new NativeBridge(),"BajilAndroid");
+              WebViewAssetLoader loader=new WebViewAssetLoader.Builder()
+                .addPathHandler("/assets/",new WebViewAssetLoader.AssetsPathHandler(this)).build();
+              web.setWebViewClient(new WebViewClient() {
+                @Override public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest r) {
+                  return loader.shouldInterceptRequest(r.getUrl());
+                }
+                @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r) {
+                  return !r.getUrl().toString().startsWith("https://appassets.androidplatform.net/");
+                }
+              });
+              web.setWebChromeClient(new WebChromeClient() {
+                @Override public boolean onShowFileChooser(WebView view,ValueCallback<Uri[]> callback,FileChooserParams params) {
+                  if(fileCallback!=null) fileCallback.onReceiveValue(null);
+                  fileCallback=callback;
+                  Intent intent=new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                  intent.addCategory(Intent.CATEGORY_OPENABLE);
+                  intent.setType("*/*");
+                  intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE,params.getMode()==FileChooserParams.MODE_OPEN_MULTIPLE);
+                  try { startActivityForResult(intent,PICK_FILE); return true; }
+                  catch(Exception e) { fileCallback=null; callback.onReceiveValue(null); Toast.makeText(MainActivity.this,"تعذر فتح مدير الملفات",Toast.LENGTH_LONG).show(); return false; }
+                }
+              });
+              web.loadUrl("https://appassets.androidplatform.net/assets/index.html");
+            }
+
+            private void saveToDownloads(String name,String mime,byte[] bytes) throws IOException {
+              if(Build.VERSION.SDK_INT>=29) {
+                ContentValues values=new ContentValues();
+                values.put(MediaStore.Downloads.DISPLAY_NAME,name);
+                values.put(MediaStore.Downloads.MIME_TYPE,mime);
+                values.put(MediaStore.Downloads.RELATIVE_PATH,Environment.DIRECTORY_DOWNLOADS+"/موافقات سوق حلقة باجل");
+                values.put(MediaStore.Downloads.IS_PENDING,1);
+                Uri uri=getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI,values);
+                if(uri==null) throw new IOException("تعذر إنشاء ملف التنزيل");
+                try(OutputStream out=getContentResolver().openOutputStream(uri)) {
+                  if(out==null) throw new IOException("تعذر فتح الملف");
+                  out.write(bytes);
+                }
+                ContentValues ready=new ContentValues();
+                ready.put(MediaStore.Downloads.IS_PENDING,0);
+                getContentResolver().update(uri,ready,null,null);
+                Toast.makeText(this,"تم حفظ الملف في مجلد التنزيلات",Toast.LENGTH_LONG).show();
+              } else {
+                pendingBytes=bytes; pendingName=name; pendingMime=mime;
+                Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                i.addCategory(Intent.CATEGORY_OPENABLE); i.setType(mime);
+                i.putExtra(Intent.EXTRA_TITLE,name); startActivityForResult(i,CREATE_FILE);
+              }
+            }
+
+            private class NativeBridge {
+              @JavascriptInterface public void saveFile(String name,String mime,String encoded) {
+                try {
+                  final String safe=(name==null||name.trim().isEmpty())?"bajil-export.bin":name.replaceAll("[\\\\/:*?\"<>|]","_");
+                  final String type=(mime==null||mime.isEmpty())?"application/octet-stream":mime;
+                  final byte[] data=android.util.Base64.decode(encoded,android.util.Base64.DEFAULT);
+                  runOnUiThread(()->{ try { saveToDownloads(safe,type,data); }
+                    catch(Exception e) { Toast.makeText(MainActivity.this,"تعذر حفظ الملف: "+e.getMessage(),Toast.LENGTH_LONG).show(); } });
+                } catch(Exception e) { runOnUiThread(()->Toast.makeText(MainActivity.this,"تعذر تجهيز الملف للتنزيل",Toast.LENGTH_LONG).show()); }
+              }
+              @JavascriptInterface public void printPage() {
+                runOnUiThread(()->{ try {
+                  PrintManager pm=(PrintManager)getSystemService(Context.PRINT_SERVICE);
+                  pm.print("موافقات_سوق_حلقة_باجل",web.createPrintDocumentAdapter("موافقات سوق حلقة باجل"),
+                    new PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4)
+                    .setColorMode(PrintAttributes.COLOR_MODE_COLOR)
+                    .setMinMargins(PrintAttributes.Margins.NO_MARGINS).build());
+                } catch(Exception e) { Toast.makeText(MainActivity.this,"تعذرت تهيئة الطباعة",Toast.LENGTH_LONG).show(); } });
+              }
+            }
+
+            @Override protected void onActivityResult(int requestCode,int resultCode,Intent data) {
+              super.onActivityResult(requestCode,resultCode,data);
+              if(requestCode==PICK_FILE) {
+                if(fileCallback==null) return;
+                Uri[] result=null;
+                if(resultCode==RESULT_OK&&data!=null) {
+                  if(data.getClipData()!=null) {
+                    int n=data.getClipData().getItemCount(); result=new Uri[n];
+                    for(int i=0;i<n;i++) result[i]=data.getClipData().getItemAt(i).getUri();
+                  } else if(data.getData()!=null) result=new Uri[]{data.getData()};
+                }
+                fileCallback.onReceiveValue(result); fileCallback=null;
+              } else if(requestCode==CREATE_FILE&&resultCode==RESULT_OK&&data!=null&&data.getData()!=null&&pendingBytes!=null) {
+                try(OutputStream out=getContentResolver().openOutputStream(data.getData())) {
+                  if(out!=null) out.write(pendingBytes);
+                } catch(Exception e) { Toast.makeText(this,"تعذر حفظ الملف",Toast.LENGTH_LONG).show(); }
+                pendingBytes=null;
+              }
+            }
+
+            @Override public void onBackPressed() {
+              if(web!=null&&web.canGoBack()) web.goBack(); else super.onBackPressed();
+            }
+          }
+          JAVA
+
+      - name: Validate source and JavaScript
+        shell: bash
+        run: |
+          set -e
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, subprocess
+          p=Path("bajil_android_project/app/src/main/assets/index.html")
+          s=p.read_text(encoding="utf-8")
+          assert "موافقات سوق حلقة باجل" in s
+          assert "--royal-emerald: #0a5c36" in s
+          assert "BajilAndroid.saveFile" in s
+          scripts=re.findall(r'<script\b[^>]*>([\s\S]*?)</script>',s,re.I)
+          for i,script in enumerate(scripts):
+            if script.strip():
+              q=Path(f"/tmp/halq-script-{i}.js"); q.write_text(script,encoding="utf-8")
+              subprocess.run(["node","--check",str(q)],check=True)
+          print("PASS: original app title, green palette and JavaScript syntax.")
+          PY
+
+      - name: Build APK
+        working-directory: bajil_android_project
+        run: gradle --no-daemon --stacktrace :app:assembleDebug
+
+      - name: Verify APK
+        shell: bash
+        run: |
+          set -e
+          APK="bajil_android_project/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          unzip -t "$APK" >/dev/null
+          unzip -p "$APK" assets/index.html | grep -q "موافقات سوق حلقة باجل"
+          unzip -p "$APK" assets/index.html | grep -q "#0a5c36"
+          echo "APK archive and embedded app source verified."
+          ls -lh "$APK"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Halq-Bajil-Approvals-APK
+          path: bajil_android_project/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
