@@ -67,6 +67,7 @@ jobs:
           APP="bajil_android_project/app/src/main"
           mkdir -p "$APP/assets"
           cp market-approvals/index.html "$APP/assets/index.html"
+          cp market-approvals/ui-polish.js "$APP/assets/ui-polish.js"
           curl -L --fail --silent --show-error "https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js" -o "$APP/assets/xlsx.full.min.js"
           test -s "$APP/assets/xlsx.full.min.js"
           python3 - <<'PY'
@@ -77,8 +78,11 @@ jobs:
           s,n=re.subn(r'<script src="https://cdn\.sheetjs\.com/xlsx-0\.20\.2/package/dist/xlsx\.full\.min\.js"></script>',
                       '<script src="./xlsx.full.min.js"></script>',s,count=1)
           if n != 1: raise SystemExit("Expected SheetJS script reference was not found.")
+          marker="</body>"
+          if marker not in s: raise SystemExit("HTML body closing tag missing.")
+          s=s.replace(marker, '<script src="./ui-polish.js"></script>\\n'+marker, 1)
           p.write_text(s,encoding="utf-8")
-          print("Offline Excel library connected.")
+          print("Offline Excel library and UI polish script connected.")
           PY
 
       - name: Configure separate Android app identity
@@ -284,7 +288,11 @@ jobs:
             if script.strip():
               q=Path(f"/tmp/halq-script-{i}.js"); q.write_text(script,encoding="utf-8")
               subprocess.run(["node","--check",str(q)],check=True)
-          print("PASS: original app title, green palette and JavaScript syntax.")
+          patch=Path("bajil_android_project/app/src/main/assets/ui-polish.js")
+          assert patch.is_file() and patch.stat().st_size > 1000
+          subprocess.run(["node","--check",str(patch)],check=True)
+          assert './ui-polish.js' in s
+          print("PASS: app title, green palette, mango basket-only patch and JavaScript syntax.")
           PY
 
       - name: Build APK
