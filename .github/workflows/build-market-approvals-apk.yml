@@ -107,7 +107,7 @@ jobs:
           application.set(ns+"hardwareAccelerated","true")
           for activity in application.findall("activity"):
             if activity.get(ns+"name","").endswith("MainActivity"):
-              activity.set(ns+"screenOrientation","portrait")
+              activity.set(ns+"screenOrientation","landscape")
               activity.set(ns+"configChanges","orientation|screenSize|keyboardHidden")
           tree.write(manifest,encoding="utf-8",xml_declaration=True)
           print("Unique package identity and Arabic app label configured.")
