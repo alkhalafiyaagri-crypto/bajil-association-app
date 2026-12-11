@@ -1904,7 +1904,7 @@ function printAssociationSection(){
  const content=active.cloneNode(true);
  content.className='bajil-section-print-content';
  content.removeAttribute('id');
- content.querySelectorAll('.formbox,.search,.noprint,.buttons,button,.filebtn,.kpis,.kpi,.dashboard-kpis,.dashboard-card,.stat-card,.summary-card,.metric-card,.display-card,[data-print-exclude]').forEach(el=>el.remove());
+ content.querySelectorAll('[data-unit-tools],[data-section-lock-notice],.formbox,.search,.noprint,.buttons,button,.filebtn,.kpis,.kpi,.dashboard-kpis,.dashboard-card,.stat-card,.summary-card,.metric-card,.display-card,[data-print-exclude]').forEach(el=>el.remove());
  // The yellow explanatory notice is for on-screen data entry only; exclude it from the printed services ledger.
  if(active.id==='agServices')content.querySelectorAll('.notice').forEach(el=>el.remove());
  content.querySelectorAll('input,select,textarea').forEach(el=>el.remove());
@@ -4803,7 +4803,7 @@ function sectionSheetLabel(key,unit){
 function updateSectionToolStatus(id,authorized){
  const tools=document.querySelector('[data-unit-tools="'+id+'"]');
  if(!tools)return;
- tools.style.display='flex';
+ tools.style.display=authorized?'flex':'none';
  // لا نعرض رسائل حالة الدخول؛ وجود أدوات القسم يعني أن المستخدم وصل إلى واجهته.
  tools.querySelectorAll('[data-section-status]').forEach(status=>status.remove());
 }
@@ -4835,7 +4835,7 @@ function ensureSectionAccessControls(){
  const styleId='bajil-section-lock-style';
  if(!document.getElementById(styleId)){
   const style=document.createElement('style');style.id=styleId;
-  style.textContent='.panel[data-section-locked="true"]>:not(h2):not([data-unit-tools]):not([data-section-lock-notice]){display:none!important}.panel[data-section-locked="true"]>[data-unit-tools],.panel[data-section-locked="true"]>[data-section-lock-notice]{display:flex!important}.panel[data-section-locked="true"]>[data-section-lock-notice]{display:block!important}';
+  style.textContent='.panel[data-section-locked="true"]>:not(h2):not([data-unit-tools]):not([data-section-lock-notice]){display:none!important}.panel[data-section-locked="true"]>[data-unit-tools]{display:none!important}.panel[data-section-locked="true"]>[data-section-lock-notice]{display:block!important}';
   document.head.appendChild(style);
  }
  nav.querySelectorAll('.tab[data-tab]').forEach(tab=>{
@@ -4847,7 +4847,7 @@ function ensureSectionAccessControls(){
    const heading=panel.querySelector(':scope > h2');
    if(heading)heading.insertAdjacentElement('afterend',tools);else panel.insertBefore(tools,panel.firstChild);
   }
-  tools.style.display='flex';
+  tools.style.display=authorizedUnits.has(id)?'flex':'none';
   // إزالة أي رسائل حالة قديمة من شريط أدوات القسم.
   tools.querySelectorAll('[data-section-status]').forEach(status=>status.remove());
   const systemManagedSection=id==='users'||id==='settings';
@@ -5136,6 +5136,20 @@ body{
  #users #userForm .grid>.field>label,#settings #credentialsForm .grid>.field>label{font-size:8px!important;padding:0!important}
  #users #userForm .grid>.field>input,#users #userForm .grid>.field>select,
  #settings #credentialsForm .grid>.field>input,#settings #credentialsForm .grid>.field>select{height:36px!important;min-height:36px!important;max-height:36px!important;padding:4px 2px!important;font-size:9px!important}
+}
+</style>
+
+
+<style id="bajil-section-close-and-cash-tab-v1">
+.panel[data-section-locked="true"]>[data-unit-tools]{display:none!important}
+@media print{[data-unit-tools],[data-section-lock-notice],.bajil-unit-auth-tools{display:none!important}}
+#tabs .tab[data-tab="cash"]{
+ box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 142px!important;width:142px!important;min-width:142px!important;
+ height:40px!important;min-height:40px!important;max-height:40px!important;
+ padding:2px 5px!important;white-space:normal!important;overflow:hidden!important;
+ overflow-wrap:anywhere!important;word-break:normal!important;text-align:center!important;
+ font-size:10px!important;line-height:1.05!important;
 }
 </style>
 
