@@ -68,8 +68,34 @@ jobs:
           mkdir -p "$APP/assets"
           cp market-approvals/index.html "$APP/assets/index.html"
           cp market-approvals/ui-polish.js "$APP/assets/ui-polish.js"
+          python3 -m pip install --quiet Pillow
+          python3 - <<'PY'
+          from pathlib import Path
+          from io import BytesIO
+          import base64, re
+          from PIL import Image
+          patch=Path("market-approvals/ui-polish.js").read_text(encoding="utf-8")
+          match=re.search(r'const LOGO = "data:image/webp;base64,([^"]+)"',patch)
+          if not match: raise SystemExit("Official uploaded logo was not found in UI branding asset.")
+          logo=Image.open(BytesIO(base64.b64decode(match.group(1)))).convert("RGBA")
+          logo.thumbnail((512,512),Image.Resampling.LANCZOS)
+          icon=Image.new("RGBA",(512,512),(235,247,238,255))
+          icon.alpha_composite(logo,((512-logo.width)//2,(512-logo.height)//2))
+          app=Path("bajil_android_project/app/src/main")
+          (app/"assets").mkdir(parents=True,exist_ok=True)
+          icon.save(app/"assets/app-icon.png",format="PNG",optimize=True)
+          res=app/"res"
+          for density,size in [("mdpi",48),("hdpi",72),("xhdpi",96),("xxhdpi",144),("xxxhdpi",192)]:
+              folder=res/f"mipmap-{density}"
+              folder.mkdir(parents=True,exist_ok=True)
+              scaled=icon.resize((size,size),Image.Resampling.LANCZOS)
+              scaled.save(folder/"ic_launcher.png",format="PNG",optimize=True)
+              scaled.save(folder/"ic_launcher_round.png",format="PNG",optimize=True)
+          print("Official uploaded logo prepared as PWA and Android launcher icons.")
+          PY
           curl -L --fail --silent --show-error "https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js" -o "$APP/assets/xlsx.full.min.js"
           test -s "$APP/assets/xlsx.full.min.js"
+          test -s "$APP/assets/app-icon.png"
           python3 - <<'PY'
           from pathlib import Path
           import re
@@ -108,6 +134,8 @@ jobs:
           if application is None: raise SystemExit("Android application node missing.")
           ns="{http://schemas.android.com/apk/res/android}"
           application.set(ns+"label","موافقات سوق حلقة باجل")
+          application.set(ns+"icon","@mipmap/ic_launcher")
+          application.set(ns+"roundIcon","@mipmap/ic_launcher_round")
           application.set(ns+"hardwareAccelerated","true")
           for activity in application.findall("activity"):
             if activity.get(ns+"name","").endswith("MainActivity"):
@@ -283,6 +311,9 @@ jobs:
           assert "موافقات سوق حلقة باجل" in s
           assert "--royal-emerald: #0a5c36" in s
           assert "BajilAndroid.saveFile" in s
+          assert 'const PACKAGING_LIST = ["كرتون", "سلة", "بابور/سائب"]' in s
+          assert 'src: "./app-icon.png"' in s
+          assert "بسلة" not in s
           scripts=re.findall(r'<script\b[^>]*>([\s\S]*?)</script>',s,re.I)
           for i,script in enumerate(scripts):
             if script.strip():
@@ -290,8 +321,12 @@ jobs:
               subprocess.run(["node","--check",str(q)],check=True)
           patch=Path("bajil_android_project/app/src/main/assets/ui-polish.js")
           assert patch.is_file() and patch.stat().st_size > 1000
+          patch_text=patch.read_text(encoding="utf-8")
+          assert 'new Set(["مانجو", "بامية", "طماطم", "بطاطس", "بطاط"])' in patch_text
+          assert '"سلة"' in patch_text and "بسلة" not in patch_text
           subprocess.run(["node","--check",str(patch)],check=True)
           assert './ui-polish.js' in s
+          assert Path("bajil_android_project/app/src/main/assets/app-icon.png").is_file()
           print("PASS: app title, green palette, mango basket-only patch and JavaScript syntax.")
           PY
 
