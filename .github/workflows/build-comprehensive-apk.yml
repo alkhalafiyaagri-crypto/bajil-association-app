@@ -531,6 +531,7 @@ jobs:
           done
           node .github/scripts/test-login-ui.cjs
           node .github/scripts/test-section-excel-tools.cjs
+          node .github/scripts/test-account-password-fields.cjs
           kill "$(cat /tmp/bajil-http.pid)" || true
       - name: Upload real Chromium print-layout evidence
         if: always()
