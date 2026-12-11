@@ -108,8 +108,8 @@ jobs:
           if application is None: raise SystemExit("Android application node missing.")
           ns="{http://schemas.android.com/apk/res/android}"
           application.set(ns+"label","موافقات سوق حلقة باجل")
-          application.set(ns+"icon","@mipmap/ic_launcher")
-          application.set(ns+"roundIcon","@mipmap/ic_launcher_round")
+          application.set(ns+"icon","@drawable/ic_launcher")
+          application.set(ns+"roundIcon","@drawable/ic_launcher")
           application.set(ns+"hardwareAccelerated","true")
           for activity in application.findall("activity"):
             if activity.get(ns+"name","").endswith("MainActivity"):
@@ -118,6 +118,18 @@ jobs:
           tree.write(manifest,encoding="utf-8",xml_declaration=True)
           print("Unique package identity and Arabic app label configured.")
           PY
+          mkdir -p bajil_android_project/app/src/main/res/drawable
+          cat > bajil_android_project/app/src/main/res/drawable/ic_launcher.xml <<'XML'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
+              <path android:fillColor="#EAF7EE" android:pathData="M0,0h48v48h-48z"/>
+              <path android:fillColor="#0A5C36" android:pathData="M24,2a22,22 0,1 0,0 44a22,22 0,1 0,0 -44"/>
+              <path android:fillColor="#F3D78B" android:pathData="M24,6a18,18 0,1 0,0 36a18,18 0,1 0,0 -36"/>
+              <path android:fillColor="#DDF4F7" android:pathData="M24,10a14,14 0,1 0,0 28a14,14 0,1 0,0 -28"/>
+              <path android:fillColor="#11A9D0" android:pathData="M24,12 C20,18 16,22 16,26a8,8 0,0 0,16 0c0,-4 -4,-8 -8,-14z"/>
+              <path android:fillColor="#087B42" android:pathData="M11,31c4,-8 7,-10 10,-11c-2,4 -4,8 -7,12z"/>
+          </vector>
+          XML
 
       - name: Configure native WebView, file upload, downloads and printing
         shell: bash
