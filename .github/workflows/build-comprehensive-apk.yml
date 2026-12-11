@@ -9,6 +9,7 @@
 # Trigger rebuild for the verified exported Excel cell-style update.
 # Rebuild current centered one-line association header revision v9
 # CI trigger commit for the verified header build.
+# V44: verify solid edge-to-edge light-green app background and preserve section surfaces.
 # Re-triggered for the latest one-line header source revision on 2026-12-02.
 # CI: rebuild after account and permissions controls removal.
 name: Build Android APK - Comprehensive Association System
