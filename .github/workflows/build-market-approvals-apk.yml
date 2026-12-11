@@ -69,31 +69,24 @@ jobs:
           cp market-approvals/index.html "$APP/assets/index.html"
           cp market-approvals/ui-polish.js "$APP/assets/ui-polish.js"
           sudo apt-get update -qq
-          sudo apt-get install -y python3-pil
-          /usr/bin/python3 - <<'PY'
+          sudo apt-get install -y ffmpeg
+          python3 - <<'PY'
           from pathlib import Path
-          from io import BytesIO
           import base64, re
-          from PIL import Image
           patch=Path("market-approvals/ui-polish.js").read_text(encoding="utf-8")
           match=re.search(r'const LOGO = "data:image/webp;base64,([^"]+)"',patch)
           if not match: raise SystemExit("Official uploaded logo was not found in UI branding asset.")
-          logo=Image.open(BytesIO(base64.b64decode(match.group(1)))).convert("RGBA")
-          logo.thumbnail((512,512),Image.Resampling.LANCZOS)
-          icon=Image.new("RGBA",(512,512),(235,247,238,255))
-          icon.alpha_composite(logo,((512-logo.width)//2,(512-logo.height)//2))
-          app=Path("bajil_android_project/app/src/main")
-          (app/"assets").mkdir(parents=True,exist_ok=True)
-          icon.save(app/"assets/app-icon.png",format="PNG",optimize=True)
-          res=app/"res"
-          for density,size in [("mdpi",48),("hdpi",72),("xhdpi",96),("xxhdpi",144),("xxxhdpi",192)]:
-              folder=res/f"mipmap-{density}"
-              folder.mkdir(parents=True,exist_ok=True)
-              scaled=icon.resize((size,size),Image.Resampling.LANCZOS)
-              scaled.save(folder/"ic_launcher.png",format="PNG",optimize=True)
-              scaled.save(folder/"ic_launcher_round.png",format="PNG",optimize=True)
-          print("Official uploaded logo prepared as PWA and Android launcher icons.")
+          Path("/tmp/bajil-official-logo.webp").write_bytes(base64.b64decode(match.group(1)))
           PY
+          mkdir -p bajil_android_project/app/src/main/assets
+          ffmpeg -hide_banner -loglevel error -y -i /tmp/bajil-official-logo.webp -frames:v 1 -vf "scale=512:512:force_original_aspect_ratio=decrease,pad=512:512:(ow-iw)/2:(oh-ih)/2:color=0xEBF7EE" bajil_android_project/app/src/main/assets/app-icon.png
+          for spec in "mdpi 48" "hdpi 72" "xhdpi 96" "xxhdpi 144" "xxxhdpi 192"; do
+            set -- $spec; density=$1; size=$2
+            mkdir -p "bajil_android_project/app/src/main/res/mipmap-$density"
+            ffmpeg -hide_banner -loglevel error -y -i bajil_android_project/app/src/main/assets/app-icon.png -vf "scale=$size:$size" "bajil_android_project/app/src/main/res/mipmap-$density/ic_launcher.png"
+            cp "bajil_android_project/app/src/main/res/mipmap-$density/ic_launcher.png" "bajil_android_project/app/src/main/res/mipmap-$density/ic_launcher_round.png"
+          done
+          echo "Official uploaded logo prepared as PWA and Android launcher icons."
           curl -L --fail --silent --show-error "https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js" -o "$APP/assets/xlsx.full.min.js"
           test -s "$APP/assets/xlsx.full.min.js"
           test -s "$APP/assets/app-icon.png"
