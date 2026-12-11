@@ -67,12 +67,15 @@
     const current = pack.value;
     const isMango = crop.value === "مانجو";
     const options = isMango ? ["بسلة"] : PACKS;
-    pack.replaceChildren(...options.map(value => {
-      const option = document.createElement("option");
-      option.value = value;
-      option.textContent = value;
-      return option;
-    }));
+    const present = Array.from(pack.options).map(option => option.value);
+    if (present.length !== options.length || present.some((value, index) => value !== options[index])) {
+      pack.replaceChildren(...options.map(value => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = value;
+        return option;
+      }));
+    }
     pack.value = isMango ? "بسلة" : (PACKS.includes(current) ? current : "كرتون");
     pack.disabled = isMango;
     pack.setAttribute("aria-label", isMango ? "تعبئة المانجو بسلة فقط" : "نوع التعبئة");
