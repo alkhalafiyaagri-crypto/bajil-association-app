@@ -68,8 +68,9 @@ jobs:
           mkdir -p "$APP/assets"
           cp market-approvals/index.html "$APP/assets/index.html"
           cp market-approvals/ui-polish.js "$APP/assets/ui-polish.js"
-          python3 -m pip install --quiet Pillow
-          python3 - <<'PY'
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-pil
+          /usr/bin/python3 - <<'PY'
           from pathlib import Path
           from io import BytesIO
           import base64, re
