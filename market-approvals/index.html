@@ -1410,6 +1410,8 @@
             <button type="button" class="template-btn" onclick="applyMixPreset(['موز', 'بابايا', 'مانجو'])">موز + بابايا + مانجو</button>
             <button type="button" class="template-btn" onclick="applyMixPreset(['جوافة', 'رمان', 'عنب'])">جوافة + رمان + عنب</button>
             <button type="button" class="template-btn" onclick="applyMixPreset(['برتقال', 'يوسفي', 'ليمون'])">برتقال + يوسفي + ليمون</button>
+            <button type="button" class="template-btn" onclick="applyCargoPreset('حبحب', 'بابور/سائب')">حبحب — بابور</button>
+            <button type="button" class="template-btn" onclick="applyCargoPreset('شمام', 'بابور/سائب')">شمام — بابور</button>
           </div>
         </div>
 
@@ -2154,6 +2156,17 @@ function applyMixPreset(cropsArr) {
   updateLiveMixPreview();
   renderFruitChips();
   showToast("تم تطبيق القالب: " + cropsArr.join(" + "));
+}
+
+function applyCargoPreset(crop, packaging) {
+  const container = document.getElementById("cargoRowsContainer");
+  if (!container) return;
+  container.innerHTML = "";
+  container.appendChild(createCargoRowElement(crop, packaging, ""));
+  updateRemoveButtonsState();
+  updateLiveMixPreview();
+  renderFruitChips();
+  showToast("تم تطبيق قالب " + crop + " — " + (packaging === "بابور/سائب" ? "بابور" : packaging) + ". أدخل الكمية ثم احفظ الموافقة.");
 }
 
 function getDistinctCropsFromItems(items) {
