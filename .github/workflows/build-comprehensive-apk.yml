@@ -1,3 +1,6 @@
+# Full Android build rerun after selecting the populated table in Chromium print regression.
+# Re-run complete APK validation after correcting the Chromium print-style assertion.
+# Re-run full APK verification for the compact department-login revision.
 # Rebuild after logo-centered section header, zero whitespace and A4 landscape print regression repair.
 # Rebuild: verify logo-first invoice and agricultural supplies/modern irrigation ledger print layout.
 # Rebuild requested for zero-top-gap and English-header cleanup v10.
@@ -6,6 +9,7 @@
 # Trigger rebuild for the verified exported Excel cell-style update.
 # Rebuild current centered one-line association header revision v9
 # CI trigger commit for the verified header build.
+# V44: verify solid edge-to-edge light-green app background and preserve section surfaces.
 # Re-triggered for the latest one-line header source revision on 2026-12-02.
 # CI: rebuild after account and permissions controls removal.
 name: Build Android APK - Comprehensive Association System
@@ -13,7 +17,7 @@ run-name: Build Comprehensive APK - ${{ github.sha }}
 on:
   workflow_dispatch:
   push:
-    branches: [ main, fix/v39-section-excel-schema-print-cards, feat/all-program-sections-authentication, feat/per-section-excel-backup-and-lock, fix/users-permissions-system-level-controls, fix/account-users-hide-section-controls ]
+    branches: [ main, fix/compact-department-login-only, fix/v39-section-excel-schema-print-cards, feat/all-program-sections-authentication, feat/per-section-excel-backup-and-lock, fix/users-permissions-system-level-controls, fix/account-users-hide-section-controls ]
     paths:
       - 'second-program/**'
       - 'source-uploads/**'
@@ -527,6 +531,7 @@ jobs:
           done
           node .github/scripts/test-login-ui.cjs
           node .github/scripts/test-section-excel-tools.cjs
+          node .github/scripts/test-account-password-fields.cjs
           kill "$(cat /tmp/bajil-http.pid)" || true
       - name: Upload real Chromium print-layout evidence
         if: always()
@@ -623,3 +628,29 @@ jobs:
 # Re-run full Chromium regression and APK validation after updating the neutral-home login test.
 
 # Validate every re-login path uses explicit section selection before section authentication.
+
+# CI rerun: verify the green department controls, red exit button and green search/import frames.
+
+# Rebuild APK and run Chromium regressions for manual section selection and improved Arabic typography.
+
+# Re-run Chromium login checks for explicit manual section selection after sign-in.
+
+# Rebuild after adjusting mobile typography to remain comfortably readable.
+
+# Rebuild after finalizing readable mobile label typography regression.
+
+# Rebuild after financial navigation labels wrap within unchanged 40px buttons and services due-date text is simplified.
+
+# Rebuild after placing financial tab layout checks after successful app login.
+
+# CI trigger for one-row section toolbar and status-label removal regression tests.
+
+# CI rerun after broadening the department toolbar row selector and diagnostics.
+
+# Run full validation and APK build for compact section toolbar labels and sizing.
+
+# Rebuild compact department toolbar after correcting Chromium layout assertions.
+
+# Rebuild and run full Chromium regression suite for the vivid green app background update.
+
+# Re-run full APK and Chromium tests after updating expected vivid-green body background.

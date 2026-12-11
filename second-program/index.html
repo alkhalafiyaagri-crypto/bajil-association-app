@@ -718,6 +718,72 @@ body>header .bajil-green-brand-box .bajil-brand-copy p{font-size:clamp(10px,1.1v
  #bajil-invoice-print-root .bajil-print-content>h1:first-child,#bajil-invoice-print-root .bajil-print-content>h2:first-child,#bajil-invoice-print-root .bajil-print-content>h3:first-child{margin-top:0!important;padding-top:0!important}
 }
 </style>
+
+<style id="bajil-compact-main-login-v40">
+/* Main login: compact green-framed card; preserve all existing login fields, IDs and authentication handlers. */
+#login{box-sizing:border-box!important;padding:12px!important;align-items:center!important;justify-content:center!important}
+#login .loginbox{box-sizing:border-box!important;width:min(88vw,300px)!important;max-width:300px!important;margin:0 auto!important;padding:12px 14px!important;border:2px solid #23834b!important;border-top:4px solid #176b3a!important;border-radius:13px!important;background:#fff!important;box-shadow:0 8px 24px rgba(13,70,34,.2)!important}
+#login .loginbox .brand-logo{width:auto!important;max-width:82px!important;max-height:52px!important;margin:0 auto 5px!important}
+#login .loginbox h2{font-size:13px!important;line-height:1.35!important;margin:5px 0 8px!important;text-align:center!important}
+#login .loginbox .field{margin:7px 0!important;text-align:center!important}
+#login .loginbox label,#login .loginbox>p,#login .loginbox .muted{text-align:center!important}
+#login .loginbox label{display:block!important;font-size:11px!important;font-weight:700!important;margin:0 0 3px!important;color:#14532d!important}
+#login .loginbox input{display:block!important;box-sizing:border-box!important;width:100%!important;height:32px!important;min-height:32px!important;padding:4px 8px!important;border:2px solid #398b4e!important;border-radius:7px!important;background:#fff!important;font-size:12px!important;text-align:center!important;outline-color:#176b3a!important}
+#login .loginbox button{height:34px!important;min-height:34px!important;padding:5px 10px!important;border-radius:7px!important;font-size:12px!important}
+#login .loginbox .muted{font-size:9px!important;line-height:1.35!important;margin:5px 0 0!important}
+@media(max-width:360px){#login .loginbox{width:min(90vw,280px)!important;padding:10px 12px!important}#login .loginbox .brand-logo{max-height:44px!important}}
+</style>
+
+<style id="department-tools-green-red-and-search-frames-v1">
+/* تحسين أدوات الأقسام وحدود البحث والاستيراد فقط؛ لا يستهدف شاشة الدخول الرئيسية. */
+.bajil-unit-auth-tools [data-unit-credentials],
+.bajil-unit-auth-tools [data-section-export],
+.bajil-unit-auth-tools label.filebtn{background:#16834b!important;color:#fff!important;border:1px solid #116d3e!important}
+.bajil-unit-auth-tools [data-unit-credentials]:hover,
+.bajil-unit-auth-tools [data-section-export]:hover,
+.bajil-unit-auth-tools label.filebtn:hover{background:#106d3e!important}
+.bajil-unit-auth-tools [data-section-exit]{background:#d92d35!important;color:#fff!important;border:1px solid #b91f29!important}
+.bajil-unit-auth-tools [data-section-exit]:hover{background:#b91f29!important}
+input.search,input[type="search"],input[id*="Search"],input[id*="search"],input[placeholder*="بحث"],.search input{border:2px solid #25834b!important;border-radius:10px!important;box-shadow:inset 0 1px 2px rgba(20,70,35,.05)!important}
+input.search:focus,input[type="search"]:focus,input[id*="Search"]:focus,input[id*="search"]:focus,input[placeholder*="بحث"]:focus,.search input:focus{outline:none!important;border-color:#14532d!important;box-shadow:0 0 0 3px rgba(37,131,75,.16)!important}
+#imports #smartFile{display:block!important;width:100%!important;min-height:42px!important;padding:8px!important;border:2px solid #25834b!important;border-radius:11px!important;background:#fff!important;color:#174b2b!important;box-shadow:0 1px 4px rgba(28,105,57,.08)!important}
+#imports #smartFile:focus{outline:none!important;border-color:#14532d!important;box-shadow:0 0 0 3px rgba(37,131,75,.16)!important}
+</style>
+
+
+<style id="bajil-clear-arabic-typography-v1">
+/* وضوح الخطوط مع الإبقاء على بنية الشاشة الرئيسية وتخطيطها كما هو */
+html,body,button,input,select,textarea,table{font-family:Tahoma,Arial,"Noto Sans Arabic",sans-serif!important;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+#app{font-size:15px;line-height:1.75}
+#app p,#app li,#app .notice,#app .muted,#app .badge,#app label{font-size:13px!important;line-height:1.65!important}
+#app .grid label,#app .field>label{font-size:13px!important;font-weight:800!important}
+#app input,#app select,#app textarea{font-size:14px!important;font-weight:500;line-height:1.55!important}
+#app button,#app .filebtn{font-size:13px!important;font-weight:700;line-height:1.45!important}
+#app table{font-size:13px!important;line-height:1.55!important}
+#app th,#app td{font-size:13px!important;line-height:1.55!important}
+#app .tab{font-size:12px!important;font-weight:800!important}
+#app .panel h2{font-size:17px!important;font-weight:800!important;line-height:1.55!important}
+#app .kpi small{font-size:11px!important;line-height:1.4!important}
+#app .kpi strong{font-size:16px!important;line-height:1.4!important}
+#app input::placeholder,#app textarea::placeholder{opacity:1;color:#65756b}
+@media(max-width:560px){#app .grid .field>label,#app .grid label,#app .field>label,#app label{font-size:13px!important}#app input,#app select,#app textarea{font-size:13px!important}#app table,#app th,#app td{font-size:13px!important}#app .notice,#app .muted,#app .badge{font-size:12px!important}}
+/* Financial section titles wrap inside their existing 40px navigation rectangles. */
+#tabs .tab[data-tab="financialUnitMaster"],
+#tabs .tab[data-tab="finDirector"],
+#tabs .tab[data-tab="finAccountant"]{
+ box-sizing:border-box!important;
+ height:40px!important;min-height:40px!important;max-height:40px!important;
+ padding:3px 5px!important;
+ white-space:normal!important;overflow:hidden!important;
+ overflow-wrap:normal!important;word-break:normal!important;
+ text-align:center!important;line-height:1.12!important;
+ font-size:10px!important;font-weight:800!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+}
+#tabs .tab[data-tab="financialUnitMaster"]{font-size:9.8px!important}
+#tabs .tab[data-tab="finDirector"],
+#tabs .tab[data-tab="finAccountant"]{font-size:10px!important}
+</style>
 </head><body>
 <div id="login"><form class="loginbox" id="associationLoginForm" novalidate><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><div id="loginFields"><div class="field"><label>اسم المستخدم</label><input id="loginUser" type="text" value="" autocomplete="off" autocapitalize="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button id="loginSubmitButton" type="button" style="width:100%">تسجيل الدخول</button><p class="muted">أدخل اسم المستخدم وكلمة المرور للوصول إلى المنظومة</p></div><div id="adminSetupBox" hidden><h3 style="font-size:14px;color:#14532d">تهيئة حساب المدير لأول تشغيل</h3><p class="muted">أنشئ كلمة مرور خاصة بك. لا توجد كلمة مرور افتراضية أو مفتاح دخول مخفي.</p><div class="field"><label>اسم المدير</label><input id="setupAdminUsername" type="text" value="الخلفية" autocomplete="off" required></div><div class="field"><label>كلمة مرور المدير الجديدة (8 أحرف على الأقل)</label><input id="setupAdminPassword" type="password" minlength="8" autocomplete="new-password" required></div><div class="field"><label>تأكيد كلمة المرور</label><input id="setupAdminConfirm" type="password" minlength="8" autocomplete="new-password" required></div><p id="setupAdminError" style="display:none;color:#b91c1c"></p><button id="setupAdminButton" type="button" style="width:100%">إنشاء حساب المدير الآمن</button></div></form></div>
 <header><div class="bajil-brand-row" style="display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:nowrap;min-height:66px;width:100%"><div class="bajil-green-brand-box" style="box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;min-height:66px;max-width:100%;width:max-content;padding:4px 12px;background:#168447;border:2px solid #116b39;border-radius:9px;box-shadow:0 2px 7px rgba(0,0,0,.12)"><img src="./assets/logo.png" alt="شعار الجمعية" style="width:86px;height:58px;min-width:86px;flex:0 0 86px;object-fit:contain;background:#fff;border-radius:6px;padding:2px"><div class="bajil-brand-copy" style="flex:0 1 auto;min-width:0;text-align:center;color:#fff"><h1 style="margin:0;text-align:center;white-space:normal;font-size:clamp(17px,2vw,24px);font-weight:800;line-height:1.25;color:#fff">جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h1><p style="margin:4px 0 0;text-align:center;color:#fff;font-size:clamp(10px,1.1vw,13px)">منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
@@ -727,7 +793,7 @@ body>header .bajil-green-brand-box .bajil-brand-copy p{font-size:clamp(10px,1.1v
 <div class="kpis"><div class="kpi"><small>عقود الزراعة التعاقدية</small><strong id="kContracts">0</strong></div><div class="kpi"><small>رصيد القروض القائمة</small><strong id="kLoans">0</strong></div><div class="kpi"><small>الثروة الحيوانية (رأس)</small><strong id="kLivestock">0</strong></div><div class="kpi"><small>المتابعات قيد التنفيذ</small><strong id="kFollowUp">0</strong></div><div class="kpi"><small>حوافز الهيئة والوحدات</small><strong id="kIncentives">0</strong></div></div>
 <div class="kpis"><div class="kpi"><small>صرف الخدمات الزراعية</small><strong id="kAgSvc">0</strong></div><div class="kpi"><small>صافي الحليب المستلم (لتر)</small><strong id="kMilkNet">0</strong></div><div class="kpi"><small>صافي هامش الألبان</small><strong id="kMilkMargin">0</strong></div><div class="kpi"><small>حالات العيادة البيطرية</small><strong id="kVetCases">0</strong></div><div class="kpi"><small>الاستشارات والإرشاد</small><strong id="kConsults">0</strong></div><div class="kpi"><small>هامش الدواجن والمسلخ</small><strong id="kPoultryMargin">0</strong></div><div class="kpi"><small>خلايا النحل (وحدة النحل)</small><strong id="kBeeHives">0</strong></div><div class="kpi"><small>مخزون بنك البذور (كجم)</small><strong id="kSeedBank">0</strong></div><div class="kpi"><small>رصيد الديزل وساعات الميكنة</small><strong id="kDieselMech">0</strong></div><div class="kpi kpi-total-records"><small>إجمالي السجلات المسجلة</small><strong id="kTotalRecords">0</strong></div></div>
 <nav class="tabs noprint" id="tabs">
-<button class="tab active" data-tab="farmers">المزارعون</button>
+<button class="tab" data-tab="farmers">المزارعون</button>
 <button class="tab" data-tab="crops">المحاصيل والتقارير</button>
 <button class="tab" data-tab="dashboard">لوحة المؤشرات والملخص</button>
 <button class="tab" data-tab="reports">التقارير الشهرية والسنوية</button>
@@ -759,7 +825,7 @@ body>header .bajil-green-brand-box .bajil-brand-copy p{font-size:clamp(10px,1.1v
 <button class="tab" data-tab="auditLog" data-role="admin">سجل الرقابة والعمليات</button>
 <button class="tab" data-tab="settings" data-role="admin">إعدادات الحساب</button>
 <button class="tab" data-tab="files">مركز الملفات والتوزيع الآلي</button></nav>
-<section id="farmers" class="panel active"><h2>إدارة المزارعين</h2><div class="formbox"><form id="farmerForm"><input type="hidden" name="oldId"><div class="grid">
+<section id="farmers" class="panel"><h2>إدارة المزارعين</h2><div class="formbox"><form id="farmerForm"><input type="hidden" name="oldId"><div class="grid">
 <div class="field"><label>رقم العضوية *</label><input name="id" required></div><div class="field"><label>اسم المزارع *</label><input name="name" required></div><div class="field"><label>نوع البطاقة</label><select name="cardType"><option value="">بدون بطاقة</option><option>بطاقة شخصية</option><option>بطاقة عائلية</option><option>بطاقة انتخابية</option><option>جواز سفر</option><option>بطاقة أخرى</option></select></div><div class="field"><label>رقم البطاقة</label><input name="cardNumber" autocomplete="off" placeholder="أدخل رقم البطاقة"></div><div class="field"><label>القرية</label><input name="village"></div><div class="field"><label>العزلة</label><input name="isolation"></div><div class="field"><label>المديرية</label><input name="district" value="باجل"></div><div class="field"><label>المحافظة</label><input name="governorate" value="الحديدة"></div><div class="field"><label>الانتساب للجمعية</label><select name="membership"><option>منتسب للجمعية</option><option>غير منتسب للجمعية</option></select></div><div class="field"><label>رقم الهاتف</label><input name="phone" inputmode="tel"></div><div class="field"><label>ملاحظات</label><input name="notes"></div></div><div class="buttons"><button>حفظ المزارع</button><button type="button" class="light" onclick="resetForm('farmerForm')">تفريغ الحقول</button></div></form></div><input class="search" placeholder="بحث بالاسم أو العضوية أو البطاقة أو القرية أو العزلة أو الهاتف" oninput="renderFarmers(this.value)"><div class="tablewrap"><table><thead><tr><th>العضوية</th><th>اسم المزارع</th><th>نوع البطاقة</th><th>رقم البطاقة</th><th>القرية</th><th>العزلة</th><th>المديرية</th><th>المحافظة</th><th>الانتساب</th><th>رقم الهاتف</th><th>الملاحظات</th><th>الإجراءات</th></tr></thead><tbody id="farmerRows"></tbody></table></div></section>
 <section id="crops" class="panel"><h2>تسجيل المحاصيل الزراعية</h2><div class="formbox"><form id="cropForm"><input type="hidden" name="key"><div class="grid"><div class="field"><label>المزارع *</label><select name="farmerId" class="farmerOpts" required></select></div><div class="field"><label>نوع المحصول *</label><select name="type" required><option value="">اختر</option><option>الذرة الشامية</option><option>السمسم الأبيض</option><option>الذرة الرفيعة</option><option>محصول آخر</option></select></div><div class="field"><label>اسم المحصول الآخر (إن وجد)</label><input name="otherType"></div><div class="field"><label>المساحة (هكتار)</label><input name="area" type="number" min="0" step=".01" value="0"></div><div class="field"><label>كمية البذور (كجم)</label><input name="seed" type="number" min="0" step=".01" value="0"></div><div class="field"><label>الإنتاج (كجم)</label><input name="yield" type="number" min="0" step=".01" value="0"></div><div class="field"><label>الموسم الزراعي</label><input name="season" placeholder="مثال: 2026"></div><div class="field"><label>تاريخ التسجيل</label><input name="date" type="date" required></div></div><div class="buttons"><button>حفظ بيانات المحصول</button><button type="button" class="light" onclick="resetForm('cropForm')">تفريغ الحقول</button></div></form></div><div class="formbox"><b>تقرير إنتاج المحاصيل</b><div class="grid" style="margin-top:8px"><div class="field"><label>المحصول</label><select id="reportCrop"><option value="">كل المحاصيل</option><option>الذرة الشامية</option><option>السمسم الأبيض</option></select></div><div class="field"><label>الموسم</label><input id="reportSeason" placeholder="اتركه فارغاً للكل"></div></div><button onclick="cropReport()">عرض التقرير</button><button class="light" onclick="exportCropReport()">تصدير التقرير Excel</button><div id="cropReportOut"></div></div><input class="search" placeholder="بحث..." oninput="renderCrops(this.value)"><div class="tablewrap"><table><thead><tr><th>العضوية</th><th>المزارع</th><th>المحصول</th><th>المساحة</th><th>البذور</th><th>الإنتاج كجم</th><th>الموسم</th><th>التاريخ</th><th>إجراءات</th></tr></thead><tbody id="cropRows"></tbody></table></div></section>
 <section id="contracts" class="panel">
@@ -1018,12 +1084,12 @@ body>header .bajil-green-brand-box .bajil-brand-copy p{font-size:clamp(10px,1.1v
 <div class="formbox"><form id="agServiceForm"><input type="hidden" name="key"><b>صرف مستلزمات زراعية وري حديث</b><div class="grid" style="margin-top:8px">
 <div class="field"><label>المزارع *</label><select name="farmerId" class="farmerOpts" required></select></div>
 <div class="field"><label>نوع الخدمة / المستلزم *</label><select name="serviceCategory" required><option>مبيدات زراعية</option><option>أسمدة</option><option>بذور محسنة</option><option>مستلزمات ري حديث</option><option>خدمة حراثة / تشغيل</option></select></div>
-<div class="field"><label>الصنف من المخزون (اختياري للخصم الآلي)</label><select name="stockCode" class="stockOpts"><option value="">بدون ربط بصنف مخزني محدد</option></select></div>
+<div class="field"><label>الصنف من المخزون</label><select name="stockCode" class="stockOpts"><option value="">بدون ربط بصنف مخزني محدد</option></select></div>
 <div class="field"><label>اسم الصنف / المستلزم *</label><input name="itemName" required placeholder="مثال: سماد مركب، بذور ذرة محسنة، أنابيب تنقيط..."></div>
 <div class="field"><label>الكمية *</label><input name="qty" type="number" min=".01" step=".01" value="1" required></div>
 <div class="field"><label>سعر الوحدة *</label><input name="unitPrice" type="number" min="0" step=".01" value="0" required></div>
 <div class="field"><label>نظام الدفع / التمويل *</label><select name="paymentMode" required><option value="قرض أبيض (بدون فوائد)">قرض أبيض (بدون فوائد)</option><option value="نقداً">نقداً</option><option value="آجل">آجل</option></select></div>
-<div class="field"><label>تاريخ الاستحقاق (للقرض الأبيض / الآجل)</label><input name="dueDate" type="date"></div>
+<div class="field"><label>تاريخ الاستحقاق</label><input name="dueDate" type="date"></div>
 <div class="field"><label>تاريخ الصرف *</label><input name="date" type="date" required></div>
 <div class="field"><label>ملاحظات / ضمانات</label><input name="notes"></div>
 </div><div class="buttons">
@@ -1591,7 +1657,7 @@ body>header .bajil-green-brand-box .bajil-brand-copy p{font-size:clamp(10px,1.1v
 <div class="tablewrap"><table><thead><tr><th>رقم القيد</th><th>التاريخ</th><th>الحساب المدين</th><th>الحساب الدائن</th><th>البيان</th><th>مدين</th><th>دائن</th><th>مرفق</th></tr></thead><tbody id="journalRows"></tbody></table></div>
 <div class="formbox"><b>الأستاذ العام – حركة ورصيد الحساب</b><button class="light" onclick="renderLedger()">عرض الأستاذ</button><div id="ledgerOut"></div></div></section>
 <section id="reports" class="panel"><h2>التقارير المالية الشهرية والسنوية</h2><div class="formbox"><div class="grid"><div class="field"><label>السنة</label><input id="reportYear" type="number" min="2000" max="2100"></div><div class="field"><label>الشهر (اختياري)</label><select id="reportMonth"><option value="">السنة كاملة</option><option value="01">يناير</option><option value="02">فبراير</option><option value="03">مارس</option><option value="04">أبريل</option><option value="05">مايو</option><option value="06">يونيو</option><option value="07">يوليو</option><option value="08">أغسطس</option><option value="09">سبتمبر</option><option value="10">أكتوبر</option><option value="11">نوفمبر</option><option value="12">ديسمبر</option></select></div></div><button onclick="runFinancialReport()">إنشاء التقرير</button><button class="light" onclick="window.print()">طباعة التقرير</button><div id="financialReportOut"></div></div></section>
-<section id="settings" class="panel" data-role="admin"><h2>إعدادات الحساب وتغيير بيانات الدخول</h2><div class="formbox"><form id="credentialsForm"><div class="grid"><div class="field"><label>اسم المستخدم الجديد</label><input name="username" autocomplete="off" placeholder="اتركه فارغاً للاحتفاظ باسم المستخدم الحالي، أو أدخل اسماً جديداً"></div><div class="field"><label>كلمة المرور الحالية للتحقق</label><input name="oldPassword" type="password" required autocomplete="off" data-lpignore="true" placeholder="أدخل كلمة المرور الحالية"></div><div class="field"><label>كلمة المرور الجديدة (12 حرفاً على الأقل)</label><input name="newPassword" type="password" minlength="12" required autocomplete="new-password" data-lpignore="true" placeholder="أدخل كلمة المرور الجديدة"></div><div class="field"><label>تأكيد كلمة المرور الجديدة</label><input name="confirmPassword" type="password" minlength="12" required autocomplete="new-password" data-lpignore="true" placeholder="أعد إدخال كلمة المرور الجديدة"></div></div><button>حفظ بيانات الدخول الجديدة</button></form></div>
+<section id="settings" class="panel" data-role="admin"><h2>إعدادات الحساب وتغيير بيانات الدخول</h2><div class="formbox"><form id="credentialsForm"><div class="grid"><div class="field"><label>اسم المستخدم الجديد</label><input name="username" autocomplete="off" placeholder="اتركه فارغاً للاحتفاظ باسم المستخدم الحالي، أو أدخل اسماً جديداً"></div><div class="field"><label>كلمة المرور الحالية للتحقق</label><input name="oldPassword" type="password" required autocomplete="off" data-lpignore="true" placeholder="أدخل كلمة المرور الحالية"></div><div class="field"><label>كلمة المرور الجديدة</label><input name="newPassword" type="password" minlength="12" required autocomplete="new-password" data-lpignore="true" placeholder="أدخل كلمة المرور الجديدة"></div><div class="field"><label>تأكيد كلمة المرور الجديدة</label><input name="confirmPassword" type="password" minlength="12" required autocomplete="new-password" data-lpignore="true" placeholder="أعد إدخال كلمة المرور الجديدة"></div></div><button>حفظ بيانات الدخول الجديدة</button></form></div>
 
 <div class="formbox" id="drivePanel" data-role="admin">
 <h3>النسخ الاحتياطي والربط مع Google Drive</h3>
@@ -1610,7 +1676,7 @@ body>header .bajil-green-brand-box .bajil-brand-copy p{font-size:clamp(10px,1.1v
 <div id="driveMessage" class="notice" aria-live="polite">لم يتم ربط حساب Google بعد.</div>
 </div>
 <div class="notice">تغيير بيانات الدخول يخص حسابك الحالي. لا تشارك كلمة المرور. الحماية الحالية محلية داخل المتصفح وليست بديلاً عن خادم آمن متعدد المستخدمين.</div></section>
-<section id="files" class="panel"><h2>مركز الملفات والرفع والتوزيع الآلي</h2><div class="notice">ترفع الملفات وتحفظ محلياً على الجهاز دون إرسالها إلى الإنترنت. يقترح النظام القسم المناسب اعتماداً على اسم الملف ونوعه، ويمكنك تعديل التصنيف قبل الحفظ. لا يتم إرسال الملفات إلى مستخدمين آخرين تلقائياً.</div><div class="formbox"><div class="grid"><div class="field"><label for="associationFiles">اختيار الملفات</label><input id="associationFiles" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.jpg,.jpeg,.png,.webp,.txt"></div><div class="field"><label for="fileCategory">القسم المستهدف</label><select id="fileCategory"><option value="auto">توزيع ذكي تلقائي</option><option value="farmers">المزارعون</option><option value="crops">المحاصيل</option><option value="contracts">الزراعة التعاقدية</option><option value="loans">القروض</option><option value="livestock">الثروة الحيوانية</option><option value="agServices">الخدمات الزراعية</option><option value="vetClinic">العيادة البيطرية</option><option value="milkDept">الألبان</option><option value="poultryDept">الدواجن</option><option value="seedBank">بنك البذور</option><option value="dieselMech">الديزل والميكنة</option><option value="inventory">المخزون</option><option value="finance">الحسابات</option><option value="reports">التقارير</option></select></div></div><button type="button" onclick="uploadAssociationFiles()">رفع الملفات وحفظها</button><button type="button" class="gold" onclick="redistributeFiles()">إعادة التصنيف الذكي</button><div id="fileUploadStatus" class="notice" aria-live="polite">لم يتم اختيار ملفات بعد.</div></div><div class="field"><label for="fileSearch">البحث في الملفات</label><input id="fileSearch" placeholder="ابحث باسم الملف أو القسم..." oninput="renderFileLibrary()"></div><div class="tablewrap"><table><thead><tr><th>اسم الملف</th><th>النوع</th><th>الحجم</th><th>القسم الموزع إليه</th><th>تاريخ الرفع</th><th>الإجراء</th></tr></thead><tbody id="associationFileRows"><tr><td colspan="6">لا توجد ملفات محفوظة</td></tr></tbody></table></div></section><section id="users" class="panel" data-role="admin"><h2>إدارة المستخدمين والصلاحيات</h2><div class="notice">المسؤول يستطيع إدارة المستخدمين. الموظف يستطيع إدخال وتعديل البيانات دون إدارة المستخدمين. المشاهد يستطيع الاطلاع والطباعة فقط.</div><div class="formbox"><h3>تغيير كلمة مرور واجهة الدخول الرئيسية للنظام</h3><form id="mainLoginPasswordForm"><div class="grid"><div class="field"><label>كلمة المرور الحالية للتحقق</label><input name="oldPassword" type="password" required autocomplete="current-password" data-lpignore="true" placeholder="أدخل كلمة المرور الحالية"></div><div class="field"><label>كلمة المرور الجديدة (12 حرفاً على الأقل)</label><input name="newPassword" type="password" minlength="12" required autocomplete="new-password" data-lpignore="true" placeholder="أدخل كلمة المرور الجديدة"></div><div class="field"><label>تأكيد كلمة المرور الجديدة</label><input name="confirmPassword" type="password" minlength="12" required autocomplete="new-password" data-lpignore="true" placeholder="أعد إدخال كلمة المرور الجديدة"></div></div><button type="submit">حفظ كلمة مرور الدخول الرئيسية</button></form></div><div class="formbox"><form id="userForm"><input type="hidden" name="oldUsername"><div class="grid"><div class="field"><label>اسم المستخدم *</label><input name="username" autocomplete="off" placeholder="أدخل اسم المستخدم يدوياً" ></div><div class="field"><label>كلمة مرور جديدة (اتركها فارغة دون تغيير)</label><input name="password" type="password" autocomplete="new-password" data-lpignore="true" placeholder="لا تُعرض كلمة المرور المحفوظة"></div><div class="field"><label>الصلاحية</label><select name="role"><option value="admin">مدير النظام</option><option value="staff">مدخل بيانات</option><option value="viewer">مشاهد فقط</option></select></div><div class="field"><label>الحالة</label><select name="active"><option value="true">مفعّل</option><option value="false">موقوف</option></select></div></div><button>حفظ المستخدم</button></form></div><div class="tablewrap"><table><thead><tr><th>المستخدم</th><th>الصلاحية</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="userRows"></tbody></table></div></section>
+<section id="files" class="panel"><h2>مركز الملفات والرفع والتوزيع الآلي</h2><div class="notice">ترفع الملفات وتحفظ محلياً على الجهاز دون إرسالها إلى الإنترنت. يقترح النظام القسم المناسب اعتماداً على اسم الملف ونوعه، ويمكنك تعديل التصنيف قبل الحفظ. لا يتم إرسال الملفات إلى مستخدمين آخرين تلقائياً.</div><div class="formbox"><div class="grid"><div class="field"><label for="associationFiles">اختيار الملفات</label><input id="associationFiles" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.jpg,.jpeg,.png,.webp,.txt"></div><div class="field"><label for="fileCategory">القسم المستهدف</label><select id="fileCategory"><option value="auto">توزيع ذكي تلقائي</option><option value="farmers">المزارعون</option><option value="crops">المحاصيل</option><option value="contracts">الزراعة التعاقدية</option><option value="loans">القروض</option><option value="livestock">الثروة الحيوانية</option><option value="agServices">الخدمات الزراعية</option><option value="vetClinic">العيادة البيطرية</option><option value="milkDept">الألبان</option><option value="poultryDept">الدواجن</option><option value="seedBank">بنك البذور</option><option value="dieselMech">الديزل والميكنة</option><option value="inventory">المخزون</option><option value="finance">الحسابات</option><option value="reports">التقارير</option></select></div></div><button type="button" onclick="uploadAssociationFiles()">رفع الملفات وحفظها</button><button type="button" class="gold" onclick="redistributeFiles()">إعادة التصنيف الذكي</button><div id="fileUploadStatus" class="notice" aria-live="polite">لم يتم اختيار ملفات بعد.</div></div><div class="field"><label for="fileSearch">البحث في الملفات</label><input id="fileSearch" placeholder="ابحث باسم الملف أو القسم..." oninput="renderFileLibrary()"></div><div class="tablewrap"><table><thead><tr><th>اسم الملف</th><th>النوع</th><th>الحجم</th><th>القسم الموزع إليه</th><th>تاريخ الرفع</th><th>الإجراء</th></tr></thead><tbody id="associationFileRows"><tr><td colspan="6">لا توجد ملفات محفوظة</td></tr></tbody></table></div></section><section id="users" class="panel" data-role="admin"><h2>إدارة المستخدمين والصلاحيات</h2><div class="notice">المسؤول يستطيع إدارة المستخدمين. الموظف يستطيع إدخال وتعديل البيانات دون إدارة المستخدمين. المشاهد يستطيع الاطلاع والطباعة فقط.</div><div class="formbox"><h3>تغيير كلمة مرور واجهة الدخول الرئيسية للنظام</h3><form id="mainLoginPasswordForm"><div class="grid"><div class="field"><label>كلمة المرور الحالية للتحقق</label><input name="oldPassword" type="password" required autocomplete="current-password" data-lpignore="true" placeholder="أدخل كلمة المرور الحالية"></div><div class="field"><label>كلمة المرور الجديدة (12 حرفاً على الأقل)</label><input name="newPassword" type="password" minlength="12" required autocomplete="new-password" data-lpignore="true" placeholder="أدخل كلمة المرور الجديدة"></div><div class="field"><label>تأكيد كلمة المرور الجديدة</label><input name="confirmPassword" type="password" minlength="12" required autocomplete="new-password" data-lpignore="true" placeholder="أعد إدخال كلمة المرور الجديدة"></div></div><button type="submit">حفظ كلمة مرور الدخول الرئيسية</button></form></div><div class="formbox"><form id="userForm"><input type="hidden" name="oldUsername"><div class="grid"><div class="field"><label>اسم المستخدم *</label><input name="username" autocomplete="off" placeholder="أدخل اسم المستخدم يدوياً" ></div><div class="field"><label>كلمة المرور الجديدة</label><input name="password" type="password" autocomplete="new-password" data-lpignore="true" placeholder="لا تُعرض كلمة المرور المحفوظة"></div><div class="field"><label>الصلاحية</label><select name="role"><option value="admin">مدير النظام</option><option value="staff">مدخل بيانات</option><option value="viewer">مشاهد فقط</option></select></div><div class="field"><label>الحالة</label><select name="active"><option value="true">مفعّل</option><option value="false">موقوف</option></select></div></div><button>حفظ المستخدم</button></form></div><div class="tablewrap"><table><thead><tr><th>المستخدم</th><th>الصلاحية</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="userRows"></tbody></table></div></section>
 <section id="imports" class="panel" data-roles="admin,staff"><h2>استيراد ملفات الهاتف إلى قاعدة بيانات البرنامج</h2><div class="notice">اختر ملف Excel أو CSV أو JSON من ذاكرة الهاتف. سيقرأ البرنامج الملف محلياً، ويتعرف على عناوين الأعمدة العربية والإنجليزية، ويعرض معاينة قبل الحفظ. لا تُرفع الملفات إلى الإنترنت.</div><div class="formbox"><label>اختيار ملف من ذاكرة الهاتف</label><input id="smartFile" type="file" accept=".xlsx,.xls,.csv,.json"><div class="grid" style="margin-top:10px"><div class="field"><label>نوع البيانات المستهدف</label><select id="importTarget"><option value="auto">اكتشاف تلقائي</option><option value="farmers">المزارعون</option><option value="crops">المحاصيل</option><option value="inventory">المخزون</option><option value="finance">الحسابات</option></select></div><div class="field"><label>طريقة الاستيراد</label><select id="importMode"><option value="append">إضافة إلى البيانات الحالية</option><option value="replace">استبدال بيانات القسم المحدد</option></select></div></div><button onclick="previewImport()">تحليل الملف ومعاينته</button><div id="importPreview"></div></div><div class="muted">قوالب الأعمدة المقترحة: المزارعون (رقم العضوية، اسم المزارع، القرية، الهاتف، الانتساب)؛ المحاصيل (رقم العضوية، المحصول، المساحة، البذور، الإنتاج، الموسم، التاريخ)؛ المخزون (الكود، الصنف، الكمية، الوحدة)؛ الحسابات (رقم العضوية، البيان، مدين، دائن، التاريخ).</div><div class="formbox"><h3>تصدير CSV حسب القسم</h3><div class="grid"><div class="field"><label for="csvTarget">القسم المراد تصديره</label><select id="csvTarget"><option value="farmers">المزارعون</option><option value="crops">المحاصيل</option><option value="inventory">المخزون</option><option value="finance">الحسابات</option><option value="contracts">الزراعة التعاقدية</option><option value="loans">القروض</option><option value="livestock">الثروة الحيوانية</option><option value="followup">المتابعة</option><option value="cashOps">الصندوق</option><option value="journal">دفتر اليومية</option><option value="seedBankMoves">بنك البذور</option><option value="dieselMoves">الديزل</option><option value="mechOps">الميكنة</option></select></div></div><button type="button" onclick="exportCSVSelected()">تصدير القسم بصيغة CSV</button></div></section>
 <p class="muted">تنبيه مهم: البيانات محفوظة محلياً في هذا الهاتف/المتصفح. الإدخال والتعديل والتقارير والنسخ الاحتياطي JSON واستيراد CSV/JSON تعمل دون إنترنت. استيراد وتصدير Excel يتطلبان تحميل مكتبة Excel عند توفر الإنترنت أول مرة. تعدد الأجهزة ومزامنة البيانات بينها يتطلبان خادماً آمناً غير مفعّل في هذه النسخة. احتفظ بنسخة JSON احتياطية دورياً.</p>
 </main>
@@ -1823,10 +1889,10 @@ function printAssociationSection(){
  #bajil-section-print-root .bajil-section-print-content h1,#bajil-section-print-root .bajil-section-print-content h2,#bajil-section-print-root .bajil-section-print-content h3{margin-top:0!important;padding-top:0!important;break-after:avoid-page!important;page-break-after:avoid!important}
  #bajil-section-print-root .bajil-section-print-content h2{margin-bottom:2mm!important;padding-bottom:1mm!important;font-size:15px!important;text-align:center!important}
  #bajil-section-print-root .tablewrap{display:block!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;border:0!important}
- #bajil-section-print-root table{width:100%!important;min-width:0!important;height:auto!important;margin:0!important;border-collapse:collapse!important;table-layout:auto!important;font-size:8.5pt!important;break-inside:auto!important}
+ #bajil-section-print-root table{display:table!important;width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;margin:0!important;border-collapse:collapse!important;table-layout:fixed!important;font-size:8pt!important;break-inside:auto!important;page-break-inside:auto!important}#bajil-section-print-root th,#bajil-section-print-root td{box-sizing:border-box!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;hyphens:auto!important}#bajil-section-print-root .tablewrap{max-width:100%!important;overflow:visible!important}
  #bajil-section-print-root thead{display:table-header-group!important}
  #bajil-section-print-root tr{break-inside:avoid!important;page-break-inside:avoid!important}
- #bajil-section-print-root th,#bajil-section-print-root td{padding:3px!important;line-height:1.15!important;text-align:center!important;vertical-align:middle!important;white-space:normal!important;overflow-wrap:anywhere!important;border:1px solid #8b9b90!important}
+ #bajil-section-print-root th,#bajil-section-print-root td{padding:2.5px!important;line-height:1.12!important;text-align:center!important;vertical-align:middle!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;border:1px solid #8b9b90!important}
  #bajil-section-print-root th{background:#176b3a!important;color:#fff!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
  #bajil-section-print-root .formbox,#bajil-section-print-root .search,#bajil-section-print-root .noprint,#bajil-section-print-root .buttons,#bajil-section-print-root button,#bajil-section-print-root .filebtn,#bajil-section-print-root .kpis,#bajil-section-print-root .kpi,#bajil-section-print-root .dashboard-kpis,#bajil-section-print-root .dashboard-card,#bajil-section-print-root .stat-card,#bajil-section-print-root .summary-card,#bajil-section-print-root .metric-card,#bajil-section-print-root .display-card,#bajil-section-print-root [data-print-exclude]{display:none!important}
  @media screen{#bajil-section-print-root{display:none!important}}
@@ -1838,10 +1904,28 @@ function printAssociationSection(){
  const content=active.cloneNode(true);
  content.className='bajil-section-print-content';
  content.removeAttribute('id');
- content.querySelectorAll('.formbox,.search,.noprint,.buttons,button,.filebtn,.kpis,.kpi,.dashboard-kpis,.dashboard-card,.stat-card,.summary-card,.metric-card,.display-card,[data-print-exclude]').forEach(el=>el.remove());
+ content.querySelectorAll('[data-unit-tools],[data-section-lock-notice],.formbox,.search,.noprint,.buttons,button,.filebtn,.kpis,.kpi,.dashboard-kpis,.dashboard-card,.stat-card,.summary-card,.metric-card,.display-card,[data-print-exclude]').forEach(el=>el.remove());
  // The yellow explanatory notice is for on-screen data entry only; exclude it from the printed services ledger.
  if(active.id==='agServices')content.querySelectorAll('.notice').forEach(el=>el.remove());
  content.querySelectorAll('input,select,textarea').forEach(el=>el.remove());
+ // Fit wide section tables to the landscape page without clipping or overlapping cell text.
+ content.querySelectorAll('table').forEach(table=>{
+  const rows=Array.from(table.querySelectorAll('tr'));
+  const columnCount=rows.reduce((max,row)=>Math.max(max,Array.from(row.children).reduce((sum,cell)=>sum+Math.max(1,Number(cell.colSpan)||1),0)),0);
+  const fontSize=columnCount>=16?'5.5pt':columnCount>=13?'6pt':columnCount>=10?'6.8pt':columnCount>=8?'7.4pt':'8pt';
+  table.style.setProperty('width','100%','important');
+  table.style.setProperty('max-width','100%','important');
+  table.style.setProperty('min-width','0','important');
+  table.style.setProperty('table-layout','fixed','important');
+  table.style.setProperty('font-size',fontSize,'important');
+  table.querySelectorAll('th,td').forEach(cell=>{
+   cell.style.setProperty('white-space','normal','important');
+   cell.style.setProperty('overflow-wrap','anywhere','important');
+   cell.style.setProperty('word-break','break-word','important');
+   cell.style.setProperty('max-width','100%','important');
+   cell.style.setProperty('box-sizing','border-box','important');
+  });
+ });
  root.appendChild(content);document.body.appendChild(root);
  // Apply inline isolation only while the browser is actually printing; mocked print calls must not hide the live app.
  const hiddenBodyChildren=Array.from(document.body.children).filter(el=>el!==root).map(el=>({el,style:el.getAttribute('style')}));
@@ -1882,7 +1966,7 @@ function printHtml(html,title,options={}){
   const invoiceHeading=options.invoiceOnly?Array.from(holder.content.querySelectorAll('h2,h3')).slice(0,2).map(el=>{const out=el.outerHTML;el.remove();return out}).join(''):'';
   const cleanHtml=holder.innerHTML;
   const style=document.createElement('style');style.id='bajil-invoice-print-style';
-  style.textContent='/* Invoice print: A4 landscape without extra page margins. */ @page{size:A4 landscape;margin:0}#bajil-invoice-print-root{position:relative;inset:auto;z-index:1;overflow:visible;background:#fff;color:#111;font-family:Tahoma,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}#bajil-invoice-print-root .bajil-print-brand{display:flex!important;position:relative!important;top:auto!important;left:auto!important;right:auto!important;z-index:10!important;align-items:center!important;justify-content:center!important;gap:12px!important;width:100%!important;min-height:24mm!important;margin:0!important;padding:1mm 4mm!important;box-sizing:border-box!important;background:#14532d!important;color:#fff!important;border-bottom:2px solid #d6a12a!important;break-after:avoid-page!important;page-break-after:avoid!important;break-inside:avoid!important;page-break-inside:avoid!important}#bajil-invoice-print-root .bajil-print-brand img{width:86px;height:58px;object-fit:contain;background:#fff;border-radius:6px;padding:2px;box-sizing:border-box}#bajil-invoice-print-root .bajil-print-brand div{flex:1;text-align:center}#bajil-invoice-print-root .bajil-print-brand h1{margin:0;font-size:17.5px;white-space:nowrap}#bajil-invoice-print-root .bajil-print-brand p{margin:3px 0 0;font-size:10px}#bajil-invoice-print-root .bajil-print-content{padding:0;box-sizing:border-box}#bajil-invoice-print-root .bajil-print-content .kpis,#bajil-invoice-print-root .bajil-print-content .kpi,#bajil-invoice-print-root .bajil-print-content .dashboard-kpis,#bajil-invoice-print-root .bajil-print-content .dashboard-card,#bajil-invoice-print-root .bajil-print-content .stat-card,.bajil-print-content .summary-card,.bajil-print-content .metric-card,.bajil-print-content .display-card,.bajil-print-content [data-print-exclude]{display:none!important}#bajil-invoice-print-root .bajil-print-content{display:block;width:100%;min-width:0}#bajil-invoice-print-root .bajil-print-content img{display:block;max-width:100%;height:auto;object-fit:contain;margin:0 auto}#bajil-invoice-print-root .bajil-print-content table{max-width:100%;border-collapse:collapse}#bajil-invoice-print-root .bajil-print-save-note{margin:8px;padding:10px;background:#e8f5e9;color:#14532d;border-radius:8px;font-weight:bold}#bajil-invoice-print-root .bajil-print-close{position:sticky;top:4px;float:left;z-index:2;padding:9px 16px;border:0;border-radius:8px;background:#14532d;color:white;font-weight:bold}@media print{html,body{display:block!important;position:static!important;float:none!important;flex:none!important;grid:none!important;align-items:initial!important;justify-content:initial!important;gap:0!important;margin:0!important;padding:0!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}body>*:not(#bajil-invoice-print-root){display:none!important}#bajil-invoice-print-root.bajil-invoice-only~#app,html body #app,html body #login,html body #modal,html body>.wrap,html body>header:not(#bajil-invoice-print-root .bajil-print-brand){display:none!important}#bajil-invoice-print-root{position:static!important;inset:auto!important;overflow:visible!important;width:100%!important;height:auto!important}#bajil-invoice-print-root .bajil-print-brand{position:relative!important;top:auto!important;left:auto!important;right:auto!important;break-after:avoid-page!important;page-break-after:avoid!important}#bajil-invoice-print-root .bajil-print-close,#bajil-invoice-print-root .bajil-print-save-note{display:none!important}#bajil-invoice-print-root.bajil-one-page .bajil-print-content{zoom:var(--bajil-print-zoom,1)!important;padding:0!important;margin:0!important}#bajil-invoice-print-root.bajil-one-page .bajil-print-content h1,#bajil-invoice-print-root.bajil-one-page .bajil-print-content h2,#bajil-invoice-print-root.bajil-one-page .bajil-print-content h3,#bajil-invoice-print-root.bajil-one-page .bajil-print-content p{margin-top:2mm!important;margin-bottom:2mm!important}#bajil-invoice-print-root.bajil-one-page .bajil-print-content table{font-size:8pt!important}#bajil-invoice-print-root.bajil-one-page .bajil-print-content th,#bajil-invoice-print-root.bajil-one-page .bajil-print-content td{padding:2px!important;line-height:1.1!important}}';
+  style.textContent='/* Invoice print: A4 landscape without extra page margins. */ @page{size:A4 landscape;margin:0}#bajil-invoice-print-root{position:relative;inset:auto;z-index:1;overflow:visible;background:#fff;color:#111;font-family:Tahoma,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}#bajil-invoice-print-root .bajil-print-brand{display:flex!important;position:relative!important;top:auto!important;left:auto!important;right:auto!important;z-index:10!important;align-items:center!important;justify-content:center!important;gap:12px!important;width:100%!important;min-height:24mm!important;margin:0!important;padding:1mm 4mm!important;box-sizing:border-box!important;background:#14532d!important;color:#fff!important;border-bottom:2px solid #d6a12a!important;break-after:avoid-page!important;page-break-after:avoid!important;break-inside:avoid!important;page-break-inside:avoid!important}#bajil-invoice-print-root .bajil-print-brand img{width:86px;height:58px;object-fit:contain;background:#fff;border-radius:6px;padding:2px;box-sizing:border-box}#bajil-invoice-print-root .bajil-print-brand div{flex:1;text-align:center}#bajil-invoice-print-root .bajil-print-brand h1{margin:0;font-size:17.5px;white-space:nowrap}#bajil-invoice-print-root .bajil-print-brand p{margin:3px 0 0;font-size:10px}#bajil-invoice-print-root .bajil-print-content{padding:0;box-sizing:border-box}#bajil-invoice-print-root .bajil-print-content .kpis,#bajil-invoice-print-root .bajil-print-content .kpi,#bajil-invoice-print-root .bajil-print-content .dashboard-kpis,#bajil-invoice-print-root .bajil-print-content .dashboard-card,#bajil-invoice-print-root .bajil-print-content .stat-card,.bajil-print-content .summary-card,.bajil-print-content .metric-card,.bajil-print-content .display-card,.bajil-print-content [data-print-exclude]{display:none!important}#bajil-invoice-print-root .bajil-print-content{display:block;width:100%;min-width:0}#bajil-invoice-print-root .bajil-print-content img{display:block;max-width:100%;height:auto;object-fit:contain;margin:0 auto}#bajil-invoice-print-root .bajil-print-content table{display:table;width:100%!important;max-width:100%!important;min-width:0!important;table-layout:fixed!important;border-collapse:collapse;break-inside:auto}#bajil-invoice-print-root .bajil-print-content th,#bajil-invoice-print-root .bajil-print-content td{box-sizing:border-box!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;max-width:100%!important}#bajil-invoice-print-root .bajil-print-save-note{margin:8px;padding:10px;background:#e8f5e9;color:#14532d;border-radius:8px;font-weight:bold}#bajil-invoice-print-root .bajil-print-close{position:sticky;top:4px;float:left;z-index:2;padding:9px 16px;border:0;border-radius:8px;background:#14532d;color:white;font-weight:bold}@media print{html,body{display:block!important;position:static!important;float:none!important;flex:none!important;grid:none!important;align-items:initial!important;justify-content:initial!important;gap:0!important;margin:0!important;padding:0!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}body>*:not(#bajil-invoice-print-root){display:none!important}#bajil-invoice-print-root.bajil-invoice-only~#app,html body #app,html body #login,html body #modal,html body>.wrap,html body>header:not(#bajil-invoice-print-root .bajil-print-brand){display:none!important}#bajil-invoice-print-root{position:static!important;inset:auto!important;overflow:visible!important;width:100%!important;height:auto!important}#bajil-invoice-print-root .bajil-print-brand{position:relative!important;top:auto!important;left:auto!important;right:auto!important;break-after:avoid-page!important;page-break-after:avoid!important}#bajil-invoice-print-root .bajil-print-close,#bajil-invoice-print-root .bajil-print-save-note{display:none!important}#bajil-invoice-print-root.bajil-one-page .bajil-print-content{zoom:var(--bajil-print-zoom,1)!important;padding:0!important;margin:0!important}#bajil-invoice-print-root.bajil-one-page .bajil-print-content h1,#bajil-invoice-print-root.bajil-one-page .bajil-print-content h2,#bajil-invoice-print-root.bajil-one-page .bajil-print-content h3,#bajil-invoice-print-root.bajil-one-page .bajil-print-content p{margin-top:2mm!important;margin-bottom:2mm!important}#bajil-invoice-print-root.bajil-one-page .bajil-print-content table{font-size:8pt!important}#bajil-invoice-print-root.bajil-one-page .bajil-print-content th,#bajil-invoice-print-root.bajil-one-page .bajil-print-content td{padding:2px!important;line-height:1.1!important}}';
   style.textContent+=' @page{size:A4 landscape;margin:0!important}#bajil-invoice-print-root.bajil-invoice-only .bajil-invoice-logo{margin:0!important;padding:0!important;min-height:0!important}#bajil-invoice-print-root.bajil-invoice-only .bajil-invoice-heading{margin:0!important;padding:0 4mm 1mm!important}#bajil-invoice-print-root.bajil-invoice-only .bajil-invoice-green-strip{margin:0!important}#bajil-invoice-print-root.bajil-invoice-only .bajil-print-content{margin:0!important;padding:0 5mm 4mm!important}#bajil-invoice-print-root .bajil-print-brand{margin:0!important;padding:1mm 3mm!important;min-height:20mm!important;break-after:avoid-page!important;page-break-after:avoid!important}#bajil-invoice-print-root .bajil-print-content{display:block!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}#bajil-invoice-print-root .bajil-print-content>*:first-child{margin-block-start:0!important;margin-top:0!important;padding-block-start:0!important;padding-top:0!important}#bajil-invoice-print-root .bajil-print-content h1:first-child,#bajil-invoice-print-root .bajil-print-content h2:first-child,#bajil-invoice-print-root .bajil-print-content h3:first-child{margin-top:0!important;padding-top:0!important}#bajil-invoice-print-root .bajil-print-content table:first-child{margin-top:0!important}#bajil-invoice-print-root.bajil-invoice-only{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}#bajil-invoice-print-root.bajil-invoice-only .bajil-invoice-logo{display:flex!important;justify-content:center!important;align-items:center!important;width:100%!important;margin:0!important;padding:3mm 0 1mm!important}#bajil-invoice-print-root.bajil-invoice-only .bajil-invoice-logo img{display:block!important;width:27mm!important;height:22mm!important;max-width:27mm!important;max-height:22mm!important;object-fit:contain!important;margin:0 auto!important}#bajil-invoice-print-root.bajil-invoice-only .bajil-invoice-heading{display:block!important;text-align:center!important;margin:0!important;padding:0 4mm 2mm!important;line-height:1.35!important}#bajil-invoice-print-root.bajil-invoice-only .bajil-invoice-heading h2{font-size:16pt!important;margin:0 0 1mm!important;padding:0!important;color:#111!important}#bajil-invoice-print-root.bajil-invoice-only .bajil-invoice-heading h3{font-size:13pt!important;margin:0!important;padding:0!important;color:#111!important}#bajil-invoice-print-root.bajil-invoice-only .bajil-invoice-green-strip{display:block!important;width:100%!important;margin:0 0 3mm!important;padding:2mm 4mm!important;text-align:center!important;background:#14532d!important;color:#fff!important;border-bottom:2px solid #d6a12a!important;font-size:10pt!important;font-weight:bold!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}#bajil-invoice-print-root.bajil-invoice-only .bajil-print-content{width:100%!important;margin:0!important;padding:0 5mm 4mm!important;box-sizing:border-box!important}@media print{@page{size:A4 landscape;margin:0!important}#bajil-invoice-print-root.bajil-invoice-only .bajil-print-close,#bajil-invoice-print-root.bajil-invoice-only .bajil-print-save-note{display:none!important}}';
   document.head.appendChild(style);
   const root=document.createElement('div');root.id='bajil-invoice-print-root';
@@ -4520,7 +4604,7 @@ const dbU=()=>{if(!db.departmentUnits||typeof db.departmentUnits!=='object')db.d
 window.getBajilDepartmentExportData=function(){const store=dbU(),known=new Set(units.map(u=>u.id)),out=units.map(u=>({id:u.id,name:u.name,fields:u.fields.map(f=>({key:f[0],arabic:f[1],english:typeof exportEnglishFieldName==='function'?exportEnglishFieldName(f[0]):String(f[0]).replace(/([a-z0-9])([A-Z])/g,'$1 $2')})),rows:Array.isArray(store[u.id])?store[u.id]:[]}));Object.keys(store).filter(id=>!known.has(id)&&Array.isArray(store[id])).forEach(id=>{const rows=store[id],keys=[...new Set(rows.flatMap(r=>Object.keys(r||{})))].filter(k=>!/^(_index|updatedAt)$/i.test(k));out.push({id,name:id,fields:keys.map(key=>({key,arabic:exportFieldLabels?.[key]?.[0]||('البيان '+key),english:typeof exportEnglishFieldName==='function'?exportEnglishFieldName(key):key})),rows})});return out};
 function unitFields(u){return u.fields}
 function fieldHtml(f){const [key,label,type='text',opts='']=f;let input='';if(type==='textarea')input='<textarea name="'+key+'" rows="2"></textarea>';else if(type==='select')input='<select name="'+key+'"><option value="">اختر</option>'+opts.split(',').map(x=>'<option>'+escU(x)+'</option>').join('')+'</select>';else if(type==='farmer')input='<select name="farmerId"><option value="">غير مرتبط بمزارع محدد</option>'+((Array.isArray(db.farmers)?db.farmers:[]).map(x=>'<option value="'+escU(x.id)+'">'+escU((x.name||'مزارع')+' — '+(x.id||''))+'</option>').join(''))+'</select>';else input='<input name="'+key+'" type="'+(type==='number'?'number':type==='date'?'date':'text')+'" '+(type==='number'?'min="0" step="any"':'')+'>';return '<div class="field"><label>'+escU(label)+'</label>'+input+'</div>'}
-function renderUnit(u){const rows=dbU()[u.id]||[];const fields=unitFields(u).map(f=>'<th>'+escU(f[1])+'</th>').join('');const body=rows.map((r,i)=>'<tr>'+unitFields(u).map(f=>'<td>'+escU(r[f[0]]??'—')+'</td>').join('')+'<td><button type="button" class="light" data-unit-edit="'+u.id+'" data-index="'+i+'">تعديل</button> <button type="button" class="danger" data-unit-delete="'+u.id+'" data-index="'+i+'">حذف</button></td></tr>').join('');const id='form_'+u.id;return '<section id="'+u.id+'" class="panel bajil-unit-panel"><h2>'+escU(u.name)+'</h2><div class="bajil-unit-auth-tools noprint" data-unit-tools="'+u.id+'" style="display:'+(authorizedUnits.has(u.id)?'flex':'none')+'"><span>تم التحقق من دخول هذا القسم.</span><button type="button" class="light small" data-unit-credentials="'+u.id+'">تغيير بيانات دخول القسم</button></div><div class="notice">'+escU(u.desc)+'</div><div class="formbox"><form id="'+id+'" data-unit-form="'+u.id+'"><input type="hidden" name="_index"><div class="grid">'+unitFields(u).map(fieldHtml).join('')+'</div><div class="buttons"><button type="submit">حفظ السجل</button><button type="button" class="light" data-unit-reset="'+u.id+'">سجل جديد / تفريغ</button></div></form></div><div class="unit-summary"><b>إجمالي السجلات: '+rows.length+'</b></div><div class="tablewrap"><table><thead><tr>'+fields+'<th>الإجراءات</th></tr></thead><tbody>'+body+'</tbody></table></div></section>'}
+function renderUnit(u){const rows=dbU()[u.id]||[];const fields=unitFields(u).map(f=>'<th>'+escU(f[1])+'</th>').join('');const body=rows.map((r,i)=>'<tr>'+unitFields(u).map(f=>'<td>'+escU(r[f[0]]??'—')+'</td>').join('')+'<td><button type="button" class="light" data-unit-edit="'+u.id+'" data-index="'+i+'">تعديل</button> <button type="button" class="danger" data-unit-delete="'+u.id+'" data-index="'+i+'">حذف</button></td></tr>').join('');const id='form_'+u.id;return '<section id="'+u.id+'" class="panel bajil-unit-panel"><h2>'+escU(u.name)+'</h2><div class="bajil-unit-auth-tools noprint" data-unit-tools="'+u.id+'" style="display:'+(authorizedUnits.has(u.id)?'flex':'none')+'"><button type="button" class="light small" data-unit-credentials="'+u.id+'">تغيير اسم المستخدم وكلمة المرور</button></div><div class="notice">'+escU(u.desc)+'</div><div class="formbox"><form id="'+id+'" data-unit-form="'+u.id+'"><input type="hidden" name="_index"><div class="grid">'+unitFields(u).map(fieldHtml).join('')+'</div><div class="buttons"><button type="submit">حفظ السجل</button><button type="button" class="light" data-unit-reset="'+u.id+'">سجل جديد / تفريغ</button></div></form></div><div class="unit-summary"><b>إجمالي السجلات: '+rows.length+'</b></div><div class="tablewrap"><table><thead><tr>'+fields+'<th>الإجراءات</th></tr></thead><tbody>'+body+'</tbody></table></div></section>'}
 units.forEach((u,i)=>{const btn=document.createElement('button');btn.type='button';btn.className='tab';btn.dataset.tab=u.id;btn.setAttribute('aria-label',u.name);btn.textContent=u.name;nav.insertBefore(btn,firstExistingTab);const wrap=document.createElement('div');wrap.innerHTML=renderUnit(u);main.appendChild(wrap.firstElementChild);btn.onclick=()=>openUnit(u.id,btn)});
 /* ترتيب موحد لكل أقسام النظام حسب أولوية سير العمل، دون تغيير محتوى الأقسام أو صلاحياتها */
 const sectionPriority=[
@@ -4558,16 +4642,37 @@ function ensureUnitAuthUI(){
  style.textContent=`
  #bajilUnitLoginOverlay,#bajilUnitCredentialOverlay{display:none;position:fixed;inset:0;z-index:10020;background:rgba(4,22,12,.78);align-items:center;justify-content:center;padding:16px;direction:rtl}
  #bajilUnitLoginOverlay .bajil-unit-auth-card,#bajilUnitCredentialOverlay .bajil-unit-auth-card{width:min(100%,390px);max-height:92vh;overflow:auto;background:#fff;border:2px solid #23834b;border-top:5px solid #d6a84b;border-radius:14px;padding:20px;box-shadow:0 16px 48px rgba(0,0,0,.28);font-family:Tahoma,Arial,sans-serif}
- .bajil-unit-auth-card h2{margin:0 0 7px;color:#14532d;text-align:center;font-size:18px}
- .bajil-unit-auth-card p{margin:7px 0 13px;color:#52665a;font-size:12px;text-align:center}
- .bajil-unit-auth-card .field{margin:10px 0;text-align:right}
- .bajil-unit-auth-card label{display:block;font-size:12px;font-weight:700;margin-bottom:4px}
- .bajil-unit-auth-card input{width:100%;height:42px;padding:8px 10px;border:2px solid #398b4e;border-radius:9px;text-align:center;font:14px Tahoma,Arial,sans-serif}
+ .bajil-unit-auth-card{box-sizing:border-box!important;width:min(86vw,260px)!important;max-width:260px!important;max-height:86vh!important;padding:10px 12px!important;border:2px solid #23834b!important;border-top:4px solid #176b3a!important;border-radius:12px!important;background:#fff!important}
+ .bajil-unit-auth-card h2{margin:0 0 5px;color:#14532d;text-align:center!important;font-size:13px!important;line-height:1.35!important}
+ .bajil-unit-auth-card p{margin:4px 0 6px;color:#52665a;font-size:9px;text-align:center!important;line-height:1.35!important}
+ .bajil-unit-auth-card .field{margin:5px 0!important;text-align:center!important}
+ .bajil-unit-auth-card label{display:block!important;text-align:center!important;font-size:10px!important;font-weight:700;margin:0 0 2px!important;color:#14532d}
+ .bajil-unit-auth-card input{position:relative;z-index:1;display:block;box-sizing:border-box;width:100%;height:28px;min-height:28px;padding:3px 7px;border:2px solid #398b4e!important;border-radius:6px;text-align:center!important;font:11px Tahoma,Arial,sans-serif!important;outline:none}
+ .bajil-unit-auth-card input:focus{border-color:#398b4e!important;box-shadow:0 0 0 2px rgba(57,139,78,.18)!important}
+ .bajil-unit-auth-card .buttons{gap:6px;margin-top:8px}
+ .bajil-unit-auth-card .buttons button{min-height:30px;padding:4px 7px;font-size:10px}
+ @media(max-width:360px){#bajilUnitLoginOverlay,#bajilUnitCredentialOverlay{padding:10px}.bajil-unit-auth-card{width:min(90vw,280px)!important;padding:10px 12px!important}}
  .bajil-unit-auth-card .buttons{display:flex;gap:8px;margin-top:14px}
  .bajil-unit-auth-card .buttons button{flex:1;min-height:40px;border:0;border-radius:8px;background:#176b3a;color:white;font-weight:700;cursor:pointer}
  .bajil-unit-auth-card .buttons button.light{background:#f5f8f4;color:#174b2b;border:1px solid #cbdcc8}
  .bajil-unit-auth-error{display:none;color:#b91c1c!important;background:#fff1f0;padding:8px;border-radius:7px}
  .bajil-unit-auth-tools{align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0 12px;padding:9px 11px;border:1px solid #b8d9bf;border-radius:9px;background:#eff9f0;color:#14532d;font-size:12px}
+ /* Compact department login only; leave association-wide #login untouched. */
+ #bajilUnitLoginOverlay .bajil-unit-auth-card{
+   width:min(82vw,228px)!important;max-width:228px!important;
+   max-height:82vh!important;padding:9px 10px!important;
+   border-width:1px!important;border-top-width:3px!important;border-radius:10px!important;
+ }
+ #bajilUnitLoginOverlay .bajil-unit-auth-card h2{font-size:12px!important;line-height:1.3!important;margin:0 0 3px!important}
+ #bajilUnitLoginOverlay .bajil-unit-auth-card>p{font-size:8px!important;line-height:1.25!important;margin:3px 0 5px!important}
+ #bajilUnitLoginOverlay .bajil-unit-auth-card .field{margin:4px 0!important}
+ #bajilUnitLoginOverlay .bajil-unit-auth-card label{font-size:9px!important;margin-bottom:1px!important}
+ #bajilUnitLoginOverlay .bajil-unit-auth-card input{height:25px!important;min-height:25px!important;padding:2px 6px!important;font-size:10px!important;border-width:1px!important;border-radius:5px!important}
+ #bajilUnitLoginOverlay .bajil-unit-auth-card .buttons{gap:5px!important;margin-top:6px!important}
+ #bajilUnitLoginOverlay .bajil-unit-auth-card .buttons button{min-height:27px!important;height:27px!important;padding:3px 6px!important;font-size:9px!important;border-radius:5px!important}
+ #bajilUnitLoginOverlay .bajil-unit-auth-card .bajil-unit-auth-error{font-size:8px!important;padding:4px!important;margin:3px 0!important}
+ @media(max-width:360px){#bajilUnitLoginOverlay .bajil-unit-auth-card{width:min(88vw,235px)!important;max-width:235px!important;padding:8px!important}}
+
  `;
  document.head.appendChild(style);
  const login=document.createElement('div');login.id='bajilUnitLoginOverlay';login.setAttribute('role','dialog');login.setAttribute('aria-modal','true');
@@ -4699,8 +4804,8 @@ function updateSectionToolStatus(id,authorized){
  const tools=document.querySelector('[data-unit-tools="'+id+'"]');
  if(!tools)return;
  tools.style.display='flex';
- const status=tools.querySelector('[data-section-status]');
- if(status)status.textContent=authorized?'حالة القسم: تم تسجيل الدخول':'حالة القسم: مغلق — يلزم إدخال كلمة المرور';
+ // لا نعرض رسائل حالة الدخول؛ وجود أدوات القسم يعني أن المستخدم وصل إلى واجهته.
+ tools.querySelectorAll('[data-section-status]').forEach(status=>status.remove());
 }
 function unlockSectionPanel(id){
  const panel=document.getElementById(id);
@@ -4730,7 +4835,7 @@ function ensureSectionAccessControls(){
  const styleId='bajil-section-lock-style';
  if(!document.getElementById(styleId)){
   const style=document.createElement('style');style.id=styleId;
-  style.textContent='.panel[data-section-locked="true"]>:not(h2):not([data-unit-tools]):not([data-section-lock-notice]){display:none!important}.panel[data-section-locked="true"]>[data-unit-tools],.panel[data-section-locked="true"]>[data-section-lock-notice]{display:flex!important}.panel[data-section-locked="true"]>[data-section-lock-notice]{display:block!important}';
+  style.textContent='.panel[data-section-locked="true"]>:not(h2):not([data-unit-tools]):not([data-section-lock-notice]){display:none!important}.panel[data-section-locked="true"]>[data-unit-tools]{display:flex!important;visibility:hidden!important;height:0!important;min-height:0!important;max-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;pointer-events:none!important}.panel[data-section-locked="true"]>[data-section-lock-notice]{display:block!important}';
   document.head.appendChild(style);
  }
  nav.querySelectorAll('.tab[data-tab]').forEach(tab=>{
@@ -4742,9 +4847,9 @@ function ensureSectionAccessControls(){
    const heading=panel.querySelector(':scope > h2');
    if(heading)heading.insertAdjacentElement('afterend',tools);else panel.insertBefore(tools,panel.firstChild);
   }
-  tools.style.display='flex';
-  let status=tools.querySelector('[data-section-status]');
-  if(!status){status=document.createElement('span');status.dataset.sectionStatus='true';tools.insertBefore(status,tools.firstChild)}
+  tools.style.display=authorizedUnits.has(id)?'flex':'none';
+  // إزالة أي رسائل حالة قديمة من شريط أدوات القسم.
+  tools.querySelectorAll('[data-section-status]').forEach(status=>status.remove());
   const systemManagedSection=id==='users'||id==='settings';
   let credential=tools.querySelector('[data-unit-credentials]');
   if(systemManagedSection){
@@ -4780,15 +4885,15 @@ function ensureSectionAccessControls(){
    if(!credential){credential=document.createElement('button');credential.type='button';credential.className='light small';credential.dataset.unitCredentials=id;credential.textContent='تغيير اسم المستخدم وكلمة المرور';tools.appendChild(credential)}
    else credential.textContent='تغيير اسم المستخدم وكلمة المرور';
    if(!tools.querySelector('[data-section-export]')){
-    const exp=document.createElement('button');exp.type='button';exp.className='light small';exp.dataset.sectionExport=id;exp.textContent='تصدير Excel لهذا القسم';tools.appendChild(exp);
+    const exp=document.createElement('button');exp.type='button';exp.className='light small';exp.dataset.sectionExport=id;exp.textContent='تصدير Excel';tools.appendChild(exp);
    }
    if(!tools.querySelector('[data-section-import-file]')){
-    const label=document.createElement('label');label.className='filebtn light small';label.textContent='استيراد Excel لهذا القسم';
+    const label=document.createElement('label');label.className='filebtn light small';label.textContent='استيراد Excel';
     const input=document.createElement('input');input.type='file';input.accept='.xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel';input.hidden=true;input.dataset.sectionImportFile=id;
     label.appendChild(input);tools.appendChild(label);
    }
    if(!tools.querySelector('[data-section-exit]')){
-    const exit=document.createElement('button');exit.type='button';exit.className='danger small';exit.dataset.sectionExit=id;exit.textContent='خروج من القسم';tools.appendChild(exit);
+    const exit=document.createElement('button');exit.type='button';exit.className='danger small';exit.dataset.sectionExit=id;exit.textContent='خروج';tools.appendChild(exit);
    }
   }
   if(authorizedUnits.has(id))unlockSectionPanel(id);else lockSectionPanel(id);
@@ -4919,16 +5024,8 @@ async function openProtectedSection(btn){
 
 ensureSectionAccessControls();
 nav.querySelectorAll('.tab[data-tab]').forEach(btn=>{btn.onclick=()=>openProtectedSection(btn)});
-let mainSectionPromptedForSession=false;
-const sectionVisibilityObserver=new MutationObserver(()=>{
- const visible=getComputedStyle(main).display!=='none'&&!!currentUser;
- if(!visible){mainSectionPromptedForSession=false;return;}
- if(mainSectionPromptedForSession)return;
- mainSectionPromptedForSession=true;
- /* Do not choose or unlock a department after main login. The user selects the desired section. */
- document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));
-});
-sectionVisibilityObserver.observe(main,{attributes:true,attributeFilter:['style']});
+/* لا يتم فتح أي قسم أو طلب كلمة مروره تلقائياً بعد تسجيل الدخول.
+   يختار المستخدم القسم بنفسه من شريط الأقسام. */
 main.addEventListener('click',async e=>{
  const credential=e.target.closest('[data-unit-credentials]');
  if(credential){e.preventDefault();const id=credential.dataset.unitCredentials;if(await requireSectionSession(id))showUnitCredentialEditor(id);return}
@@ -4948,7 +5045,115 @@ if(typeof originalAssociationLogout==='function')window.logout=function(){author
 window.addEventListener('bajil:units-ready',()=>{ensureSectionAccessControls();document.querySelectorAll('[data-unit-tools]').forEach(el=>updateSectionToolStatus(el.dataset.unitTools,authorizedUnits.has(el.dataset.unitTools)))});
 
 })();
-</script></body></html>
+</script>
+<style id="bajil-section-toolbar-single-row-v1">
+/* أدوات القسم: نصوص مختصرة، عروض متناسبة مع طول النص، وارتفاع موحد صغير. */
+.bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"]){
+ display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ align-items:center!important;justify-content:flex-start!important;gap:4px!important;
+ width:100%!important;min-width:0!important;padding:5px!important;box-sizing:border-box!important;
+}
+.bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"])>button,
+.bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"])>label.filebtn{
+ box-sizing:border-box!important;display:flex!important;flex:0 1 auto!important;
+ align-items:center!important;justify-content:center!important;
+ width:auto!important;min-width:0!important;max-width:none!important;
+ min-height:32px!important;height:32px!important;max-height:32px!important;
+ margin:0!important;padding:3px 7px!important;
+ border-radius:7px!important;font-size:clamp(8px,2.65vw,10px)!important;
+ font-weight:800!important;line-height:1!important;text-align:center!important;
+ white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;
+}
+.bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"])>[data-unit-credentials]{flex:1.75 1 0!important}
+.bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"])>[data-section-export]{flex:0.85 1 0!important}
+.bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"])>label.filebtn{flex:0.95 1 0!important;cursor:pointer}
+.bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"])>[data-section-exit]{flex:0.65 1 0!important}
+.bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"])>label.filebtn>input{display:none!important}
+@media(max-width:360px){
+ .bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"]){gap:3px!important;padding:4px!important}
+ .bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"])>button,
+ .bajil-unit-auth-tools:not([data-unit-tools="users"]):not([data-unit-tools="settings"])>label.filebtn{padding:2px 3px!important;font-size:8px!important}
+}
+</style>
+
+<style id="bajil-vibrant-green-program-background-v3">
+/* أخضر طبيعي فاتح موحد يغطي الشاشة كاملة، مع إبقاء واجهات الدخول والأقسام وبطاقاتها كما هي. */
+html,body{
+ background:#d7efd0!important;
+ background-color:#d7efd0!important;
+ background-image:none!important;
+}
+html{min-height:100%!important}
+body{
+ min-height:100vh!important;
+ min-height:100dvh!important;
+ width:100%!important;
+ background-repeat:no-repeat!important;
+ background-size:100% 100%!important;
+}
+#app.wrap{background:transparent!important}
+#app .panel{background:rgba(255,255,250,.98)!important}
+@media print{
+ html,body{background:#fff!important;background-image:none!important}
+}
+</style>
+
+<style id="bajil-user-password-fields-uniform-v1">
+/* توحيد حقول نموذج المستخدم وإعدادات الحساب فقط دون المساس ببقية النماذج أو واجهات الدخول. */
+#users #userForm .grid,
+#settings #credentialsForm .grid{
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ align-items:stretch!important;
+ gap:8px!important;
+}
+#users #userForm .grid>.field,
+#settings #credentialsForm .grid>.field{
+ display:flex!important;flex-direction:column!important;
+ width:100%!important;min-width:0!important;min-height:0!important;
+ align-self:stretch!important;margin:0!important;
+}
+#users #userForm .grid>.field>label,
+#settings #credentialsForm .grid>.field>label{
+ display:block!important;width:100%!important;min-height:25px!important;
+ margin:0 0 5px!important;padding:0 2px!important;
+ white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;
+ text-align:center!important;font-size:clamp(8px,2.2vw,11px)!important;line-height:25px!important;
+}
+#users #userForm .grid>.field>input,
+#users #userForm .grid>.field>select,
+#settings #credentialsForm .grid>.field>input,
+#settings #credentialsForm .grid>.field>select{
+ display:block!important;box-sizing:border-box!important;
+ width:100%!important;min-width:0!important;
+ height:39px!important;min-height:39px!important;max-height:39px!important;
+ margin:0!important;padding:5px 4px!important;
+ font-size:clamp(9px,2.3vw,12px)!important;line-height:1.2!important;
+ text-align:center!important;
+}
+@media(max-width:560px){
+ #users #userForm .grid,#settings #credentialsForm .grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important}
+ #users #userForm .grid>.field>label,#settings #credentialsForm .grid>.field>label{font-size:8px!important;padding:0!important}
+ #users #userForm .grid>.field>input,#users #userForm .grid>.field>select,
+ #settings #credentialsForm .grid>.field>input,#settings #credentialsForm .grid>.field>select{height:36px!important;min-height:36px!important;max-height:36px!important;padding:4px 2px!important;font-size:9px!important}
+}
+</style>
+
+
+<style id="bajil-section-close-and-cash-tab-v1">
+.panel[data-section-locked="true"]>[data-unit-tools]{visibility:hidden!important;height:0!important;min-height:0!important;max-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;pointer-events:none!important}
+@media print{[data-unit-tools],[data-section-lock-notice],.bajil-unit-auth-tools{display:none!important}}
+#tabs .tab[data-tab="cash"]{
+ box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 142px!important;width:142px!important;min-width:142px!important;
+ height:40px!important;min-height:40px!important;max-height:40px!important;
+ padding:2px 5px!important;white-space:normal!important;overflow:hidden!important;
+ overflow-wrap:anywhere!important;word-break:normal!important;text-align:center!important;
+ font-size:10px!important;line-height:1.05!important;
+}
+</style>
+
+</body></html>
 
 <style id="bajil-restore-previous-logo-size">
 /* Restore the exact header logo dimensions used in the earlier V31 release */
