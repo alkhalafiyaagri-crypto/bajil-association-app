@@ -2261,7 +2261,7 @@ function handleSaveApproval(event) {
       showToast("يرجى إدخال الفاكهة والتعبئة وكمية صحيحة أكبر من صفر");
       return;
     }
-    items.push({ crop, packaging, qty });
+    items.push({ crop, packaging: crop === "مانجو" ? "بسلة" : packaging, qty });
   }
 
   approvals.unshift({
@@ -2310,7 +2310,6 @@ function computeSmartAnalytics(list) {
   let habhabCartonCount = 0;
   let habhabBaboorCount = 0;
 
-  let mangoCartonCount = 0;
   let mangoBasketCount = 0;
 
   let triplePackComboCount = 0;
@@ -2363,12 +2362,10 @@ function computeSmartAnalytics(list) {
     if (habhabCarton) habhabCartonCount++;
     if (habhabBaboor) habhabBaboorCount++;
 
-    const mangoCarton = hasCropWithPack(items, "مانجو", p => p === "كرتون");
     const mangoBasket = hasCropWithPack(items, "مانجو", p => p === "بسلة");
-    if (mangoCarton) mangoCartonCount++;
     if (mangoBasket) mangoBasketCount++;
 
-    if ((shamamCarton || shamamBaboor) && (mangoCarton || mangoBasket) && (habhabCarton || habhabBaboor)) {
+    if ((shamamCarton || shamamBaboor) && mangoBasket && (habhabCarton || habhabBaboor)) {
       triplePackComboCount++;
     }
 
@@ -2396,7 +2393,6 @@ function computeSmartAnalytics(list) {
     shamamBaboorCount,
     habhabCartonCount,
     habhabBaboorCount,
-    mangoCartonCount,
     mangoBasketCount,
     triplePackComboCount,
     cumulative,
@@ -2449,7 +2445,7 @@ function renderDashboard() {
     <div class="kpi-card">
       <div class="kpi-title">إحصائيات مركبة (شمام + مانجو + حبحب)</div>
       <div class="kpi-num">${s.triplePackComboCount.toLocaleString("ar-YE")}</div>
-      <div class="kpi-sub">(شمام: كرتون/بابور) + (مانجو: كرتون/بسلة) + (حبحب: كرتون/بابور)</div>
+      <div class="kpi-sub">(شمام: كرتون/بابور) + (مانجو: بسلة فقط) + (حبحب: كرتون/بابور)</div>
     </div>
   `;
 
@@ -2542,11 +2538,7 @@ function renderDashboard() {
         <span class="tag-royal">التعبئة</span>
       </div>
       <div class="metric-row">
-        <span>موافقات مانجو (كرتون)</span>
-        <span class="metric-badge">${s.mangoCartonCount.toLocaleString("ar-YE")}</span>
-      </div>
-      <div class="metric-row">
-        <span>موافقات مانجو (بسلة)</span>
+        <span>موافقات مانجو (بسلة فقط)</span>
         <span class="metric-badge">${s.mangoBasketCount.toLocaleString("ar-YE")}</span>
       </div>
     </div>
@@ -2943,10 +2935,10 @@ function importJsonData(event) {
     try {
       const data = JSON.parse(e.target.result);
       if (Array.isArray(data)) {
-        approvals = data;
+        approvals = normalizeMangoPackaging(data);
         saveApprovals("تمت استعادة " + data.length + " موافقة بنجاح");
       } else if (data && Array.isArray(data.approvals)) {
-        approvals = data.approvals;
+        approvals = normalizeMangoPackaging(data.approvals);
         if (Array.isArray(data.uploadedReports)) {
           uploadedReports = data.uploadedReports;
           localStorage.setItem(UPLOADED_REPORTS_KEY, JSON.stringify(uploadedReports));
