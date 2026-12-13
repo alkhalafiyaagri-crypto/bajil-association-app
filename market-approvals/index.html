@@ -2724,7 +2724,7 @@ function renderDashboard() {
     return {crop,count:matching.length,qty};
   });
   document.getElementById("mixGrid").innerHTML = pairCards;
-  document.getElementById("focusGrid").innerHTML = singleCards.map(x=>'<button type="button" class="focus-card analytics-field" onclick="selectSingleCrop(&quot;'+escapeHtml(x.crop)+'&quot;)"><div class="focus-head"><h3>موافقات '+escapeHtml(x.crop)+'</h3><span class="tag-royal">صنف مفرد</span></div><div class="metric-row"><span>عدد الموافقات</span><span class="metric-badge">'+x.count.toLocaleString("ar-YE")+'</span></div><div class="metric-row"><span>إجمالي الكمية</span><span class="metric-badge">'+x.qty.toLocaleString("ar-YE")+'</span></div><div class="mix-card-hint">اضغط لعرض الموافقات المفردة</div></button>').join("");
+  document.getElementById("focusGrid").innerHTML = singleCards.map(x=>'<button type="button" class="mix-template-card single-crop-card analytics-field" onclick="selectSingleCrop(&quot;'+escapeHtml(x.crop)+'&quot;)" aria-label="عرض موافقات الصنف المفرد '+escapeHtml(x.crop)+'"><div class="mix-card-top"><span class="mix-card-title">موافقات '+escapeHtml(x.crop)+'</span><span class="mix-card-count">'+x.count.toLocaleString("ar-YE")+'</span></div><div class="mix-card-hint">صنف مفرد • اضغط لعرض السجلات</div></button>').join("");
 
   const cumulativeCrops = [...new Set([...ALL_FRUITS,...Object.keys(s.cumulative)])];
   const standardPackTypes = ["بابور/سائب","كرتون","سلة"];
