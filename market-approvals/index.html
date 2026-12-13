@@ -1135,6 +1135,14 @@
   }
 
   @media print {
+    body { background:#fff !important; color:#111 !important; font-size:11pt !important; }
+    .main-container { max-width:none !important; padding:0 !important; }
+    .card,.mix-template-card,.focus-card,.cum-card,.analytics-field { break-inside:avoid !important; box-shadow:none !important; border:1.5pt solid #4b8061 !important; }
+    .mix-grid,.focus-grid,.cum-grid { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:7pt !important; }
+    .mix-card-title,.mix-card-count,.cum-crop,.metric-row { color:#111 !important; font-weight:900 !important; }
+    .metric-badge { border:1px solid #333 !important; color:#111 !important; background:#e7f3e9 !important; }
+    .analytics-field { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+
     body {
       background: #ffffff !important;
       padding: 0 !important;
@@ -2106,7 +2114,7 @@ function toggleFruitInCargo(fruitName) {
     return;
   }
 
-  const defaultPack = ["مانجو","بامية","طماطم","بطاطس","بطاط"].includes(fruitName) ? "سلة" : "كرتون";
+  const defaultPack = ["مانجو","بامية","باميا","طماطم","بطاطس","بطاط"].includes(fruitName) ? "سلة" : "كرتون";
   addCargoRow(fruitName, defaultPack, "");
   showToast("تمت إضافة " + fruitName);
 }
