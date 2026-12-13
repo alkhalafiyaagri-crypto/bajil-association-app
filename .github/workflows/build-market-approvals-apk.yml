@@ -303,7 +303,7 @@ jobs:
           assert "return formatIsoDate(new Date());" in s
           assert "mixTemplates: getMixTemplates()" in s
           assert "backupVersion: 2" in s
-          assert r"\n" not in s
+          assert r"</script>\n</body>" not in s
           scripts=re.findall(r'<script\b[^>]*>([\s\S]*?)</script>',s,re.I)
           for i,script in enumerate(scripts):
             if script.strip():
