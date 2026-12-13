@@ -466,22 +466,29 @@
   }
 
   .fruits-chips {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 6px;
-    max-height: 150px;
-    overflow-y: auto;
+    max-height: none;
+    overflow: visible;
     padding: 4px 2px;
   }
 
   .fruit-chip {
-    background: #f5fbf7;
+    background: #ffffff;
     color: var(--royal-emerald);
     border: 1.5px solid var(--field-ring);
-    border-radius: 999px;
-    padding: 4px 12px;
-    font-size: 0.78rem;
-    font-weight: 800;
+    border-radius: 12px;
+    width: 100%;
+    min-width: 0;
+    min-height: 34px;
+    padding: 5px 2px;
+    font-size: 0.72rem;
+    line-height: 1.2;
+    font-weight: 900;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     cursor: pointer;
     font-family: inherit;
     transition: 0.13s ease;
@@ -1595,7 +1602,7 @@
 
         <div class="fruits-panel">
           <div class="fruits-panel-head">
-            <span>إضافة سريعة لأي فاكهة أو خضروات من القائمة الكاملة (اضغط لإضافة أو إزالة):</span>
+            <span>إضافة سريعة — الأصناف المعتمدة فقط (اضغط لإضافة أو إزالة):</span>
             <input type="search" id="fruitChipSearch" class="fruit-search" placeholder="ابحث عن فاكهة..." oninput="renderFruitChips()" />
           </div>
           <div class="fruits-chips" id="fruitsChipsGrid"></div>
@@ -1922,9 +1929,10 @@ window.addEventListener("appinstalled", () => {
 });
 
 const ALL_FRUITS = [
-  "شمام","حبحب","عنبى فلفل","مانجو","تفاح","رمان","برتقال","يوسفي","ليمون","جوافه","تين","تين شوكي","بطيخ","سفرجل","برقوق","فراولة","عنب","طماطم","باميا","بطاط","باذنجان","خيار","بصل","ثوم","كوسه","جزر","فاصوليا","بسباس",
-  "موز","جوافة","بابايا","تمر","رطب","بلح","ليمون حامض","جريب فروت","نارنج","كباد","بوملي","كمثرى","خوخ","مشمش","بخارى","كرز","نكتارين","بطيخ أصفر","قاوون","توت","توت أزرق","توت أسود","توت بري","أناناس","كيوي","أفوكادو","قشطة","جوز الهند","نارجيل","تمر هندي","حمر","نبق","سدر","عنبروت","ليتشي","رامبوتان","فاكهة التنين","باشن فروت","كاكا","خرما","زيتون","لوز أخضر","فستق أخضر","جوز","كستناء","صبير",
-  "باذنجان","فلفل","كوسة","بامية","ملوخية","ذرة","سمسم"
+  "شمام","حبحب","عنبى فلفل","مانجو","تفاح",
+  "رمان","برتقال","يوسفي","ليمون","جوافه",
+  "تين","تين شوكي","بطيخ","سفرجل","برقوق",
+  "فراولة","عنب","طماطم","باميا"
 ];
 
 const OTHER_CROPS = [];
