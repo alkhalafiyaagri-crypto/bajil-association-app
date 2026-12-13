@@ -80,7 +80,7 @@ jobs:
           if n != 1: raise SystemExit("Expected SheetJS script reference was not found.")
           marker="</body>"
           if marker not in s: raise SystemExit("HTML body closing tag missing.")
-          s=s.replace(marker, '<script src="./ui-polish.js"></script>\\n'+marker, 1)
+          s=s.replace(marker, '<script src="./ui-polish.js"></script>' + chr(10) + marker, 1)
           p.write_text(s,encoding="utf-8")
           print("Offline Excel library and UI polish script connected.")
           PY
@@ -252,7 +252,7 @@ jobs:
                 runOnUiThread(()->{ try {
                   PrintManager pm=(PrintManager)getSystemService(Context.PRINT_SERVICE);
                   pm.print("موافقات_سوق_حلقة_باجل",web.createPrintDocumentAdapter("موافقات سوق حلقة باجل"),
-                    new PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4)
+                    new PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4.asLandscape())
                     .setColorMode(PrintAttributes.COLOR_MODE_COLOR)
                     .setMinMargins(PrintAttributes.Margins.NO_MARGINS).build());
                 } catch(Exception e) { Toast.makeText(MainActivity.this,"تعذرت تهيئة الطباعة",Toast.LENGTH_LONG).show(); } });
@@ -300,6 +300,11 @@ jobs:
           assert 'const PACKAGING_LIST = ["كرتون", "سلة", "بابور/سائب"]' in s
           assert "src: LEFT_LOGO_URI" in s
           assert "بسلة" not in s
+          assert "return formatIsoDate(new Date());" in s
+          assert "mixTemplates: getMixTemplates()" in s
+          assert "backupVersion: 2" in s
+          assert "size:A4 landscape" in patch.read_text(encoding="utf-8")
+          assert r"\\n" not in s
           scripts=re.findall(r'<script\b[^>]*>([\s\S]*?)</script>',s,re.I)
           for i,script in enumerate(scripts):
             if script.strip():
@@ -308,7 +313,7 @@ jobs:
           patch=Path("bajil_android_project/app/src/main/assets/ui-polish.js")
           assert patch.is_file() and patch.stat().st_size > 1000
           patch_text=patch.read_text(encoding="utf-8")
-          assert 'new Set(["مانجو", "بامية", "طماطم", "بطاطس", "بطاط"])' in patch_text
+          assert 'new Set(["مانجو", "باميا", "بامية", "الباميا", "طماطم", "بطاطس", "بطاط"])' in patch_text
           assert '"سلة"' in patch_text and "بسلة" not in patch_text
           subprocess.run(["node","--check",str(patch)],check=True)
           assert './ui-polish.js' in s
