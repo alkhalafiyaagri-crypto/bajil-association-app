@@ -303,8 +303,7 @@ jobs:
           assert "return formatIsoDate(new Date());" in s
           assert "mixTemplates: getMixTemplates()" in s
           assert "backupVersion: 2" in s
-          assert "size:A4 landscape" in patch.read_text(encoding="utf-8")
-          assert r"\\n" not in s
+          assert r"\n" not in s
           scripts=re.findall(r'<script\b[^>]*>([\s\S]*?)</script>',s,re.I)
           for i,script in enumerate(scripts):
             if script.strip():
@@ -313,6 +312,7 @@ jobs:
           patch=Path("bajil_android_project/app/src/main/assets/ui-polish.js")
           assert patch.is_file() and patch.stat().st_size > 1000
           patch_text=patch.read_text(encoding="utf-8")
+          assert "size:A4 landscape" in patch_text
           assert 'new Set(["مانجو", "باميا", "بامية", "الباميا", "طماطم", "بطاطس", "بطاط"])' in patch_text
           assert '"سلة"' in patch_text and "بسلة" not in patch_text
           subprocess.run(["node","--check",str(patch)],check=True)
