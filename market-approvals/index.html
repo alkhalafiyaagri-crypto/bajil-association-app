@@ -2503,100 +2503,23 @@ function renderDashboard() {
     </div>
   `;
 
-  const extraMixesHtml = Object.entries(s.dynamicMixMap)
-    .filter(([key]) => !["حبحب + شمام", "شمام + مانجو", "حبحب + مانجو", "حبحب + شمام + مانجو"].includes(key))
-    .map(([key, info]) => `
-      <div class="mix-template-card" onclick="selectMixFilter('any_multi')">
-        <div class="mix-card-top">
-          <span class="mix-card-title">${escapeHtml(key)}</span>
-          <span class="mix-card-count">${info.count.toLocaleString("ar-YE")}</span>
-        </div>
-        <div class="mix-card-desc">قالب حمولة مختلطة مسجلة</div>
-        <div class="mix-card-sub">إجمالي الكميات: ${info.qty.toLocaleString("ar-YE")}</div>
-      </div>
-    `).join("");
-
-  document.getElementById("mixGrid").innerHTML = `
-    <div class="mix-template-card ${activeMix === "shamam_habhab" ? "active-mix" : ""}" onclick="selectMixFilter('shamam_habhab')">
-      <div class="mix-card-top">
-        <span class="mix-card-title">شمام + حبحب</span>
-        <span class="mix-card-count">${s.shamamAndHabhabTogether.toLocaleString("ar-YE")}</span>
-      </div>
-      <div class="mix-card-desc">مركبات تحمل شمام وحبحب معاً</div>
-      <div class="mix-card-sub">إجمالي الكميات: ${s.shamamHabhabQty.toLocaleString("ar-YE")}</div>
-    </div>
-
-    <div class="mix-template-card ${activeMix === "shamam_mango" ? "active-mix" : ""}" onclick="selectMixFilter('shamam_mango')">
-      <div class="mix-card-top">
-        <span class="mix-card-title">شمام + مانجو</span>
-        <span class="mix-card-count">${s.shamamAndMangoTogether.toLocaleString("ar-YE")}</span>
-      </div>
-      <div class="mix-card-desc">مركبات تحمل شمام ومانجو معاً</div>
-      <div class="mix-card-sub">إجمالي الكميات: ${s.shamamMangoQty.toLocaleString("ar-YE")}</div>
-    </div>
-
-    <div class="mix-template-card ${activeMix === "habhab_mango" ? "active-mix" : ""}" onclick="selectMixFilter('habhab_mango')">
-      <div class="mix-card-top">
-        <span class="mix-card-title">حبحب + مانجو</span>
-        <span class="mix-card-count">${s.habhabAndMangoTogether.toLocaleString("ar-YE")}</span>
-      </div>
-      <div class="mix-card-desc">مركبات تحمل حبحب ومانجو معاً</div>
-      <div class="mix-card-sub">إجمالي الكميات: ${s.habhabMangoQty.toLocaleString("ar-YE")}</div>
-    </div>
-
-    <div class="mix-template-card ${activeMix === "triple_all" ? "active-mix" : ""}" onclick="selectMixFilter('triple_all')">
-      <div class="mix-card-top">
-        <span class="mix-card-title">شمام + حبحب + مانجو</span>
-        <span class="mix-card-count">${s.tripleFruitsTogether.toLocaleString("ar-YE")}</span>
-      </div>
-      <div class="mix-card-desc">مركبات تجمع الأصناف الثلاثة معاً</div>
-      <div class="mix-card-sub">اضغط لفرز هذه الموافقات</div>
-    </div>
-    ${extraMixesHtml}
-  `;
-
-  document.getElementById("focusGrid").innerHTML = `
-    <div class="focus-card">
-      <div class="focus-head">
-        <h3>إحصائيات الشمام</h3>
-        <span class="tag-royal">التعبئة</span>
-      </div>
-      <div class="metric-row">
-        <span>موافقات شمام (كرتون)</span>
-        <span class="metric-badge">${s.shamamCartonCount.toLocaleString("ar-YE")}</span>
-      </div>
-      <div class="metric-row">
-        <span>موافقات شمام (بابور)</span>
-        <span class="metric-badge">${s.shamamBaboorCount.toLocaleString("ar-YE")}</span>
-      </div>
-    </div>
-
-    <div class="focus-card">
-      <div class="focus-head">
-        <h3>إحصائيات الحبحب</h3>
-        <span class="tag-royal">التعبئة</span>
-      </div>
-      <div class="metric-row">
-        <span>موافقات حبحب (كرتون)</span>
-        <span class="metric-badge">${s.habhabCartonCount.toLocaleString("ar-YE")}</span>
-      </div>
-      <div class="metric-row">
-        <span>موافقات حبحب (بابور)</span>
-        <span class="metric-badge">${s.habhabBaboorCount.toLocaleString("ar-YE")}</span>
-      </div>
-    </div>
-
-    <div class="focus-card">
-      <div class="focus-head">
-        <h3>إحصائيات المانجو</h3>
-        <span class="tag-royal">التعبئة</span>
-      </div>
-      <div class="metric-row">
-        <span>موافقات مانجو (سلة فقط)</span>
-        <span class="metric-badge">${s.mangoBasketCount.toLocaleString("ar-YE")}</span>
-      </div>
-    </div>
-  `;
+  const preferredPairs = [
+    ["حبحب","شمام"],["شمام","مانجو"],["مانجو","حبحب"],["حبحب","عنبى فلفل"],
+    ["عنبى فلفل","شمام"],["مانجو","عنبى فلفل"],["جوافه","مانجو"],["عنبى فلفل","جوافه"]
+  ];
+  const pairCards = preferredPairs.map((pair,idx) => {
+    const key=pair.slice().sort((a,b)=>a.localeCompare(b,"ar")).join(" + ");
+    const matching=periodList.filter(rec=>{ const d=getDistinctCropsFromItems(rec.items); return pair.every(c=>d.includes(c)); });
+    const qty=matching.reduce((sum,rec)=>sum+(rec.items||[]).filter(it=>pair.includes(it.crop)).reduce((v,it)=>v+(Number(it.qty)||0),0),0);
+    return '<div class="mix-template-card analytics-field" onclick="selectMixFilter(\'any_multi\')"><div class="mix-card-top"><span class="mix-card-title">'+pair.map(escapeHtml).join(" + ")+'</span><span class="mix-card-count">'+matching.length.toLocaleString("ar-YE")+'</span></div><div class="mix-card-desc">عدد الموافقات التي تحتوي الصنفين</div><div class="mix-card-sub">إجمالي كمية الصنفين: '+qty.toLocaleString("ar-YE")+'</div></div>';
+  }).join("");
+  const singleCards = [...new Set([...ALL_FRUITS,...Object.keys(s.cumulative)])].map(crop=>{
+    const matching=periodList.filter(rec=>{const d=getDistinctCropsFromItems(rec.items);return d.length===1&&d[0]===crop;});
+    const qty=matching.reduce((sum,rec)=>sum+(rec.items||[]).filter(it=>it.crop===crop).reduce((v,it)=>v+(Number(it.qty)||0),0),0);
+    return {crop,count:matching.length,qty};
+  }).filter(x=>x.count>0).sort((a,b)=>b.count-a.count||a.crop.localeCompare(b.crop,"ar"));
+  document.getElementById("mixGrid").innerHTML = pairCards;
+  document.getElementById("focusGrid").innerHTML = singleCards.length ? singleCards.map(x=>'<div class="focus-card analytics-field"><div class="focus-head"><h3>موافقات '+escapeHtml(x.crop)+'</h3><span class="tag-royal">صنف مفرد</span></div><div class="metric-row"><span>عدد الموافقات</span><span class="metric-badge">'+x.count.toLocaleString("ar-YE")+'</span></div><div class="metric-row"><span>إجمالي الكمية</span><span class="metric-badge">'+x.qty.toLocaleString("ar-YE")+'</span></div></div>').join("") : '<div class="focus-card">لا توجد موافقات مفردة في الفترة المحددة.</div>';
 
   const cumEntries = Object.entries(s.cumulative).sort((a, b) => b[1].total - a[1].total);
   const cumGrid = document.getElementById("cumulativeGrid");
