@@ -1961,7 +1961,7 @@ function setRoyalAccent(key, btnEl) {
 }
 
 function getTodayDate() {
-  return new Date().toISOString().slice(0, 10);
+  return formatIsoDate(new Date());
 }
 
 function formatIsoDate(d) {
@@ -2279,7 +2279,7 @@ function toggleFruitInCargo(fruitName) {
     return;
   }
 
-  const defaultPack = ["مانجو","بامية","باميا","طماطم","بطاطس","بطاط"].includes(fruitName) ? "سلة" : "كرتون";
+  const defaultPack = ["مانجو","باميا","بامية","الباميا","طماطم","بطاطس","بطاط"].includes(fruitName) ? "سلة" : "كرتون";
   addCargoRow(fruitName, defaultPack, "");
   showToast("تمت إضافة " + fruitName);
 }
@@ -2348,8 +2348,15 @@ function getNextApprovalNumber(current) {
   if(!raw) return "";
   const m=raw.match(/^(.*?)(\\d+)$/);
   if(!m) return raw;
-  const n=String(Number(m[2])+1).padStart(m[2].length,"0");
-  return m[1]+n;
+  const digits=m[2];
+  let carry=1, next="";
+  for(let i=digits.length-1;i>=0;i--){
+    const value=digits.charCodeAt(i)-48+carry;
+    next=String(value%10)+next;
+    carry=Math.floor(value/10);
+  }
+  if(carry) next="1"+next;
+  return m[1]+next.padStart(digits.length,"0");
 }
 function autoSuggestApprovalNumber() {
   const input=document.getElementById("approvalNumberInput");
@@ -2362,7 +2369,7 @@ function applyMixPreset(cropsArr) {
   const container = document.getElementById("cargoRowsContainer");
   container.innerHTML = "";
   cropsArr.forEach((crop, idx) => {
-    const pack = ["مانجو","بامية","طماطم","بطاطس","بطاط"].includes(crop) ? "سلة" : (idx === 0 ? "كرتون" : "بابور/سائب");
+    const pack = ["مانجو","باميا","بامية","الباميا","طماطم","بطاطس","بطاط"].includes(crop) ? "سلة" : (idx === 0 ? "كرتون" : "بابور/سائب");
     container.appendChild(createCargoRowElement(crop, pack, ""));
   });
   updateRemoveButtonsState();
@@ -2486,7 +2493,7 @@ function handleSaveApproval(event) {
       showToast("يرجى إدخال الفاكهة والتعبئة وكمية صحيحة أكبر من صفر");
       return;
     }
-    items.push({ crop, packaging: ["مانجو","بامية","طماطم","بطاطس","بطاط"].includes(crop) ? "سلة" : packaging, qty });
+    items.push({ crop, packaging: ["مانجو","باميا","بامية","الباميا","طماطم","بطاطس","بطاط"].includes(crop) ? "سلة" : packaging, qty });
   }
 
   approvals.unshift({
@@ -3100,8 +3107,10 @@ function exportPeriodicExcel() {
 
 function exportJsonData() {
   const payload = {
+    backupVersion: 2,
     approvals,
     uploadedReports,
+    mixTemplates: getMixTemplates(),
     exportedAt: new Date().toISOString()
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
@@ -3129,7 +3138,15 @@ function importJsonData(event) {
           localStorage.setItem(UPLOADED_REPORTS_KEY, JSON.stringify(uploadedReports));
           renderUploadedReportsList();
         }
-        saveApprovals("تمت استعادة " + approvals.length + " موافقة والتقارير بنجاح");
+        if (Array.isArray(data.mixTemplates)) {
+          const validTemplates = data.mixTemplates.filter(item =>
+            Array.isArray(item) && item.length >= 2 &&
+            item.every(crop => typeof crop === "string" && crop.trim())
+          );
+          localStorage.setItem(MIX_TEMPLATES_KEY, JSON.stringify(validTemplates));
+          renderMixTemplates();
+        }
+        saveApprovals("تمت استعادة " + approvals.length + " موافقة وبيانات النسخة الاحتياطية");
       } else {
         showToast("صيغة ملف JSON غير صالحة");
       }
