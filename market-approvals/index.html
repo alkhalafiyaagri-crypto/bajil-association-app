@@ -945,6 +945,17 @@
     font-weight: 800;
   }
 
+  .templates-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:8px; width:100%; }
+  .template-btn { min-height:46px; width:100%; font-weight:900; font-size:.95rem; border:2px solid var(--field-ring); border-radius:12px; }
+  .fruits-chips { display:grid !important; grid-template-columns:repeat(auto-fit,minmax(92px,1fr)); gap:7px !important; }
+  .fruit-chip { min-height:40px; width:100%; font-size:.9rem !important; font-weight:900 !important; border:2px solid var(--field-ring) !important; border-radius:10px !important; }
+  .mix-template-card,.focus-card,.cum-card { min-height:112px; border-width:2px; }
+  .mix-card-title,.mix-card-count,.metric-row,.cum-crop { font-weight:900 !important; }
+  .mix-card-count { font-size:1.25rem !important; }
+  .analytics-field { border:2px solid var(--field-ring); border-radius:15px; padding:12px; font-weight:900; background:linear-gradient(135deg,#effaf2,#e3f2ff); }
+  .analytics-field:nth-child(3n+2) { background:linear-gradient(135deg,#fff5df,#ffe9e9); }
+  .analytics-field:nth-child(3n) { background:linear-gradient(135deg,#f3eaff,#e8f7ff); }
+  .analytics-field .metric-badge { font-size:1rem; padding:4px 12px; }
   .filters-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1365,7 +1376,8 @@
       <div class="entry-grid">
         <div class="field field-full">
           <label for="approvalNumberInput">رقم الموافقة *</label>
-          <input type="text" id="approvalNumberInput" required placeholder="مثال: 1045 أو HB-2026-001" />
+          <input type="text" id="approvalNumberInput" required placeholder="أدخل رقم أول موافقة؛ سيُقترح التالي تلقائياً" autocomplete="off" />
+          <small id="approvalNumberHint" style="font-weight:800;color:var(--royal-emerald);">أدخل رقم البداية مرة واحدة، وسيزيد تلقائياً بعد كل حفظ.</small>
         </div>
 
         <div class="field">
@@ -1402,7 +1414,7 @@
 
         <div class="templates-bar">
           <span class="templates-title">قوالب الحمولات المختلطة الجاهزة:</span>
-          <div class="templates-list">
+          <div class="templates-list" id="mixTemplatesList">
             <button type="button" class="template-btn" onclick="applyMixPreset(['شمام', 'حبحب'])">شمام + حبحب</button>
             <button type="button" class="template-btn" onclick="applyMixPreset(['شمام', 'مانجو'])">شمام + مانجو</button>
             <button type="button" class="template-btn" onclick="applyMixPreset(['حبحب', 'مانجو'])">حبحب + مانجو</button>
@@ -1413,11 +1425,12 @@
             <button type="button" class="template-btn" onclick="applyCargoPreset('حبحب', 'بابور/سائب')">حبحب — بابور</button>
             <button type="button" class="template-btn" onclick="applyCargoPreset('شمام', 'بابور/سائب')">شمام — بابور</button>
           </div>
+          <button type="button" class="btn btn-sm btn-sapphire no-print" onclick="manageMixTemplates()">+ إضافة / تعديل القوالب</button>
         </div>
 
         <div class="fruits-panel">
           <div class="fruits-panel-head">
-            <span>إضافة سريعة لأي فاكهة من القائمة الكاملة (اضغط لإضافة أو إزالة):</span>
+            <span>إضافة سريعة لأي فاكهة أو خضروات من القائمة الكاملة (اضغط لإضافة أو إزالة):</span>
             <input type="search" id="fruitChipSearch" class="fruit-search" placeholder="ابحث عن فاكهة..." oninput="renderFruitChips()" />
           </div>
           <div class="fruits-chips" id="fruitsChipsGrid"></div>
@@ -1645,6 +1658,7 @@
 
 <script>
 const STORAGE_KEY = "BAJIL_HALQ_APPROVALS_V7";
+const MIX_TEMPLATES_KEY = "BAJIL_HALQ_MIX_TEMPLATES_V1";
 const UPLOADED_REPORTS_KEY = "BAJIL_HALQ_UPLOADED_REPORTS_V8";
 const RIGHT_LOGO_URI = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnR3JhZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZjdmYmY4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2U4ZjNlYyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ29sZEdyYWQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Q4YTMyZSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM5ZTZkMDkiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSIyMzIiIGhlaWdodD0iMjMyIiByeD0iMjgiIGZpbGw9InVybCgjYmdHcmFkKSIgc3Ryb2tlPSJ1cmwoI2dvbGRHcmFkKSIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPHJlY3QgeD0iMTQiIHk9IjE0IiB3aWR0aD0iMjEyIiBoZWlnaHQ9IjIxMiIgcng9IjIwIiBmaWxsPSJub25lIiBzdHJva2U9IiMwYTVjMzYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iNiA0Ii8+CiAgPHRleHQgeD0iMTIwIiB5PSI0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlRhaG9tYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMTEyNDVhIj7Yp9mE2KzZhdmH2YjYsdmK2Kkg2KfZhNmK2YXZhtmK2Kk8L3RleHQ+CiAgPHRleHQgeD0iMTIwIiB5PSI2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlRhaG9tYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIuNSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwYTVjMzYiPtmI2LLYp9ix2Kkg2KfZhNiy2LHYp9i52Kkg2YjYp9mE2KvYsdmI2Kkg2KfZhNiz2YXZg9mK2Kk8L3RleHQ+CiAgPGxpbmUgeDE9IjM2IiB5MT0iNzYiIHgyPSIyMDQiIHkyPSI3NiIgc3Ryb2tlPSIjYzk5NjI4IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSIxMjAiIHk9Ijk4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iVGFob21hLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMy41IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzEwMjExOCI+2KfZhNmH2YrYptipINin2YTYudin2YXYqSDZhNiq2LfZiNmK2LEg2KrZh9in2YXYqTwvdGV4dD4KICA8dGV4dCB4PSIxMjAiIHk9IjEyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlRhaG9tYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMGE1YzM2Ij7Ypdiv2KfYsdipINin2YTYtNik2YjZhiDYp9mE2LLYsdin2LnZitipPC90ZXh0PgogIDx0ZXh0IHg9IjEyMCIgeT0iMTQxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iVGFob21hLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMS41IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzEwMjExOCI+2KfZhNiq2K7Yt9mK2Lcg2YjYp9mE2YXYqtin2KjYudipINmI2KfZhNiq2YLZitmK2YU8L3RleHQ+CiAgPGxpbmUgeDE9IjQ4IiB5MT0iMTUzIiB4Mj0iMTkyIiB5Mj0iMTUzIiBzdHJva2U9IiMwYTVjMzYiIHN0cm9rZS13aWR0aD0iMS41IiBvcGFjaXR5PSIwLjUiLz4KICA8dGV4dCB4PSIxMjAiIHk9IjE3NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlRhaG9tYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjM2MxODU0Ij7Yp9mE2YXZhti32YLYqSDYp9mE2LLYsdin2LnZitipINin2YTZiNiz2LfZiTwvdGV4dD4KICA8dGV4dCB4PSIxMjAiIHk9IjE5OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlRhaG9tYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIuNSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwYTVjMzYiPtmC2LPZhSDYp9mE2KXYsdi02KfYryDYp9mE2LLYsdin2LnZiiDZiNin2YTYqtiv2LHZitioPC90ZXh0Pgo8L3N2Zz4=";
 const LEFT_LOGO_URI = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9IndhdGVyRHJvcCIgY3g9IjM4JSIgY3k9IjMyJSIgcj0iNjglIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzZlYzZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjU1JSIgc3RvcC1jb2xvcj0iIzE5NzZkMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwYTM4NzUiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InJpbmdHb2xkIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZmYwYjMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiNkNGEwMjQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjOGY2MzA2Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJjYW5hbEdyYWQiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzIxOTZmMyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwYjNjNzgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxjaXJjbGUgY3g9IjEyMCIgY3k9IjEyMCIgcj0iMTE0IiBmaWxsPSIjMGIxMTE2IiBzdHJva2U9InVybCgjcmluZ0dvbGQpIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMjAiIHI9IjEwNSIgZmlsbD0iI2ZiZjNjZiIvPgogIDxjaXJjbGUgY3g9IjEyMCIgY3k9IjEyMCIgcj0iODAiIGZpbGw9IiNlZWY2ZmIiIHN0cm9rZT0iIzZkNTgyNyIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTY4IDE2OCBRNzIgMTM1IDY2IDEwNSIgc3Ryb2tlPSIjNWQ0MDM3IiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNNjYgMTA1IFE0NiA5MiAzNCAxMDggUTUwIDEwNSA2NiAxMDUgWiIgZmlsbD0iIzFiN2EzOCIvPgogIDxwYXRoIGQ9Ik02NiAxMDUgUTU4IDgwIDQyIDg0IFE1NiA5MiA2NiAxMDUgWiIgZmlsbD0iIzI1OTQ0NiIvPgogIDxwYXRoIGQ9Ik02NiAxMDUgUTg0IDgyIDEwMiA5MiBRODIgOTYgNjYgMTA1IFoiIGZpbGw9IiMxYjdhMzgiLz4KICA8cGF0aCBkPSJNNjYgMTA1IFE4OCAxMDIgOTggMTE4IFE4MiAxMTAgNjYgMTA1IFoiIGZpbGw9IiMyNTk0NDYiLz4KICA8cGF0aCBkPSJNODQgMTY4IEw4OCAxMzQgTTg4IDE0NCBMNzggMTM2IE04OCAxNDQgTDk4IDEzNiBNODggMTU0IEw3NyAxNDggTTg4IDE1NCBMOTkgMTQ4IiBzdHJva2U9IiMyZTdkMzIiIHN0cm9rZS13aWR0aD0iMi41IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMTIwIDQ0IEMxMjAgNDQgMTA0IDY2IDEwNCA3NiBDMTA0IDg1IDExMSA5MiAxMjAgOTIgQzEyOSA5MiAxMzYgODUgMTM2IDc2IEMxMzYgNjYgMTIwIDQ0IDEyMCA0NCBaIiBmaWxsPSJ1cmwoI3dhdGVyRHJvcCkiLz4KICA8cGF0aCBkPSJNMTIwIDkwIEMxMjAgOTAgOTUgMTIwIDk1IDEzNiBDOTUgMTUwIDEwNiAxNjEgMTIwIDE2MSBDMTM0IDE2MSAxNDUgMTUwIDE0NSAxMzYgQzE0NSAxMjAgMTIwIDkwIDEyMCA5MCBaIiBmaWxsPSJ1cmwoI3dhdGVyRHJvcCkiLz4KICA8ZWxsaXBzZSBjeD0iMTY0IiBjeT0iMTQ0IiByeD0iMTgiIHJ5PSIxMSIgZmlsbD0iIzhkNTgyOCIvPgogIDxwYXRoIGQ9Ik0xNDggMTM4IEwxMzggMTM0IEwxNDAgMTQ0IEwxNDggMTQ1IFoiIGZpbGw9IiM4ZDU4MjgiLz4KICA8cGF0aCBkPSJNMTUzIDE1MyBMMTUyIDE2NiBNMTYwIDE1NCBMMTYwIDE2NiBNMTcxIDE1NCBMMTcxIDE2NiBNMTc3IDE1MyBMMTc4IDE2NiIgc3Ryb2tlPSIjNWQzYTE4IiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDxyZWN0IHg9Ijg2IiB5PSIxNjQiIHdpZHRoPSI2OCIgaGVpZ2h0PSI4IiBmaWxsPSIjNTQ2ZTdhIiByeD0iMiIvPgogIDxwb2x5Z29uIHBvaW50cz0iMTA0LDE3MiAxMzYsMTcyIDE1MiwxOTkgODgsMTk5IiBmaWxsPSJ1cmwoI2NhbmFsR3JhZCkiLz4KICA8dGV4dCB4PSIxMjAiIHk9IjI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iVGFob21hLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwYTZiMmIiPtin2YTZh9mK2KbYqSDYp9mE2LnYp9mF2Kkg2YTYqti32YjZitixINiq2YfYp9mF2Kk8L3RleHQ+CiAgPHRleHQgeD0iMTIwIiB5PSIyMTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMS41IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzBhNmIyYiI+VGloYW1hIERldmVsb3BtZW50IEF1dGhvcml0eTwvdGV4dD4KPC9zdmc+";
@@ -1743,20 +1757,12 @@ window.addEventListener("appinstalled", () => {
 });
 
 const ALL_FRUITS = [
-  "شمام", "حبحب", "مانجو", "موز", "جوافة", "بابايا", "تمر", "رطب", "بلح",
-  "عنب", "رمان", "تين", "تين شوكي", "برتقال", "يوسفي", "ليمون", "ليمون حامض",
-  "جريب فروت", "نارنج", "كباد", "بوملي", "تفاح", "كمثرى", "خوخ", "مشمش",
-  "برقوق", "بخارى", "كرز", "سفرجل", "نكتارين", "بطيخ", "بطيخ أصفر", "قاوون",
-  "فراولة", "توت", "توت أزرق", "توت أسود", "توت بري", "أناناس", "كيوي", "أفوكادو",
-  "قشطة", "جوز الهند", "نارجيل", "تمر هندي", "حمر", "نبق", "سدر", "عنبروت",
-  "ليتشي", "رامبوتان", "فاكهة التنين", "باشن فروت", "كاكا", "خرما", "زيتون",
-  "لوز أخضر", "فستق أخضر", "جوز", "كستناء", "صبير"
+  "شمام","حبحب","عنبى فلفل","مانجو","تفاح","رمان","برتقال","يوسفي","ليمون","جوافه","تين","تين شوكي","بطيخ","سفرجل","برقوق","فراولة","عنب","طماطم","باميا","بطاط","باذنجان","خيار","بصل","ثوم","كوسه","جزر","فاصوليا","بسباس",
+  "موز","جوافة","بابايا","تمر","رطب","بلح","ليمون حامض","جريب فروت","نارنج","كباد","بوملي","كمثرى","خوخ","مشمش","بخارى","كرز","نكتارين","بطيخ أصفر","قاوون","توت","توت أزرق","توت أسود","توت بري","أناناس","كيوي","أفوكادو","قشطة","جوز الهند","نارجيل","تمر هندي","حمر","نبق","سدر","عنبروت","ليتشي","رامبوتان","فاكهة التنين","باشن فروت","كاكا","خرما","زيتون","لوز أخضر","فستق أخضر","جوز","كستناء","صبير",
+  "باذنجان","فلفل","كوسة","بامية","ملوخية","ذرة","سمسم"
 ];
 
-const OTHER_CROPS = [
-  "طماطم", "خيار", "بصل", "بطاطس", "جزر", "فلفل", "باذنجان", "كوسة",
-  "بامية", "ملوخية", "فاصوليا", "ذرة", "سمسم"
-];
+const OTHER_CROPS = [];
 
 const PACKAGING_LIST = ["كرتون", "سلة", "بابور/سائب"];
 
@@ -2145,6 +2151,40 @@ function addCargoRow(defaultCrop = "", defaultPack = "كرتون", defaultQty = 
   renderFruitChips();
 }
 
+const DEFAULT_MIX_TEMPLATES = [
+  ["حبحب","شمام"],["شمام","مانجو"],["مانجو","حبحب"],["حبحب","عنبى فلفل"],["عنبى فلفل","شمام"],["مانجو","عنبى فلفل"]
+];
+function getMixTemplates() {
+  try { const saved=JSON.parse(localStorage.getItem(MIX_TEMPLATES_KEY)||"null"); if(Array.isArray(saved)&&saved.length) return saved.filter(x=>Array.isArray(x)&&x.length>=2); } catch(e) {}
+  return DEFAULT_MIX_TEMPLATES.map(x=>[...x]);
+}
+function renderMixTemplates() {
+  const host=document.getElementById("mixTemplatesList"); if(!host) return;
+  host.innerHTML=getMixTemplates().map((arr,i)=>'<button type="button" class="template-btn" onclick="applyMixPreset('+JSON.stringify(arr).replace(/"/g,"&quot;")+')" title="اضغط لتطبيق القالب">'+arr.map(escapeHtml).join(" + ")+'</button>').join("");
+}
+function manageMixTemplates() {
+  const templates=getMixTemplates();
+  const action=prompt("لإضافة قالب اكتب اسمَي المحصولين مفصولين بعلامة +\nمثال: جوافه + مانجو\nللحذف اكتب رقم القالب مع إشارة - مثل -2\nالقوالب الحالية:\n"+templates.map((x,i)=>(i+1)+") "+x.join(" + ")).join("\n"));
+  if(action===null) return;
+  if(/^\\s*-\\d+\\s*$/.test(action)) { const idx=Math.abs(Number(action))-1; if(idx>=0&&idx<templates.length) templates.splice(idx,1); }
+  else { const parts=action.split("+").map(x=>x.trim()).filter(Boolean); if(parts.length<2) { showToast("اكتب محصولين على الأقل مفصولين بعلامة +"); return; } templates.push(parts); }
+  localStorage.setItem(MIX_TEMPLATES_KEY,JSON.stringify(templates)); renderMixTemplates(); showToast("تم تحديث قوالب الحمولات");
+}
+function getNextApprovalNumber(current) {
+  const raw=String(current||"").trim();
+  if(!raw) return "";
+  const m=raw.match(/^(.*?)(\\d+)$/);
+  if(!m) return raw;
+  const n=String(Number(m[2])+1).padStart(m[2].length,"0");
+  return m[1]+n;
+}
+function autoSuggestApprovalNumber() {
+  const input=document.getElementById("approvalNumberInput");
+  if(!input || input.dataset.autoNext!=="1") return;
+  const vals=approvals.map(x=>String(x.voucherNo||"")).filter(Boolean);
+  const last=vals[0]||"";
+  if(last) input.value=getNextApprovalNumber(last);
+}
 function applyMixPreset(cropsArr) {
   const container = document.getElementById("cargoRowsContainer");
   container.innerHTML = "";
@@ -2237,12 +2277,16 @@ function updateRemoveButtonsState() {
 
 function resetApprovalForm() {
   document.getElementById("approvalForm").reset();
+  document.getElementById("approvalNumberInput").dataset.autoNext="1";
+  autoSuggestApprovalNumber();
   document.getElementById("approvalDate").value = getTodayDate();
   const searchEl = document.getElementById("fruitChipSearch");
   if (searchEl) searchEl.value = "";
   const container = document.getElementById("cargoRowsContainer");
   container.innerHTML = "";
-  addCargoRow("شمام", "كرتون", "");
+  renderMixTemplates();
+document.getElementById("approvalNumberInput").dataset.autoNext="0";
+addCargoRow("شمام", "كرتون", "");
 }
 
 function handleSaveApproval(event) {
@@ -2251,6 +2295,7 @@ function handleSaveApproval(event) {
   const vehicleType = document.getElementById("vehicleType").value.trim();
   const approvalDate = document.getElementById("approvalDate").value || getTodayDate();
 
+  if (voucherNo && approvals.some(a=>String(a.voucherNo).trim()===voucherNo)) { showToast("رقم الموافقة مستخدم مسبقاً؛ تحقق من الرقم"); return; }
   if (!voucherNo || !vehicleType) {
     showToast("يرجى إدخال رقم الموافقة واختيار نوع المركبة");
     return;
@@ -2281,6 +2326,8 @@ function handleSaveApproval(event) {
   });
 
   saveApprovals("تم حفظ الموافقة رقم " + voucherNo);
+  document.getElementById("approvalNumberInput").value=getNextApprovalNumber(voucherNo);
+  document.getElementById("approvalNumberInput").dataset.autoNext="1";
   resetApprovalForm();
 }
 
