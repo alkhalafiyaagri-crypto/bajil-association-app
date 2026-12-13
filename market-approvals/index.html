@@ -1352,6 +1352,70 @@
     .entry-grid .field-full { grid-column: auto !important; }
   }
 
+
+  /* Refined light-green workspace: compact cards, white controls, clear bold text */
+  :root {
+    --page-bg: #eaf7ed !important; --surface: #ffffff !important; --input-bg: #ffffff !important;
+    --text: #102b1b !important; --muted: #365b43 !important; --border: #39a765 !important;
+    --field-ring: #21884b !important; --field-ring-soft: rgba(33,136,75,.16) !important;
+    --royal-emerald-soft: #e6f6eb !important; --shadow: 0 2px 9px rgba(17,83,42,.08) !important;
+  }
+  body { background: linear-gradient(180deg,#effaf1 0%,#e5f4e8 52%,#dff0e3 100%) !important; color:#102b1b !important; line-height:1.42 !important; }
+  .main-container { gap:7px !important; margin-top:7px !important; }
+  .card,.kpi-card,.focus-card,.cum-card,.mix-template-card,.cargo-row,.templates-bar,.fruits-panel,
+  .period-summary-banner,.period-controls-box,.filters-grid,.upload-report-box,.table-wrap {
+    background:#fff !important; color:#102b1b !important; box-shadow:0 2px 7px rgba(17,83,42,.07) !important;
+  }
+  .card { padding:9px !important; border:1.5px solid #39a765 !important; border-radius:12px !important; }
+  .section-head { margin-bottom:7px !important; padding-bottom:6px !important; }
+  .section-head h2,.cum-section h3 { font-weight:950 !important; color:#075b31 !important; }
+  .field label { color:#163d25 !important; font-weight:900 !important; }
+  .field input,.field select,.field textarea,.fruit-search {
+    background:#fff !important; color:#102b1b !important; font-weight:850 !important;
+    border:1.5px solid #21884b !important; box-shadow:none !important;
+  }
+  .entry-grid { gap:6px !important; margin-bottom:7px !important; }
+  .field { gap:2px !important; }
+  .field input,.field select { min-height:34px !important; height:34px !important; padding:4px 7px !important; }
+  .field textarea { min-height:52px !important; }
+  .cargo-box,.mix-panel,.period-controls-box { background:#eff9f1 !important; padding:7px !important; border-radius:11px !important; }
+  .cargo-row { padding:6px !important; gap:5px !important; border-radius:10px !important; }
+  .templates-bar,.fruits-panel { padding:6px !important; margin-bottom:6px !important; border-radius:10px !important; }
+  .template-btn,.fruit-chip { min-height:30px !important; padding:4px 6px !important; font-size:.68rem !important; font-weight:900 !important; }
+  .kpi-grid,.mix-grid,.focus-grid,.cum-grid { gap:5px !important; }
+  .kpi-card,.focus-card,.cum-card,.mix-template-card {
+    min-height:0 !important; padding:6px !important; border:1.3px solid #39a765 !important;
+    border-radius:9px !important; background:#fff !important; color:#102b1b !important;
+  }
+  .mix-template-card { text-align:right !important; }
+  .mix-card-title,.focus-head h3,.cum-crop,.kpi-title { color:#075b31 !important; font-weight:950 !important; }
+  .mix-card-desc,.mix-card-sub,.mix-card-hint { color:#365b43 !important; }
+  .mix-card-count,.metric-badge,.tag-royal { background:#e6f6eb !important; color:#075b31 !important; border:1px solid #8bcba1 !important; font-weight:950 !important; }
+  .cum-total { display:block !important; color:#123d24 !important; font-weight:950 !important; margin-top:2px !important; }
+  .cum-packs { gap:3px !important; }
+  .pack-pill { background:#f0f9f2 !important; color:#17492b !important; border:1px solid #9bcfab !important; font-weight:900 !important; }
+  .analytics-field,.analytics-field:nth-child(3n+2),.analytics-field:nth-child(3n) { background:#fff !important; border:1.3px solid #39a765 !important; }
+  .period-tabs { gap:4px !important; margin-bottom:7px !important; }
+  .period-tab-btn { padding:4px 7px !important; font-size:.68rem !important; }
+  .period-summary-banner { padding:7px !important; margin-bottom:7px !important; }
+  .filters-grid { padding:7px !important; gap:6px !important; }
+  .table-wrap { border-radius:10px !important; }
+  @media (max-width:600px) {
+    .entry-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+    .entry-grid .field-full { grid-column:1/-1 !important; }
+    .cargo-row { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+    .cargo-row .remove-wrap { grid-column:1/-1 !important; }
+    .mix-grid,.focus-grid,.cum-grid,.kpi-grid,.period-controls-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+    .cum-card { padding:5px !important; }
+    .cum-crop { font-size:.72rem !important; }
+    .pack-pill { font-size:.59rem !important; padding:2px 4px !important; }
+    .field label { font-size:.68rem !important; }
+    .field input,.field select { font-size:.72rem !important; }
+  }
+  @media (max-width:360px) {
+    .entry-grid,.period-controls-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+    .mix-grid,.focus-grid,.cum-grid,.kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  }
 </style>
 </head>
 <body>
@@ -2379,6 +2443,25 @@ function hasCropWithPack(items, cropName, packMatcher) {
   return (items || []).some(it => it.crop === cropName && packMatcher(it.packaging));
 }
 
+function toSmartQuantity(value) {
+  if (typeof value === "number") return Number.isFinite(value) && value > 0 ? value : 0;
+  let raw = String(value ?? "").trim();
+  if (!raw) return 0;
+  const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
+  raw = raw.replace(/[٠-٩]/g, d => String(arabicDigits.indexOf(d)))
+    .replace(/[٬,\s]/g, "")
+    .replace(/٫/g, ".");
+  const parsed = Number(raw);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
+}
+function normalizeSmartPackaging(value) {
+  const raw = String(value || "غير محدد").trim();
+  if (/بابور|سائب/.test(raw)) return "بابور/سائب";
+  if (/كرتون/.test(raw)) return "كرتون";
+  if (/سلة|سله/.test(raw)) return "سلة";
+  return raw || "غير محدد";
+}
+
 function computeSmartAnalytics(list) {
   const totalApprovals = list.length;
   let multiCropVehicles = 0;
@@ -2460,10 +2543,12 @@ function computeSmartAnalytics(list) {
     items.forEach(it => {
       const crop = it.crop || "غير محدد";
       const pack = it.packaging || "غير محدد";
-      const qty = Number(it.qty) || 0;
-      if (!cumulative[crop]) cumulative[crop] = { total: 0, packs: {} };
+      const qty = toSmartQuantity(it.qty);
+      const packKey = normalizeSmartPackaging(pack);
+      if (!cumulative[crop]) cumulative[crop] = { total: 0, packs: {}, entries: 0 };
       cumulative[crop].total += qty;
-      cumulative[crop].packs[pack] = (cumulative[crop].packs[pack] || 0) + qty;
+      cumulative[crop].packs[packKey] = (cumulative[crop].packs[packKey] || 0) + qty;
+      cumulative[crop].entries += 1;
     });
   });
 
@@ -2575,12 +2660,13 @@ function renderDashboard() {
   document.getElementById("focusGrid").innerHTML = singleCards.map(x=>'<button type="button" class="focus-card analytics-field" onclick="selectSingleCrop(&quot;'+escapeHtml(x.crop)+'&quot;)"><div class="focus-head"><h3>موافقات '+escapeHtml(x.crop)+'</h3><span class="tag-royal">صنف مفرد</span></div><div class="metric-row"><span>عدد الموافقات</span><span class="metric-badge">'+x.count.toLocaleString("ar-YE")+'</span></div><div class="metric-row"><span>إجمالي الكمية</span><span class="metric-badge">'+x.qty.toLocaleString("ar-YE")+'</span></div><div class="mix-card-hint">اضغط لعرض الموافقات المفردة</div></button>').join("");
 
   const cumulativeCrops = [...new Set([...ALL_FRUITS,...Object.keys(s.cumulative)])];
-  const packTypes = ["بابور/سائب","كرتون","سلة"];
+  const standardPackTypes = ["بابور/سائب","كرتون","سلة"];
   const cumGrid = document.getElementById("cumulativeGrid");
   cumGrid.innerHTML = cumulativeCrops.map(crop => {
-    const info = s.cumulative[crop] || {total:0,packs:{}};
+    const info = s.cumulative[crop] || {total:0,packs:{},entries:0};
+    const packTypes = [...new Set([...standardPackTypes,...Object.keys(info.packs || {})])];
     const chips = packTypes.map(pack => '<span class="pack-pill">'+escapeHtml(pack === "بابور/سائب" ? "بابور" : pack)+': '+Number(info.packs[pack] || 0).toLocaleString("ar-YE")+'</span>').join("");
-    return '<div class="cum-card analytics-field"><div class="cum-crop">'+escapeHtml(crop)+' <span class="cum-total">الإجمالي: '+Number(info.total||0).toLocaleString("ar-YE")+'</span></div><div class="cum-packs">'+chips+'</div></div>';
+    return '<div class="cum-card analytics-field"><div class="cum-crop">'+escapeHtml(crop)+' <span class="cum-total">الإجمالي التراكمي: '+Number(info.total||0).toLocaleString("ar-YE")+'</span></div><div class="cum-packs">'+chips+'</div></div>';
   }).join("");
 }
 
