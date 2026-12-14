@@ -125,7 +125,7 @@
     }
     #entrySection .fruits-chips {
       display:grid !important;
-      grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+      grid-template-columns:repeat(4,minmax(0,1fr)) !important;
       grid-auto-rows:minmax(34px,auto) !important;
       align-content:start !important;
       height:auto !important;
@@ -139,11 +139,14 @@
       display:block !important;
       width:100% !important;
       min-width:0 !important;
-      min-height:34px !important;
+      min-height:42px !important;
       height:auto !important;
-      white-space:nowrap !important;
-      overflow:hidden !important;
-      text-overflow:ellipsis !important;
+      padding:6px 4px !important;
+      white-space:normal !important;
+      overflow:visible !important;
+      overflow-wrap:anywhere !important;
+      text-overflow:clip !important;
+      line-height:1.35 !important;
     }
     #entrySection #cargoRowsContainer {
       display:flex !important;
