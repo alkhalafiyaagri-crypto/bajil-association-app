@@ -1592,7 +1592,7 @@ async function verifyUserPassword(user,password){
  }
  return Object.prototype.hasOwnProperty.call(user||{},'password')&&String(user.password)===String(password);
 }
-async function secureCredentialsUpgrade(){
+async function secureCredentialsUpgrade(initialPassword){
  load();
  if(!Array.isArray(db.users))db.users=[];
  if(db.credentialUpgradeVersion!==1){
@@ -1600,8 +1600,11 @@ async function secureCredentialsUpgrade(){
   const collision=db.users.find(u=>u&&String(u.username||'').trim().normalize('NFC')==='سوق'&&u!==admin);
   if(collision)throw new Error('اسم المستخدم سوق مستخدم لحساب آخر. أعد تسمية ذلك الحساب أولاً من إدارة المستخدمين.');
   if(!admin){admin={role:'admin',active:true};db.users.unshift(admin);}
+  const initialCredential={passwordHash:INITIAL_ADMIN_HASH,passwordSalt:INITIAL_ADMIN_SALT,passwordIterations:CREDENTIAL_ITERATIONS};
+  if(!await verifyUserPassword(initialCredential,initialPassword))throw new Error('كلمة مرور المدير التي أدخلتها غير صحيحة.');
+  const freshAdminHash=await makePasswordHash(initialPassword);
   admin.username='سوق';admin.role='admin';admin.active=true;
-  admin.passwordHash=INITIAL_ADMIN_HASH;admin.passwordSalt=INITIAL_ADMIN_SALT;admin.passwordIterations=CREDENTIAL_ITERATIONS;delete admin.password;
+  Object.assign(admin,freshAdminHash);delete admin.password;
   for(const user of db.users){
    if(user===admin)continue;
    if(Object.prototype.hasOwnProperty.call(user,'password')){
@@ -1631,7 +1634,7 @@ async function login(e){
  if(!username||!password){showError('يرجى إدخال اسم المستخدم وكلمة المرور.');(!username?$('loginUser'):$('loginPass'))?.focus();return false;}
  const button=$('loginSubmitButton');if(button){button.disabled=true;button.textContent='جارٍ التحقق...';}
  try{
-  await secureCredentialsUpgrade();
+  await secureCredentialsUpgrade(password);
   const user=Array.isArray(db.users)?db.users.find(x=>x&&String(x.username||'').trim().normalize('NFC')===username&&x.active!==false):null;
   if(!user||!await verifyUserPassword(user,password)){showError('تعذر الدخول: تحقق من اسم المستخدم وكلمة المرور أو حالة الحساب.');return false;}
   currentUser=user;
