@@ -1185,6 +1185,17 @@
   .market-login-card input:focus{box-shadow:0 0 0 4px rgba(27,138,75,.2)}
   .market-login-card button{width:100%;margin-top:18px;min-height:48px;border:0;border-radius:12px;background:#0a5c36;color:white;font-size:1rem;font-weight:900}
   #marketLoginError{min-height:24px;color:#a82020;font-weight:900;margin-top:10px}
+  .market-modal[hidden]{display:none!important}
+  .market-modal{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,25,12,.68)}
+  .market-modal-card{width:min(100%,460px);max-height:92vh;overflow:auto;background:#fff;border:4px solid #0a5c36;border-radius:20px;padding:22px;box-shadow:0 16px 48px rgba(0,0,0,.3);text-align:center}
+  .market-modal-card h2{margin:0 0 8px;color:#064b2b;font-weight:900}
+  .market-modal-card p{margin:0 0 16px;color:#456152;font-weight:800;line-height:1.7}
+  .market-modal-card label{display:block;margin:12px 0 6px;text-align:center;font-weight:900;color:#174b30}
+  .market-modal-card input{display:block;width:100%;min-height:48px;border:3px solid #0a5c36!important;border-radius:11px;padding:9px 12px;text-align:center;font-size:1rem;font-weight:800}
+  .market-modal-actions{display:flex;gap:10px;margin-top:18px}
+  .market-modal-actions button{flex:1;min-height:48px;border:0;border-radius:11px;background:#0a5c36;color:#fff;font-weight:900}
+  .market-modal-actions .market-cancel{background:#68756d}
+  #marketCredentialError{min-height:22px;margin-top:8px;color:#a82020;font-weight:900}
   body.market-locked{overflow:hidden}
   body.market-locked>header,body.market-locked>main,body.market-locked>#toast{visibility:hidden}
   @media print{body,.main-container,.card,.card *,.mix-template-card *,.analytics-field *{font-weight:900!important} .metric-badge,.mix-card-count,.cum-value,.metric-value{font-weight:900!important}}
@@ -1526,7 +1537,23 @@
     <div id="marketLoginError" role="alert"></div>
   </form>
 </div>
-
+<div id="marketCredentialModal" class="market-modal" hidden role="dialog" aria-modal="true" aria-labelledby="marketCredentialTitle">
+  <form class="market-modal-card" onsubmit="saveMarketDataEntryCredentials(event)" autocomplete="off">
+    <h2 id="marketCredentialTitle">تغيير بيانات مدخل البيانات</h2>
+    <p>أدخل اسم المستخدم وكلمة المرور الجديدين. لن تظهر البيانات المحفوظة على الشاشة.</p>
+    <label for="marketNewEntryUser">اسم المستخدم الجديد</label>
+    <input id="marketNewEntryUser" type="text" required minlength="2" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب اسم المستخدم الجديد" />
+    <label for="marketNewEntryPass">كلمة المرور الجديدة</label>
+    <input id="marketNewEntryPass" type="password" required minlength="8" autocomplete="new-password" placeholder="8 أحرف أو أرقام على الأقل" />
+    <label for="marketConfirmEntryPass">تأكيد كلمة المرور</label>
+    <input id="marketConfirmEntryPass" type="password" required minlength="8" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور" />
+    <div id="marketCredentialError" role="alert"></div>
+    <div class="market-modal-actions">
+      <button type="button" class="market-cancel" onclick="closeMarketCredentialModal()">إلغاء</button>
+      <button type="submit">حفظ بيانات الدخول</button>
+    </div>
+  </form>
+</div>
 
 <header class="top-banner no-print">
   <div class="banner-shell">
@@ -1557,7 +1584,7 @@
       <div class="banner-actions">
         <button type="button" class="btn btn-gold btn-sm" id="installAppBtn" style="display:none;" onclick="triggerInstallApp()">تثبيت على الهاتف</button>
         <button type="button" class="btn btn-sm" onclick="printStatsReport()">طباعة التقرير الحالي</button>
-        <button type="button" class="btn btn-gold btn-sm" id="changeDataEntryPasswordBtn" onclick="changeMarketDataEntryPassword()" style="display:none;">تغيير كلمة مدخل البيانات</button>
+        <button type="button" class="btn btn-gold btn-sm" id="changeDataEntryPasswordBtn" onclick="openMarketCredentialModal()" style="display:none;">تغيير اسم المستخدم وكلمة المرور</button>
         <button type="button" class="btn btn-plum btn-sm" onclick="exportPeriodicExcel()">تصدير Excel دوري</button>
         <button type="button" class="btn btn-sapphire btn-sm" onclick="exportJsonData()">نسخ احتياطي JSON</button>
         <label class="btn btn-gold btn-sm" style="cursor:pointer;">
@@ -3205,7 +3232,7 @@ async function marketLogin(event){
   try{
     if(username==="سوق" && await marketPasswordHash(password,MARKET_ADMIN_SALT)===MARKET_ADMIN_HASH){valid=true;role="admin";}
     const entry=JSON.parse(localStorage.getItem("BAJIL_MARKET_DATA_ENTRY_CREDENTIAL")||"null");
-    if(!valid && entry && username==="مدخل البيانات" && await marketPasswordHash(password,entry.salt)===entry.hash){valid=true;role="data";}
+    if(!valid && entry && username===(entry.username||"مدخل البيانات") && await marketPasswordHash(password,entry.salt)===entry.hash){valid=true;role="data";}
   }catch(e){valid=false;}
   if(!valid){err.textContent="اسم المستخدم أو كلمة المرور غير صحيحة";document.getElementById("marketLoginPass").value="";return;}
   sessionStorage.setItem("BAJIL_MARKET_APPROVALS_ROLE",role);
@@ -3216,19 +3243,40 @@ async function marketLogin(event){
   document.getElementById("marketLoginPass").value="";
   initializeMarketApprovalsApp();
 }
-async function changeMarketDataEntryPassword(){
+function openMarketCredentialModal(){
   if(sessionStorage.getItem("BAJIL_MARKET_APPROVALS_ROLE")!=="admin"){alert("هذه الصلاحية للمدير فقط");return;}
-  const first=prompt("أدخل كلمة المرور الجديدة لمدخل البيانات (8 أحرف أو أرقام على الأقل):");
-  if(first===null)return;
-  if(first.length<8){alert("كلمة المرور يجب ألا تقل عن 8 أحرف أو أرقام");return;}
-  const second=prompt("أعد إدخال كلمة المرور الجديدة للتأكيد:");
-  if(second===null)return;
-  if(first!==second){alert("كلمتا المرور غير متطابقتين");return;}
-  const saltBytes=crypto.getRandomValues(new Uint8Array(16));
-  const salt=btoa(String.fromCharCode(...saltBytes));
-  const hash=await marketPasswordHash(first,salt);
-  localStorage.setItem("BAJIL_MARKET_DATA_ENTRY_CREDENTIAL",JSON.stringify({salt,hash,iterations:MARKET_PBKDF2_ITERATIONS}));
-  alert("تم تغيير كلمة مرور مدخل البيانات وتخزينها كتجزئة آمنة.");
+  const modal=document.getElementById("marketCredentialModal");
+  const saved=JSON.parse(localStorage.getItem("BAJIL_MARKET_DATA_ENTRY_CREDENTIAL")||"null");
+  document.getElementById("marketNewEntryUser").value=saved?.username||"مدخل البيانات";
+  document.getElementById("marketNewEntryPass").value="";
+  document.getElementById("marketConfirmEntryPass").value="";
+  document.getElementById("marketCredentialError").textContent="";
+  modal.hidden=false;
+  document.getElementById("marketNewEntryUser").focus();
+}
+function closeMarketCredentialModal(){
+  const modal=document.getElementById("marketCredentialModal");
+  if(modal)modal.hidden=true;
+  ["marketNewEntryUser","marketNewEntryPass","marketConfirmEntryPass"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
+}
+async function saveMarketDataEntryCredentials(event){
+  event.preventDefault();
+  if(sessionStorage.getItem("BAJIL_MARKET_APPROVALS_ROLE")!=="admin"){closeMarketCredentialModal();alert("هذه الصلاحية للمدير فقط");return;}
+  const username=document.getElementById("marketNewEntryUser").value.trim().normalize("NFC");
+  const first=document.getElementById("marketNewEntryPass").value;
+  const second=document.getElementById("marketConfirmEntryPass").value;
+  const err=document.getElementById("marketCredentialError");
+  if(username.length<2){err.textContent="اسم المستخدم يجب ألا يقل عن حرفين";return;}
+  if(first.length<8){err.textContent="كلمة المرور يجب ألا تقل عن 8 أحرف أو أرقام";return;}
+  if(first!==second){err.textContent="كلمتا المرور غير متطابقتين";return;}
+  try{
+    const saltBytes=crypto.getRandomValues(new Uint8Array(16));
+    const salt=btoa(String.fromCharCode(...saltBytes));
+    const hash=await marketPasswordHash(first,salt);
+    localStorage.setItem("BAJIL_MARKET_DATA_ENTRY_CREDENTIAL",JSON.stringify({username,salt,hash,iterations:MARKET_PBKDF2_ITERATIONS}));
+    closeMarketCredentialModal();
+    alert("تم حفظ اسم المستخدم وكلمة المرور الجديدين بنجاح.");
+  }catch(e){err.textContent="تعذر حفظ بيانات الدخول؛ حاول مرة أخرى.";}
 }
 document.addEventListener("DOMContentLoaded",()=>{document.getElementById("marketLoginUser").value="";document.getElementById("marketLoginPass").value="";});
 </script>
