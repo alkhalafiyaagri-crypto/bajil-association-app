@@ -3246,8 +3246,7 @@ async function marketLogin(event){
 function openMarketCredentialModal(){
   if(sessionStorage.getItem("BAJIL_MARKET_APPROVALS_ROLE")!=="admin"){alert("هذه الصلاحية للمدير فقط");return;}
   const modal=document.getElementById("marketCredentialModal");
-  const saved=JSON.parse(localStorage.getItem("BAJIL_MARKET_DATA_ENTRY_CREDENTIAL")||"null");
-  document.getElementById("marketNewEntryUser").value=saved?.username||"مدخل البيانات";
+  document.getElementById("marketNewEntryUser").value="";
   document.getElementById("marketNewEntryPass").value="";
   document.getElementById("marketConfirmEntryPass").value="";
   document.getElementById("marketCredentialError").textContent="";
@@ -3267,6 +3266,7 @@ async function saveMarketDataEntryCredentials(event){
   const second=document.getElementById("marketConfirmEntryPass").value;
   const err=document.getElementById("marketCredentialError");
   if(username.length<2){err.textContent="اسم المستخدم يجب ألا يقل عن حرفين";return;}
+  if(username==="سوق"){err.textContent="لا يمكن استخدام اسم المدير كاسم لمدخل البيانات";return;}
   if(first.length<8){err.textContent="كلمة المرور يجب ألا تقل عن 8 أحرف أو أرقام";return;}
   if(first!==second){err.textContent="كلمتا المرور غير متطابقتين";return;}
   try{
