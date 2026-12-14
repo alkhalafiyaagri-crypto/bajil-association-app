@@ -701,9 +701,15 @@
 
   .kpi-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
     margin-bottom: 16px;
+  }
+
+  .kpi-total-only {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
   }
 
   @media (max-width: 560px) {
@@ -2698,28 +2704,10 @@ function renderDashboard() {
   const pName = PERIOD_LABELS[activePeriodType] || "تقرير دوري";
 
   document.getElementById("kpiGrid").innerHTML = `
-    <div class="kpi-card">
+    <div class="kpi-card kpi-total-only">
       <div class="kpi-title">إجمالي الموافقات (${escapeHtml(pName)})</div>
       <div class="kpi-num">${s.totalApprovals.toLocaleString("ar-YE")}</div>
       <div class="kpi-sub">موافقة موثقة ضمن الفترة المختارة</div>
-    </div>
-
-    <div class="kpi-card">
-      <div class="kpi-title">المركبات ذات الحمولات المختلطة</div>
-      <div class="kpi-num">${s.multiCropVehicles.toLocaleString("ar-YE")}</div>
-      <div class="kpi-sub">مركبات تحمل أكثر من صنف</div>
-    </div>
-
-    <div class="kpi-card">
-      <div class="kpi-title">شمام وحبحب معاً في نفس الموافقة</div>
-      <div class="kpi-num">${s.shamamAndHabhabTogether.toLocaleString("ar-YE")}</div>
-      <div class="kpi-sub">إجمالي الموافقات التي جمعت الصنفين</div>
-    </div>
-
-    <div class="kpi-card">
-      <div class="kpi-title">إحصائيات مركبة (شمام + مانجو + حبحب)</div>
-      <div class="kpi-num">${s.triplePackComboCount.toLocaleString("ar-YE")}</div>
-      <div class="kpi-sub">(شمام: كرتون/بابور) + (مانجو: سلة فقط) + (حبحب: كرتون/بابور)</div>
     </div>
   `;
 
