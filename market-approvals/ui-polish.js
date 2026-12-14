@@ -100,104 +100,103 @@
       }
       body.printing-voucher .voucher-top { border-bottom:1px solid #168447 !important; }
     }
-  `;
-
-    /* Mobile layout regression fix: keep quick-crop grid in normal document flow.
-       The previous 92px cap let overflowing grid items paint over the cargo form. */
-    @media screen and (max-width: 600px) {
-      #entrySection .cargo-box {
-        display:flex !important;
-        flex-direction:column !important;
-        align-items:stretch !important;
-        height:auto !important;
-        min-height:0 !important;
-        overflow:visible !important;
-        position:relative !important;
-      }
-      #entrySection .fruits-panel {
-        display:block !important;
-        position:relative !important;
-        flex:0 0 auto !important;
-        width:100% !important;
-        height:auto !important;
-        min-height:0 !important;
-        max-height:none !important;
-        overflow:visible !important;
-        margin-bottom:10px !important;
-      }
-      #entrySection .fruits-chips {
-        display:grid !important;
-        grid-template-columns:repeat(5,minmax(0,1fr)) !important;
-        grid-auto-rows:minmax(34px,auto) !important;
-        align-content:start !important;
-        height:auto !important;
-        min-height:0 !important;
-        max-height:none !important;
-        overflow:visible !important;
-        position:relative !important;
-        gap:5px !important;
-      }
-      #entrySection .fruit-chip {
-        display:block !important;
-        width:100% !important;
-        min-width:0 !important;
-        min-height:34px !important;
-        height:auto !important;
-        white-space:nowrap !important;
-        overflow:hidden !important;
-        text-overflow:ellipsis !important;
-      }
-      #entrySection #cargoRowsContainer {
-        display:flex !important;
-        flex:0 0 auto !important;
-        flex-direction:column !important;
-        position:relative !important;
-        inset:auto !important;
-        width:100% !important;
-        height:auto !important;
-        min-height:0 !important;
-        max-height:none !important;
-        overflow:visible !important;
-        margin-top:2px !important;
-        clear:both !important;
-      }
-      #entrySection #cargoRowsContainer .cargo-row {
-        position:relative !important;
-        inset:auto !important;
-        transform:none !important;
-        float:none !important;
-        width:100% !important;
-        height:auto !important;
-        min-height:0 !important;
-        flex:0 0 auto !important;
-        align-self:stretch !important;
-      }
-      #entrySection #liveMixPreview,
-      #entrySection .form-actions {
-        position:relative !important;
-        inset:auto !important;
-        float:none !important;
-        clear:both !important;
-        flex:0 0 auto !important;
-        width:100% !important;
-        height:auto !important;
-        min-height:0 !important;
-        overflow:visible !important;
-        margin-top:10px !important;
-        z-index:1 !important;
-      }
-      #entrySection .form-actions > div {
-        display:flex !important;
-        flex-wrap:wrap !important;
-        justify-content:center !important;
-        width:100% !important;
-        gap:8px !important;
-      }
-      #entrySection .form-actions .btn {
-        min-height:40px !important;
-        white-space:normal !important;
-      }
+  /* Mobile layout regression fix: keep quick-crop grid in normal document flow.
+     The previous 92px cap let overflowing grid items paint over the cargo form. */
+  @media screen and (max-width: 600px) {
+    #entrySection .cargo-box {
+      display:flex !important;
+      flex-direction:column !important;
+      align-items:stretch !important;
+      height:auto !important;
+      min-height:0 !important;
+      overflow:visible !important;
+      position:relative !important;
     }
+    #entrySection .fruits-panel {
+      display:block !important;
+      position:relative !important;
+      flex:0 0 auto !important;
+      width:100% !important;
+      height:auto !important;
+      min-height:0 !important;
+      max-height:none !important;
+      overflow:visible !important;
+      margin-bottom:10px !important;
+    }
+    #entrySection .fruits-chips {
+      display:grid !important;
+      grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+      grid-auto-rows:minmax(34px,auto) !important;
+      align-content:start !important;
+      height:auto !important;
+      min-height:0 !important;
+      max-height:none !important;
+      overflow:visible !important;
+      position:relative !important;
+      gap:5px !important;
+    }
+    #entrySection .fruit-chip {
+      display:block !important;
+      width:100% !important;
+      min-width:0 !important;
+      min-height:34px !important;
+      height:auto !important;
+      white-space:nowrap !important;
+      overflow:hidden !important;
+      text-overflow:ellipsis !important;
+    }
+    #entrySection #cargoRowsContainer {
+      display:flex !important;
+      flex:0 0 auto !important;
+      flex-direction:column !important;
+      position:relative !important;
+      inset:auto !important;
+      width:100% !important;
+      height:auto !important;
+      min-height:0 !important;
+      max-height:none !important;
+      overflow:visible !important;
+      margin-top:2px !important;
+      clear:both !important;
+    }
+    #entrySection #cargoRowsContainer .cargo-row {
+      position:relative !important;
+      inset:auto !important;
+      transform:none !important;
+      float:none !important;
+      width:100% !important;
+      height:auto !important;
+      min-height:0 !important;
+      flex:0 0 auto !important;
+      align-self:stretch !important;
+    }
+    #entrySection #liveMixPreview,
+    #entrySection .form-actions {
+      position:relative !important;
+      inset:auto !important;
+      float:none !important;
+      clear:both !important;
+      flex:0 0 auto !important;
+      width:100% !important;
+      height:auto !important;
+      min-height:0 !important;
+      overflow:visible !important;
+      margin-top:10px !important;
+      z-index:1 !important;
+    }
+    #entrySection .form-actions > div {
+      display:flex !important;
+      flex-wrap:wrap !important;
+      justify-content:center !important;
+      width:100% !important;
+      gap:8px !important;
+    }
+    #entrySection .form-actions .btn {
+      min-height:40px !important;
+      white-space:normal !important;
+    }
+  }
+  `;
 
   document.head.appendChild(style);
 
