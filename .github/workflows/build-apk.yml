@@ -492,6 +492,7 @@ jobs:
             check('first-run manager login uses requested username and password',!!currentUser&&currentUser.username==='سوق');
             const saved=JSON.parse(store[DBKEY]),manager=saved.users.find(x=>x.username==='سوق');
             check('manager password is stored only as PBKDF2 hash and salt',!!manager.passwordHash&&!!manager.passwordSalt&&!Object.prototype.hasOwnProperty.call(manager,'password'));
+            check('manager hash is re-salted randomly during first migration',manager.passwordSalt!==INITIAL_ADMIN_SALT);
             check('credential migration flag is persisted',saved.credentialUpgradeVersion===1);
             reset({users:[{username:'old-manager',password:'legacy-manager-pass',role:'admin',active:true},{username:'staff-one',password:'staff-secret',role:'staff',active:true}],farmers:[{id:'F-1',name:'preserved farmer'}]},'سوق','7777473334');
             await login({preventDefault(){}});
