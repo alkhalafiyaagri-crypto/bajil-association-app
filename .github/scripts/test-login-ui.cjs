@@ -33,3 +33,11 @@ assert(/data-tab="files"/.test(html) && /id="associationFiles"/.test(html), 'Dat
 assert(/id="printAppButton"/.test(html), 'Print control must remain available');
 console.log('PASS: only administrators can open account settings or change credentials');
 console.log('PASS: account editing never pre-fills stored credentials; upload and print controls remain available');
+
+assert(/crypto\\.subtle\\.deriveBits/.test(html) && /PBKDF2/.test(html) && /SHA-256/.test(html), 'PBKDF2-SHA256 password hashing is missing');
+assert(/delete user\\.password/.test(html) && /delete admin\\.password/.test(html), 'Legacy plaintext passwords are not removed after migration');
+assert(/INITIAL_ADMIN_HASH/.test(html) && /INITIAL_ADMIN_SALT/.test(html), 'New manager credential hash is missing');
+assert(/username='سوق'/.test(html), 'Manager username migration to سوق is missing');
+assert(/#login \\.loginbox input\\{border:3px solid #14532d/.test(html), 'Login fields need a strong visible green border');
+assert(/#app \\.panel\\.active,#[^}]*font-weight:700!important/.test(html), 'Bold print text and numbers styling is missing');
+
