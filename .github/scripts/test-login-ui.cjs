@@ -55,6 +55,15 @@ async function seedPreviouslyConfiguredAdmin(page){
   const internalLoginStyle=await page.evaluate(()=>{const card=document.querySelector('#bajilUnitLoginOverlay .bajil-unit-auth-card'),input=document.querySelector('#bajilUnitLoginUsername'),label=document.querySelector('label[for="bajilUnitLoginUsername"]');return{cardWidth:card.getBoundingClientRect().width,inputHeight:input.getBoundingClientRect().height,inputBorder:getComputedStyle(input).borderTopColor,labelAlign:getComputedStyle(label).textAlign}});
   if(internalLoginStyle.cardWidth>260||internalLoginStyle.inputHeight>29||internalLoginStyle.inputBorder!=='rgb(57, 139, 78)'||internalLoginStyle.labelAlign!=='center')throw new Error('Internal department login is not compact, centered and green-framed: '+JSON.stringify(internalLoginStyle));
   console.log('PASS: internal department login uses compact 260px card, 28px green-bordered fields and centered labels; main login remains independently styled');
+  const departmentWatermark=await page.evaluate(()=>{
+    const card=document.querySelector('#bajilUnitLoginOverlay .bajil-unit-auth-card');
+    const mark=getComputedStyle(card,'::before');
+    const title=document.querySelector('#bajilUnitLoginOverlay .bajil-unit-auth-card h2');
+    const editor=document.querySelector('#bajilUnitCredentialOverlay .bajil-unit-auth-card');
+    return{image:mark.backgroundImage,opacity:mark.opacity,pointerEvents:mark.pointerEvents,zIndex:mark.zIndex,cardPosition:getComputedStyle(card).position,titlePosition:getComputedStyle(title).position,titleZIndex:getComputedStyle(title).zIndex,credentialPseudo:getComputedStyle(editor,'::before').content};
+  });
+  if(!departmentWatermark.image.includes('logo-watermark.png')||departmentWatermark.opacity!=='0.12'||departmentWatermark.pointerEvents!=='none'||departmentWatermark.zIndex!=='0'||departmentWatermark.cardPosition!=='relative'||departmentWatermark.titleZIndex!=='1'||departmentWatermark.credentialPseudo!=='none')throw new Error('Department-only association logo watermark layering/scope failed: '+JSON.stringify(departmentWatermark));
+  console.log('PASS: association logo appears as a subtle non-interactive watermark only inside the department login card; main login and credential editor are unaffected');
   await page.locator('#bajilUnitLoginUsername').fill('nayef',{force:true});
   await page.locator('#bajilUnitLoginPassword').fill('nawafnayef',{force:true});
   await page.locator('#bajilUnitLoginForm button[type="submit"]').click();
