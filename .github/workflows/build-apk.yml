@@ -483,8 +483,6 @@ jobs:
           const localStorage={getItem:k=>Object.prototype.hasOwnProperty.call(store,k)?store[k]:null,setItem:(k,v)=>{store[k]=v}};
           const $=id=>dom[id],today=()=> '2026-12-14',uid=()=> 'test-id',alert=()=>{},roleName=r=>r==='admin'?'مدير النظام':r==='staff'?'مدخل بيانات':'مشاهد',applyPermissions=()=>{},renderAll=()=>{};
           function baseDb(){return {farmers:[],crops:[],inventory:[],finance:[],movements:[],users:[],counters:{},journal:[],cashOps:[],contracts:[],loans:[],livestock:[],followup:[],adminMembers:[],incentives:[],auditLog:[],agServices:[],agConsultations:[],milkDeliveries:[],milkSales:[],vetRecords:[],poultryPurchases:[],poultrySales:[],beeHives:[],beeOperations:[],seedBankMoves:[],dieselMoves:[],mechOps:[]};}
-          __LOAD__
-          __LOGIN__
           function reset(data,user,pass){store={};if(data!==null)store[DBKEY]=JSON.stringify(data);db=baseDb();currentUser=null;load();dom.loginUser.value=user;dom.loginPass.value=pass;dom.loginError.style.display='none';dom.login.style.display='flex';dom.app.style.display='none';}
           function check(label,ok){if(!ok)throw new Error('Secure login regression failed: '+label);console.log('PASS:',label);}
           async function run(){
