@@ -1173,6 +1173,22 @@
     transform: translateY(0);
   }
 
+
+  /* Market approvals authentication gate */
+  #marketLoginGate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(145deg,#e5f5ea,#cce8d6)}
+  #marketLoginGate[hidden]{display:none!important}
+  .market-login-card{width:min(100%,420px);background:#fff;border:3px solid #0a5c36;border-radius:22px;padding:26px;box-shadow:0 12px 34px rgba(6,61,35,.2);text-align:center}
+  .market-login-card h2{color:#064b2b;font-weight:900;margin-bottom:8px}
+  .market-login-card p{font-weight:800;color:#456152;margin-bottom:18px}
+  .market-login-card label{display:block;text-align:center;font-weight:900;margin:12px 0 6px}
+  .market-login-card input{display:block;width:100%;min-height:50px;border:3px solid #0a5c36!important;border-radius:12px;padding:10px 12px;text-align:center;font-size:1.05rem;font-weight:800;outline:none}
+  .market-login-card input:focus{box-shadow:0 0 0 4px rgba(27,138,75,.2)}
+  .market-login-card button{width:100%;margin-top:18px;min-height:48px;border:0;border-radius:12px;background:#0a5c36;color:white;font-size:1rem;font-weight:900}
+  #marketLoginError{min-height:24px;color:#a82020;font-weight:900;margin-top:10px}
+  body.market-locked{overflow:hidden}
+  body.market-locked>header,body.market-locked>main,body.market-locked>#toast{visibility:hidden}
+  @media print{body,.main-container,.card,.card *,.mix-template-card *,.analytics-field *{font-weight:900!important} .metric-badge,.mix-card-count,.cum-value,.metric-value{font-weight:900!important}}
+
   @media print {
     body { background:#fff !important; color:#111 !important; font-size:11pt !important; }
     .main-container { max-width:none !important; padding:0 !important; }
@@ -1498,7 +1514,19 @@
 
 </style>
 </head>
-<body>
+<body class="market-locked">
+<div id="marketLoginGate">
+  <form class="market-login-card" onsubmit="marketLogin(event)" autocomplete="off">
+    <h2>تسجيل الدخول</h2><p>موافقات سوق حلقة باجل</p>
+    <label for="marketLoginUser">اسم المستخدم</label>
+    <input id="marketLoginUser" name="username" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required />
+    <label for="marketLoginPass">كلمة المرور</label>
+    <input id="marketLoginPass" name="password" type="password" autocomplete="new-password" required />
+    <button type="submit">دخول إلى البرنامج</button>
+    <div id="marketLoginError" role="alert"></div>
+  </form>
+</div>
+
 
 <header class="top-banner no-print">
   <div class="banner-shell">
@@ -1529,6 +1557,7 @@
       <div class="banner-actions">
         <button type="button" class="btn btn-gold btn-sm" id="installAppBtn" style="display:none;" onclick="triggerInstallApp()">تثبيت على الهاتف</button>
         <button type="button" class="btn btn-sm" onclick="printStatsReport()">طباعة التقرير الحالي</button>
+        <button type="button" class="btn btn-gold btn-sm" id="changeDataEntryPasswordBtn" onclick="changeMarketDataEntryPassword()" style="display:none;">تغيير كلمة مدخل البيانات</button>
         <button type="button" class="btn btn-plum btn-sm" onclick="exportPeriodicExcel()">تصدير Excel دوري</button>
         <button type="button" class="btn btn-sapphire btn-sm" onclick="exportJsonData()">نسخ احتياطي JSON</button>
         <label class="btn btn-gold btn-sm" style="cursor:pointer;">
@@ -3144,16 +3173,64 @@ function importJsonData(event) {
   reader.readAsText(file);
 }
 
-setupInstallability();
-populateCropSelects();
-renderMixTemplates();
-document.getElementById("approvalDate").value = getTodayDate();
-document.getElementById("uploadReportDate").value = getTodayDate();
-addCargoRow("شمام", "كرتون", "");
-renderPeriodControls();
-renderUploadedReportsList();
-renderDashboard();
-renderRecordsTable();
+function initializeMarketApprovalsApp(){
+  if(window.__marketApprovalsInitialized)return;
+  window.__marketApprovalsInitialized=true;
+  setupInstallability();
+  populateCropSelects();
+  renderMixTemplates();
+  document.getElementById("approvalDate").value = getTodayDate();
+  document.getElementById("uploadReportDate").value = getTodayDate();
+  addCargoRow("شمام", "كرتون", "");
+  renderPeriodControls();
+  renderUploadedReportsList();
+  renderDashboard();
+  renderRecordsTable();
+}
+const MARKET_ADMIN_SALT="tGcpI52J90F+jaKD20tuXg==";
+const MARKET_ADMIN_HASH="5dm5UW9TtjDwiy1IVbbuefCrer5R1+u5eKiuuuFOak4=";
+const MARKET_PBKDF2_ITERATIONS=310000;
+async function marketPasswordHash(password,saltB64){
+  const bytes=Uint8Array.from(atob(saltB64),c=>c.charCodeAt(0));
+  const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveBits"]);
+  const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:bytes,iterations:MARKET_PBKDF2_ITERATIONS,hash:"SHA-256"},key,256);
+  return btoa(String.fromCharCode(...new Uint8Array(bits)));
+}
+async function marketLogin(event){
+  event.preventDefault();
+  const username=document.getElementById("marketLoginUser").value.trim().normalize("NFC");
+  const password=document.getElementById("marketLoginPass").value;
+  const err=document.getElementById("marketLoginError");
+  let valid=false,role="";
+  try{
+    if(username==="سوق" && await marketPasswordHash(password,MARKET_ADMIN_SALT)===MARKET_ADMIN_HASH){valid=true;role="admin";}
+    const entry=JSON.parse(localStorage.getItem("BAJIL_MARKET_DATA_ENTRY_CREDENTIAL")||"null");
+    if(!valid && entry && username==="مدخل البيانات" && await marketPasswordHash(password,entry.salt)===entry.hash){valid=true;role="data";}
+  }catch(e){valid=false;}
+  if(!valid){err.textContent="اسم المستخدم أو كلمة المرور غير صحيحة";document.getElementById("marketLoginPass").value="";return;}
+  sessionStorage.setItem("BAJIL_MARKET_APPROVALS_ROLE",role);
+  document.body.classList.remove("market-locked");
+  document.getElementById("marketLoginGate").hidden=true;
+  document.getElementById("changeDataEntryPasswordBtn").style.display=role==="admin"?"inline-flex":"none";
+  document.getElementById("marketLoginUser").value="";
+  document.getElementById("marketLoginPass").value="";
+  initializeMarketApprovalsApp();
+}
+async function changeMarketDataEntryPassword(){
+  if(sessionStorage.getItem("BAJIL_MARKET_APPROVALS_ROLE")!=="admin"){alert("هذه الصلاحية للمدير فقط");return;}
+  const first=prompt("أدخل كلمة المرور الجديدة لمدخل البيانات (8 أحرف أو أرقام على الأقل):");
+  if(first===null)return;
+  if(first.length<8){alert("كلمة المرور يجب ألا تقل عن 8 أحرف أو أرقام");return;}
+  const second=prompt("أعد إدخال كلمة المرور الجديدة للتأكيد:");
+  if(second===null)return;
+  if(first!==second){alert("كلمتا المرور غير متطابقتين");return;}
+  const saltBytes=crypto.getRandomValues(new Uint8Array(16));
+  const salt=btoa(String.fromCharCode(...saltBytes));
+  const hash=await marketPasswordHash(first,salt);
+  localStorage.setItem("BAJIL_MARKET_DATA_ENTRY_CREDENTIAL",JSON.stringify({salt,hash,iterations:MARKET_PBKDF2_ITERATIONS}));
+  alert("تم تغيير كلمة مرور مدخل البيانات وتخزينها كتجزئة آمنة.");
+}
+document.addEventListener("DOMContentLoaded",()=>{document.getElementById("marketLoginUser").value="";document.getElementById("marketLoginPass").value="";});
 </script>
 
 <script>
