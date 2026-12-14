@@ -27,6 +27,7 @@ assert(html.includes('id="printAppButton"'), 'Print control must remain availabl
 assert(html.includes('crypto.subtle.deriveBits') && html.includes('PBKDF2') && html.includes('SHA-256'), 'PBKDF2-SHA256 password hashing is missing');
 assert(html.includes('delete user.password') && html.includes('delete admin.password'), 'Legacy plaintext passwords are not removed after migration');
 assert(html.includes('INITIAL_ADMIN_HASH') && html.includes('INITIAL_ADMIN_SALT'), 'New manager credential hash is missing');
+assert(html.includes('makePasswordHash(initialPassword)') && html.includes('Object.assign(admin,freshAdminHash)'), 'Initial manager password must be re-hashed with a fresh random salt');
 assert(html.includes("admin.username='سوق'"), 'Manager username migration to سوق is missing');
 assert(html.includes('#login .loginbox input{border:3px solid #14532d'), 'Login fields need a strong visible green border');
 assert(html.includes('#app .panel.active,#app .panel.active *{font-weight:700!important}'), 'Bold print text and numbers styling is missing');
