@@ -784,6 +784,33 @@ html,body,button,input,select,textarea,table{font-family:Tahoma,Arial,"Noto Sans
 #tabs .tab[data-tab="finDirector"],
 #tabs .tab[data-tab="finAccountant"]{font-size:10px!important}
 </style>
+
+<style id="bajil-uniform-form-fields-v1">
+/* Align every field in each section grid. Two-line labels share one fixed row height. */
+.panel .formbox .grid,.bajil-unit-panel .formbox .grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:start!important;gap:7px!important}
+.panel .formbox .grid>.field,.bajil-unit-panel .formbox .grid>.field{display:flex!important;flex-direction:column!important;align-self:start!important;min-width:0!important;width:100%!important}
+.panel .formbox .grid>.field>label,.bajil-unit-panel .formbox .grid>.field>label{
+ display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;
+ box-sizing:border-box!important;width:100%!important;height:2.7em!important;min-height:2.7em!important;max-height:2.7em!important;
+ margin:0 0 5px!important;padding:0 2px!important;overflow:hidden!important;
+ text-align:center!important;align-content:center!important;line-height:1.35!important;
+ font-size:clamp(9px,2.4vw,11px)!important;overflow-wrap:anywhere!important;
+}
+.panel .formbox .grid>.field>input,.panel .formbox .grid>.field>select,.panel .formbox .grid>.field>textarea,
+.bajil-unit-panel .formbox .grid>.field>input,.bajil-unit-panel .formbox .grid>.field>select,.bajil-unit-panel .formbox .grid>.field>textarea{
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;height:40px!important;min-height:40px!important;max-height:40px!important;margin:0!important;
+}
+@media(max-width:600px){
+ .panel .formbox .grid,.bajil-unit-panel .formbox .grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+ .panel .formbox .grid>.field>label,.bajil-unit-panel .formbox .grid>.field>label{font-size:clamp(8px,2.15vw,10px)!important;height:2.7em!important;min-height:2.7em!important;max-height:2.7em!important}
+ .panel .formbox .grid>.field>input,.panel .formbox .grid>.field>select,.panel .formbox .grid>.field>textarea,
+ .bajil-unit-panel .formbox .grid>.field>input,.bajil-unit-panel .formbox .grid>.field>select,.bajil-unit-panel .formbox .grid>.field>textarea{height:38px!important;min-height:38px!important;max-height:38px!important;padding:5px 3px!important;font-size:10px!important}
+}
+@media(max-width:350px){
+ .panel .formbox .grid,.bajil-unit-panel .formbox .grid{gap:3px!important}
+ .panel .formbox .grid>.field>label,.bajil-unit-panel .formbox .grid>.field>label{font-size:8px!important}
+}
+</style>
 </head><body>
 <div id="login"><form class="loginbox" id="associationLoginForm" novalidate><img class="brand-logo" src="./assets/logo.png" alt="شعار جمعية مديرية باجل التعاونية الزراعية"><h2>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h2><div id="loginFields"><div class="field"><label>اسم المستخدم</label><input id="loginUser" type="text" value="" autocomplete="off" autocapitalize="off" spellcheck="false" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" value="" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" required></div><p id="loginError" style="display:none;color:#b91c1c">بيانات الدخول غير صحيحة أو الحساب موقوف</p><button id="loginSubmitButton" type="button" style="width:100%">تسجيل الدخول</button><p class="muted">أدخل اسم المستخدم وكلمة المرور للوصول إلى المنظومة</p></div><div id="adminSetupBox" hidden><h3 style="font-size:14px;color:#14532d">تهيئة حساب المدير لأول تشغيل</h3><p class="muted">أنشئ كلمة مرور خاصة بك. لا توجد كلمة مرور افتراضية أو مفتاح دخول مخفي.</p><div class="field"><label>اسم المدير</label><input id="setupAdminUsername" type="text" value="الخلفية" autocomplete="off" required></div><div class="field"><label>كلمة مرور المدير الجديدة (8 أحرف على الأقل)</label><input id="setupAdminPassword" type="password" minlength="8" autocomplete="new-password" required></div><div class="field"><label>تأكيد كلمة المرور</label><input id="setupAdminConfirm" type="password" minlength="8" autocomplete="new-password" required></div><p id="setupAdminError" style="display:none;color:#b91c1c"></p><button id="setupAdminButton" type="button" style="width:100%">إنشاء حساب المدير الآمن</button></div></form></div>
 <header><div class="bajil-brand-row" style="display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:nowrap;min-height:66px;width:100%"><div class="bajil-green-brand-box" style="box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;min-height:66px;max-width:100%;width:max-content;padding:4px 12px;background:#168447;border:2px solid #116b39;border-radius:9px;box-shadow:0 2px 7px rgba(0,0,0,.12)"><img src="./assets/logo.png" alt="شعار الجمعية" style="width:86px;height:58px;min-width:86px;flex:0 0 86px;object-fit:contain;background:#fff;border-radius:6px;padding:2px"><div class="bajil-brand-copy" style="flex:0 1 auto;min-width:0;text-align:center;color:#fff"><h1 style="margin:0;text-align:center;white-space:normal;font-size:clamp(17px,2vw,24px);font-weight:800;line-height:1.25;color:#fff">جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h1><p style="margin:4px 0 0;text-align:center;color:#fff;font-size:clamp(10px,1.1vw,13px)">منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div></div><button id="installAppBtn" class="install-action" type="button" style="display:none" onclick="installAssociationApp()">تثبيت التطبيق</button></div></header>
@@ -836,10 +863,10 @@ html,body,button,input,select,textarea,table{font-family:Tahoma,Arial,"Noto Sans
 <div class="field"><label>المزارع *</label><select name="farmerId" class="farmerOpts" required></select></div>
 <div class="field"><label>نوع المحصول المتعاقد عليه *</label><input name="cropType" required placeholder="الذرة الشامية، السمسم، فول الصويا..."></div>
 <div class="field"><label>المساحة المتعاقدة (هكتار)</label><input name="area" type="number" min="0" step=".01" value="0"></div>
-<div class="field"><label>الكمية المتوقعة / المتعاقدة (كجم)</label><input name="expectedQty" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>الكمية المتوقعة (كجم)</label><input name="expectedQty" type="number" min="0" step=".01" value="0"></div>
 <div class="field"><label>الكمية الموردة فعلياً (كجم)</label><input name="deliveredQty" type="number" min="0" step=".01" value="0"></div>
 <div class="field"><label>سعر الوحدة المتفق عليه</label><input name="unitPrice" type="number" min="0" step=".01" value="0"></div>
-<div class="field"><label>المبلغ المدفوع / المسدد للمزارع</label><input name="paidAmount" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>المبلغ المسدد للمزارع</label><input name="paidAmount" type="number" min="0" step=".01" value="0"></div>
 <div class="field"><label>تاريخ العقد *</label><input name="date" type="date" required></div>
 <div class="field"><label>تاريخ التسليم / الانتهاء</label><input name="dueDate" type="date"></div>
 <div class="field"><label>حالة العقد</label><select name="status"><option>ساري</option><option>قيد التوريد</option><option>مكتمل</option><option>متأخر</option><option>ملغى</option></select></div>
@@ -907,7 +934,7 @@ html,body,button,input,select,textarea,table{font-family:Tahoma,Arial,"Noto Sans
 <div class="field"><label>إناث / منتج (اختياري)</label><input name="productiveCount" type="number" min="0" step="1" value="0"></div>
 <div class="field"><label>معدل الإنتاج / الموسم</label><input name="production" placeholder="حليب (لتر)، عسل (كجم)، مواليد..."></div>
 <div class="field"><label>الحالة الصحية / البيطرية</label><select name="healthStatus"><option>سليم ومحصّن</option><option>يحتاج تحصين / علاج</option><option>تحت الملاحظة البيطرية</option></select></div>
-<div class="field"><label>الموقع / القرية / العزلة</label><input name="location" placeholder="مثال: عزلة الخلفية - قرية..."></div>
+<div class="field"><label>الموقع / القرية</label><input name="location" placeholder="مثال: عزلة الخلفية - قرية..."></div>
 <div class="field"><label>تاريخ التسجيل / الفحص *</label><input name="date" type="date" required></div>
 <div class="field"><label>ملاحظات الأعلاف أو الخلايا</label><input name="notes"></div>
 </div><div class="buttons">
@@ -1169,10 +1196,10 @@ html,body,button,input,select,textarea,table{font-family:Tahoma,Arial,"Noto Sans
 <h3>سجل تسويق الألبان واحتساب صافي الهامش</h3>
 <div class="formbox"><form id="milkSaleForm"><input type="hidden" name="key"><div class="grid">
 <div class="field"><label>الجهة المشترية / السوق *</label><input name="buyer" required placeholder="معمل ألبان، سوق محلي، موزع..."></div>
-<div class="field"><label>الكمية المباعة / المسوقة (لتر) *</label><input name="soldLiters" type="number" min=".01" step=".01" required></div>
+<div class="field"><label>الكمية المسوقة (لتر) *</label><input name="soldLiters" type="number" min=".01" step=".01" required></div>
 <div class="field"><label>سعر البيع للتر *</label><input name="sellPrice" type="number" min="0" step=".01" required></div>
 <div class="field"><label>تكلفة شراء/تجميع اللتر *</label><input name="unitCost" type="number" min="0" step=".01" required></div>
-<div class="field"><label>مصاريف نقل / تبريد / تسويق إضافية</label><input name="extraExpense" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>مصاريف النقل والتسويق</label><input name="extraExpense" type="number" min="0" step=".01" value="0"></div>
 <div class="field"><label>تاريخ البيع *</label><input name="date" type="date" required></div>
 <div class="field"><label>طريقة القبض</label><select name="method"><option>نقداً</option><option>تحويل</option><option>آجل</option></select></div>
 <div class="field"><label>ملاحظات</label><input name="notes"></div>
@@ -1189,13 +1216,13 @@ html,body,button,input,select,textarea,table{font-family:Tahoma,Arial,"Noto Sans
 <div class="formbox"><form id="vetForm"><input type="hidden" name="key"><div class="grid">
 <div class="field"><label>المربي / صاحب الحيوان *</label><select name="farmerId" class="farmerOpts" required></select></div>
 <div class="field"><label>نوع الحيوان *</label><select name="animalType" required><option value="جمال">جمال</option><option value="أبقار">أبقار</option><option value="أغنام">أغنام</option><option value="ماعز">ماعز</option></select></div>
-<div class="field"><label>عدد الحيوانات المعالجة/المحصّنة *</label><input name="animalCount" type="number" min="1" step="1" value="1" required></div>
+<div class="field"><label>عدد الحيوانات *</label><input name="animalCount" type="number" min="1" step="1" value="1" required></div>
 <div class="field"><label>نوع الإجراء *</label><select name="procedureType" required><option>علاج دوائي</option><option>تحصين / لقاح</option><option>فحص وعلاج مشترك</option></select></div>
 <div class="field"><label>الصنف من المخزون (اختياري للخصم)</label><select name="stockCode" class="stockOpts"><option value="">بدون ربط بصنف مخزني محدد</option></select></div>
 <div class="field"><label>اسم الدواء أو اللقاح *</label><input name="medicineName" required placeholder="مثال: لقاح جدري، مضاد حيوي، جرعة طفيليات..."></div>
 <div class="field"><label>الكمية المصروفة *</label><input name="qty" type="number" min=".01" step=".01" value="1" required></div>
 <div class="field"><label>الجرعة وطريقة الإعطاء *</label><input name="dosage" required placeholder="مثال: 2 مل عضلي لكل رأس، مرة واحدة..."></div>
-<div class="field"><label>فترة التحريم (أيام – للحليب/اللحم) *</label><input name="withdrawalDays" type="number" min="0" step="1" value="0" required></div>
+<div class="field"><label>فترة التحريم (أيام) *</label><input name="withdrawalDays" type="number" min="0" step="1" value="0" required></div>
 <div class="field"><label>الرسوم / التكلفة *</label><input name="fee" type="number" min="0" step=".01" value="0" required></div>
 <div class="field"><label>طريقة التسوية</label><select name="settlement"><option value="نقداً">نقداً</option><option value="قرض أبيض (بدون فوائد)">قرض أبيض (بدون فوائد)</option><option value="آجل">آجل</option><option value="مجاني / دعم">مجاني / دعم</option></select></div>
 <div class="field"><label>الطبيب / المسعف البيطري *</label><input name="vetName" required placeholder="اسم الطبيب أو الفني البيطري"></div>
@@ -1223,14 +1250,14 @@ html,body,button,input,select,textarea,table{font-family:Tahoma,Arial,"Noto Sans
 
 <div class="formbox"><form id="poultryBuyForm"><input type="hidden" name="key"><b>1) شراء دواجن حية وتجهيز في المسلخ</b><div class="grid" style="margin-top:8px">
 <div class="field"><label>المورد / المربي *</label><select name="farmerId" class="farmerOpts"><option value="">مورد خارجي / اختر مزارعاً</option></select></div>
-<div class="field"><label>اسم المورد (إن لم يكن في قائمة المزارعين)</label><input name="supplierName" placeholder="مثال: مزرعة دواجن، مورد محلي..."></div>
+<div class="field"><label>اسم المورد (غير مسجل)</label><input name="supplierName" placeholder="مثال: مزرعة دواجن، مورد محلي..."></div>
 <div class="field"><label>نوع الدواجن *</label><select name="birdType" required><option value="دجاج لاحم (أبيض)">دجاج لاحم (أبيض)</option><option value="دجاج بلدي">دجاج بلدي</option><option value="دجاج بياض / أمهات">دجاج بياض / أمهات</option><option value="بط / رومي / أخرى">بط / رومي / أخرى</option></select></div>
 <div class="field"><label>العدد المشتراة (طير) *</label><input name="boughtCount" type="number" min="1" step="1" value="1" required></div>
-<div class="field"><label>العدد النافق / المرفوض بالمسلخ</label><input name="rejectedCount" type="number" min="0" step="1" value="0"></div>
+<div class="field"><label>العدد النافق / المرفوض</label><input name="rejectedCount" type="number" min="0" step="1" value="0"></div>
 <div class="field"><label>الوزن الإجمالي القائم (كجم)</label><input name="liveWeightKg" type="number" min="0" step=".01" value="0"></div>
-<div class="field"><label>الوزن الصافي المذبوح/المجهز (كجم) *</label><input name="processedWeightKg" type="number" min="0" step=".01" value="0" required></div>
+<div class="field"><label>الوزن الصافي (كجم) *</label><input name="processedWeightKg" type="number" min="0" step=".01" value="0" required></div>
 <div class="field"><label>إجمالي تكلفة الشراء *</label><input name="purchaseCost" type="number" min="0" step=".01" value="0" required></div>
-<div class="field"><label>مصاريف الذبح والتجهيز والتبريد</label><input name="slaughterCost" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>مصاريف الذبح والتبريد</label><input name="slaughterCost" type="number" min="0" step=".01" value="0"></div>
 <div class="field"><label>طريقة الدفع *</label><select name="payMethod" required><option value="نقداً">نقداً من الصندوق</option><option value="آجل">آجل / ذمم</option><option value="قرض أبيض (بدون فوائد)">قرض أبيض (بدون فوائد)</option></select></div>
 <div class="field"><label>تاريخ الشراء والذبح *</label><input name="date" type="date" required></div>
 <div class="field"><label>ملاحظات المسلخ / الفحص</label><input name="notes"></div>
@@ -1372,17 +1399,17 @@ html,body,button,input,select,textarea,table{font-family:Tahoma,Arial,"Noto Sans
 
 <div class="formbox"><form id="marketingForm"><input type="hidden" name="key"><b>تسجيل عملية تسويق / صفقة بيع بالجمعية</b><div class="grid" style="margin-top:8px">
 <div class="field"><label>رقم العملية / الفاتورة</label><input name="code" placeholder="تلقائي عند تركه فارغاً"></div>
-<div class="field"><label>المنتج / النشاط المسوّق *</label><select name="productCategory" required><option value="محاصيل وحبوب">محاصيل وحبوب</option><option value="ألبان ومشتقاتها">ألبان ومشتقاتها</option><option value="دواجن ومنتجات مسلخ">دواجن ومنتجات مسلخ</option><option value="عسل ومنتجات النحل">عسل ومنتجات النحل</option><option value="بذور ومستلزمات زراعية">بذور ومستلزمات زراعية</option><option value="منتجات أخرى">منتجات أخرى</option></select></div>
-<div class="field"><label>اسم الصنف / وصف العرض *</label><input name="itemDesc" required placeholder="مثال: سمسم، ذرة، ألبان مبردة، عسل سدر..."></div>
-<div class="field"><label>العميل / الجهة المشترية / المنفذ *</label><input name="buyerName" required placeholder="اسم التاجر، السوق، المنفذ، أو الجهة المشترية"></div>
-<div class="field"><label>المزارع / المنتج المرتبط (اختياري)</label><select name="farmerId" class="farmerOpts"><option value="">تسويق عام للجمعية / اختر مزارعاً</option></select></div>
+<div class="field"><label>المنتج / النشاط *</label><select name="productCategory" required><option value="محاصيل وحبوب">محاصيل وحبوب</option><option value="ألبان ومشتقاتها">ألبان ومشتقاتها</option><option value="دواجن ومنتجات مسلخ">دواجن ومنتجات مسلخ</option><option value="عسل ومنتجات النحل">عسل ومنتجات النحل</option><option value="بذور ومستلزمات زراعية">بذور ومستلزمات زراعية</option><option value="منتجات أخرى">منتجات أخرى</option></select></div>
+<div class="field"><label>الصنف / وصف العرض *</label><input name="itemDesc" required placeholder="مثال: سمسم، ذرة، ألبان مبردة، عسل سدر..."></div>
+<div class="field"><label>العميل / المشتري *</label><input name="buyerName" required placeholder="اسم التاجر، السوق، المنفذ، أو الجهة المشترية"></div>
+<div class="field"><label>المزارع المرتبط (اختياري)</label><select name="farmerId" class="farmerOpts"><option value="">تسويق عام للجمعية / اختر مزارعاً</option></select></div>
 <div class="field"><label>قناة التسويق *</label><select name="channel" required><option value="منفذ الجمعية المباشر">منفذ الجمعية المباشر</option><option value="سوق الجملة / التجزئة">سوق الجملة / التجزئة</option><option value="تعاقد / توريد مؤسسي">تعاقد / توريد مؤسسي</option><option value="معرض / موسم تسويقي">معرض / موسم تسويقي</option></select></div>
 <div class="field"><label>الكمية المسوّقة *</label><input name="qty" type="number" min=".01" step=".01" required></div>
 <div class="field"><label>سعر البيع للوحدة *</label><input name="sellPrice" type="number" min="0" step=".01" required></div>
-<div class="field"><label>تكلفة المنتج والمصاريف التسويقية *</label><input name="costAndExpense" type="number" min="0" step=".01" value="0" required></div>
+<div class="field"><label>تكلفة المنتج والتسويق *</label><input name="costAndExpense" type="number" min="0" step=".01" value="0" required></div>
 <div class="field"><label>طريقة التحصيل / السداد *</label><select name="payMethod" required><option value="نقداً">نقداً إلى الصندوق</option><option value="آجل">آجل / ذمم تسويقية</option><option value="تحويل">تحويل بنكي / حوالة</option></select></div>
 <div class="field"><label>تاريخ العملية *</label><input name="date" type="date" required></div>
-<div class="field"><label>ملاحظات التسويق والترويج</label><input name="notes"></div>
+<div class="field"><label>ملاحظات التسويق</label><input name="notes"></div>
 </div><div class="buttons">
 <button>حفظ عملية التسويق وترحيلها</button>
 <button type="button" class="light" onclick="resetForm('marketingForm')">تفريغ الحقول</button>
@@ -1410,14 +1437,14 @@ html,body,button,input,select,textarea,table{font-family:Tahoma,Arial,"Noto Sans
 
 <div class="formbox"><form id="initiativeForm"><input type="hidden" name="key"><b>تسجيل / تحديث مبادرة مجتمعية</b><div class="grid" style="margin-top:8px">
 <div class="field"><label>رقم / كود المبادرة</label><input name="code" placeholder="تلقائي عند تركه فارغاً"></div>
-<div class="field"><label>عنوان المبادرة المجتمعية *</label><input name="title" required placeholder="مثال: صيانة قنوات الري، دعم أسر المزارعين، تشجير..."></div>
+<div class="field"><label>عنوان المبادرة *</label><input name="title" required placeholder="مثال: صيانة قنوات الري، دعم أسر المزارعين، تشجير..."></div>
 <div class="field"><label>مجال المبادرة *</label><select name="category" required><option value="تنمية مجتمعية وزراعية">تنمية مجتمعية وزراعية</option><option value="إغاثة ودعم تكافلي">إغاثة ودعم تكافلي</option><option value="إصحاح بيئي ومياه وري">إصحاح بيئي ومياه وري</option><option value="توعية وإرشاد وتدريب">توعية وإرشاد وتدريب</option><option value="عمل تطوعي ومشترك">عمل تطوعي ومشترك</option></select></div>
-<div class="field"><label>الموقع / القرية / العزلة *</label><input name="location" required placeholder="مثال: عزلة الخلفية – قرية..."></div>
+<div class="field"><label>الموقع / القرية *</label><input name="location" required placeholder="مثال: عزلة الخلفية – قرية..."></div>
 <div class="field"><label>منسق / مسؤول المبادرة *</label><input name="coordinator" required placeholder="اسم المسؤول أو فريق التنفيذ"></div>
-<div class="field"><label>الجهة الداعمة / الشريكة</label><input name="partner" placeholder="الجمعية، متطوعون، جهة داعمة، مجتمع محلي..."></div>
-<div class="field"><label>عدد المستفيدين التقديري / الفعلي</label><input name="beneficiaries" type="number" min="0" step="1" value="0"></div>
-<div class="field"><label>الميزانية / التكلفة المعتمدة *</label><input name="budget" type="number" min="0" step=".01" value="0" required></div>
-<div class="field"><label>المصروف الفعلي حتى تاريخه *</label><input name="spentAmount" type="number" min="0" step=".01" value="0" required></div>
+<div class="field"><label>الجهة الداعمة</label><input name="partner" placeholder="الجمعية، متطوعون، جهة داعمة، مجتمع محلي..."></div>
+<div class="field"><label>عدد المستفيدين</label><input name="beneficiaries" type="number" min="0" step="1" value="0"></div>
+<div class="field"><label>الميزانية المعتمدة *</label><input name="budget" type="number" min="0" step=".01" value="0" required></div>
+<div class="field"><label>المصروف الفعلي *</label><input name="spentAmount" type="number" min="0" step=".01" value="0" required></div>
 <div class="field"><label>طريقة الصرف المالي</label><select name="payMethod"><option value="نقداً">نقداً من الصندوق</option><option value="دعم عيني / تطوعي">دعم عيني / تطوعي (بدون قيد صندوق)</option><option value="تحويل">تحويل</option></select></div>
 <div class="field"><label>تاريخ البدء *</label><input name="startDate" type="date" required></div>
 <div class="field"><label>حالة المبادرة *</label><select name="status" required><option value="قيد التنفيذ">قيد التنفيذ</option><option value="مكتملة">مكتملة</option><option value="مخططة">مخططة</option><option value="متوقفة">متوقفة</option></select></div>
@@ -1533,7 +1560,7 @@ html,body,button,input,select,textarea,table{font-family:Tahoma,Arial,"Noto Sans
 <div class="field"><label>طريقة الصرف / التنفيذ</label><select name="payMethod"><option value="نقداً">نقداً من الصندوق</option><option value="تحويل">تحويل / تسوية</option><option value="متابعة فقط">توجيه / اعتماد بدون قيد نقدي</option></select></div>
 <div class="field"><label>حالة الاعتماد *</label><select name="status" required><option value="معتمد للتنفيذ">معتمد للتنفيذ</option><option value="قيد المراجعة">قيد المراجعة</option><option value="منفّذ">منفّذ</option></select></div>
 <div class="field"><label>التاريخ *</label><input name="date" type="date" required></div>
-<div class="field"><label>تفاصيل القرار والتوجيه للمحاسب المالي</label><input name="notes" required placeholder="بيان الاعتماد أو التعليمات المحاسبية"></div>
+<div class="field"><label>تفاصيل القرار للمحاسب</label><input name="notes" required placeholder="بيان الاعتماد أو التعليمات المحاسبية"></div>
 </div><div class="buttons">
 <button>حفظ الاعتماد وترحيله</button>
 <button type="button" class="light" onclick="resetForm('finDirectorForm')">تفريغ الحقول</button>
@@ -1587,7 +1614,7 @@ html,body,button,input,select,textarea,table{font-family:Tahoma,Arial,"Noto Sans
 <div class="formbox"><form id="finAccountantForm"><input type="hidden" name="key"><b>إدراج حركة / تسوية محاسبية (تحت إشراف مدير الوحدة المالية)</b><div class="grid" style="margin-top:8px">
 <div class="field"><label>رقم القيد / المستند</label><input name="code" placeholder="تلقائي عند تركه فارغاً"></div>
 <div class="field"><label>اسم المحاسب المالي *</label><input name="accountantName" required placeholder="اسم المحاسب المالي"></div>
-<div class="field"><label>المرجع / اعتماد مدير الوحدة المالية</label><select name="directorRefId" id="accDirectorRefOpts"><option value="">بدون ربط بقرار محدد (حركة تشغيلية)</option></select></div>
+<div class="field"><label>اعتماد مدير الوحدة</label><select name="directorRefId" id="accDirectorRefOpts"><option value="">بدون ربط بقرار محدد (حركة تشغيلية)</option></select></div>
 <div class="field"><label>نوع الحركة المحاسبية *</label><select name="entryType" required><option value="قيد تسوية ومطابقة">قيد تسوية ومطابقة</option><option value="تحصيل مستحقات وذمم">تحصيل مستحقات وذمم</option><option value="صرف مستحقات معتمدة">صرف مستحقات معتمدة</option><option value="إقفال ومراجعة فترة">إقفال ومراجعة فترة</option></select></div>
 <div class="field"><label>الحساب المدين *</label><input name="debitAcc" required placeholder="مثال: الصندوق أو ذمم التسويق"></div>
 <div class="field"><label>الحساب الدائن *</label><input name="creditAcc" required placeholder="مثال: إيرادات الجمعية أو حساب المزارع"></div>
