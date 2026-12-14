@@ -4699,6 +4699,10 @@ function ensureUnitAuthUI(){
  #bajilUnitLoginOverlay .bajil-unit-auth-card .buttons button{min-height:27px!important;height:27px!important;padding:3px 6px!important;font-size:9px!important;border-radius:5px!important}
  #bajilUnitLoginOverlay .bajil-unit-auth-card .bajil-unit-auth-error{font-size:8px!important;padding:4px!important;margin:3px 0!important}
  @media(max-width:360px){#bajilUnitLoginOverlay .bajil-unit-auth-card{width:min(88vw,235px)!important;max-width:235px!important;padding:8px!important}}
+ /* Watermark is restricted to the department sign-in card; the main system login and credential editor remain unchanged. */
+ #bajilUnitLoginOverlay .bajil-unit-auth-card{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+ #bajilUnitLoginOverlay .bajil-unit-auth-card::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:url('./assets/logo-watermark.png');background-repeat:no-repeat;background-position:center;background-size:contain;opacity:.12}
+ #bajilUnitLoginOverlay .bajil-unit-auth-card>*{position:relative;z-index:1}
 
  `;
  document.head.appendChild(style);
