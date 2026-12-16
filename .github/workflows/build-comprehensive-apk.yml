@@ -105,6 +105,8 @@ jobs:
           if not manifest.is_file():
               raise SystemExit("AndroidManifest.xml is missing")
           tree = ET.parse(manifest)
+          ET.register_namespace("android", "http://schemas.android.com/apk/res/android")
+          ET.register_namespace("tools", "http://schemas.android.com/tools")
           doc = tree.getroot()
           ns = "{http://schemas.android.com/apk/res/android}"
           app = doc.find("application")
