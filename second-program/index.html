@@ -5184,6 +5184,26 @@ body{
 }
 </style>
 
+
+<style id="bajil-records-after-all-inputs-v1">
+/* ترتيب السجلات في أسفل كل قسم بعد جميع نماذج وحقول الإدخال، دون تغيير واجهات الدخول أو تصميمها. */
+#app .panel.active{
+ display:flex!important;
+ flex-direction:column!important;
+}
+#app .panel.active>.formbox,
+#app .panel.active>form,
+#app .panel.active>.grid{
+ order:10!important;
+}
+#app .panel.active>.search{
+ order:20!important;
+}
+#app .panel.active>.tablewrap{
+ order:30!important;
+}
+</style>
+
 </body></html>
 
 <style id="bajil-restore-previous-logo-size">
