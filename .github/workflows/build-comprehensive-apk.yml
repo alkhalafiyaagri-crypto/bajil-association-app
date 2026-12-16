@@ -92,6 +92,48 @@ jobs:
       - name: Extract Android project
         run: unzip -q source-project.zip
 
+      - name: Set installed Android application name to جمعية باجل الزاعبة
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          root = Path("bajil_android_project/app/src/main")
+          manifest = root / "AndroidManifest.xml"
+          if not manifest.is_file():
+              raise SystemExit("AndroidManifest.xml is missing")
+          tree = ET.parse(manifest)
+          doc = tree.getroot()
+          ns = "{http://schemas.android.com/apk/res/android}"
+          app = doc.find("application")
+          if app is None:
+              raise SystemExit("Android application element is missing")
+          app.set(ns + "label", "جمعية باجل الزاعبة")
+          for activity in list(app):
+              if activity.tag not in ("activity", "activity-alias"):
+                  continue
+              for intent in activity.findall("intent-filter"):
+                  actions = [x.get(ns + "name") for x in intent.findall("action")]
+                  categories = [x.get(ns + "name") for x in intent.findall("category")]
+                  if "android.intent.action.MAIN" in actions and "android.intent.category.LAUNCHER" in categories:
+                      activity.set(ns + "label", "جمعية باجل الزاعبة")
+          tree.write(manifest, encoding="utf-8", xml_declaration=True)
+          values = root / "res" / "values" / "strings.xml"
+          if values.is_file():
+              st = ET.parse(values)
+              sr = st.getroot()
+              for item in sr.findall("string"):
+                  if item.get("name") in ("app_name", "application_name"):
+                      item.text = "جمعية باجل الزاعبة"
+              st.write(values, encoding="utf-8", xml_declaration=True)
+          check = ET.parse(manifest).getroot()
+          app = check.find("application")
+          assert app is not None and app.get(ns + "label") == "جمعية باجل الزاعبة"
+          print("PASS: installed Android application label is جمعية باجل الزاعبة")
+          PY
+
       - name: Inspect Android WebView file and download handlers
         shell: bash
         run: |
