@@ -92,7 +92,7 @@ jobs:
       - name: Extract Android project
         run: unzip -q source-project.zip
 
-      - name: Set installed Android application name to جمعية باجل الزاعبة
+      - name: Set installed Android application name to جمعية باجل الزراعية
         shell: bash
         run: |
           set -euo pipefail
@@ -112,7 +112,7 @@ jobs:
           app = doc.find("application")
           if app is None:
               raise SystemExit("Android application element is missing")
-          app.set(ns + "label", "جمعية باجل الزاعبة")
+          app.set(ns + "label", "جمعية باجل الزراعية")
           for activity in list(app):
               if activity.tag not in ("activity", "activity-alias"):
                   continue
@@ -120,7 +120,7 @@ jobs:
                   actions = [x.get(ns + "name") for x in intent.findall("action")]
                   categories = [x.get(ns + "name") for x in intent.findall("category")]
                   if "android.intent.action.MAIN" in actions and "android.intent.category.LAUNCHER" in categories:
-                      activity.set(ns + "label", "جمعية باجل الزاعبة")
+                      activity.set(ns + "label", "جمعية باجل الزراعية")
           tree.write(manifest, encoding="utf-8", xml_declaration=True)
           values = root / "res" / "values" / "strings.xml"
           if values.is_file():
@@ -128,12 +128,12 @@ jobs:
               sr = st.getroot()
               for item in sr.findall("string"):
                   if item.get("name") in ("app_name", "application_name"):
-                      item.text = "جمعية باجل الزاعبة"
+                      item.text = "جمعية باجل الزراعية"
               st.write(values, encoding="utf-8", xml_declaration=True)
           check = ET.parse(manifest).getroot()
           app = check.find("application")
-          assert app is not None and app.get(ns + "label") == "جمعية باجل الزاعبة"
-          print("PASS: installed Android application label is جمعية باجل الزاعبة")
+          assert app is not None and app.get(ns + "label") == "جمعية باجل الزراعية"
+          print("PASS: installed Android application label is جمعية باجل الزراعية")
           PY
 
       - name: Inspect Android WebView file and download handlers
