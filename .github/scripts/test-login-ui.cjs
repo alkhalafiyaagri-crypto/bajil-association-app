@@ -412,7 +412,7 @@ async function seedPreviouslyConfiguredAdmin(page){
     if(before)window.printAgServicesReport();
     const root=document.getElementById('bajil-invoice-print-root');
     const page=root?.querySelector('.bajil-ledger-page');const brand=page?.querySelector('.bajil-print-brand');
-    return {hasAction:before,brandFirst:!!brand&&page?.firstElementChild===brand,hasLogo:!!brand?.querySelector('img[alt="شعار الجمعية"]'),hasTitle:root?.innerText.includes('سجل عمليات صرف المستلزمات والري الحديث'),hasRecord:root?.innerText.includes('AG-TEST-001'),hasItem:root?.innerText.includes('أنابيب اختبار'),hasTotal:root?.innerText.includes('500'),pageCount:root?.querySelectorAll('.bajil-ledger-page').length};
+    return {hasAction:before,brandFirst:!!brand&&page?.firstElementChild===brand,hasLogo:!!brand?.querySelector('img[alt="شعار الجمعية"]'),hasTitle:root?.innerText.includes('سجل عمليات صرف المستلزمات الزراعية والري الحديث'),hasRecord:root?.innerText.includes('AG-TEST-001'),hasItem:root?.innerText.includes('أنابيب اختبار'),hasTotal:root?.innerText.includes('500'),pageCount:root?.querySelectorAll('.bajil-ledger-page').length};
   });
   if(!agLedgerPrint.hasAction||!agLedgerPrint.brandFirst||!agLedgerPrint.hasLogo||!agLedgerPrint.hasTitle||!agLedgerPrint.hasRecord||!agLedgerPrint.hasItem||!agLedgerPrint.hasTotal)throw new Error('Agricultural supplies/modern irrigation ledger print header or data failed: '+JSON.stringify(agLedgerPrint));
   console.log('PASS: agricultural supplies and modern irrigation ledger prints as a complete report with the association logo above the title and all selected records');
