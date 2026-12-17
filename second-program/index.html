@@ -5205,6 +5205,80 @@ body{
 })();
 </script>
 
+
+<script id="bajil-individual-record-print-v1">
+(function(){
+ 'use strict';
+ function cleanText(value){return String(value||'').replace(/\\s+/g,' ').trim();}
+ function recordTitle(wrap){
+  const panel=wrap.closest('#app .panel');
+  const table=wrap.querySelector('table');
+  if(!panel||!table)return 'سجل القسم';
+  const headings=Array.from(panel.querySelectorAll('h2,h3,h4,[data-record-title]')).filter(el=>{
+   return !!(el.compareDocumentPosition(wrap)&Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+  const chosen=headings.length?headings[headings.length-1]:panel.querySelector('h2');
+  return cleanText(chosen?.textContent)||cleanText(panel.querySelector('h2')?.textContent)||'سجل القسم';
+ }
+ function prepareTable(wrap){
+  if(!wrap||wrap.dataset.recordPrintReady==='true'||!wrap.querySelector('table'))return;
+  const panel=wrap.closest('#app .panel');
+  if(!panel)return;
+  const bar=document.createElement('div');
+  bar.className='bajil-record-toolbar noprint';
+  bar.setAttribute('data-record-toolbar','');
+  const heading=document.createElement('h3');
+  heading.className='bajil-record-title';
+  heading.textContent=recordTitle(wrap);
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='bajil-record-print-button';
+  button.textContent='طباعة هذا السجل';
+  button.setAttribute('aria-label','طباعة '+heading.textContent+' فقط');
+  bar.append(heading,button);
+  wrap.parentNode.insertBefore(bar,wrap);
+  wrap.dataset.recordPrintReady='true';
+  button.addEventListener('click',function(){
+   const table=wrap.querySelector('table');
+   if(!table)return alert('لا يوجد جدول سجلات جاهز للطباعة.');
+   const title=recordTitle(wrap);
+   heading.textContent=title;
+   const copy=table.cloneNode(true);
+   copy.querySelectorAll('button,.noprint,[data-print-exclude],input,select,textarea').forEach(el=>el.remove());
+   const headerCells=Array.from(copy.querySelectorAll('thead tr:first-child th'));
+   const actionIndex=headerCells.findIndex(th=>/^(الإجراءات|الاجراءات|عمليات|actions?)$/i.test(cleanText(th.textContent)));
+   if(actionIndex>=0)copy.querySelectorAll('tr').forEach(row=>row.children[actionIndex]?.remove());
+   const output='<h2 class="bajil-single-record-print-title">'+title+'</h2>'+copy.outerHTML;
+   if(typeof window.printHtml!=='function'&&typeof printHtml!=='function'){
+    alert('خدمة الطباعة غير متاحة حالياً.');return;
+   }
+   printHtml(output,title,{repeatBrand:true});
+  });
+ }
+ function scan(){
+  document.querySelectorAll('#app .panel .tablewrap').forEach(prepareTable);
+ }
+ let queued=false;
+ function schedule(){
+  if(queued)return;queued=true;
+  Promise.resolve().then(()=>{queued=false;scan()});
+ }
+ function start(){
+  scan();
+  const app=document.getElementById('app');
+  if(app&&'MutationObserver'in window){
+   new MutationObserver(schedule).observe(app,{childList:true,subtree:true});
+  }
+  document.addEventListener('bajil:records-updated',schedule);
+ }
+ const style=document.createElement('style');
+ style.id='bajil-individual-record-print-style';
+ style.textContent='.bajil-record-toolbar{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;margin:14px 0 5px;padding:8px 10px;border:1px solid #c7dfbd;border-radius:9px;background:rgba(241,250,237,.94);text-align:center}.bajil-record-title{display:block;width:100%;margin:0!important;padding:0!important;border:0!important;text-align:center!important;color:#174b2b!important;font-size:14px!important;font-weight:800!important;line-height:1.4}.bajil-record-print-button{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:5px 14px;border:1px solid #176b3a;border-radius:8px;background:#176b3a;color:#fff;font-size:12px;font-weight:700;cursor:pointer}.bajil-record-print-button:hover{filter:brightness(1.08)}.bajil-single-record-print-title{text-align:center!important;margin:0 0 8px!important;padding:0 0 6px!important;border-bottom:1px solid #999!important;font-size:15pt!important;color:#111!important}@media print{.bajil-record-toolbar{display:none!important}}';
+ document.head.appendChild(style);
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
+
 </body></html>
 
 <style id="bajil-restore-previous-logo-size">
