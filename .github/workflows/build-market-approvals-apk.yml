@@ -295,6 +295,9 @@ jobs:
           p=Path("bajil_android_project/app/src/main/assets/index.html")
           s=p.read_text(encoding="utf-8")
           assert "موافقات سوق حلقة باجل" in s
+          assert ".card,.kpi-card,.focus-card,.cum-card,.mix-template-card,.single-crop-card," in s
+          assert "border:2px solid #087a3b !important;" in s
+          assert ".upload-report-box { border-style:solid !important; }" in s
           assert "--royal-emerald: #0a5c36" in s
           assert "BajilAndroid.saveFile" in s
           assert 'const PACKAGING_LIST = ["كرتون", "سلة", "بابور/سائب"]' in s
