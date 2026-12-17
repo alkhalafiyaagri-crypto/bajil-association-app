@@ -298,6 +298,9 @@ jobs:
           assert "--royal-emerald: #0a5c36" in s
           assert "BajilAndroid.saveFile" in s
           assert 'const PACKAGING_LIST = ["كرتون", "سلة", "بابور/سائب"]' in s
+          assert '"موز"' in s[s.index("const ALL_FRUITS = ["):s.index("const OTHER_CROPS")]
+          assert "applyMixPreset(['موز', 'مانجو'])" in s
+          assert 'const singleFocusCrops = ["شمام","حبحب","مانجو","عنبى فلفل","جوافه","باميا","طماطم","موز"];' in s
           assert "src: LEFT_LOGO_URI" in s
           assert "بسلة" not in s
           assert "return formatIsoDate(new Date());" in s
