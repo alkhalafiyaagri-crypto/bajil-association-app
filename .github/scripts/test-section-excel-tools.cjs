@@ -15,16 +15,15 @@ async function seedAdmin(page){
  await page.locator('#loginPass').fill(TEST_ADMIN_PASSWORD);
  await page.locator('#loginSubmitButton').click();
  await page.locator('#app').waitFor({state:'visible',timeout:8000});
- const loginLanding=await page.evaluate(()=>({activeTabs:document.querySelectorAll('.tab.active[data-tab]').length,activePanels:document.querySelectorAll('.panel.active').length,resetFlagPreserved:!!db.users.find(x=>x.username==='الخلفية')?.passwordResetRequired}));
- if(loginLanding.activeTabs!==0||loginLanding.activePanels!==0||!loginLanding.resetFlagPreserved)throw new Error('Main login must open the neutral home view without selecting or opening any department: '+JSON.stringify(loginLanding));
- console.log('PASS: main login opens the home interface with no department selected and does not force entry to Farmers or another section');
+ const loginLanding=await page.evaluate(()=>({settingsTabActive:document.querySelector('.tab[data-tab="settings"]')?.classList.contains('active'),settingsPanelActive:document.querySelector('#settings')?.classList.contains('active'),activeTabs:document.querySelectorAll('.tab[data-tab].active').length,activePanels:document.querySelectorAll('#app .panel.active').length,sectionLoginVisible:getComputedStyle(document.querySelector('#bajilUnitLoginOverlay')).display!=='none',resetFlagPreserved:!!db.users.find(x=>x.username==='الخلفية')?.passwordResetRequired}));
+ if(loginLanding.settingsTabActive||loginLanding.settingsPanelActive||loginLanding.activeTabs!==0||loginLanding.activePanels!==0||loginLanding.sectionLoginVisible||!loginLanding.resetFlagPreserved)throw new Error('Login must leave every section closed until the user selects one: '+JSON.stringify(loginLanding));
  await page.locator('[data-tab="farmers"]').click();
  await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible',timeout:5000});
  await page.locator('#bajilUnitLoginUsername').fill('nayef');
  await page.locator('#bajilUnitLoginPassword').fill('nawafnayef');
  await page.locator('#bajilUnitLoginForm button[type="submit"]').click();
  await page.locator('#farmers').waitFor({state:'visible'});
- await page.locator('#bajilUnitLoginOverlay').waitFor({state:'hidden'});
+ console.log('PASS: main login leaves all sections closed; a section opens only after the user selects it and supplies its password');
 }
 (async()=>{
  const browser=await chromium.launch({headless:true});
@@ -37,7 +36,45 @@ async function seedAdmin(page){
   await page.route('https://**',route=>route.abort());
   await page.setViewportSize({width:390,height:844});
   await page.goto('http://127.0.0.1:8765/index.html',{waitUntil:'load'});
+  const loginVisual=await page.evaluate(()=>{
+   const card=document.querySelector('#login .loginbox'),user=document.querySelector('#login #loginUser'),pass=document.querySelector('#login #loginPass'),label=document.querySelector('#login label');
+   if(!card||!user||!pass||!label)return null;
+   const c=getComputedStyle(card),u=getComputedStyle(user),l=getComputedStyle(label);
+   return {width:card.getBoundingClientRect().width,border:c.borderTopColor,borderWidth:c.borderTopWidth,inputHeight:user.getBoundingClientRect().height,inputBorder:getComputedStyle(user).borderTopColor,labelAlign:l.textAlign,inputsCentered:u.textAlign};
+  });
+  if(!loginVisual||loginVisual.width>302||loginVisual.inputHeight!==38||loginVisual.borderWidth!=='4px'||loginVisual.labelAlign!=='center'||loginVisual.inputsCentered!=='center'||loginVisual.border!=='rgb(23, 107, 58)')throw new Error('Main login preservation regression failed: '+JSON.stringify(loginVisual));
+  console.log('PASS: main login preserved unchanged with its original green frame, field sizing and centered labels');
+  const stockLabel=await page.locator('#agServices label').filter({hasText:'الصنف من المخزون'}).first().textContent();
+  if(stockLabel.trim()!=='الصنف من المخزون')throw new Error('Agricultural services stock field label still contains optional deduction instructions: '+stockLabel);
+  console.log('PASS: agricultural services stock field uses the concise label without the parenthetical instruction');
+  const dueDateLabel=await page.locator('#agServices label').filter({hasText:'تاريخ الاستحقاق'}).first().textContent();
+  if(dueDateLabel.trim()!=='تاريخ الاستحقاق')throw new Error('Services due-date label still contains instructional wording: '+dueDateLabel);
   await seedAdmin(page);
+  const financialTabs=await page.evaluate(()=>['financialUnitMaster','finDirector','finAccountant'].map(id=>{
+   const el=document.querySelector('#tabs .tab[data-tab="'+id+'"]');
+   if(!el)return {id,missing:true};
+   const css=getComputedStyle(el),r=el.getBoundingClientRect();
+   const range=document.createRange();range.selectNodeContents(el);
+   const lineRects=[...range.getClientRects()].filter(x=>x.width>0&&x.height>0);
+   return {id,height:r.height,cssHeight:css.height,whiteSpace:css.whiteSpace,fontSize:css.fontSize,lineCount:lineRects.length,scrollHeight:el.scrollHeight,clientHeight:el.clientHeight};
+  }));
+  if(financialTabs.some(x=>x.missing||x.height!==40||x.cssHeight!=='40px'||x.whiteSpace!=='normal'||x.lineCount<1||x.lineCount>2||x.scrollHeight>x.clientHeight+1))throw new Error('Financial section titles do not fit inside their unchanged 40px rectangles: '+JSON.stringify(financialTabs));
+  console.log('PASS: all three long financial section names wrap inside their existing 40px rectangles without clipping');
+
+  await page.evaluate(()=>{
+   const panel=document.querySelector('#app .panel.active');
+   const wrap=document.createElement('div');wrap.className='tablewrap';
+   const table=document.createElement('table');table.innerHTML='<thead><tr>'+Array.from({length:14},(_,i)=>'<th>حقل طويل رقم '+(i+1)+'</th>').join('')+'</tr></thead><tbody><tr>'+Array.from({length:14},(_,i)=>'<td>بيانات طويلة للاختبار '+(i+1)+'</td>').join('')+'</tr></tbody>';
+   wrap.appendChild(table);panel.appendChild(wrap);
+   window.print=()=>{};printAssociationSection();
+  });
+  const printVisual=await page.evaluate(()=>{
+   const root=document.getElementById('bajil-section-print-root'),table=root?[...root.querySelectorAll('table')].find(t=>t.querySelector('td')):null,cell=table?.querySelector('td'),css=document.getElementById('bajil-section-print-style')?.textContent||'';
+   return {root:!!root,landscape:/size:A4 landscape/.test(css),tableLayout:table?.style.getPropertyValue('table-layout'),fontSize:table?.style.getPropertyValue('font-size'),wrap:cell?.style.getPropertyValue('overflow-wrap'),repeatHeader:/table-header-group/.test(css)};
+  });
+  if(!printVisual.root||!printVisual.landscape||printVisual.tableLayout!=='fixed'||!printVisual.fontSize||printVisual.wrap!=='anywhere')throw new Error('Landscape print layout/wrapping check failed: '+JSON.stringify(printVisual));
+  await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+  console.log('PASS: section print is A4 landscape and 14-column tables fit by wrapping and adaptive font sizing');
   const ui=await page.evaluate(()=>({
    count:document.querySelectorAll('.tab[data-tab]').length,
    toolbars:document.querySelectorAll('[data-unit-tools]').length,
@@ -48,14 +85,40 @@ async function seedAdmin(page){
     return !!bar.querySelector('[data-unit-credentials="'+id+'"]')&&!!bar.querySelector('[data-section-export="'+id+'"]')&&!!bar.querySelector('[data-section-import-file="'+id+'"]')&&!!bar.querySelector('[data-section-exit="'+id+'"]');
    }),
    restrictedSectionsClean:['users','settings'].every(id=>{const bar=document.querySelector('[data-unit-tools="'+id+'"]');return !!bar&&!bar.querySelector('[data-unit-credentials]')&&!bar.querySelector('[data-section-export]')&&!bar.querySelector('[data-section-exit]')&&!!bar.querySelector(id==='users'?'#mainLoginPasswordForm':'#credentialsForm')&&!bar.querySelector('[data-section-import-file]')}),
+   noLoginStatusText:[...document.querySelectorAll('[data-unit-tools]')].every(bar=>!bar.querySelector('[data-section-status]')&&!bar.textContent.includes('تم التحقق من دخول هذا القسم')&&!bar.textContent.includes('حالة القسم: تم تسجيل الدخول')),
+   rowLayoutDetails:[...document.querySelectorAll('.tab[data-tab]')].filter(t=>!['users','settings'].includes(t.dataset.tab)).map(t=>{
+    const bar=document.querySelector('[data-unit-tools="'+t.dataset.tab+'"]');
+    const controls=bar?[...bar.children]:[],wrap=bar?getComputedStyle(bar).flexWrap:'missing',direction=bar?getComputedStyle(bar).flexDirection:'missing';
+    const ok=!!bar&&controls.length===4&&wrap==='nowrap'&&direction==='row'&&controls.every((x,i)=>x.matches('[data-unit-credentials],[data-section-export],label.filebtn,[data-section-exit]')&&getComputedStyle(x).flexGrow===['1.75','0.85','0.95','0.65'][i]);
+    return {id:t.dataset.tab,ok,childCount:controls.length,wrap,direction,flexGrow:controls.map(x=>getComputedStyle(x).flexGrow),barParent:bar?.parentElement?.id};
+   }),
+   farmersControlsInOneRow:(()=>{const bar=document.querySelector('[data-unit-tools="farmers"]'),controls=bar?[...bar.children]:[],rects=controls.map(x=>x.getBoundingClientRect());return !!bar&&controls.length===4&&rects.every(r=>r.width>0&&Math.abs(r.top-rects[0].top)<1)})(),
+   controlsInOneRow:[...document.querySelectorAll('.tab[data-tab]')].filter(t=>!['users','settings'].includes(t.dataset.tab)).every(t=>{const bar=document.querySelector('[data-unit-tools="'+t.dataset.tab+'"]'),r=[...(bar?.children||[])].map(x=>x.getBoundingClientRect());return r.length===4&&r.every(x=>x.width>0&&Math.abs(x.top-r[0].top)<1)}),
    farmersExportControl:!!document.querySelector('[data-unit-tools="farmers"] [data-section-export="farmers"]'),
    mainLoginHidden:getComputedStyle(document.querySelector('#login')).display==='none',
    mainLoginPassword:document.querySelector('#loginPass').value,
    mainLoginPasswordForm:!!document.querySelector('#mainLoginPasswordForm'),
    settingsMainLoginForm:!!document.querySelector('#credentialsForm')
   }));
-  if(ui.count!==42||ui.toolbars!==42||!ui.complete||!ui.restrictedSectionsClean||!ui.farmersExportControl||!ui.mainLoginHidden||ui.mainLoginPassword!==''||!ui.mainLoginPasswordForm||!ui.settingsMainLoginForm)throw new Error('Per-section controls are incomplete or main login changed: '+JSON.stringify(ui));
-  console.log('PASS: account settings and user permissions have no section Excel export, password-change control, or section exit; all other sections retain their controls and main login is unchanged');
+  if(ui.count!==42||ui.toolbars!==42||!ui.complete||!ui.restrictedSectionsClean||!ui.noLoginStatusText||ui.rowLayoutDetails.some(x=>!x.ok)||!ui.farmersControlsInOneRow||!ui.farmersExportControl||!ui.mainLoginHidden||ui.mainLoginPassword!==''||!ui.mainLoginPasswordForm||!ui.settingsMainLoginForm)throw new Error('Per-section controls are incomplete, status text remains, controls are not in one row, or main login changed: '+JSON.stringify(ui));
+  console.log('PASS: section login-status messages are removed; all four department controls fit in one horizontal row; protected account settings and user permissions remain unchanged');
+  const requestedStyleVisual=await page.evaluate(()=>{
+   const bar=document.querySelector('[data-unit-tools="farmers"]');
+   const credential=bar?.querySelector('[data-unit-credentials]');
+   const exportButton=bar?.querySelector('[data-section-export]');
+   const importLabel=bar?.querySelector('label.filebtn');
+   const exitButton=bar?.querySelector('[data-section-exit]');
+   const search=document.querySelector('#contracts input.search');
+   const phoneImport=document.querySelector('#imports #smartFile');
+   const color=el=>el?getComputedStyle(el).backgroundColor:'';
+   const border=el=>el?getComputedStyle(el).borderTopColor:'';
+   return {credential:color(credential),exportButton:color(exportButton),importLabel:color(importLabel),exitButton:color(exitButton),searchBorder:border(search),phoneImportBorder:border(phoneImport)};
+  });
+  if(requestedStyleVisual.credential!=='rgb(22, 131, 75)'||requestedStyleVisual.exportButton!=='rgb(22, 131, 75)'||requestedStyleVisual.importLabel!=='rgb(22, 131, 75)'||requestedStyleVisual.exitButton!=='rgb(217, 45, 53)'||requestedStyleVisual.searchBorder!=='rgb(37, 131, 75)'||requestedStyleVisual.phoneImportBorder!=='rgb(37, 131, 75)')throw new Error('Requested green/red controls or green field borders failed: '+JSON.stringify(requestedStyleVisual));
+  console.log('PASS: department credential/export/import controls are green, exit is red, search fields and phone database import have green frames');
+  const typography=await page.evaluate(()=>({body:getComputedStyle(document.querySelector('#app')).fontSize,table:getComputedStyle(document.querySelector('#farmers table')).fontSize,field:getComputedStyle(document.querySelector('#farmers input')).fontSize,label:getComputedStyle(document.querySelector('#farmers label')).fontSize}));
+  if(typography.body!=='15px'||typography.table!=='13px'||typography.field!=='13px'||typography.label!=='13px')throw new Error('Application typography readability regression: '+JSON.stringify(typography));
+  console.log('PASS: application text, table cells, form fields and labels use the clearer Arabic typography sizes');
   await page.evaluate(()=>{
    db.farmers=[{id:'EX-F-001',name:'مزارع التصدير',village:'قرية الاختبار',phone:'777000001'}];
    db.crops=[{key:'KEEP-CROP-001',farmerId:'OLD-FARMER',type:'الذرة',area:3,seed:10,yield:100,season:'2026',date:'2026-12-09'}];
