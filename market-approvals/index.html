@@ -1673,8 +1673,8 @@
             <button type="button" class="template-btn" onclick="applyMixPreset(['موز', 'مانجو'])">موز + مانجو</button>
             <button type="button" class="template-btn" onclick="applyMixPreset(['جوافة', 'رمان', 'عنب'])">جوافة + رمان + عنب</button>
             <button type="button" class="template-btn" onclick="applyMixPreset(['برتقال', 'يوسفي', 'ليمون'])">برتقال + يوسفي + ليمون</button>
-            <button type="button" class="template-btn" onclick="applyCargoPreset('حبحب', 'بابور/سائب')">حبحب — بابور</button>
-            <button type="button" class="template-btn" onclick="applyCargoPreset('شمام', 'بابور/سائب')">شمام — بابور</button>
+            <button type="button" class="template-btn" onclick="applyCargoPreset('حبحب', 'بابور')">حبحب — بابور</button>
+            <button type="button" class="template-btn" onclick="applyCargoPreset('شمام', 'بابور')">شمام — بابور</button>
           </div>
           <button type="button" class="btn btn-sm btn-sapphire no-print" onclick="manageMixTemplates()">+ إضافة / تعديل القوالب</button>
         </div>
@@ -1853,7 +1853,7 @@
           <option value="">كل أنواع التعبئة</option>
           <option value="كرتون">كرتون</option>
           <option value="سلة">سلة</option>
-          <option value="بابور/سائب">بابور/سائب</option>
+          <option value="بابور">بابور</option>
         </select>
       </div>
 
@@ -2014,7 +2014,7 @@ const ALL_FRUITS = [
 
 const OTHER_CROPS = [];
 
-const PACKAGING_LIST = ["كرتون", "سلة", "بابور/سائب"];
+const PACKAGING_LIST = ["كرتون", "سلة", "بابور"];
 
 const ACCENT_PALETTES = {
   emerald: { primary: "#0a5c36", bright: "#107a48", dark: "#063d23", ring: "#1b8a4b", label: "النمط الأول" },
@@ -2446,7 +2446,7 @@ function applyMixPreset(cropsArr) {
   const container = document.getElementById("cargoRowsContainer");
   container.innerHTML = "";
   cropsArr.forEach((crop, idx) => {
-    const pack = ["مانجو","باميا","بامية","الباميا","طماطم","بطاطس","بطاط"].includes(crop) ? "سلة" : (idx === 0 ? "كرتون" : "بابور/سائب");
+    const pack = ["مانجو","باميا","بامية","الباميا","طماطم","بطاطس","بطاط"].includes(crop) ? "سلة" : (idx === 0 ? "كرتون" : "بابور");
     container.appendChild(createCargoRowElement(crop, pack, ""));
   });
   updateRemoveButtonsState();
@@ -2463,7 +2463,7 @@ function applyCargoPreset(crop, packaging) {
   updateRemoveButtonsState();
   updateLiveMixPreview();
   renderFruitChips();
-  showToast("تم تطبيق قالب " + crop + " — " + (packaging === "بابور/سائب" ? "بابور" : packaging) + ". أدخل الكمية ثم احفظ الموافقة.");
+  showToast("تم تطبيق قالب " + crop + " — " + packaging + ". أدخل الكمية ثم احفظ الموافقة.");
 }
 
 function getDistinctCropsFromItems(items) {
@@ -2615,7 +2615,7 @@ function toSmartQuantity(value) {
 }
 function normalizeSmartPackaging(value) {
   const raw = String(value || "غير محدد").trim();
-  if (/بابور|سائب/.test(raw)) return "بابور/سائب";
+  if (/بابور|سائب/.test(raw)) return "بابور";
   if (/كرتون/.test(raw)) return "كرتون";
   if (/سلة|سله/.test(raw)) return "سلة";
   return raw || "غير محدد";
@@ -2801,7 +2801,7 @@ function renderDashboard() {
   document.getElementById("focusGrid").innerHTML = singleCards.map(x=>'<button type="button" class="mix-template-card single-crop-card analytics-field" onclick="selectSingleCrop(&quot;'+escapeHtml(x.crop)+'&quot;)" aria-label="عرض موافقات الصنف المفرد '+escapeHtml(x.crop)+'"><div class="mix-card-top"><span class="mix-card-title">موافقات '+escapeHtml(x.crop)+'</span><span class="mix-card-count">'+x.count.toLocaleString("ar-YE")+'</span></div><div class="mix-card-hint">صنف مفرد • اضغط لعرض السجلات</div></button>').join("");
 
   const cumulativeCrops = [...new Set([...ALL_FRUITS,...Object.keys(s.cumulative)])];
-  const standardPackTypes = ["بابور/سائب","كرتون","سلة"];
+  const standardPackTypes = ["بابور","كرتون","سلة"];
   const cumGrid = document.getElementById("cumulativeGrid");
   cumGrid.innerHTML = cumulativeCrops.map(crop => {
     const info = s.cumulative[crop] || {total:0,packs:{},entries:0};
