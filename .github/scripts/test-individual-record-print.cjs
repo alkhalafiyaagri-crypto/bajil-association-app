@@ -42,8 +42,17 @@ const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
   if(!printed.root||!printed.recordOnly||printed.rootChildren.length!==1||printed.children.length!==2||printed.children[1]!=='TABLE'||printed.tables!==1||printed.rows!==1||printed.hasBrand||printed.hasActionButtons||printed.hasSaveNote||!printed.pageRule||!printed.active)throw new Error('Dedicated print must contain only the selected record title and table without other sections or controls: '+JSON.stringify(printed));
   const after=await page.evaluate(()=>JSON.stringify(db.farmers));
   if(before!==after)throw new Error('Printing changed the underlying record data');
-  const titles=await page.evaluate(()=>({farmers:document.querySelector('#farmers [data-record-toolbar] .bajil-record-title')?.textContent,crops:(()=>{const w=document.querySelector('#crops .tablewrap');return w?.previousElementSibling?.querySelector('.bajil-record-title')?.textContent})(),users:(()=>{const w=document.querySelector('#users .tablewrap');return w?.previousElementSibling?.querySelector('.bajil-record-title')?.textContent})()}));
-  if(titles.farmers!=='سجل المزارعين'||titles.crops!=='سجل المحاصيل الزراعية'||titles.users!=='سجل المستخدمين والصلاحيات')throw new Error('Record headings must match their actual record data: '+JSON.stringify(titles));
+  const titles=await page.evaluate(()=>({
+   total:document.querySelectorAll('#app .panel .tablewrap').length,
+   named:[...document.querySelectorAll('#app .panel .tablewrap')].map(w=>({id:w.querySelector('tbody')?.id,title:w.previousElementSibling?.querySelector('.bajil-record-title')?.textContent?.trim()})),
+   farmers:document.querySelector('#farmers [data-record-toolbar] .bajil-record-title')?.textContent,
+   crops:(()=>{const w=document.querySelector('#crops .tablewrap');return w?.previousElementSibling?.querySelector('.bajil-record-title')?.textContent})(),
+   users:(()=>{const w=document.querySelector('#users .tablewrap');return w?.previousElementSibling?.querySelector('.bajil-record-title')?.textContent})(),
+   agServices:(()=>{const w=[...document.querySelectorAll('#app .panel .tablewrap')].find(x=>x.querySelector('#agServiceRows'));return w?.previousElementSibling?.querySelector('.bajil-record-title')?.textContent})()
+  }));
+  const unnamed=titles.named.filter(x=>!x.id||!x.title||x.title==='سجل القسم');
+  if(titles.total!==39||titles.named.length!==39||unnamed.length||titles.farmers!=='سجل المزارعين'||titles.crops!=='سجل المحاصيل الزراعية'||titles.users!=='سجل المستخدمين والصلاحيات'||titles.agServices!=='سجل عمليات صرف المستلزمات الزراعية والري الحديث')
+   throw new Error('Every one of the 39 record titles must be explicit and match its own record fields: '+JSON.stringify({total:titles.total,unnamed,agServices:titles.agServices,farmers:titles.farmers,crops:titles.crops,users:titles.users}));
   await page.evaluate(()=>window.__closeBajilPrint?.());
   if(errors.length)throw new Error('Uncaught browser errors: '+errors.join(' | '));
   console.log('PASS: every records table has a centered title and its own print button');
