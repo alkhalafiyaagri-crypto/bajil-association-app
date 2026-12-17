@@ -302,7 +302,9 @@ jobs:
           assert "BajilAndroid.saveFile" in s
           assert 'const PACKAGING_LIST = ["كرتون", "سلة", "بابور"]' in s
           assert '<option value="بابور">بابور</option>' in s
-          assert 'if (/بابور|سائب/.test(raw)) return "بابور";' in s
+          assert 'const LEGACY_BABOOR_PACK = "بابور/" + "\\\\u0633\\\\u0627\\\\u0626\\\\u0628";' in s
+          assert 'if (/بابور/.test(raw) || raw === LEGACY_BABOOR_PACK) return "بابور";' in s
+          assert "سائب" not in s
           assert '"موز"' in s[s.index("const ALL_FRUITS = ["):s.index("const OTHER_CROPS")]
           assert "applyMixPreset(['موز', 'مانجو'])" in s
           assert 'const singleFocusCrops = ["شمام","حبحب","مانجو","عنبى فلفل","جوافه","باميا","طماطم","موز"];' in s
