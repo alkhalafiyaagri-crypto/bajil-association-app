@@ -325,9 +325,11 @@ jobs:
           assert "size:A4 landscape" in patch_text
           assert 'new Set(["مانجو", "باميا", "بامية", "الباميا", "طماطم", "بطاطس", "بطاط"])' in patch_text
           assert '"سلة"' in patch_text and "بسلة" not in patch_text
+          assert 'const PACKS = ["كرتون", "سلة", "بابور"]' in patch_text
+          assert "سائب" not in patch_text
           subprocess.run(["node","--check",str(patch)],check=True)
           assert './ui-polish.js' in s
-          print("PASS: app title, green palette, mango basket-only patch and JavaScript syntax.")
+          print("PASS: app title, green palette, all three packaging options, no disallowed packaging label, mango basket-only patch and JavaScript syntax.")
           PY
 
       - name: Build APK
