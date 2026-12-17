@@ -1132,7 +1132,7 @@ html,body,button,input,select,textarea,table{font-family:Tahoma,Arial,"Noto Sans
 <div class="kpi"><small>سجلات الاستشارات والإرشاد</small><strong id="agConsultCount">0</strong></div>
 </div>
 
-<div class="buttons noprint" style="align-items:center;justify-content:space-between;margin:8px 0"><h3 style="margin:0">سجل عمليات صرف المستلزمات والري الحديث</h3><button type="button" class="light" onclick="printAgServicesReport()">طباعة سجل الصرف</button></div>
+<div class="buttons noprint" style="align-items:center;justify-content:space-between;margin:8px 0"><h3 style="margin:0">سجل عمليات صرف المستلزمات الزراعية والري الحديث</h3><button type="button" class="light" onclick="printAgServicesReport()">طباعة سجل الصرف</button></div>
 <input class="search" placeholder="بحث برقم الإشعار أو المزارع أو الصنف أو نظام الدفع..." oninput="renderAgServices(this.value)">
 <div class="tablewrap"><table><thead><tr><th>رقم الإشعار</th><th>التاريخ</th><th>المزارع</th><th>التصنيف</th><th>الصنف</th><th>الكمية</th><th>الإجمالي</th><th>نظام الصرف</th><th>إجراءات</th></tr></thead><tbody id="agServiceRows"></tbody></table></div>
 
@@ -2753,10 +2753,10 @@ function printAgServicesReport(){
  chunks.forEach((items,index)=>{
   const rows=items.map(x=>'<tr><td>'+esc(x.noticeNo||'')+'</td><td>'+esc(x.date||'')+'</td><td>'+esc(nameOf(x.farmerId))+'</td><td>'+esc(x.serviceCategory||'')+'</td><td>'+esc(x.itemName||'')+'</td><td>'+fmt(x.qty)+'</td><td>'+fmt(x.unitPrice)+'</td><td>'+fmt(x.totalAmount)+'</td><td>'+esc(x.paymentMode||'')+'</td><td>'+esc(x.dueDate||'—')+'</td></tr>').join('');
   const pageTotal=items.reduce((sum,x)=>sum+(+x.totalAmount||0),0);
-  pages.push('<section class="bajil-ledger-page" style="break-after:'+(index===chunks.length-1?'auto':'page')+';page-break-after:'+(index===chunks.length-1?'auto':'always')+'">'+brand+'<h2>سجل عمليات صرف المستلزمات والري الحديث</h2><p><b>الصفحة:</b> '+(index+1)+' / '+chunks.length+' &nbsp; | &nbsp; <b>عدد عمليات الصفحة:</b> '+fmt(items.length)+' &nbsp; | &nbsp; <b>إجمالي قيمة الصفحة:</b> '+fmt(pageTotal)+' &nbsp; | &nbsp; <b>إجمالي السجل:</b> '+fmt(total)+'</p><table border="1" cellspacing="0" cellpadding="5" style="width:100%;border-collapse:collapse;font-size:9px"><thead><tr><th>رقم الإشعار</th><th>التاريخ</th><th>المزارع</th><th>التصنيف</th><th>الصنف</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th><th>نظام الصرف</th><th>الاستحقاق</th></tr></thead><tbody>'+(rows||'<tr><td colspan="10">لا توجد عمليات صرف مسجلة</td></tr>')+'</tbody></table>'+(index===chunks.length-1?'<p style="margin-top:10px">اعتماد مسؤول مركز الخدمات: ............................ &nbsp; توقيع المحاسب: ............................</p>':'')+'</section>');
+  pages.push('<section class="bajil-ledger-page" style="break-after:'+(index===chunks.length-1?'auto':'page')+';page-break-after:'+(index===chunks.length-1?'auto':'always')+'">'+brand+'<h2>سجل عمليات صرف المستلزمات الزراعية والري الحديث</h2><p><b>الصفحة:</b> '+(index+1)+' / '+chunks.length+' &nbsp; | &nbsp; <b>عدد عمليات الصفحة:</b> '+fmt(items.length)+' &nbsp; | &nbsp; <b>إجمالي قيمة الصفحة:</b> '+fmt(pageTotal)+' &nbsp; | &nbsp; <b>إجمالي السجل:</b> '+fmt(total)+'</p><table border="1" cellspacing="0" cellpadding="5" style="width:100%;border-collapse:collapse;font-size:9px"><thead><tr><th>رقم الإشعار</th><th>التاريخ</th><th>المزارع</th><th>التصنيف</th><th>الصنف</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th><th>نظام الصرف</th><th>الاستحقاق</th></tr></thead><tbody>'+(rows||'<tr><td colspan="10">لا توجد عمليات صرف مسجلة</td></tr>')+'</tbody></table>'+(index===chunks.length-1?'<p style="margin-top:10px">اعتماد مسؤول مركز الخدمات: ............................ &nbsp; توقيع المحاسب: ............................</p>':'')+'</section>');
  });
  const pageCss='<style>@media print{.bajil-ledger-page{break-inside:avoid!important;page-break-inside:avoid!important}.bajil-ledger-page .bajil-print-brand{position:relative!important;top:auto!important;left:auto!important;right:auto!important;display:flex!important;min-height:24mm!important;break-after:avoid-page!important;page-break-after:avoid!important;break-inside:avoid!important;page-break-inside:avoid!important;margin:0 0 4mm!important}.bajil-ledger-page h2{margin:2mm 0!important;font-size:14pt!important}.bajil-ledger-page table{width:100%!important;table-layout:fixed!important}.bajil-ledger-page th,.bajil-ledger-page td{padding:3px!important;text-align:center!important;overflow-wrap:anywhere!important}}</style>';
- printHtml(pageCss+pages.join(''),'سجل عمليات صرف المستلزمات والري الحديث',{repeatBrand:true});
+ printHtml(pageCss+pages.join(''),'سجل عمليات صرف المستلزمات الزراعية والري الحديث',{repeatBrand:true});
 }
 function renderAgServices(q=''){
  const s=(q||'').trim().toLowerCase();
@@ -5218,7 +5218,7 @@ body{
   loanRows:'سجل القروض الزراعية',livestockRows:'سجل الثروة الحيوانية',beeHiveRows:'سجل المناحل وخلايا النحل',
   beeProdRows:'سجل إنتاج العسل ومستلزمات المناحل',followupRows:'سجل المتابعة الميدانية',
   adminMemberRows:'سجل الهيئة الإدارية والوحدات',incentiveRows:'سجل الحوافز اليومية والشهرية',
-  agServiceRows:'سجل عمليات صرف المستلزمات والري الحديث',agConsultRows:'سجل الاستشارات الزراعية والإرشاد الفني',
+  agServiceRows:'سجل عمليات صرف المستلزمات الزراعية والري الحديث',agConsultRows:'سجل الاستشارات الزراعية والإرشاد الفني',
   milkDeliveryRows:'سجل توريد واستلام الحليب',milkSaleRows:'سجل تسويق الألبان واحتساب صافي الهامش',
   vetRows:'السجل البيطري',poultryBuyRows:'سجل شراء الدواجن وعمليات المسلخ',
   poultrySaleRows:'سجل تسويق وبيع الدواجن',seedBankSummaryRows:'ملخص أرصدة الأصناف في بنك البذور',
@@ -5244,13 +5244,10 @@ body{
   if(titles[bodyId])return titles[bodyId];
   const panel=wrap.closest('#app .panel');
   if(!panel)return 'سجل القسم';
-  const headings=Array.from(panel.querySelectorAll('h3,h4')).filter(el=>
-   !!(el.compareDocumentPosition(wrap)&Node.DOCUMENT_POSITION_FOLLOWING)
-  );
-  const heading=headings[headings.length-1];
-  const headingText=cleanText(heading?.textContent);
-  if(headingText&&(/سجل|ملخص|الموقف المالي|ميزان المراجعة|الربط المالي/.test(headingText)))return headingText;
-  return 'سجل '+cleanText(panel.querySelector('h2')?.textContent||'القسم');
+  // All current records have an explicit tbody-id title above. Never borrow a
+  // heading from a following form/table: that caused titles to belong to another record.
+  const sectionTitle=cleanText(panel.querySelector('h2')?.textContent||'القسم');
+  return 'سجل '+sectionTitle;
  }
  function prepareTable(wrap){
   if(!wrap||wrap.dataset.recordPrintReady==='true'||!wrap.querySelector('table'))return;
