@@ -577,6 +577,7 @@ jobs:
           node .github/scripts/test-section-excel-tools.cjs
           node .github/scripts/test-account-password-fields.cjs
           node .github/scripts/test-uniform-form-fields.cjs
+          node .github/scripts/test-individual-record-print.cjs
           kill "$(cat /tmp/bajil-http.pid)" || true
       - name: Upload real Chromium print-layout evidence
         if: always()
