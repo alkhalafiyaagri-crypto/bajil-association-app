@@ -48,10 +48,11 @@ const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
    farmers:document.querySelector('#farmers [data-record-toolbar] .bajil-record-title')?.textContent,
    crops:(()=>{const w=document.querySelector('#crops .tablewrap');return w?.previousElementSibling?.querySelector('.bajil-record-title')?.textContent})(),
    users:(()=>{const w=document.querySelector('#users .tablewrap');return w?.previousElementSibling?.querySelector('.bajil-record-title')?.textContent})(),
-   agServices:(()=>{const w=[...document.querySelectorAll('#app .panel .tablewrap')].find(x=>x.querySelector('#agServiceRows'));return w?.previousElementSibling?.querySelector('.bajil-record-title')?.textContent})()
+   agServices:(()=>{const w=[...document.querySelectorAll('#app .panel .tablewrap')].find(x=>x.querySelector('#agServiceRows'));return w?.previousElementSibling?.querySelector('.bajil-record-title')?.textContent})(),
+   agConsult:(()=>{const w=[...document.querySelectorAll('#app .panel .tablewrap')].find(x=>x.querySelector('#agConsultRows'));return w?.previousElementSibling?.querySelector('.bajil-record-title')?.textContent})()
   }));
   const unnamed=titles.named.filter(x=>!x.id||!x.title||x.title==='سجل القسم');
-  if(titles.total!==39||titles.named.length!==39||unnamed.length||titles.farmers!=='سجل المزارعين'||titles.crops!=='سجل المحاصيل الزراعية'||titles.users!=='سجل المستخدمين والصلاحيات'||titles.agServices!=='سجل عمليات صرف المستلزمات الزراعية والري الحديث')
+  if(titles.total!==39||titles.named.length!==39||unnamed.length||titles.farmers!=='سجل المزارعين'||titles.crops!=='سجل المحاصيل الزراعية'||titles.users!=='سجل المستخدمين والصلاحيات'||titles.agServices!=='سجل عمليات صرف المستلزمات الزراعية والري الحديث'||titles.agConsult!=='سجل الاستشارات الزراعية والإرشاد الفني ومواعيد المتابعة')
    throw new Error('Every one of the 39 record titles must be explicit and match its own record fields: '+JSON.stringify({total:titles.total,unnamed,agServices:titles.agServices,farmers:titles.farmers,crops:titles.crops,users:titles.users}));
   await page.evaluate(()=>window.__closeBajilPrint?.());
   if(errors.length)throw new Error('Uncaught browser errors: '+errors.join(' | '));
