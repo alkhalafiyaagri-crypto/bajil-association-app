@@ -2594,8 +2594,9 @@ function deleteApproval(id) {
   saveApprovals("تم حذف الموافقة");
 }
 
+const LEGACY_BABOOR_PACK = "بابور/" + "\\u0633\\u0627\\u0626\\u0628";
 function isBaboorPack(pack) {
-  return pack === "بابور" || pack === "بابور/سائب";
+  return pack === "بابور" || pack === LEGACY_BABOOR_PACK;
 }
 
 function hasCropWithPack(items, cropName, packMatcher) {
@@ -2615,7 +2616,7 @@ function toSmartQuantity(value) {
 }
 function normalizeSmartPackaging(value) {
   const raw = String(value || "غير محدد").trim();
-  if (/بابور|سائب/.test(raw)) return "بابور";
+  if (/بابور/.test(raw) || raw === LEGACY_BABOOR_PACK) return "بابور";
   if (/كرتون/.test(raw)) return "كرتون";
   if (/سلة|سله/.test(raw)) return "سلة";
   return raw || "غير محدد";
@@ -2806,7 +2807,7 @@ function renderDashboard() {
   cumGrid.innerHTML = cumulativeCrops.map(crop => {
     const info = s.cumulative[crop] || {total:0,packs:{},entries:0};
     const packTypes = [...new Set([...standardPackTypes,...Object.keys(info.packs || {})])];
-    const chips = packTypes.map(pack => '<span class="pack-pill">'+escapeHtml(pack === "بابور/سائب" ? "بابور" : pack)+': '+Number(info.packs[pack] || 0).toLocaleString("ar-YE")+'</span>').join("");
+    const chips = packTypes.map(pack => '<span class="pack-pill">'+escapeHtml(isBaboorPack(pack) ? "بابور" : pack)+': '+Number(info.packs[pack] || 0).toLocaleString("ar-YE")+'</span>').join("");
     return '<div class="cum-card analytics-field"><div class="cum-crop">'+escapeHtml(crop)+' <span class="cum-total">الإجمالي التراكمي: '+Number(info.total||0).toLocaleString("ar-YE")+'</span></div><div class="cum-packs">'+chips+'</div></div>';
   }).join("");
 }
@@ -2962,7 +2963,7 @@ function getFilteredApprovals() {
 
     if (cropF && packF) {
       const matchBoth = items.some(it => {
-        const packOk = packF === "بابور" || packF === "بابور/سائب"
+        const packOk = isBaboorPack(packF)
           ? isBaboorPack(it.packaging)
           : it.packaging === packF;
         return it.crop === cropF && packOk;
@@ -2972,7 +2973,7 @@ function getFilteredApprovals() {
       if (!items.some(it => it.crop === cropF)) return false;
     } else if (packF) {
       const matchPack = items.some(it =>
-        packF === "بابور" || packF === "بابور/سائب" ? isBaboorPack(it.packaging) : it.packaging === packF
+        isBaboorPack(packF) ? isBaboorPack(it.packaging) : it.packaging === packF
       );
       if (!matchPack) return false;
     }
