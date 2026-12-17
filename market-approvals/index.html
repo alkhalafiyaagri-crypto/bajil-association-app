@@ -1653,7 +1653,7 @@
             <button type="button" class="template-btn" onclick="applyMixPreset(['شمام', 'مانجو'])">شمام + مانجو</button>
             <button type="button" class="template-btn" onclick="applyMixPreset(['حبحب', 'مانجو'])">حبحب + مانجو</button>
             <button type="button" class="template-btn" onclick="applyMixPreset(['شمام', 'حبحب', 'مانجو'])">شمام + حبحب + مانجو</button>
-            <button type="button" class="template-btn" onclick="applyMixPreset(['موز', 'بابايا', 'مانجو'])">موز + بابايا + مانجو</button>
+            <button type="button" class="template-btn" onclick="applyMixPreset(['موز', 'مانجو'])">موز + مانجو</button>
             <button type="button" class="template-btn" onclick="applyMixPreset(['جوافة', 'رمان', 'عنب'])">جوافة + رمان + عنب</button>
             <button type="button" class="template-btn" onclick="applyMixPreset(['برتقال', 'يوسفي', 'ليمون'])">برتقال + يوسفي + ليمون</button>
             <button type="button" class="template-btn" onclick="applyCargoPreset('حبحب', 'بابور/سائب')">حبحب — بابور</button>
@@ -1991,7 +1991,7 @@ window.addEventListener("appinstalled", () => {
 });
 
 const ALL_FRUITS = [
-  "شمام","حبحب","عنبى فلفل","مانجو",
+  "شمام","حبحب","عنبى فلفل","مانجو","موز",
   "جوافه","طماطم","باميا"
 ];
 
@@ -2774,7 +2774,7 @@ function renderDashboard() {
     const qty=matching.reduce((sum,rec)=>sum+(rec.items||[]).filter(it=>pair.includes(it.crop)).reduce((v,it)=>v+(Number(it.qty)||0),0),0);
     return '<button type="button" class="mix-template-card analytics-field" onclick="selectMixPair(&quot;'+escapeHtml(pair[0])+'&quot;,&quot;'+escapeHtml(pair[1])+'&quot;)" aria-label="عرض موافقات '+pair.join(' و ')+'"><div class="mix-card-top"><span class="mix-card-title">'+pair.map(escapeHtml).join(" + ")+'</span><span class="mix-card-count">'+matching.length.toLocaleString("ar-YE")+'</span></div><div class="mix-card-hint">عدد الموافقات • اضغط لعرض السجلات</div></button>';
   }).join("");
-  const singleFocusCrops = ["شمام","حبحب","مانجو","عنبى فلفل","جوافه"];
+  const singleFocusCrops = ["شمام","حبحب","مانجو","عنبى فلفل","جوافه","باميا","طماطم","موز"];
   const singleCards = singleFocusCrops.map(crop=>{
     const matching=periodList.filter(rec=>{const d=getDistinctCropsFromItems(rec.items);return d.length===1&&d[0]===crop;});
     const qty=matching.reduce((sum,rec)=>sum+(rec.items||[]).filter(it=>it.crop===crop).reduce((v,it)=>v+(Number(it.qty)||0),0),0);
