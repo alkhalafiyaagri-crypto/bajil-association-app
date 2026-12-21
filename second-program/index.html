@@ -1928,33 +1928,51 @@ function printAssociationSection(){
  document.head.appendChild(style);
  const root=document.createElement('div');root.id='bajil-section-print-root';
  root.innerHTML='<div class="bajil-print-logo"><img src="'+logo+'" alt="شعار الجمعية"></div><div class="bajil-print-heading"><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div><div role="banner" class="bajil-print-brand">جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</div>';
- const content=active.cloneNode(true);
+ const content=document.createElement('div');
  content.className='bajil-section-print-content';
- content.removeAttribute('id');
- content.querySelectorAll('[data-unit-tools],[data-section-lock-notice],.formbox,.search,.noprint,.buttons,button,.filebtn,.kpis,.kpi,.dashboard-kpis,.dashboard-card,.stat-card,.summary-card,.metric-card,.display-card,[data-print-exclude]').forEach(el=>el.remove());
- // The yellow explanatory notice is for on-screen data entry only; exclude it from the printed services ledger.
- if(active.id==='agServices')content.querySelectorAll('.notice').forEach(el=>el.remove());
- content.querySelectorAll('input,select,textarea').forEach(el=>el.remove());
- // Fit wide section tables to the landscape page without clipping or overlapping cell text.
- content.querySelectorAll('table').forEach(table=>{
-  const rows=Array.from(table.querySelectorAll('tr'));
-  const columnCount=rows.reduce((max,row)=>Math.max(max,Array.from(row.children).reduce((sum,cell)=>sum+Math.max(1,Number(cell.colSpan)||1),0)),0);
-  const fontSize=columnCount>=16?'5.5pt':columnCount>=13?'6pt':columnCount>=10?'6.8pt':columnCount>=8?'7.4pt':'8pt';
-  table.style.setProperty('width','100%','important');
-  table.style.setProperty('max-width','100%','important');
-  table.style.setProperty('min-width','0','important');
-  table.style.setProperty('table-layout','fixed','important');
-  table.style.setProperty('font-size',fontSize,'important');
-  table.querySelectorAll('th,td').forEach(cell=>{
-   cell.style.setProperty('white-space','normal','important');
-   cell.style.setProperty('overflow-wrap','anywhere','important');
-   cell.style.setProperty('word-break','break-word','important');
-   cell.style.setProperty('max-width','100%','important');
-   cell.style.setProperty('box-sizing','border-box','important');
+ const allHeadings=Array.from(active.querySelectorAll('h2,h3'));
+ const recordTables=Array.from(active.querySelectorAll('.tablewrap')).filter(wrap=>wrap.querySelector('table'));
+ const fallbackTitle=String(active.querySelector('h2')?.textContent||'سجل القسم').trim();
+ recordTables.forEach((wrap,index)=>{
+  const preceding=allHeadings.filter(heading=>(heading.compareDocumentPosition(wrap)&Node.DOCUMENT_POSITION_FOLLOWING)!==0);
+  const heading=preceding[preceding.length-1]||null;
+  const title=String(heading?.textContent||fallbackTitle).replace(/\\s+/g,' ').trim();
+  const page=document.createElement('section');
+  page.className='bajil-print-record-page';
+  page.style.setProperty('break-after',index===recordTables.length-1?'auto':'page','important');
+  page.style.setProperty('page-break-after',index===recordTables.length-1?'auto':'always','important');
+  const titleNode=document.createElement('h2');
+  titleNode.className='bajil-print-record-title';
+  titleNode.textContent=title;
+  const tableCopy=wrap.cloneNode(true);
+  tableCopy.querySelectorAll('button,.noprint,[data-print-exclude],input,select,textarea,.bajil-record-toolbar').forEach(el=>el.remove());
+  page.append(titleNode,tableCopy);
+  page.querySelectorAll('table').forEach(table=>{
+   const rows=Array.from(table.querySelectorAll('tr'));
+   const columnCount=rows.reduce((max,row)=>Math.max(max,Array.from(row.children).reduce((sum,cell)=>sum+Math.max(1,Number(cell.colSpan)||1),0)),0);
+   const fontSize=columnCount>=16?'5.5pt':columnCount>=13?'6pt':columnCount>=10?'6.8pt':columnCount>=8?'7.4pt':'8pt';
+   table.style.setProperty('width','100%','important');
+   table.style.setProperty('max-width','100%','important');
+   table.style.setProperty('min-width','0','important');
+   table.style.setProperty('table-layout','fixed','important');
+   table.style.setProperty('font-size',fontSize,'important');
+   table.querySelectorAll('th,td').forEach(cell=>{
+    cell.style.setProperty('white-space','normal','important');
+    cell.style.setProperty('overflow-wrap','anywhere','important');
+    cell.style.setProperty('word-break','break-word','important');
+    cell.style.setProperty('max-width','100%','important');
+    cell.style.setProperty('box-sizing','border-box','important');
+   });
   });
+  bajilAugmentPrintedFarmerTables(page);
+  content.appendChild(page);
  });
- bajilAugmentPrintedFarmerTables(content);
- root.appendChild(content);document.body.appendChild(root);
+ if(!recordTables.length){
+  const empty=document.createElement('p');
+  empty.textContent='لا توجد سجلات جاهزة للطباعة في هذا القسم.';
+  content.appendChild(empty);
+ }
+ root.appendChild(content);
  // Apply inline isolation only while the browser is actually printing; mocked print calls must not hide the live app.
  const hiddenBodyChildren=Array.from(document.body.children).filter(el=>el!==root).map(el=>({el,style:el.getAttribute('style')}));
  let printIsolationActive=false;
