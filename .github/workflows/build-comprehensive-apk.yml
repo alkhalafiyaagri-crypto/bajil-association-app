@@ -701,3 +701,5 @@ jobs:
 # Rebuild and run full Chromium regression suite for the vivid green app background update.
 
 # Re-run full APK and Chromium tests after updating expected vivid-green body background.
+
+# Rebuild after correcting the bilingual Excel header regression test marker.
