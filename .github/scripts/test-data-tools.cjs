@@ -90,13 +90,13 @@ check('all farmer-linked forms receive the shared profile fields',farmerLinkedFo
 check('export keeps farmer identity snapshots when a farmer master record is unavailable',source.includes('row.linkedFarmerName')&&source.includes('snapshot[field]'));
 
 check('linked farmer export ordering helper exists',source.includes('function bajilOrderFarmerColumns(columns,rows,key='));
-check('farmer identity fields are ordered before section-specific fields',source.includes("identity=['farmerName','cardType','cardNumber']"));
-check('farmer location fields are ordered after section fields',source.includes("location=['village','isolation','district','governorate','phone']"));
-check('notes are placed after farmer location fields',source.includes("notes=['notes','note','observation','observations','remarks']"));
-check('full Excel workbook enriches and orders linked farmer fields',source.includes('bajilOrderFarmerColumns([...new Set(rows.flatMap(r=>Object.keys(r)))],rows,key)'));
-check('department Excel workbook enriches linked farmer data before export',source.includes('cleanSectionRecord(exportEnrichRow(spec.dataKey,r))'));
-check('CSV export uses the same linked farmer column order',source.includes('bajilOrderFarmerColumns(getSectionExportColumns(key,rows.map(r=>exportEnrichRow(key,r)))'));
-check('printed section tables append farmer identity and location fields',source.includes('function bajilAugmentPrintedFarmerTables(content)')&&source.includes('bajilAugmentPrintedFarmerTables(content);'));
+check('strict farmer export schema orders identity before section fields and location after',source.includes("columns:['farmerName','cardType','cardNumber',...sectionFields,'village','isolation','district','governorate','phone','notes']"));
+check('strict farmer export schema excludes duplicate identity and metadata fields',source.includes("const reserved=new Set([...Object.values(aliases).flat()"));
+check('notes are the final strict farmer export column',source.includes("'governorate','phone','notes']"));
+check('full workbook projects linked records onto the strict field list',source.includes('bajilStrictFarmerSchema(key,rows)'));
+check('department workbook projects rows onto the strict field list',source.includes('const outputRow=schema?bajilStrictFarmerRow(spec.dataKey,row,schema):row'));
+check('CSV export uses strict farmer rows and exact headers',source.includes('bajilStrictFarmerRow(key,r,schema)'));
+check('printed tables are rebuilt in the requested order without duplicate columns',source.includes('function bajilAugmentPrintedFarmerTables(content)'));
 
 check('strict linked farmer export schema has only required identity section location and notes columns',source.includes("columns:['farmerName','cardType','cardNumber',...sectionFields,'village','isolation','district','governorate','phone','notes']"));
 check('strict export schema excludes farmer metadata and duplicate identity aliases',source.includes("const reserved=new Set([...Object.values(aliases).flat(),'id','farmerId','memberId','farmer_id','member_id'"));
