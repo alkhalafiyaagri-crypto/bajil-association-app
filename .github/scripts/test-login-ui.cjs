@@ -468,10 +468,12 @@ async function seedPreviouslyConfiguredAdmin(page){
     printHtml('<h2>فاتورة اختبار موضع الطباعة</h2><p>اسم المزارع: مزارع اختبار الطباعة</p><table><tbody><tr><td>الإجمالي</td><td>600</td></tr></tbody></table>','فاتورة اختبار');
   });
   await page.addStyleTag({content:'@media screen{#bajil-invoice-print-root .bajil-print-close,#bajil-invoice-print-root .bajil-print-save-note{display:none!important}}'});
-  const invoiceGeometry=await page.evaluate(()=>{
-    const root=document.querySelector('#bajil-invoice-print-root'),brand=root?.querySelector('.bajil-print-brand'),content=root?.querySelector('.bajil-print-content'),first=content?.firstElementChild;
+  const invoiceGeometry=await page.evaluate(async()=>{
+    const root=document.querySelector('#bajil-invoice-print-root'),brand=root?.querySelector('.bajil-print-brand'),content=root?.querySelector('.bajil-print-content'),first=content?.firstElementChild,logo=brand?.querySelector('img');
+    if(logo&&typeof logo.decode==='function')await logo.decode().catch(()=>{});
+    if(logo&&!logo.naturalWidth)await new Promise(resolve=>{logo.addEventListener('load',resolve,{once:true});logo.addEventListener('error',resolve,{once:true});setTimeout(resolve,2200)});
     const r=e=>{if(!e)return null;const x=e.getBoundingClientRect();return{top:x.top,bottom:x.bottom,marginTop:getComputedStyle(e).marginTop}};
-    const bs=brand?getComputedStyle(brand):null;const logo=brand?.querySelector('img');return{brand:r(brand),brandDisplay:bs?.display,brandBackground:bs?.backgroundColor,logoLoaded:!!logo&&logo.complete&&logo.naturalWidth>0,content:r(content),first:r(first),bodyDisplay:getComputedStyle(document.body).display};
+    const bs=brand?getComputedStyle(brand):null;return{brand:r(brand),brandDisplay:bs?.display,brandBackground:bs?.backgroundColor,logoLoaded:!!logo&&logo.complete&&logo.naturalWidth>0,content:r(content),first:r(first),bodyDisplay:getComputedStyle(document.body).display};
   });
   if(!invoiceGeometry.brand||invoiceGeometry.brandDisplay!=='flex'||invoiceGeometry.brandBackground!=='rgb(20, 83, 45)'||!invoiceGeometry.logoLoaded||!invoiceGeometry.first||invoiceGeometry.first.top-invoiceGeometry.brand.bottom>4)
     throw new Error('REAL PRINT GEOMETRY FAIL: invoice content must start immediately below association logo: '+JSON.stringify(invoiceGeometry));
