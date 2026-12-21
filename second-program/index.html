@@ -1974,6 +1974,8 @@ function printAssociationSection(){
   content.appendChild(empty);
  }
  root.appendChild(content);
+ // The print-only tree must be attached to the live document before window.print()/Android PrintManager can render it.
+ document.body.appendChild(root);
  // Apply inline isolation only while the browser is actually printing; mocked print calls must not hide the live app.
  const hiddenBodyChildren=Array.from(document.body.children).filter(el=>el!==root).map(el=>({el,style:el.getAttribute('style')}));
  let printIsolationActive=false;
