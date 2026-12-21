@@ -2078,17 +2078,18 @@ const farmerExportFields=['farmerName','cardType','cardNumber','village','isolat
 function exportHeader(key){const p=exportFieldLabels[key];return p?p[0]+' '+p[1]:'البيان '+String(key)}
 function exportEnrichRow(key,item){
  const row={...(item&&typeof item==='object'?item:{})};delete row.password;
+ const snapshot={name:row.linkedFarmerName,cardType:row.linkedFarmerCardType,cardNumber:row.linkedFarmerCardNumber,village:row.linkedFarmerVillage,isolation:row.linkedFarmerIsolation,district:row.linkedFarmerDistrict,governorate:row.linkedFarmerGovernorate,phone:row.linkedFarmerPhone};
  const farmerId=key==='farmers'?(row.id||row.farmerId):(row.farmerId||row.memberId||row.farmer_id||row.member_id);
  let farmer=(db.farmers||[]).find(f=>farmerId!=null&&String(f.id)===String(farmerId));
- const possibleName=row.farmerName||(typeof row.farmer==='string'?row.farmer:'')||(typeof row.member==='string'?row.member:'');
+ const possibleName=row.farmerName||snapshot.name||(typeof row.farmer==='string'?row.farmer:'')||(typeof row.member==='string'?row.member:'');
  if(!farmer&&possibleName)farmer=(db.farmers||[]).find(f=>String(f.id)===String(possibleName))||(db.farmers||[]).find(f=>String(f.name||'').trim()===String(possibleName).trim());
  if(key==='farmers'){row.farmerId=row.farmerId||row.id;delete row.farmerName;farmer=farmer||row}
  if(farmer){
-  if(key!=='farmers'){row.farmerId=row.farmerId||farmer.id;row.farmerName=row.farmerName||farmer.name}
-  for(const field of ['cardType','cardNumber','village','isolation','district','governorate','phone'])row[field]=row[field]||farmer[field]||'';
+  if(key!=='farmers'){row.farmerId=row.farmerId||farmer.id;row.farmerName=row.farmerName||farmer.name||snapshot.name||''}
+  for(const field of ['cardType','cardNumber','village','isolation','district','governorate','phone'])row[field]=row[field]||farmer[field]||snapshot[field]||'';
  }else{
   row.farmerName=row.farmerName||possibleName||'';
-  for(const field of ['cardType','cardNumber','village','isolation','district','governorate','phone'])row[field]=row[field]||'';
+  for(const field of ['cardType','cardNumber','village','isolation','district','governorate','phone'])row[field]=row[field]||snapshot[field]||'';
  }
  return row;
 }
