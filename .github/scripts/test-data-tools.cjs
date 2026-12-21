@@ -107,4 +107,5 @@ check('print rebuilds farmer-linked tables in the requested order without duplic
 check('linked farmer headers preserve the exact Arabic field name and include its English equivalent',source.includes("function bajilStrictFarmerHeader(k,key='')")&&source.includes("farmerName:['اسم المزارع','Farmer Name']")&&source.includes("cardNumber:['رقم البطاقة','Card Number']"));
 
 check('export headers show Arabic and English names of the same form field',source.includes("return arabic+' / '+english"));
+check('agricultural services section Excel headers use explicit Arabic and English labels instead of field keys',source.includes("serviceCategory:['تصنيف الخدمة','Service Category']")&&source.includes("stockCode:['رمز الصنف المخزني','Stock Code']")&&source.includes("itemName:['اسم الصنف','Item Name']")&&source.includes("arabic=pair?.[0]||label||'البيان'"));
 check('farmer identity and location headers are bilingual names of the same fields',source.includes("farmerName:['اسم المزارع','Farmer Name']")&&source.includes("cardNumber:['رقم البطاقة','Card Number']"));
