@@ -432,10 +432,12 @@ async function seedPreviouslyConfiguredAdmin(page){
   });
   await page.emulateMedia({media:'screen'});
   await page.addStyleTag({content:'@media screen{#bajil-section-print-root{display:block!important}}'});
-  const sectionGeometry=await page.evaluate(()=>{
+  const sectionGeometry=await page.evaluate(async()=>{
     const root=document.querySelector('#bajil-section-print-root');
     const brand=root?.querySelector('.bajil-print-brand');
     const logo=root?.querySelector('.bajil-print-logo img');
+    if(logo&&typeof logo.decode==='function')await logo.decode().catch(()=>{});
+    if(logo&&!logo.naturalWidth)await new Promise(resolve=>{logo.addEventListener('load',resolve,{once:true});logo.addEventListener('error',resolve,{once:true});setTimeout(resolve,2200)});
     const heading=root?.querySelector('.bajil-print-heading');
     const content=root?.querySelector('.bajil-section-print-content');
     const title=content?.querySelector('h2');
