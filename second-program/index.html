@@ -1905,6 +1905,8 @@ function printAssociationSection(){
  #bajil-section-print-root .bajil-print-heading p{margin:1px 0 0!important;padding:0!important;color:#45634d!important;font-size:9px!important;line-height:1.1!important}
  #bajil-section-print-root .bajil-print-brand{display:block!important;position:static!important;width:100%!important;height:5mm!important;min-height:5mm!important;margin:0!important;padding:0!important;box-sizing:border-box!important;background:#14532d!important;color:#fff!important;border-bottom:2px solid #d6a12a!important;font-size:0!important;line-height:0!important;break-after:avoid-page!important;page-break-after:avoid!important;break-inside:avoid!important}
  #bajil-section-print-root .bajil-section-print-content{display:block!important;width:100%!important;max-width:none!important;min-height:0!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important;overflow:visible!important}
+ #bajil-section-print-root .bajil-print-record-page{display:block!important;width:100%!important;break-after:page!important;page-break-after:always!important;break-inside:avoid-page!important;page-break-inside:avoid!important}
+ #bajil-section-print-root .bajil-print-record-page:last-child{break-after:auto!important;page-break-after:auto!important}
  #bajil-section-print-root .bajil-section-print-content{margin:0!important;padding:0!important}
  #bajil-section-print-root .bajil-section-print-content{display:block!important;position:static!important;top:auto!important;transform:none!important;flex:none!important;justify-content:flex-start!important;align-content:flex-start!important;align-items:stretch!important;gap:0!important;min-height:0!important;height:auto!important}
  #bajil-section-print-root .bajil-section-print-content>*{position:static!important;top:auto!important;transform:none!important;flex:none!important;min-height:0!important;margin-block-start:0!important}
@@ -1935,9 +1937,14 @@ function printAssociationSection(){
  const recordTables=Array.from(active.querySelectorAll('.tablewrap')).filter(wrap=>wrap.querySelector('table'));
  const fallbackTitle=String(active.querySelector('h2')?.textContent||'سجل القسم').trim();
  recordTables.forEach((wrap,index)=>{
-  const preceding=allHeadings.filter(heading=>(heading.compareDocumentPosition(wrap)&Node.DOCUMENT_POSITION_FOLLOWING)!==0);
-  const heading=preceding[preceding.length-1]||null;
-  const title=String(heading?.textContent||fallbackTitle).replace(/\\s+/g,' ').trim();
+  // Resolve the title from the record toolbar generated for this exact table.
+  // Section table wrappers are moved below forms at runtime, so DOM-nearest headings
+  // can belong to a different record (e.g. services vs. consultations).
+  const recordToolbar=wrap.previousElementSibling?.matches('.bajil-record-toolbar')?wrap.previousElementSibling:null;
+  const explicitRecordTitle=String(recordToolbar?.querySelector('.bajil-record-title')?.textContent||'').trim();
+  const bodyId=wrap.querySelector('table tbody')?.id||'';
+  const knownRecordTitles={agServiceRows:'سجل عمليات صرف المستلزمات الزراعية والري الحديث',agConsultRows:'سجل الاستشارات الزراعية والإرشاد الفني ومواعيد المتابعة'};
+  const title=String(explicitRecordTitle||knownRecordTitles[bodyId]||fallbackTitle).replace(/\\s+/g,' ').trim();
   const page=document.createElement('section');
   page.className='bajil-print-record-page';
   page.style.setProperty('break-after',index===recordTables.length-1?'auto':'page','important');
