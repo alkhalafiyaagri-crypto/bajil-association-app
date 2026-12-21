@@ -97,3 +97,9 @@ check('full Excel workbook enriches and orders linked farmer fields',source.incl
 check('department Excel workbook enriches linked farmer data before export',source.includes('cleanSectionRecord(exportEnrichRow(spec.dataKey,r))'));
 check('CSV export uses the same linked farmer column order',source.includes('bajilOrderFarmerColumns(getSectionExportColumns(key,rows.map(r=>exportEnrichRow(key,r)))'));
 check('printed section tables append farmer identity and location fields',source.includes('function bajilAugmentPrintedFarmerTables(content)')&&source.includes('bajilAugmentPrintedFarmerTables(content);'));
+
+check('strict linked farmer export schema has only required identity section location and notes columns',source.includes("columns:['farmerName','cardType','cardNumber',...sectionFields,'village','isolation','district','governorate','phone','notes']"));
+check('strict export schema excludes farmer metadata and duplicate identity aliases',source.includes("const reserved=new Set([...Object.values(aliases).flat(),'id','farmerId','memberId','farmer_id','member_id'"));
+check('CSV uses strict linked farmer rows and exact headers',source.includes('schema?enriched.map(r=>bajilStrictFarmerRow(key,r,schema)):enriched'));
+check('Excel exports project linked farmer rows onto strict columns',source.includes('schema?enriched.map(r=>bajilStrictFarmerRow(key,r,schema)):enriched'));
+check('print rebuilds farmer-linked tables in the requested order without duplicate columns',source.includes('function bajilAugmentPrintedFarmerTables(content)')&&source.includes("['اسم المزارع','نوع البطاقة','رقم البطاقة'"));
