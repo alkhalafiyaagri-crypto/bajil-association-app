@@ -88,3 +88,12 @@ const farmerLinkedForms=[...source.matchAll(/<form\b[^>]*\bid=["']([^"']+)["'][^
 check('all farmer-linked forms receive the shared profile fields',farmerLinkedForms.length===18);
 
 check('export keeps farmer identity snapshots when a farmer master record is unavailable',source.includes('row.linkedFarmerName')&&source.includes('snapshot[field]'));
+
+check('linked farmer export ordering helper exists',source.includes('function bajilOrderFarmerColumns(columns,rows,key='));
+check('farmer identity fields are ordered before section-specific fields',source.includes("identity=['farmerName','cardType','cardNumber']"));
+check('farmer location fields are ordered after section fields',source.includes("location=['village','isolation','district','governorate','phone']"));
+check('notes are placed after farmer location fields',source.includes("notes=['notes','note','observation','observations','remarks']"));
+check('full Excel workbook enriches and orders linked farmer fields',source.includes('bajilOrderFarmerColumns([...new Set(rows.flatMap(r=>Object.keys(r)))],rows,key)'));
+check('department Excel workbook enriches linked farmer data before export',source.includes('cleanSectionRecord(exportEnrichRow(spec.dataKey,r))'));
+check('CSV export uses the same linked farmer column order',source.includes('bajilOrderFarmerColumns(getSectionExportColumns(key,rows.map(r=>exportEnrichRow(key,r)))'));
+check('printed section tables append farmer identity and location fields',source.includes('function bajilAugmentPrintedFarmerTables(content)')&&source.includes('bajilAugmentPrintedFarmerTables(content);'));
