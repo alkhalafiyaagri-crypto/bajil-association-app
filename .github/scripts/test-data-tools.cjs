@@ -80,6 +80,8 @@ for(const marker of ['bajil-section-custom-fields-v1','customFieldDefinitions','
  check('V1 section custom-field extension marker: '+marker,source.includes(marker));
 }
 
+check('section Excel bilingual headers resolve labels from the exact data section, including linked-farmer schemas',source.includes('bajilStrictFarmerHeader(k,spec.dataKey,spec.departmentUnit?')&&source.includes("animalCount:['عدد الحيوانات','Animal Count']")&&source.includes("medicineName:['اسم الدواء أو اللقاح','Medicine Name']"));
+check('section Excel metadata tracks the actual displayed columns so re-import remains aligned',source.includes('columns:JSON.stringify(outColumns),originalKeys:JSON.stringify(originalKeys)')&&source.includes("ws['!cols']=[...outColumns.map(()=>({wch:18})),{wch:2,hidden:true}]"));
 console.log('All data management regression checks passed.');
 
 
