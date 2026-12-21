@@ -93,7 +93,7 @@ check('linked farmer export ordering helper exists',source.includes('function ba
 check('strict farmer export schema orders identity before section fields and location after',source.includes("columns:['farmerName','cardType','cardNumber',...sectionFields,'village','isolation','district','governorate','phone','notes']"));
 check('strict farmer export schema excludes duplicate identity and metadata fields',source.includes("const reserved=new Set([...Object.values(aliases).flat()"));
 check('notes are the final strict farmer export column',source.includes("'governorate','phone','notes']"));
-check('full workbook projects linked records onto the strict field list',source.includes('bajilStrictFarmerSchema(key,rows)'));
+check('full workbook projects linked records onto the strict field list',source.includes('bajilStrictFarmerSchema(key,rows,allowedFields=null)'));
 check('department workbook projects rows onto the strict field list',source.includes('const outputRow=schema?bajilStrictFarmerRow(spec.dataKey,row,schema):row'));
 check('CSV export uses strict farmer rows and exact headers',source.includes('bajilStrictFarmerRow(key,r,schema)'));
 check('printed tables are rebuilt in the requested order without duplicate columns',source.includes('function bajilAugmentPrintedFarmerTables(content)'));
@@ -104,8 +104,12 @@ check('CSV uses strict linked farmer rows and exact headers',source.includes('sc
 check('Excel exports project linked farmer rows onto strict columns',source.includes('schema?enriched.map(r=>bajilStrictFarmerRow(key,r,schema)):enriched'));
 check('print rebuilds farmer-linked tables in the requested order without duplicate columns',source.includes('function bajilAugmentPrintedFarmerTables(content)')&&source.includes("['اسم المزارع','نوع البطاقة','رقم البطاقة'"));
 
-check('linked farmer headers preserve the exact Arabic field name and include its English equivalent',source.includes("function bajilStrictFarmerHeader(k,key='')")&&source.includes("farmerName:['اسم المزارع','Farmer Name']")&&source.includes("cardNumber:['رقم البطاقة','Card Number']"));
+check('linked farmer headers preserve the exact Arabic field name and include its English equivalent',source.includes("function bajilStrictFarmerHeader(k,key='',fieldLabels=null)")&&source.includes("farmerName:['اسم المزارع','Farmer Name']")&&source.includes("cardNumber:['رقم البطاقة','Card Number']"));
 
 check('export headers show Arabic and English names of the same form field',source.includes("return arabic+' / '+english"));
 check('agricultural services section Excel headers use explicit Arabic and English labels instead of field keys',source.includes("serviceCategory:['تصنيف الخدمة','Service Category']")&&source.includes("stockCode:['رمز الصنف المخزني','Stock Code']")&&source.includes("itemName:['اسم الصنف','Item Name']")&&source.includes("arabic=pair?.[0]||label||'البيان'"));
 check('farmer identity and location headers are bilingual names of the same fields',source.includes("farmerName:['اسم المزارع','Farmer Name']")&&source.includes("cardNumber:['رقم البطاقة','Card Number']"));
+check('farmer-linked export uses only declared section fields in every Excel sheet',source.includes('bajilStrictFarmerSchema(dataKey,rows,columns)')&&source.includes('},section.id)}'));
+check('department sheets preserve their exact Arabic field labels and bilingual headers',source.includes("String(f?.arabic||getSectionExportHeader(section.id,key).split(' / ')[0])+' / '+String(f?.english||exportEnglishFieldName(key))")&&source.includes('fieldMap=new Map(fields.map(f=>[f.key,f]))'));
+check('CSV bilingual headers pass the section key and strict schema columns',source.includes('bajilStrictFarmerSchema(key,enriched,baseColumns)')&&source.includes('bajilStrictFarmerHeader(k,key)'));
+check('Arabic form labels take precedence over technical field keys and English transliteration',source.includes('arabic=label||pair?.[0]||\'البيان\''));
