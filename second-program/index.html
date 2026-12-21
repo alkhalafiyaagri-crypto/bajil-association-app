@@ -2095,37 +2095,30 @@ function exportEnrichRow(key,item){
  return row;
 }
 function styleExportSheet(ws){const range=XLSX.utils.decode_range(ws['!ref']||'A1:A1');const thin={style:'thin',color:{rgb:'A7C9B1'}};for(let R=range.s.r;R<=range.e.r;R++)for(let C=range.s.c;C<=range.e.c;C++){const a=XLSX.utils.encode_cell({r:R,c:C}),cell=ws[a]||(ws[a]={t:'s',v:''}),head=R===range.s.r;cell.s={font:{name:'Arial',sz:head?12:10,bold:head,color:{rgb:head?'FFFFFF':'183526'}},fill:{patternType:'solid',fgColor:{rgb:head?'14532D':(R%2?'FFFFFF':'EAF3FF')}},alignment:{horizontal:'center',vertical:'center',wrapText:true},border:{top:thin,bottom:thin,left:thin,right:thin}}}ws['!rows']=Array.from({length:range.e.r+1},(_,i)=>({hpt:i===0?38:25}));ws['!cols']=Array.from({length:range.e.c+1},()=>({wch:22}));ws['!pageSetup']={orientation:'landscape',fitToWidth:1,fitToHeight:0};ws['!printOptions']={horizontalCentered:true,verticalCentered:false};ws['!margins']={left:.25,right:.25,top:.45,bottom:.45,header:.2,footer:.2}}
-function bajilOrderFarmerColumns(columns,rows,key=''){
- const cols=[...new Set(columns||[])];
- if(key==='farmers'||!((rows||[]).some(r=>r&&(r.farmerId||r.farmerName||r.linkedFarmerName||r.linkedFarmerCardNumber))))return cols;
- const identity=['farmerName','cardType','cardNumber'],location=['village','isolation','district','governorate','phone'],notes=['notes','note','observation','observations','remarks'];
- const take=list=>list.filter(k=>cols.includes(k)),reserved=new Set([...identity,...location,...notes]);
- return [...identity.filter(k=>!cols.includes(k)),...take(identity),...cols.filter(k=>!reserved.has(k)),...take(location),...take(notes)];
+function bajilStrictFarmerSchema(key,rows){
+ const linked=key!=='farmers'&&(rows||[]).some(r=>r&&(r.farmerId||r.memberId||r.farmer_id||r.member_id||r.farmerName||r.linkedFarmerName||r.linkedFarmerCardNumber||r.farmer));
+ if(!linked)return null;
+ const aliases={farmerName:['farmerName','linkedFarmerName','farmer','member'],cardType:['cardType','linkedFarmerCardType'],cardNumber:['cardNumber','linkedFarmerCardNumber'],village:['village','linkedFarmerVillage'],isolation:['isolation','linkedFarmerIsolation'],district:['district','linkedFarmerDistrict'],governorate:['governorate','linkedFarmerGovernorate'],phone:['phone','linkedFarmerPhone'],notes:['notes','note','observation','observations','remarks']};
+ const reserved=new Set([...Object.values(aliases).flat(),'id','farmerId','memberId','farmer_id','member_id','createdAt','updatedAt','_index']);
+ const elements=getSectionExportFormElements(key),formFields=[...new Set(elements.map(e=>e.name).filter(Boolean))],present=[...new Set((rows||[]).flatMap(r=>Object.keys(r||{})))];
+ const sectionFields=(formFields.length?formFields:present).filter(k=>!reserved.has(k)&&!/password|secret|token|salt|hash|credential|^linkedFarmer/i.test(k));
+ return {columns:['farmerName','cardType','cardNumber',...sectionFields,'village','isolation','district','governorate','phone','notes'],aliases,sectionFields};
 }
+function bajilStrictFarmerRow(key,item,schema){
+ const row=exportEnrichRow(key,item),id=row.farmerId||row.memberId||row.farmer_id||row.member_id,name=row.farmerName||row.linkedFarmerName||(typeof row.farmer==='string'?row.farmer:typeof row.member==='string'?row.member:'');
+ const farmer=(db.farmers||[]).find(f=>(id!=null&&String(f.id)===String(id))||(name&&String(f.name||'').trim()===String(name).trim()))||null,out={};
+ for(const k of schema.columns){const aa=schema.aliases[k]||[k];let v='';for(const a of aa)if(row[a]!==undefined&&row[a]!==null&&row[a]!==''){v=row[a];break}if((v===''||v==null)&&farmer)for(const a of aa)if(farmer[a]!==undefined&&farmer[a]!==null&&farmer[a]!==''){v=farmer[a];break}if(k==='farmerName'&&!v)v=name;out[k]=v??''}
+ return out;
+}
+function bajilStrictFarmerHeader(k){const a={farmerName:'اسم المزارع',cardType:'نوع البطاقة',cardNumber:'رقم البطاقة',village:'القرية',isolation:'العزلة',district:'المديرية',governorate:'المحافظة',phone:'رقم الهاتف',notes:'الملاحظات'}[k];return a||getSectionExportHeader('',k)}
+function bajilOrderFarmerColumns(columns,rows,key=''){const s=bajilStrictFarmerSchema(key,rows);return s?s.columns:[...new Set(columns||[])];}
 function bajilAugmentPrintedFarmerTables(content){
- const farmers=Array.isArray(db.farmers)?db.farmers:[];
- const norm=s=>String(s??'').trim().toLowerCase().replace(/\\s+/g,' ');
- content.querySelectorAll('table').forEach(table=>{
-  const head=table.querySelector('thead tr')||table.querySelector('tr');if(!head)return;
-  const headers=Array.from(head.children).map(c=>norm(c.textContent));
-  const farmerCol=headers.findIndex(x=>/اسم المزارع|المزارع|المربي|المستفيد|النحال|المورد|farmer name|farmer/.test(x));
-  const idCol=headers.findIndex(x=>/رقم المزارع|رقم العضوية|كود المزارع|farmer id/.test(x));
-  if(farmerCol<0&&idCol<0)return;
-  const hasIdentity=headers.some(x=>/نوع البطاقة|card type/.test(x))&&headers.some(x=>/رقم البطاقة|card number/.test(x));
-  const hasLocation=['القرية','العزلة','المديرية','المحافظة','رقم الهاتف'].every(label=>headers.some(x=>x.includes(norm(label))));
-  const notesCol=headers.findIndex(x=>/ملاحظات|ملاحظة|notes|remarks|observations/.test(x));
-  const rows=Array.from(table.querySelectorAll('tbody tr'));
-  const addHeader=(label,index)=>{const th=document.createElement('th');th.textContent=label;head.insertBefore(th,head.children[index]||null)};
-  const addCell=(tr,value,index)=>{const td=document.createElement('td');td.textContent=value??'';tr.insertBefore(td,tr.children[index]||null)};
-  if(!hasIdentity)['اسم المزارع','نوع البطاقة','رقم البطاقة'].forEach((label,i)=>addHeader(label,i));
-  const locationIndex=notesCol>=0?notesCol+(hasIdentity?0:3):head.children.length;
-  if(!hasLocation)['القرية','العزلة','المديرية','المحافظة','رقم الهاتف'].forEach((label,i)=>addHeader(label,locationIndex+i));
-  rows.forEach(tr=>{
-   const cells=Array.from(tr.children),offset=hasIdentity?0:3,rawName=farmerCol>=0?cells[farmerCol+offset]?.textContent?.trim():'',rawId=idCol>=0?cells[idCol+offset]?.textContent?.trim():'';
-   const farmer=farmers.find(x=>(rawId&&String(x.id)===rawId)||(rawName&&norm(x.name)===norm(rawName)))||farmers.find(x=>rawName&&norm(rawName).includes(norm(x.name))&&norm(x.name).length>2);
-   if(!hasIdentity)[farmer?.name||rawName||'',farmer?.cardType||'',farmer?.cardNumber||''].forEach((v,i)=>addCell(tr,v,i));
-   if(!hasLocation){const loc=farmer?[farmer.village,farmer.isolation,farmer.district,farmer.governorate,farmer.phone]:['','','','',''];const at=notesCol>=0?notesCol+(hasIdentity?0:3):tr.children.length;loc.forEach((v,i)=>addCell(tr,v,at+i))}
-  });
+ const farmers=Array.isArray(db.farmers)?db.farmers:[],norm=s=>String(s??'').trim().toLowerCase().replace(/\\s+/g,' ');
+ const groups={farmerName:['اسم المزارع','المزارع','المربي','المستفيد','النحال','المورد','farmer name','farmer'],cardType:['نوع البطاقة','card type'],cardNumber:['رقم البطاقة','card number'],village:['القرية','village'],isolation:['العزلة','isolation'],district:['المديرية','district'],governorate:['المحافظة','governorate'],phone:['رقم الهاتف','الهاتف','phone'],notes:['الملاحظات','ملاحظات','ملاحظة','notes','remarks','observations']};
+ content.querySelectorAll('table').forEach(table=>{const head=table.querySelector('thead tr')||table.querySelector('tr');if(!head)return;const hc=Array.from(head.children),labels=hc.map(c=>norm(c.textContent)),find=k=>labels.findIndex(x=>(groups[k]||[]).some(a=>x===norm(a)||x.includes(norm(a)))),fi=find('farmerName'),idi=labels.findIndex(x=>/رقم المزارع|رقم العضوية|كود المزارع|farmer id/.test(x));if(fi<0&&idi<0)return;
+ const keys=['farmerName','cardType','cardNumber'],loc=['village','isolation','district','governorate','phone'],known=new Set(Object.values(groups).flat().map(norm)),section=labels.map((x,i)=>({x,i})).filter(z=>!known.has(z.x)&&!/رقم المزارع|رقم العضوية|كود المزارع|farmer id|^id$|created|updated|^_/.test(z.x)),ni=find('notes'),trs=Array.from(table.querySelectorAll('tbody tr'));
+ head.replaceChildren(...['اسم المزارع','نوع البطاقة','رقم البطاقة',...section.map(z=>hc[z.i].textContent.trim()),'القرية','العزلة','المديرية','المحافظة','رقم الهاتف',ni>=0?hc[ni].textContent.trim():'الملاحظات'].map(x=>{const th=document.createElement('th');th.textContent=x;return th}));
+ trs.forEach(tr=>{const c=Array.from(tr.children),at=i=>i>=0?c[i]?.textContent?.trim()||'':'',name=at(fi),id=at(idi),f=farmers.find(x=>(id&&String(x.id)===id)||(name&&norm(x.name)===norm(name)));const vals=[f?.name||name,f?.cardType||'',f?.cardNumber||'',...section.map(z=>at(z.i)),f?.village||'',f?.isolation||'',f?.district||'',f?.governorate||'',f?.phone||'',at(ni)];tr.replaceChildren(...vals.map(v=>{const td=document.createElement('td');td.textContent=v;return td}))});
  });
 }
 function exportRowsXLSX(rows,name,key=''){
