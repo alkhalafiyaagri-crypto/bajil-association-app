@@ -2057,7 +2057,7 @@ function cropReport(){let type=$('reportCrop').value,season=$('reportSeason').va
 function downloadCSV(rows,name,key=''){
  if(!rows||!rows.length)return alert('لا توجد بيانات للتصدير');
  const enriched=rows.map(r=>exportEnrichRow(key,r)),schema=bajilStrictFarmerSchema(key,enriched),columns=schema?schema.columns:getSectionExportColumns(key,enriched),output=schema?enriched.map(r=>bajilStrictFarmerRow(key,r,schema)):enriched;
- const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"',header=k=>schema?bajilStrictFarmerHeader(k):getSectionExportHeader(key,k);
+ const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"',header=k=>schema?bajilStrictFarmerHeader(k,key):getSectionExportHeader(key,k);
  const text='\\uFEFF'+[columns.map(k=>cell(header(k))).join(','),...output.map(r=>columns.map(k=>cell(r[k])).join(','))].join('\\r\\n');
  const blob=new Blob([text],{type:'text/csv;charset=utf-8'}),link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=name+'_'+today()+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 }
@@ -2109,7 +2109,7 @@ function bajilStrictFarmerRow(key,item,schema){
  for(const k of schema.columns){const aa=schema.aliases[k]||[k];let v='';for(const a of aa)if(row[a]!==undefined&&row[a]!==null&&row[a]!==''){v=row[a];break}if((v===''||v==null)&&farmer)for(const a of aa)if(farmer[a]!==undefined&&farmer[a]!==null&&farmer[a]!==''){v=farmer[a];break}if(k==='farmerName'&&!v)v=name;out[k]=v??''}
  return out;
 }
-function bajilStrictFarmerHeader(k){const names={farmerName:['اسم المزارع','Farmer Name'],cardType:['نوع البطاقة','Card Type'],cardNumber:['رقم البطاقة','Card Number'],village:['القرية','Village'],isolation:['العزلة','Isolation'],district:['المديرية','District'],governorate:['المحافظة','Governorate'],phone:['رقم الهاتف','Phone'],notes:['الملاحظات','Notes']};const pair=names[k];return pair?pair[0]+' / '+pair[1]:getSectionExportHeader('',k)}
+function bajilStrictFarmerHeader(k,key=''){const names={farmerName:['اسم المزارع','Farmer Name'],cardType:['نوع البطاقة','Card Type'],cardNumber:['رقم البطاقة','Card Number'],village:['القرية','Village'],isolation:['العزلة','Isolation'],district:['المديرية','District'],governorate:['المحافظة','Governorate'],phone:['رقم الهاتف','Phone'],notes:['الملاحظات','Notes']};const pair=names[k];if(pair)return pair[0]+' / '+pair[1];return getSectionExportHeader(key,k)}
 function bajilOrderFarmerColumns(columns,rows,key=''){const s=bajilStrictFarmerSchema(key,rows);return s?s.columns:[...new Set(columns||[])];}
 function bajilAugmentPrintedFarmerTables(content){
  const farmers=Array.isArray(db.farmers)?db.farmers:[],norm=s=>String(s??'').trim().toLowerCase().replace(/\\s+/g,' ');
@@ -2145,10 +2145,18 @@ function exportExcel(){
   const labels={farmers:'المزارعون',crops:'المحاصيل',contracts:'الزراعة التعاقدية',loans:'القروض',agServices:'مركز الخدمات الزراعية',inventory:'المخزون',finance:'الحسابات',movements:'حركات المخزون',livestock:'الثروة الحيوانية',followup:'المتابعة',cashOps:'الصندوق',journal:'دفتر اليومية',adminMembers:'الهيئة الإدارية والوحدات',vetRecords:'العيادة البيطرية',milkDeliveries:'توريد الألبان',milkSales:'تسويق الألبان',poultryPurchases:'شراء الدواجن',poultrySales:'بيع الدواجن',beeHives:'مناحل النحل',beeOperations:'عمليات النحل',seedBankMoves:'بنك البذور',dieselMoves:'الديزل',mechOps:'الميكنة',agConsultations:'الاستشارات',incentives:'الحوافز',auditLog:'سجل الرقابة',fileLibrary:'فهرس الملفات',marketingOps:'التسويق',communityInitiatives:'المبادرات المجتمعية',finDirectorOrders:'المدير المالي',finAccountantEntries:'المحاسب المالي'};
   const priority=['farmers','crops','contracts','loans','agServices','inventory','finance','movements','livestock','followup','cashOps','journal','adminMembers','vetRecords','milkDeliveries','milkSales','poultryPurchases','poultrySales','beeHives','beeOperations','seedBankMoves','dieselMoves','mechOps','agConsultations','incentives','auditLog','fileLibrary','marketingOps','communityInitiatives','finDirectorOrders','finAccountantEntries'];
   const keys=[...priority.filter(k=>Array.isArray(db[k])),...Object.keys(db).filter(k=>Array.isArray(db[k])&&!priority.includes(k)&&k!=='users')],wb=XLSX.utils.book_new(),usedNames=new Set();
-  const addSheet=(name,columns,rows,headerFor,dataKey='')=>{if(!columns.length)return;const schema=bajilStrictFarmerSchema(dataKey,rows),outRows=schema?rows.map(r=>bajilStrictFarmerRow(dataKey,r,schema)):rows,outColumns=schema?schema.columns:columns,data=[outColumns.map(k=>schema?bajilStrictFarmerHeader(k):headerFor(k)),...outRows.map(r=>outColumns.map(k=>r?.[k]??''))],ws=XLSX.utils.aoa_to_sheet(data);styleExportSheet(ws);let base=String(name||'قسم').replace(/[\\/?*\\[\\]:]/g,' ').trim().slice(0,31)||'قسم',sheet=base,n=2;while(usedNames.has(sheet)){const suffix=' '+n++;sheet=base.slice(0,31-suffix.length)+suffix}usedNames.add(sheet);XLSX.utils.book_append_sheet(wb,ws,sheet)};
-  for(const key of keys){const rows=Array.isArray(db[key])?db[key]:[],columns=getSectionExportColumns(key,rows);addSheet(labels[key]||key,columns,rows,k=>getSectionExportHeader(key,k),key)}
+  const addSheet=(name,columns,rows,headerFor,dataKey='')=>{
+   if(!columns.length)return;
+   const schema=bajilStrictFarmerSchema(dataKey,rows),outRows=schema?rows.map(r=>bajilStrictFarmerRow(dataKey,r,schema)):rows,outColumns=schema?schema.columns:columns;
+   const data=[outColumns.map(k=>schema?bajilStrictFarmerHeader(k,dataKey):headerFor(k)),...outRows.map(r=>outColumns.map(k=>r?.[k]??''))];
+   const ws=XLSX.utils.aoa_to_sheet(data);styleExportSheet(ws);
+   let base=String(name||'قسم').replace(/[\\/?*\\[\\]:]/g,' ').trim().slice(0,31)||'قسم',sheet=base,n=2;
+   while(usedNames.has(sheet)){const suffix=' '+n++;sheet=base.slice(0,31-suffix.length)+suffix}
+   usedNames.add(sheet);XLSX.utils.book_append_sheet(wb,ws,sheet);
+  };
+  for(const key of keys){const rows=Array.isArray(db[key])?db[key].map(item=>exportEnrichRow(key,item)):[],columns=getSectionExportColumns(key,rows);addSheet(labels[key]||key,columns,rows,k=>getSectionExportHeader(key,k),key)}
   const departmentSheets=typeof window.getBajilDepartmentExportData==='function'?window.getBajilDepartmentExportData():[];
-  for(const section of departmentSheets){const fields=section.fields||[],columns=fields.map(f=>f.key).filter(k=>k&&!/password|secret|token|salt|hash|credential/i.test(k));const fieldMap=new Map(fields.map(f=>[f.key,f]));addSheet(section.name,columns,section.rows||[],key=>{const f=fieldMap.get(key);return String(f?.arabic||('البيان '+key))+' / '+String(f?.english||exportEnglishFieldName(key))})}
+  for(const section of departmentSheets){const fields=section.fields||[],columns=fields.map(f=>f.key).filter(k=>k&&!/password|secret|token|salt|hash|credential/i.test(k)),fieldMap=new Map(fields.map(f=>[f.key,f]));addSheet(section.name,columns,section.rows||[],key=>{const f=fieldMap.get(key);return String(f?.arabic||('البيان '+key))+' / '+String(f?.english||exportEnglishFieldName(key))})}
   if(!wb.SheetNames.length)throw Error('لا توجد أقسام تحتوي حقولاً قابلة للتصدير');
   XLSX.writeFile(wb,'بيانات_جمعية_الخلفية_'+today()+'.xlsx',{bookType:'xlsx',compression:true});
  }catch(err){alert('تعذر تصدير ملف Excel: '+err.message)}
