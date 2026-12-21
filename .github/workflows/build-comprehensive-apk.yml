@@ -707,3 +707,5 @@ jobs:
 # Validate the corrected current Excel export regression assertions.
 
 # Rebuild after exact per-ledger title mapping, A4 landscape printing, and print-control hiding.
+
+# Re-run after aligning the legacy individual-print assertion with landscape output.
