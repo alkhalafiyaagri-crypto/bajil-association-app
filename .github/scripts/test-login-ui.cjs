@@ -278,7 +278,7 @@ async function seedPreviouslyConfiguredAdmin(page){
   if(nativeInvoicePrint.nativeCalls!==1||!nativeInvoicePrint.visible)throw new Error('Android invoice print did not route to the native print bridge: '+JSON.stringify(nativeInvoicePrint));
   console.log('PASS: invoice print action routes to Android native PrintManager when running in the APK');
   await page.locator('[data-tab="agServices"]').click();
-  await page.evaluate(()=>{document.querySelectorAll('#app .panel').forEach(panel=>panel.classList.remove('active'));document.querySelector('#agServices')?.classList.add('active')});
+  await page.evaluate(()=>{const app=document.querySelector('#app');if(app)app.style.display='block';document.querySelectorAll('#app .panel').forEach(panel=>panel.classList.remove('active'));document.querySelector('#agServices')?.classList.add('active')});
   await page.locator('#printAppButton').click();
   await page.waitForFunction(()=>window.__printCalls===1,undefined,{timeout:2500});
   const printCalls=await page.evaluate(()=>window.__printCalls);
