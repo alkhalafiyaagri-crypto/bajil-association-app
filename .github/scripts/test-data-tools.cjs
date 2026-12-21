@@ -70,5 +70,10 @@ check('V40 empty audit/file-library sheets retain explicit stable schemas',sourc
 check('V39 invoice and report printing always strips display cards',source.includes('Always remove dashboard/statistic display cards')&&source.includes('.summary-card,.metric-card,.display-card,[data-print-exclude]'));
 check('V39 section print CSS hides dashboard display cards',source.includes('.dashboard-kpis,.dashboard-card,.stat-card,.summary-card,.metric-card,.display-card,[data-print-exclude]{display:none!important}'));
 check('V40 all direct print routes have a global card exclusion stylesheet',source.includes('id="bajil-universal-print-card-exclusion"')&&source.includes('@media print{.kpis,.kpi,.dashboard-kpis,.dashboard-card,.stat-card,.summary-card,.metric-card,.display-card,[data-print-exclude]{display:none!important;visibility:hidden!important}}'));
+
+for(const marker of ['bajil-section-custom-fields-v1','customFieldDefinitions','data-new-label','data-new-type','data-new-options','data-add-custom','data-custom-fields-grid','bajil-custom-field','window.addEventListener(\'bajil:units-ready\',start)','Object.fromEntries(new FormData(e.target))']){
+ check('V1 section custom-field extension marker: '+marker,source.includes(marker));
+}
+
 console.log('All data management regression checks passed.');
 
