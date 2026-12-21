@@ -86,3 +86,5 @@ check('farmer identity fields are synchronized before form submission',farmerPro
 check('farmer profile updates on selection changes',farmerProfileSource.includes("select.addEventListener('change',sync)"));
 const farmerLinkedForms=[...source.matchAll(/<form\\b[^>]*\\bid=["']([^"']+)["'][^>]*>([\\s\\S]*?)<\\/form>/gi)].filter(m=>/class=["'][^"']*farmerOpts/.test(m[2]));
 check('all farmer-linked forms receive the shared profile fields',farmerLinkedForms.length===18);
+
+check('export keeps farmer identity snapshots when a farmer master record is unavailable',source.includes('row.linkedFarmerName')&&source.includes('snapshot[field]'));
