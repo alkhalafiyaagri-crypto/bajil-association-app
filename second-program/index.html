@@ -1953,7 +1953,8 @@ function printAssociationSection(){
    cell.style.setProperty('box-sizing','border-box','important');
   });
  });
- bajilAugmentPrintedFarmerTables(content);\n root.appendChild(content);document.body.appendChild(root);
+ bajilAugmentPrintedFarmerTables(content);
+ root.appendChild(content);document.body.appendChild(root);
  // Apply inline isolation only while the browser is actually printing; mocked print calls must not hide the live app.
  const hiddenBodyChildren=Array.from(document.body.children).filter(el=>el!==root).map(el=>({el,style:el.getAttribute('style')}));
  let printIsolationActive=false;
