@@ -703,3 +703,5 @@ jobs:
 # Re-run full APK and Chromium tests after updating expected vivid-green body background.
 
 # Rebuild after correcting the bilingual Excel header regression test marker.
+
+# Validate the corrected current Excel export regression assertions.
