@@ -5299,6 +5299,57 @@ body{
 })();
 </script>
 
+
+<script id="bajil-section-custom-fields-v1">
+(function(){
+ 'use strict';
+ const excluded=new Set(['associationLoginForm','initialAdminForm','setupAdminForm','credentialsForm','mainLoginPasswordForm']);
+ const safeName=s=>String(s||'').trim().toLowerCase().replace(/[^a-z0-9_\u0600-\u06ff]+/g,'_').replace(/^_+|_+$/g,'').slice(0,40);
+ function defs(){db.customFieldDefinitions=db.customFieldDefinitions&&typeof db.customFieldDefinitions==='object'?db.customFieldDefinitions:{};return db.customFieldDefinitions}
+ function escText(s){return typeof esc==='function'?esc(s):String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ function renderField(form,def){
+  const wrap=document.createElement('div');wrap.className='field bajil-custom-field';
+  const label=document.createElement('label');label.textContent=def.label;wrap.appendChild(label);
+  let el;
+  if(def.type==='textarea'){el=document.createElement('textarea');el.rows=2}
+  else if(def.type==='select'){el=document.createElement('select');(def.options||[]).forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;el.appendChild(o)})}
+  else{el=document.createElement('input');el.type=['number','date'].includes(def.type)?def.type:'text';if(el.type==='number')el.step='any'}
+  el.name=def.name;el.dataset.customField='1';el.autocomplete='off';wrap.appendChild(el);return wrap;
+ }
+ function attach(form){
+  if(!form||form.dataset.bajilCustomFields==='1'||excluded.has(form.id))return;
+  const panel=form.closest('.panel');if(!panel)return;
+  form.dataset.bajilCustomFields='1';
+  const section=panel.id||form.id,storeKey=form.id||section;
+  const box=document.createElement('div');box.className='formbox bajil-custom-fields-box';
+  box.innerHTML='<details><summary style="cursor:pointer;font-weight:bold;color:#14532d">حقول إضافية للقسم (يمكن تخصيصها وحفظها)</summary><div class="bajil-custom-builder" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px;margin-top:9px"><div class="field"><label>اسم الحقل الجديد</label><input type="text" data-new-label maxlength="45" placeholder="مثال: رقم الموقع"></div><div class="field"><label>نوع الحقل</label><select data-new-type><option value="text">نص</option><option value="number">رقم</option><option value="date">تاريخ</option><option value="select">قائمة خيارات</option><option value="textarea">ملاحظات طويلة</option></select></div><div class="field" data-options-wrap hidden><label>خيارات القائمة (افصل بينها بفاصلة)</label><input type="text" data-new-options placeholder="خيار 1، خيار 2"></div><div style="display:flex;align-items:end"><button type="button" data-add-custom>إضافة الحقل</button></div></div><div data-custom-fields-grid class="grid" style="margin-top:9px"></div><small style="display:block;color:#53665a;margin-top:6px">تُحفظ الحقول الجديدة مع سجلات هذا النموذج وتظهر ضمن بيانات التصدير، ولا تغيّر حقول الدخول أو الحسابات الحالية.</small></details>';
+  const anchor=form.querySelector('.buttons')||form.querySelector('button[type="submit"]')||form.lastElementChild;
+  if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(box,anchor);else form.appendChild(box);
+  const grid=box.querySelector('[data-custom-fields-grid]'),type=box.querySelector('[data-new-type]'),optionsWrap=box.querySelector('[data-options-wrap]');
+  type.addEventListener('change',()=>optionsWrap.hidden=type.value!=='select');
+  function refresh(){
+   grid.replaceChildren();
+   (defs()[storeKey]||[]).forEach(d=>grid.appendChild(renderField(form,d)));
+  }
+  box.querySelector('[data-add-custom]').addEventListener('click',()=>{
+   const input=box.querySelector('[data-new-label]'),label=input.value.trim(),kind=type.value;
+   if(!label){alert('اكتب اسم الحقل أولاً');input.focus();return}
+   const key=safeName(label);if(!key){alert('اسم الحقل غير صالح');return}
+   const list=defs()[storeKey]||(defs()[storeKey]=[]);
+   if(list.some(x=>x.name==='custom_'+key||x.label===label)){alert('هذا الحقل موجود بالفعل في هذا النموذج');return}
+   const options=(box.querySelector('[data-new-options]').value||'').split(/[،,]/).map(x=>x.trim()).filter(Boolean).slice(0,30);
+   if(kind==='select'&&!options.length){alert('أدخل خيارين أو أكثر للقائمة');return}
+   list.push({name:'custom_'+key,label,type:kind,options});
+   save();refresh();input.value='';box.querySelector('[data-new-options]').value='';
+  });
+  refresh();
+ }
+ function start(){document.querySelectorAll('#app .panel form').forEach(attach)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+ window.addEventListener('bajil:units-ready',start);
+})();
+</script>
+
 </body></html>
 
 <style id="bajil-restore-previous-logo-size">
