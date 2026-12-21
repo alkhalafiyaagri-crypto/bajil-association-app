@@ -5013,7 +5013,7 @@ function exportSectionWorkbook(id){
    const originalKeys=[...new Set(rows.flatMap(r=>Object.keys(r||{})))].filter(k=>!/password|secret|token|salt|hash|credential/i.test(k));
    const sheetName=('S'+(i+1)+'_'+spec.dataKey.replace(/[^A-Za-z0-9_]/g,'_')).slice(0,31);
    const header=columns.map(k=>spec.departmentUnit?(spec.unit.fields.find(f=>f[0]===k)?.[1]||k):getSectionExportHeader(spec.dataKey,k));
-   const schema=bajilStrictFarmerSchema(spec.dataKey,rows),outColumns=schema?schema.columns:columns,outHeader=outColumns.map(k=>schema?bajilStrictFarmerHeader(k):(spec.departmentUnit?(spec.unit.fields.find(f=>f[0]===k)?.[1]||k):getSectionExportHeader(spec.dataKey,k))),data=[outHeader.concat(['_BAJIL_RECORD_JSON'])];
+   const schema=bajilStrictFarmerSchema(spec.dataKey,rows),outColumns=schema?schema.columns:columns,outHeader=outColumns.map(k=>schema?bajilStrictFarmerHeader(k,spec.dataKey,spec.departmentUnit?Object.fromEntries(spec.unit.fields.map(f=>[f[0],{arabic:f[1],english:f[2]}])):null):(spec.departmentUnit?(spec.unit.fields.find(f=>f[0]===k)?.[1]||k):getSectionExportHeader(spec.dataKey,k))),data=[outHeader.concat(['_BAJIL_RECORD_JSON'])];
    rows.forEach(row=>{
     const json=JSON.stringify(row);
     if(json.length>32000)throw Error('يوجد سجل كبير جداً لا يمكن حفظه بأمان في خلية Excel ضمن '+sectionSheetLabel(spec.dataKey,spec.unit));
