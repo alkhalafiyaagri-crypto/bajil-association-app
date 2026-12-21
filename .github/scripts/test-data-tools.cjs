@@ -104,7 +104,6 @@ check('CSV uses strict linked farmer rows and exact headers',source.includes('sc
 check('Excel exports project linked farmer rows onto strict columns',source.includes('schema?enriched.map(r=>bajilStrictFarmerRow(key,r,schema)):enriched'));
 check('print rebuilds farmer-linked tables in the requested order without duplicate columns',source.includes('function bajilAugmentPrintedFarmerTables(content)')&&source.includes("['اسم المزارع','نوع البطاقة','رقم البطاقة'"));
 
-check('export column names match the exact Arabic form field labels without English suffixes',source.includes("return label||pair?.[0]||String(field)"));
 check('farmer-linked export headers use exact Arabic field names only',source.includes("function bajilStrictFarmerHeader(k){return ({farmerName:'اسم المزارع'"));
 
 check('export headers show Arabic and English names of the same form field',source.includes("return arabic+' / '+english"));
