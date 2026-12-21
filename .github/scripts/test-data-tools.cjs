@@ -106,4 +106,6 @@ check('print rebuilds farmer-linked tables in the requested order without duplic
 
 check('export column names match the exact Arabic form field labels without English suffixes',source.includes("return label||pair?.[0]||String(field)"));
 check('farmer-linked export headers use exact Arabic field names only',source.includes("function bajilStrictFarmerHeader(k){return ({farmerName:'اسم المزارع'"));
-check('export header does not append bilingual slash labels',!source.includes("return arabic+' / '+english"));
+
+check('export headers show Arabic and English names of the same form field',source.includes("return arabic+' / '+english"));
+check('farmer identity and location headers are bilingual names of the same fields',source.includes("farmerName:['اسم المزارع','Farmer Name']")&&source.includes("cardNumber:['رقم البطاقة','Card Number']"));
