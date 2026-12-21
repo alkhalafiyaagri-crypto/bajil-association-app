@@ -2056,11 +2056,10 @@ function deleteUser(u){if(!currentUser||currentUser.role!=='admin')return alert(
 function cropReport(){let type=$('reportCrop').value,season=$('reportSeason').value,a=db.crops.filter(x=>(!type||x.type===type)&&(!season||x.season===season));let area=a.reduce((s,x)=>s+(+x.area||0),0),seed=a.reduce((s,x)=>s+(+x.seed||0),0),yieldKg=a.reduce((s,x)=>s+(+x.yield||0),0);$('cropReportOut').innerHTML=`<p>عدد سجلات الزراعة: <b>${a.length}</b> | إجمالي المساحة: <b>${area.toFixed(2)} هكتار</b> | إجمالي البذور: <b>${seed.toLocaleString('en-US')} كجم</b> | إجمالي الإنتاج: <b>${yieldKg.toLocaleString('en-US')} كجم</b></p>`;window.reportRows=a}
 function downloadCSV(rows,name,key=''){
  if(!rows||!rows.length)return alert('لا توجد بيانات للتصدير');
- const identityColumns=key==='farmers'?farmerExportFields.filter(k=>k!=='farmerName'):farmerExportFields;
- const keys=[...new Set([...identityColumns,...rows.flatMap(x=>Object.keys(x||{}))])].filter(k=>k!=='password'&&(key!=='farmers'||k!=='farmerName'));
- const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
- const csv='\uFEFF'+[keys.map(k=>cell(exportHeader(k))).join(','),...rows.map(r=>keys.map(k=>cell(r[k])).join(','))].join('\r\n');
- const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'_'+today()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ const enriched=rows.map(r=>exportEnrichRow(key,r)),schema=bajilStrictFarmerSchema(key,enriched),columns=schema?schema.columns:getSectionExportColumns(key,enriched),output=schema?enriched.map(r=>bajilStrictFarmerRow(key,r,schema)):enriched;
+ const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"',header=k=>schema?bajilStrictFarmerHeader(k):getSectionExportHeader(key,k);
+ const text='\\uFEFF'+[columns.map(k=>cell(header(k))).join(','),...output.map(r=>columns.map(k=>cell(r[k])).join(','))].join('\\r\\n');
+ const blob=new Blob([text],{type:'text/csv;charset=utf-8'}),link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=name+'_'+today()+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 }
 function exportCropReport(){cropReport();const rows=window.reportRows||[];if(window.XLSX)exportRowsXLSX(rows,'تقرير المحاصيل');else downloadCSV(rows,'تقرير المحاصيل')}
 function backupChecksum(text){let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0')}
@@ -2127,7 +2126,7 @@ function exportRowsXLSX(rows,name,key=''){
  const enriched=rows.map(r=>exportEnrichRow(key,r));
  const identityColumns=key==='farmers'?farmerExportFields.filter(k=>k!=='farmerName'):farmerExportFields;
  const keys=bajilOrderFarmerColumns([...new Set([...identityColumns,...enriched.flatMap(x=>Object.keys(x||{}))])].filter(k=>k!=='password'&&(key!=='farmers'||k!=='farmerName')),enriched,key);
- const data=[keys.map(exportHeader),...enriched.map(r=>keys.map(k=>r?.[k]??''))];
+ const schema=bajilStrictFarmerSchema(key,enriched),columns=schema?schema.columns:keys,output=schema?enriched.map(r=>bajilStrictFarmerRow(key,r,schema)):enriched;const data=[columns.map(k=>schema?bajilStrictFarmerHeader(k):exportHeader(k)),...output.map(r=>columns.map(k=>r?.[k]??''))];
  const ws=XLSX.utils.aoa_to_sheet(data),wb=XLSX.utils.book_new();styleExportSheet(ws);
  XLSX.utils.book_append_sheet(wb,ws,name.slice(0,31));XLSX.writeFile(wb,name+'_'+today()+'.xlsx',{bookType:'xlsx',compression:true});
 }
@@ -2146,7 +2145,7 @@ function exportExcel(){
   const labels={farmers:'المزارعون',crops:'المحاصيل',contracts:'الزراعة التعاقدية',loans:'القروض',agServices:'مركز الخدمات الزراعية',inventory:'المخزون',finance:'الحسابات',movements:'حركات المخزون',livestock:'الثروة الحيوانية',followup:'المتابعة',cashOps:'الصندوق',journal:'دفتر اليومية',adminMembers:'الهيئة الإدارية والوحدات',vetRecords:'العيادة البيطرية',milkDeliveries:'توريد الألبان',milkSales:'تسويق الألبان',poultryPurchases:'شراء الدواجن',poultrySales:'بيع الدواجن',beeHives:'مناحل النحل',beeOperations:'عمليات النحل',seedBankMoves:'بنك البذور',dieselMoves:'الديزل',mechOps:'الميكنة',agConsultations:'الاستشارات',incentives:'الحوافز',auditLog:'سجل الرقابة',fileLibrary:'فهرس الملفات',marketingOps:'التسويق',communityInitiatives:'المبادرات المجتمعية',finDirectorOrders:'المدير المالي',finAccountantEntries:'المحاسب المالي'};
   const priority=['farmers','crops','contracts','loans','agServices','inventory','finance','movements','livestock','followup','cashOps','journal','adminMembers','vetRecords','milkDeliveries','milkSales','poultryPurchases','poultrySales','beeHives','beeOperations','seedBankMoves','dieselMoves','mechOps','agConsultations','incentives','auditLog','fileLibrary','marketingOps','communityInitiatives','finDirectorOrders','finAccountantEntries'];
   const keys=[...priority.filter(k=>Array.isArray(db[k])),...Object.keys(db).filter(k=>Array.isArray(db[k])&&!priority.includes(k)&&k!=='users')],wb=XLSX.utils.book_new(),usedNames=new Set();
-  const addSheet=(name,columns,rows,headerFor)=>{if(!columns.length)return;const data=[columns.map(headerFor),...rows.map(r=>columns.map(k=>r?.[k]??''))],ws=XLSX.utils.aoa_to_sheet(data);styleExportSheet(ws);let base=String(name||'قسم').replace(/[\\/?*\\[\\]:]/g,' ').trim().slice(0,31)||'قسم',sheet=base,n=2;while(usedNames.has(sheet)){const suffix=' '+n++;sheet=base.slice(0,31-suffix.length)+suffix}usedNames.add(sheet);XLSX.utils.book_append_sheet(wb,ws,sheet)};
+  const addSheet=(name,columns,rows,headerFor)=>{if(!columns.length)return;const schema=bajilStrictFarmerSchema(key,rows),outRows=schema?rows.map(r=>bajilStrictFarmerRow(key,r,schema)):rows,outColumns=schema?schema.columns:columns,data=[outColumns.map(k=>schema?bajilStrictFarmerHeader(k):headerFor(k)),...outRows.map(r=>outColumns.map(k=>r?.[k]??''))],ws=XLSX.utils.aoa_to_sheet(data);styleExportSheet(ws);let base=String(name||'قسم').replace(/[\\/?*\\[\\]:]/g,' ').trim().slice(0,31)||'قسم',sheet=base,n=2;while(usedNames.has(sheet)){const suffix=' '+n++;sheet=base.slice(0,31-suffix.length)+suffix}usedNames.add(sheet);XLSX.utils.book_append_sheet(wb,ws,sheet)};
   for(const key of keys){const rows=Array.isArray(db[key])?db[key]:[],columns=getSectionExportColumns(key,rows);addSheet(labels[key]||key,columns,rows,k=>getSectionExportHeader(key,k))}
   const departmentSheets=typeof window.getBajilDepartmentExportData==='function'?window.getBajilDepartmentExportData():[];
   for(const section of departmentSheets){const fields=section.fields||[],columns=fields.map(f=>f.key).filter(k=>k&&!/password|secret|token|salt|hash|credential/i.test(k));const fieldMap=new Map(fields.map(f=>[f.key,f]));addSheet(section.name,columns,section.rows||[],key=>{const f=fieldMap.get(key);return String(f?.arabic||('البيان '+key))+' / '+String(f?.english||exportEnglishFieldName(key))})}
@@ -4972,11 +4971,11 @@ function exportSectionWorkbook(id){
    const originalKeys=[...new Set(rows.flatMap(r=>Object.keys(r||{})))].filter(k=>!/password|secret|token|salt|hash|credential/i.test(k));
    const sheetName=('S'+(i+1)+'_'+spec.dataKey.replace(/[^A-Za-z0-9_]/g,'_')).slice(0,31);
    const header=columns.map(k=>spec.departmentUnit?(spec.unit.fields.find(f=>f[0]===k)?.[1]||k):getSectionExportHeader(spec.dataKey,k));
-   const data=[header.concat(['_BAJIL_RECORD_JSON'])];
+   const schema=bajilStrictFarmerSchema(spec.dataKey,rows),outColumns=schema?schema.columns:columns,outHeader=outColumns.map(k=>schema?bajilStrictFarmerHeader(k):(spec.departmentUnit?(spec.unit.fields.find(f=>f[0]===k)?.[1]||k):getSectionExportHeader(spec.dataKey,k))),data=[outHeader.concat(['_BAJIL_RECORD_JSON'])];
    rows.forEach(row=>{
     const json=JSON.stringify(row);
     if(json.length>32000)throw Error('يوجد سجل كبير جداً لا يمكن حفظه بأمان في خلية Excel ضمن '+sectionSheetLabel(spec.dataKey,spec.unit));
-    data.push(columns.map(k=>sectionCellValue(row[k])).concat([json]));
+    const outputRow=schema?bajilStrictFarmerRow(spec.dataKey,row,schema):row;data.push(outColumns.map(k=>sectionCellValue(outputRow[k])).concat([json]));
    });
    const ws=XLSX.utils.aoa_to_sheet(data);if(typeof styleExportSheet==='function')styleExportSheet(ws);
    ws['!cols']=[...columns.map(()=>({wch:18})),{wch:2,hidden:true}];
