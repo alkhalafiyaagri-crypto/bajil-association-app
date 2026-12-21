@@ -705,3 +705,5 @@ jobs:
 # Rebuild after correcting the bilingual Excel header regression test marker.
 
 # Validate the corrected current Excel export regression assertions.
+
+# Rebuild after exact per-ledger title mapping, A4 landscape printing, and print-control hiding.
