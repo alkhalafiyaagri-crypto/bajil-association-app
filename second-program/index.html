@@ -2078,17 +2078,18 @@ const farmerExportFields=['farmerName','cardType','cardNumber','village','isolat
 function exportHeader(key){const p=exportFieldLabels[key];return p?p[0]+' '+p[1]:'البيان '+String(key)}
 function exportEnrichRow(key,item){
  const row={...(item&&typeof item==='object'?item:{})};delete row.password;
+ const snapshot={name:row.linkedFarmerName,cardType:row.linkedFarmerCardType,cardNumber:row.linkedFarmerCardNumber,village:row.linkedFarmerVillage,isolation:row.linkedFarmerIsolation,district:row.linkedFarmerDistrict,governorate:row.linkedFarmerGovernorate,phone:row.linkedFarmerPhone};
  const farmerId=key==='farmers'?(row.id||row.farmerId):(row.farmerId||row.memberId||row.farmer_id||row.member_id);
  let farmer=(db.farmers||[]).find(f=>farmerId!=null&&String(f.id)===String(farmerId));
- const possibleName=row.farmerName||(typeof row.farmer==='string'?row.farmer:'')||(typeof row.member==='string'?row.member:'');
+ const possibleName=row.farmerName||snapshot.name||(typeof row.farmer==='string'?row.farmer:'')||(typeof row.member==='string'?row.member:'');
  if(!farmer&&possibleName)farmer=(db.farmers||[]).find(f=>String(f.id)===String(possibleName))||(db.farmers||[]).find(f=>String(f.name||'').trim()===String(possibleName).trim());
  if(key==='farmers'){row.farmerId=row.farmerId||row.id;delete row.farmerName;farmer=farmer||row}
  if(farmer){
-  if(key!=='farmers'){row.farmerId=row.farmerId||farmer.id;row.farmerName=row.farmerName||farmer.name}
-  for(const field of ['cardType','cardNumber','village','isolation','district','governorate','phone'])row[field]=row[field]||farmer[field]||'';
+  if(key!=='farmers'){row.farmerId=row.farmerId||farmer.id;row.farmerName=row.farmerName||farmer.name||snapshot.name||''}
+  for(const field of ['cardType','cardNumber','village','isolation','district','governorate','phone'])row[field]=row[field]||farmer[field]||snapshot[field]||'';
  }else{
   row.farmerName=row.farmerName||possibleName||'';
-  for(const field of ['cardType','cardNumber','village','isolation','district','governorate','phone'])row[field]=row[field]||'';
+  for(const field of ['cardType','cardNumber','village','isolation','district','governorate','phone'])row[field]=row[field]||snapshot[field]||'';
  }
  return row;
 }
@@ -5347,6 +5348,69 @@ body{
  function start(){document.querySelectorAll('#app .panel form').forEach(attach)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
  window.addEventListener('bajil:units-ready',start);
+})();
+</script>
+
+
+<style id="bajil-linked-farmer-profile-style-v1">
+.bajil-linked-farmer-profile{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:7px;margin:5px 0 10px;padding:10px;border:2px solid #27834b;border-radius:9px;background:#f3fbf5}
+.bajil-linked-farmer-profile .profile-title{grid-column:1/-1;font-weight:900;color:#14532d;font-size:13px}
+.bajil-linked-farmer-profile .profile-item{min-width:0;padding:6px 8px;border:1px solid #c4dfcc;border-radius:6px;background:#fff}
+.bajil-linked-farmer-profile .profile-label{display:block;color:#46634f;font-size:10px;font-weight:800;margin-bottom:3px}
+.bajil-linked-farmer-profile .profile-value{display:block;color:#142b1c;font-size:12px;font-weight:900;overflow-wrap:anywhere;min-height:17px}
+.bajil-linked-farmer-profile .profile-empty{grid-column:1/-1;color:#65756a;font-size:11px;font-weight:700}
+</style>
+<script id="bajil-linked-farmer-profile-fields-v1">
+(function(){
+ 'use strict';
+ const fields=[
+  ['name','linkedFarmerName','اسم المزارع'],
+  ['cardType','linkedFarmerCardType','نوع البطاقة'],
+  ['cardNumber','linkedFarmerCardNumber','رقم البطاقة'],
+  ['village','linkedFarmerVillage','القرية'],
+  ['isolation','linkedFarmerIsolation','العزلة'],
+  ['district','linkedFarmerDistrict','المديرية'],
+  ['governorate','linkedFarmerGovernorate','المحافظة'],
+  ['phone','linkedFarmerPhone','رقم الهاتف']
+ ];
+ const escValue=v=>String(v==null?'':v);
+ function profileFor(select){return (Array.isArray(db.farmers)?db.farmers:[]).find(f=>String(f.id)===String(select.value))||null}
+ function install(form){
+  if(!form||form.dataset.linkedFarmerProfile==='1')return;
+  const select=form.querySelector('select.farmerOpts');
+  if(!select)return;
+  form.dataset.linkedFarmerProfile='1';
+  const box=document.createElement('div');box.className='bajil-linked-farmer-profile';box.setAttribute('aria-live','polite');
+  const title=document.createElement('div');title.className='profile-title';title.textContent='بيانات المزارع المرتبط — تُعبّأ تلقائياً وتُحفظ مع السجل';box.appendChild(title);
+  const values={};
+  fields.forEach(([key,name,label])=>{
+   const hidden=document.createElement('input');hidden.type='hidden';hidden.name=name;hidden.dataset.linkedFarmerSnapshot=key;form.appendChild(hidden);
+   const item=document.createElement('div');item.className='profile-item';
+   const l=document.createElement('span');l.className='profile-label';l.textContent=label;
+   const v=document.createElement('span');v.className='profile-value';v.textContent='—';
+   item.append(l,v);box.appendChild(item);values[key]={hidden,value:v};
+  });
+  const empty=document.createElement('div');empty.className='profile-empty';empty.textContent='اختر اسم المزارع لعرض بيانات البطاقة والموقع والتواصل.';box.appendChild(empty);
+  const anchor=select.closest('.field')||select.parentElement;
+  if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(box,anchor.nextSibling);else form.insertBefore(box,form.firstChild);
+  function sync(){
+   const farmer=profileFor(select);
+   fields.forEach(([key])=>{const value=farmer?escValue(farmer[key]):'';values[key].hidden.value=value;values[key].value.textContent=value||'—'});
+   empty.hidden=!!farmer;
+   box.dataset.hasFarmer=farmer?'1':'0';
+  }
+  select.addEventListener('change',sync);
+  form.addEventListener('submit',sync,true);
+  form.addEventListener('reset',()=>setTimeout(sync,0));
+  sync();
+  form.__bajilSyncFarmerProfile=sync;
+ }
+ function refresh(){
+  document.querySelectorAll('#app .panel form').forEach(install);
+  document.querySelectorAll('#app .panel form').forEach(form=>form.__bajilSyncFarmerProfile&&form.__bajilSyncFarmerProfile());
+ }
+ function start(){refresh();window.addEventListener('bajil:units-ready',refresh);window.addEventListener('bajil:farmer-profile-refresh',refresh);document.addEventListener('click',()=>setTimeout(refresh,0),true)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
 </script>
 
