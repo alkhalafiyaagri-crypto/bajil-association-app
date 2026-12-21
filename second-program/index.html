@@ -2156,7 +2156,7 @@ function exportExcel(){
   };
   for(const key of keys){const rows=Array.isArray(db[key])?db[key].map(item=>exportEnrichRow(key,item)):[],columns=getSectionExportColumns(key,rows);addSheet(labels[key]||key,columns,rows,k=>getSectionExportHeader(key,k),key)}
   const departmentSheets=typeof window.getBajilDepartmentExportData==='function'?window.getBajilDepartmentExportData():[];
-  for(const section of departmentSheets){const fields=section.fields||[],columns=fields.map(f=>f.key).filter(k=>k&&!/password|secret|token|salt|hash|credential/i.test(k));addSheet(section.name,columns,section.rows||[],key=>getSectionExportHeader(section.id,key),section.id)}
+  for(const section of departmentSheets){const fields=section.fields||[],columns=fields.map(f=>f.key).filter(k=>k&&!/password|secret|token|salt|hash|credential/i.test(k)),fieldByKey=new Map(fields.map(f=>[f.key,f]));addSheet(section.name,columns,section.rows||[],key=>{const field=fieldByKey.get(key),arabic=String(field?.arabic||'').trim(),english=String(field?.english||'').trim();if(!arabic||!english)throw Error('اسم الحقل العربي أو الإنجليزي غير محدد في القسم '+section.name+': '+key);return arabic+' / '+english},section.id)}
   if(!wb.SheetNames.length)throw Error('لا توجد أقسام تحتوي حقولاً قابلة للتصدير');
   XLSX.writeFile(wb,'بيانات_جمعية_الخلفية_'+today()+'.xlsx',{bookType:'xlsx',compression:true});
  }catch(err){alert('تعذر تصدير ملف Excel: '+err.message)}
