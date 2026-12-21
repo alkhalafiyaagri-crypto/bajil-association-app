@@ -12,6 +12,7 @@
 # V44: verify solid edge-to-edge light-green app background and preserve section surfaces.
 # Re-triggered for the latest one-line header source revision on 2026-12-02.
 # CI: rebuild after account and permissions controls removal.
+# CI rerun after native Android invoice print bridge timing regression test repair.
 name: Build Android APK - Comprehensive Association System
 run-name: Build Comprehensive APK - ${{ github.sha }}
 on:
