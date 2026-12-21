@@ -77,3 +77,14 @@ for(const marker of ['bajil-section-custom-fields-v1','customFieldDefinitions','
 
 console.log('All data management regression checks passed.');
 
+
+const farmerProfileStart=source.indexOf('id="bajil-linked-farmer-profile-fields-v1"');
+check('linked farmer profile auto-fill module exists',farmerProfileStart>=0);
+const farmerProfileSource=source.slice(farmerProfileStart,farmerProfileStart+7000);
+for(const key of ['linkedFarmerName','linkedFarmerCardType','linkedFarmerCardNumber','linkedFarmerVillage','linkedFarmerIsolation','linkedFarmerDistrict','linkedFarmerGovernorate','linkedFarmerPhone'])check('linked farmer snapshot field '+key,farmerProfileSource.includes(key));
+check('farmer identity fields are synchronized before form submission',farmerProfileSource.includes("form.addEventListener('submit',sync,true)"));
+check('farmer profile updates on selection changes',farmerProfileSource.includes("select.addEventListener('change',sync)"));
+const farmerLinkedForms=[...source.matchAll(/<form\\b[^>]*\\bid=["']([^"']+)["'][^>]*>([\\s\\S]*?)<\\/form>/gi)].filter(m=>/class=["'][^"']*farmerOpts/.test(m[2]));
+check('all farmer-linked forms receive the shared profile fields',farmerLinkedForms.length===18);
+
+check('export keeps farmer identity snapshots when a farmer master record is unavailable',source.includes('row.linkedFarmerName')&&source.includes('snapshot[field]'));
