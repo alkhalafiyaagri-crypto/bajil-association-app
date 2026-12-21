@@ -104,7 +104,7 @@ check('CSV uses strict linked farmer rows and exact headers',source.includes('sc
 check('Excel exports project linked farmer rows onto strict columns',source.includes('schema?enriched.map(r=>bajilStrictFarmerRow(key,r,schema)):enriched'));
 check('print rebuilds farmer-linked tables in the requested order without duplicate columns',source.includes('function bajilAugmentPrintedFarmerTables(content)')&&source.includes("['اسم المزارع','نوع البطاقة','رقم البطاقة'"));
 
-check('farmer-linked export headers use exact Arabic field names only',source.includes("function bajilStrictFarmerHeader(k){return ({farmerName:'اسم المزارع'"));
+check('linked farmer headers preserve the exact Arabic field name and include its English equivalent',source.includes("function bajilStrictFarmerHeader(k,key='')")&&source.includes("farmerName:['اسم المزارع','Farmer Name']")&&source.includes("cardNumber:['رقم البطاقة','Card Number']"));
 
 check('export headers show Arabic and English names of the same form field',source.includes("return arabic+' / '+english"));
 check('farmer identity and location headers are bilingual names of the same fields',source.includes("farmerName:['اسم المزارع','Farmer Name']")&&source.includes("cardNumber:['رقم البطاقة','Card Number']"));
