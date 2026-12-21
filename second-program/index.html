@@ -2165,7 +2165,7 @@ function exportCSVSelected(){const target=$('csvTarget')?.value,rows=db[target];
 function downloadCSV(rows,name,key=''){
  if(!rows||!rows.length)return alert('لا توجد بيانات للتصدير');
  const enriched=rows.map(r=>exportEnrichRow(key,r)),baseColumns=getSectionExportColumns(key,enriched),schema=bajilStrictFarmerSchema(key,enriched,baseColumns),columns=schema?schema.columns:baseColumns,output=schema?enriched.map(r=>bajilStrictFarmerRow(key,r,schema)):enriched;
- const cell=v=>"'+String(v??'').replace(/"/g,'""')+'"
+ const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"',header=k=>schema?bajilStrictFarmerHeader(k,key):getSectionExportHeader(key,k);
  const csvText='\\uFEFF'+[columns.map(k=>cell(header(k))).join(','),...output.map(r=>columns.map(k=>cell(r[k])).join(','))].join('\\r\\n');
  const blob=new Blob([csvText],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'_'+today()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
