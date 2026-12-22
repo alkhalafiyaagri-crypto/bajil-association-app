@@ -219,6 +219,26 @@ async function seedAdmin(page){
   await page.locator('#app').waitFor({state:'visible',timeout:10000});
   await page.waitForFunction(()=>currentUser?.username==='الخلفية');
   console.log('PASS: new user-section fields update only the main administrator login using PBKDF2; the main login accepts the new password');
+  await page.evaluate(async()=>{
+   await putStoredFile({id:'rollback-old-file',name:'old.txt',type:'text/plain',size:3,lastModified:1,data:new TextEncoder().encode('old').buffer});
+   db.farmers=[{id:'ROLLBACK-OLD',name:'البيانات السابقة'}];
+   save();
+   const previousRaw=localStorage.getItem(DBKEY);
+   const backupData={...db,farmers:[{id:'ROLLBACK-NEW',name:'بيانات النسخة'}]};
+   const payload={format:'bajil-association-full-backup',version:2,createdAt:new Date().toISOString(),data:backupData,files:[{id:'rollback-new-file',name:'new.txt',type:'text/plain',size:3,lastModified:2,data:btoa('new')}]};
+   const bundle={...payload,checksum:backupChecksum(JSON.stringify(payload))};
+   const originalRenderAll=window.renderAll;
+   window.renderAll=()=>{throw new Error('forced post-file-restore failure')};
+   const file=new File([JSON.stringify(bundle)],'rollback-test.json',{type:'application/json'});
+   await restore({target:{files:[file]}});
+   window.renderAll=originalRenderAll;
+   const stored=await getStoredFiles();
+   const persisted=JSON.parse(localStorage.getItem(DBKEY)||'{}');
+   if(db.farmers[0]?.id!=='ROLLBACK-OLD'||persisted.farmers?.[0]?.id!=='ROLLBACK-OLD')throw new Error('Restore failure did not roll back both in-memory and persisted database data');
+   if(stored.length!==1||stored[0].id!=='rollback-old-file'||new TextDecoder().decode(stored[0].data)!=='old')throw new Error('Restore failure did not roll back the previous IndexedDB file set');
+   if(localStorage.getItem(DBKEY)!==previousRaw)throw new Error('Restore failure changed the exact previous persisted database snapshot');
+  });
+  console.log('PASS: failed full-backup restore rolls back both database storage and IndexedDB attachments to the exact previous state');
   if(pageErrors.length)throw new Error('Browser JavaScript errors: '+pageErrors.join(' | '));
   console.log('PASS: no uncaught browser JavaScript errors during section Excel, import, lock, restore and main-login password tests');
  }finally{await browser.close()}
