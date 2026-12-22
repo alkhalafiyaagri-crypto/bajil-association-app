@@ -58,6 +58,48 @@ const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
   if(titles.total!==39||titles.named.length!==39||unnamed.length||titles.farmers!=='سجل المزارعين'||titles.crops!=='سجل المحاصيل الزراعية'||titles.users!=='سجل المستخدمين والصلاحيات'||titles.agServices!=='سجل عمليات صرف المستلزمات الزراعية والري الحديث'||titles.agConsult!=='سجل الاستشارات الزراعية والإرشاد الفني ومواعيد المتابعة')
    throw new Error('Every one of the 39 record titles must be explicit and match its own record fields: '+JSON.stringify({total:titles.total,unnamed,agServices:titles.agServices,farmers:titles.farmers,crops:titles.crops,users:titles.users}));
   await page.evaluate(()=>window.__closeBajilPrint?.());
+  // Full-section print: each table must retain its own title and occupy a separate print section.
+  await page.evaluate(()=>{window.print=()=>{};if(typeof printAssociationSection!=='function')throw new Error('Section print handler is unavailable');printAssociationSection();});
+  const sectionPrint=await page.evaluate(()=>{
+   const root=document.getElementById('bajil-section-print-root');
+   const pages=[...(root?.querySelectorAll('.bajil-print-record-page')||[])];
+   return {root:!!root,display:root?getComputedStyle(root).display:'',pages:pages.length,tables:pages.reduce((n,p)=>n+p.querySelectorAll('table').length,0),titles:pages.map(p=>p.querySelector('.bajil-print-record-title')?.textContent.trim()),actions:root?.querySelectorAll('button,.noprint,[data-record-toolbar]').length||0,style:document.getElementById('bajil-section-print-style')?.textContent||'',separate:pages.slice(0,-1).every(p=>getComputedStyle(p).breakAfter==='page'||p.style.breakAfter==='page')};
+  });
+  if(!sectionPrint.root||sectionPrint.pages!==39||sectionPrint.tables!==39||sectionPrint.actions!==0||!sectionPrint.separate||!sectionPrint.style.includes('@page{size:auto!important'))throw new Error('Full-section print must isolate all 39 titled tables and separate their pages: '+JSON.stringify(sectionPrint));
+  const sectionTitleMismatch=sectionPrint.titles.some(t=>!t||t==='سجل القسم');
+  if(sectionTitleMismatch)throw new Error('A section print page has a missing or generic title');
+  await page.emulateMedia({media:'print'});
+  const sectionVisibility=await page.evaluate(()=>({root:getComputedStyle(document.getElementById('bajil-section-print-root')).display,app:getComputedStyle(document.getElementById('app')).display,table:getComputedStyle(document.querySelector('#bajil-section-print-root table')).display}));
+  if(sectionVisibility.root==='none'||sectionVisibility.app!=='none'||sectionVisibility.table==='none')throw new Error('Print CSS must show only the section print document: '+JSON.stringify(sectionVisibility));
+  await page.emulateMedia({media:'screen'});
+  // Verify the Chromium PDF engine can render both A4 orientations without dropping content.
+  const sectionLandscape=await page.pdf({format:'A4',landscape:true,printBackground:true});
+  const sectionPortrait=await page.pdf({format:'A4',landscape:false,printBackground:true});
+  for(const [label,pdf,landscape] of [['section landscape',sectionLandscape,true],['section portrait',sectionPortrait,false]]){
+   if(pdf.length<1000||pdf.subarray(0,4).toString()!=='%PDF')throw new Error(label+' PDF generation failed');
+   const box=pdf.toString('latin1').match(/\\/MediaBox\\s*\\[\\s*([\\d.]+)\\s+([\\d.]+)\\s+([\\d.]+)\\s+([\\d.]+)\\s*\\]/);
+   if(box){const width=Number(box[3])-Number(box[1]),height=Number(box[4])-Number(box[2]);if(landscape?width<=height:height<=width)throw new Error(label+' PDF has the wrong A4 orientation: '+width+'x'+height);}
+  }
+  await page.evaluate(()=>{
+   printHtml('<h2>جمعية مديرية باجل</h2><h3>فاتورة مزارع اختبار</h3><p>اسم المزارع: مزارع اختبار الطباعة</p><table border="1"><thead><tr><th>الصنف</th><th>الكمية</th><th>الإجمالي</th></tr></thead><tbody><tr><td>قمح</td><td>5</td><td>2500</td></tr></tbody></table><button>زر لا يظهر في الطباعة</button>','فاتورة مزارع اختبار',{onePage:true,invoiceOnly:true});
+  });
+  const invoice=await page.evaluate(()=>{
+   const root=document.getElementById('bajil-invoice-print-root'),content=root?.querySelector('.bajil-print-content');
+   return {root:!!root,invoiceOnly:root?.classList.contains('bajil-invoice-only'),heading:root?.querySelector('.bajil-invoice-heading')?.textContent.includes('فاتورة مزارع اختبار'),farmer:content?.textContent.includes('مزارع اختبار الطباعة'),table:!!content?.querySelector('table tbody tr'),button:!!content?.querySelector('button'),close:!!root?.querySelector('.bajil-print-close'),pageRule:document.getElementById('bajil-invoice-print-style')?.textContent.includes('@page{size:auto!important'),landscapeForced:/@page\\s*\\{\\s*size\\s*:\\s*A4\\s+landscape/i.test(document.getElementById('bajil-invoice-print-style')?.textContent||'')};
+  });
+  if(!invoice.root||!invoice.invoiceOnly||!invoice.heading||!invoice.farmer||!invoice.table||invoice.button||invoice.close||!invoice.pageRule||invoice.landscapeForced)throw new Error('Invoice print must preserve invoice content and exclude controls without forcing landscape: '+JSON.stringify(invoice));
+  await page.emulateMedia({media:'print'});
+  const invoiceVisibility=await page.evaluate(()=>({root:getComputedStyle(document.getElementById('bajil-invoice-print-root')).display,content:getComputedStyle(document.querySelector('#bajil-invoice-print-root .bajil-print-content')).display,table:getComputedStyle(document.querySelector('#bajil-invoice-print-root table')).display,app:getComputedStyle(document.getElementById('app')).display}));
+  if(invoiceVisibility.root==='none'||invoiceVisibility.content==='none'||invoiceVisibility.table==='none'||invoiceVisibility.app!=='none')throw new Error('Invoice must remain visible in print media while the app and controls are hidden: '+JSON.stringify(invoiceVisibility));
+  await page.emulateMedia({media:'screen'});
+  const invoiceLandscape=await page.pdf({format:'A4',landscape:true,printBackground:true});
+  const invoicePortrait=await page.pdf({format:'A4',landscape:false,printBackground:true});
+  for(const [label,pdf,landscape] of [['invoice landscape',invoiceLandscape,true],['invoice portrait',invoicePortrait,false]]){
+   if(pdf.length<1000||pdf.subarray(0,4).toString()!=='%PDF')throw new Error(label+' PDF generation failed');
+   const box=pdf.toString('latin1').match(/\\/MediaBox\\s*\\[\\s*([\\d.]+)\\s+([\\d.]+)\\s+([\\d.]+)\\s+([\\d.]+)\\s*\\]/);
+   if(box){const width=Number(box[3])-Number(box[1]),height=Number(box[4])-Number(box[2]);if(landscape?width<=height:height<=width)throw new Error(label+' PDF has the wrong A4 orientation: '+width+'x'+height);}
+  }
+  await page.evaluate(()=>window.__closeBajilPrint?.());
   if(errors.length)throw new Error('Uncaught browser errors: '+errors.join(' | '));
   console.log('PASS: every records table has a centered title and its own print button');
   console.log('PASS: individual print contains only its title and selected table, without logo, dashboard, other sections or action controls');
