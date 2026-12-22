@@ -465,7 +465,7 @@ async function seedPreviouslyConfiguredAdmin(page){
   await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
   const printIsolation=await page.evaluate(()=>({app:getComputedStyle(document.querySelector('#app')).display,login:getComputedStyle(document.querySelector('#login')).display,header:getComputedStyle(document.querySelector('body>header')).display,root:getComputedStyle(document.querySelector('#bajil-section-print-root')).display}));
   if(printIsolation.app!=='none'||printIsolation.login!=='none'||printIsolation.header!=='none'||printIsolation.root!=='block')throw new Error('PRINT ISOLATION FAIL: original app must be hidden and only the logo-first print document shown: '+JSON.stringify(printIsolation));
-  await page.pdf({path:'/tmp/bajil-print-regression/section-print.pdf',landscape:true,printBackground:true});
+  await page.pdf({path:'/tmp/bajil-print-regression/section-print.pdf',format:'A4',preferCSSPageSize:true,landscape:true,printBackground:true});
   await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
   const restoredApp=await page.evaluate(()=>getComputedStyle(document.querySelector('#app')).display!=='none');
   if(!restoredApp)throw new Error('PRINT RESTORE FAIL: original app must return after printing');
