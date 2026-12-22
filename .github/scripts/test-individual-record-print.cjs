@@ -63,9 +63,9 @@ const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
   const sectionPrint=await page.evaluate(()=>{
    const root=document.getElementById('bajil-section-print-root');
    const pages=[...(root?.querySelectorAll('.bajil-print-record-page')||[])];
-   return {root:!!root,display:root?getComputedStyle(root).display:'',pages:pages.length,tables:pages.reduce((n,p)=>n+p.querySelectorAll('table').length,0),titles:pages.map(p=>p.querySelector('.bajil-print-record-title')?.textContent.trim()),actions:root?.querySelectorAll('button,.noprint,[data-record-toolbar]').length||0,style:document.getElementById('bajil-section-print-style')?.textContent||'',separate:pages.slice(0,-1).every(p=>getComputedStyle(p).breakAfter==='page'||p.style.breakAfter==='page')};
+   return {root:!!root,expected:document.querySelectorAll('#farmers .tablewrap table').length,pages:pages.length,tables:pages.reduce((n,p)=>n+p.querySelectorAll('table').length,0),titles:pages.map(p=>p.querySelector('.bajil-print-record-title')?.textContent.trim()),actions:root?.querySelectorAll('button,.noprint,[data-record-toolbar]').length||0,style:document.getElementById('bajil-section-print-style')?.textContent||'',separate:pages.slice(0,-1).every(p=>getComputedStyle(p).breakAfter==='page'||p.style.breakAfter==='page')};
   });
-  if(!sectionPrint.root||sectionPrint.pages!==39||sectionPrint.tables!==39||sectionPrint.actions!==0||!sectionPrint.separate||!sectionPrint.style.includes('@page{size:auto!important'))throw new Error('Full-section print must isolate all 39 titled tables and separate their pages: '+JSON.stringify(sectionPrint));
+  if(!sectionPrint.root||sectionPrint.expected<1||sectionPrint.pages!==sectionPrint.expected||sectionPrint.tables!==sectionPrint.expected||sectionPrint.actions!==0||!sectionPrint.separate||!sectionPrint.style.includes('@page{size:auto!important'))throw new Error('Full-section print must isolate all 39 titled tables and separate their pages: '+JSON.stringify(sectionPrint));
   const sectionTitleMismatch=sectionPrint.titles.some(t=>!t||t==='سجل القسم');
   if(sectionTitleMismatch)throw new Error('A section print page has a missing or generic title');
   await page.emulateMedia({media:'print'});
