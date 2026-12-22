@@ -77,7 +77,7 @@ const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
   const sectionPortrait=await page.pdf({format:'A4',landscape:false,printBackground:true});
   for(const [label,pdf,landscape] of [['section landscape',sectionLandscape,true],['section portrait',sectionPortrait,false]]){
    if(pdf.length<1000||pdf.subarray(0,4).toString()!=='%PDF')throw new Error(label+' PDF generation failed');
-   const box=pdf.toString('latin1').match(/\\/MediaBox\\s*\\[\\s*([\\d.]+)\\s+([\\d.]+)\\s+([\\d.]+)\\s+([\\d.]+)\\s*\\]/);
+   const box=pdf.toString('latin1').match(/\/MediaBox\s*\[\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\]/);
    if(box){const width=Number(box[3])-Number(box[1]),height=Number(box[4])-Number(box[2]);if(landscape?width<=height:height<=width)throw new Error(label+' PDF has the wrong A4 orientation: '+width+'x'+height);}
   }
   await page.evaluate(()=>{
@@ -85,7 +85,7 @@ const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
   });
   const invoice=await page.evaluate(()=>{
    const root=document.getElementById('bajil-invoice-print-root'),content=root?.querySelector('.bajil-print-content');
-   return {root:!!root,invoiceOnly:root?.classList.contains('bajil-invoice-only'),heading:root?.querySelector('.bajil-invoice-heading')?.textContent.includes('فاتورة مزارع اختبار'),farmer:content?.textContent.includes('مزارع اختبار الطباعة'),table:!!content?.querySelector('table tbody tr'),button:!!content?.querySelector('button'),close:!!root?.querySelector('.bajil-print-close'),pageRule:document.getElementById('bajil-invoice-print-style')?.textContent.includes('@page{size:auto!important'),landscapeForced:/@page\\s*\\{\\s*size\\s*:\\s*A4\\s+landscape/i.test(document.getElementById('bajil-invoice-print-style')?.textContent||'')};
+   return {root:!!root,invoiceOnly:root?.classList.contains('bajil-invoice-only'),heading:root?.querySelector('.bajil-invoice-heading')?.textContent.includes('فاتورة مزارع اختبار'),farmer:content?.textContent.includes('مزارع اختبار الطباعة'),table:!!content?.querySelector('table tbody tr'),button:!!content?.querySelector('button'),close:!!root?.querySelector('.bajil-print-close'),pageRule:document.getElementById('bajil-invoice-print-style')?.textContent.includes('@page{size:auto!important'),landscapeForced:/@page\s*\{\s*size\s*:\s*A4\s+landscape/i.test(document.getElementById('bajil-invoice-print-style')?.textContent||'')};
   });
   if(!invoice.root||!invoice.invoiceOnly||!invoice.heading||!invoice.farmer||!invoice.table||invoice.button||invoice.close||!invoice.pageRule||invoice.landscapeForced)throw new Error('Invoice print must preserve invoice content and exclude controls without forcing landscape: '+JSON.stringify(invoice));
   await page.emulateMedia({media:'print'});
@@ -96,7 +96,7 @@ const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
   const invoicePortrait=await page.pdf({format:'A4',landscape:false,printBackground:true});
   for(const [label,pdf,landscape] of [['invoice landscape',invoiceLandscape,true],['invoice portrait',invoicePortrait,false]]){
    if(pdf.length<1000||pdf.subarray(0,4).toString()!=='%PDF')throw new Error(label+' PDF generation failed');
-   const box=pdf.toString('latin1').match(/\\/MediaBox\\s*\\[\\s*([\\d.]+)\\s+([\\d.]+)\\s+([\\d.]+)\\s+([\\d.]+)\\s*\\]/);
+   const box=pdf.toString('latin1').match(/\/MediaBox\s*\[\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\]/);
    if(box){const width=Number(box[3])-Number(box[1]),height=Number(box[4])-Number(box[2]);if(landscape?width<=height:height<=width)throw new Error(label+' PDF has the wrong A4 orientation: '+width+'x'+height);}
   }
   await page.evaluate(()=>window.__closeBajilPrint?.());
