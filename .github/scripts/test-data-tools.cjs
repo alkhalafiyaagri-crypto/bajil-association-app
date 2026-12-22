@@ -27,6 +27,10 @@ const multiline=parse('name,notes\nA,"first line\nsecond line"');
 check('CSV supports quoted multiline cells',multiline.length===1&&multiline[0].notes==='first line\nsecond line');
 const checksumStart=source.indexOf('function backupChecksum('),checksumEnd=source.indexOf('\nfunction openFileStore',checksumStart);
 check('Backup checksum helper exists',checksumStart>=0&&checksumEnd>checksumStart);
+check('Restore snapshots existing file store before replacing the backup',source.includes('previousFiles=wrapped?await getStoredFiles():[]'));
+check('Restore rollback restores prior IndexedDB files after a later failure',source.includes('replaceStoredFiles(previousFiles.map(f=>({...f,data:bytesToBase64(f.data)})))'));
+check('Restore rollback restores the prior in-memory database reference',source.includes('catch(restoreError){db=previousDb;const rollbackErrors=[]'));
+check('Restore reports rollback failures instead of silently leaving mixed data',source.includes("if(rollbackErrors.length)throw Error(restoreError.message+'؛ '+rollbackErrors.join('؛ '))"));
 const checksum=vm.runInNewContext(source.slice(checksumStart,checksumEnd)+';backupChecksum');
 check('Backup checksum is deterministic',checksum('bajil')===checksum('bajil')&&checksum('bajil')!==checksum('other'));
 
