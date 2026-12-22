@@ -281,6 +281,7 @@ async function seedPreviouslyConfiguredAdmin(page){
   await page.locator('[data-tab="agServices"]').click();
   await page.locator('#agServices').waitFor({state:'visible',timeout:5000});
   await page.locator('#printAppButton').click();
+  await page.waitForFunction(()=>window.__printCalls===1,{timeout:3000});
   const printCalls=await page.evaluate(()=>window.__printCalls);
   if(printCalls!==1)throw new Error('Print button did not invoke the print dialog handler');
   const sectionPrint=await page.evaluate(()=>{const root=document.getElementById('bajil-section-print-root');const logo=root?.querySelector('.bajil-print-logo');const heading=root?.querySelector('.bajil-print-heading');const brand=root?.querySelector('.bajil-print-brand');const content=root?.querySelector('.bajil-section-print-content');return{root:!!root,logoFirst:!!logo&&root.firstElementChild===logo,headingAfterLogo:!!logo&&logo.nextElementSibling===heading,brandAfterHeading:!!heading&&heading.nextElementSibling===brand,brandStatic:!!brand&&getComputedStyle(brand).position==='static',contentAfterBrand:!!brand&&brand.nextElementSibling===content,zeroTopGap:!!content&&getComputedStyle(content.querySelector('h2')).marginTop==='0px',pageSize:document.getElementById('bajil-section-print-style')?.textContent.includes('@page{size:auto!important;margin:8mm!important}')}});
@@ -363,7 +364,7 @@ async function seedPreviouslyConfiguredAdmin(page){
   await page.locator('[data-tab="files"]').click();await page.locator('#bajilUnitLoginOverlay').waitFor({state:'visible'});await page.locator('#bajilUnitLoginUsername').fill('nayef',{force:true});await page.locator('#bajilUnitLoginPassword').fill('nawafnayef',{force:true});await page.locator('#bajilUnitLoginForm button[type="submit"]').click();await page.locator('#files').waitFor({state:'visible'});await page.locator('#bajilUnitLoginOverlay').waitFor({state:'hidden'});
   const uploadVisible=await page.locator('#associationFiles').isVisible();
   if(!uploadVisible)throw new Error('Data-entry staff cannot access the file upload center');
-  const staffPrint=await page.evaluate(()=>{let calls=0;const original=window.print;window.print=()=>calls++;const ok=printAssociationSection();window.print=original;return{ok,calls}});
+  const staffPrint=await page.evaluate(async()=>{let calls=0;const original=window.print;window.print=()=>calls++;const ok=printAssociationSection();await new Promise(resolve=>{const started=Date.now();const poll=()=>{if(calls>0||Date.now()-started>=2200)resolve();else setTimeout(poll,25)};poll()});window.print=original;return{ok,calls}});
   if(!staffPrint.ok||staffPrint.calls!==1)throw new Error('Data-entry staff cannot invoke printing: '+JSON.stringify(staffPrint));
   console.log('PASS: data-entry staff can edit records, upload files and print while user permissions remain inaccessible');
 
