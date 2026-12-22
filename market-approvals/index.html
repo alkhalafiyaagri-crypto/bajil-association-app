@@ -2827,8 +2827,12 @@ function buildReadableApprovalReport(list, range) {
   list.forEach(rec => {
     const items = rec.items || [];
     const distinct = [...new Set(items.map(it => String(it.crop || "غير محدد").trim()).filter(Boolean))];
-    distinct.forEach(crop => { cropApprovals[crop] = (cropApprovals[crop] || 0) + 1; });
-    if (distinct.length > 1) {
+    // Count each approval in exactly one category: single-crop OR mixed.
+    // A crop appearing inside a mixed approval must not inflate its single-crop count.
+    if (distinct.length === 1) {
+      const crop = distinct[0];
+      cropApprovals[crop] = (cropApprovals[crop] || 0) + 1;
+    } else if (distinct.length > 1) {
       const combo = [...distinct].sort((a, b) => a.localeCompare(b, "ar")).join(" + ");
       comboApprovals[combo] = (comboApprovals[combo] || 0) + 1;
     }
