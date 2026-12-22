@@ -1626,8 +1626,8 @@
     <form id="approvalForm" onsubmit="handleSaveApproval(event)">
       <div class="entry-grid">
         <div class="field field-full">
-          <label for="approvalNumberInput">رقم الموافقة *</label>
-          <input type="text" id="approvalNumberInput" required placeholder="أدخل رقم أول موافقة؛ سيُقترح التالي تلقائياً" autocomplete="off" />
+          <label for="approvalNumberInput">رقم الموافقة (اختياري)</label>
+          <input type="text" id="approvalNumberInput" placeholder="يمكنك تركه فارغاً؛ وسيُقترح الرقم التالي عند استخدام الترقيم" autocomplete="off" />
           <small id="approvalNumberHint" style="font-weight:800;color:var(--royal-emerald);">أدخل رقم البداية مرة واحدة، وسيزيد تلقائياً بعد كل حفظ.</small>
         </div>
 
@@ -2553,8 +2553,8 @@ function handleSaveApproval(event) {
   const approvalDate = document.getElementById("approvalDate").value || getTodayDate();
 
   if (voucherNo && approvals.some(a=>String(a.voucherNo).trim()===voucherNo)) { showToast("رقم الموافقة مستخدم مسبقاً؛ تحقق من الرقم"); return; }
-  if (!voucherNo || !vehicleType) {
-    showToast("يرجى إدخال رقم الموافقة واختيار نوع المركبة");
+  if (!vehicleType) {
+    showToast("يرجى اختيار نوع المركبة");
     return;
   }
 
@@ -2582,7 +2582,7 @@ function handleSaveApproval(event) {
     createdAt: new Date().toISOString()
   });
 
-  saveApprovals("تم حفظ الموافقة رقم " + voucherNo);
+  saveApprovals(voucherNo ? "تم حفظ الموافقة رقم " + voucherNo : "تم حفظ الموافقة بدون رقم");
   document.getElementById("approvalNumberInput").value=getNextApprovalNumber(voucherNo);
   document.getElementById("approvalNumberInput").dataset.autoNext="1";
   resetApprovalForm();
