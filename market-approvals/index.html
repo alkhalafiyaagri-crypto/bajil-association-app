@@ -2812,19 +2812,70 @@ function renderDashboard() {
   }).join("");
 }
 
+function buildReadableApprovalReport(list, range) {
+  const titleDate = range.startDate === range.endDate
+    ? range.startDate
+    : range.startDate + " إلى " + range.endDate;
+  const lines = [
+    "تقرير موافقات سوق حلقة باجل (" + titleDate + ")",
+    "الإجمالي: " + list.length.toLocaleString("en-US") + " موافقة"
+  ];
+  const cropApprovals = {};
+  const comboApprovals = {};
+  const packQuantities = {};
+
+  list.forEach(rec => {
+    const items = rec.items || [];
+    const distinct = [...new Set(items.map(it => String(it.crop || "غير محدد").trim()).filter(Boolean))];
+    distinct.forEach(crop => { cropApprovals[crop] = (cropApprovals[crop] || 0) + 1; });
+    if (distinct.length > 1) {
+      const combo = [...distinct].sort((a, b) => a.localeCompare(b, "ar")).join(" + ");
+      comboApprovals[combo] = (comboApprovals[combo] || 0) + 1;
+    }
+    items.forEach(it => {
+      const crop = String(it.crop || "غير محدد").trim();
+      const pack = normalizeSmartPackaging(it.packaging);
+      const key = crop + "||" + pack;
+      packQuantities[key] = (packQuantities[key] || 0) + toSmartQuantity(it.qty);
+    });
+  });
+
+  Object.entries(cropApprovals)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ar"))
+    .forEach(([crop, count]) => lines.push("• " + crop + ": " + count.toLocaleString("en-US") + " موافقة"));
+
+  Object.entries(comboApprovals)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ar"))
+    .forEach(([combo, count]) => lines.push("• " + combo + ": " + count.toLocaleString("en-US") + " موافقة"));
+
+  const packOrder = { "سلة": 0, "كرتون": 1, "بابور": 2 };
+  Object.entries(packQuantities)
+    .filter(([, qty]) => qty > 0)
+    .sort((a, b) => {
+      const [cropA, packA] = a[0].split("||");
+      const [cropB, packB] = b[0].split("||");
+      return (packOrder[packA] ?? 9) - (packOrder[packB] ?? 9)
+        || cropA.localeCompare(cropB, "ar");
+    })
+    .forEach(([key, qty]) => {
+      const [crop, pack] = key.split("||");
+      lines.push("• " + pack + " " + crop + ": " + qty.toLocaleString("en-US"));
+    });
+
+  if (list.length === 0) lines.push("لا توجد موافقات في الفترة المحددة.");
+  return lines.join("\n");
+}
+
 function attachCurrentPeriodSnapshotToUpload() {
   const range = getActivePeriodRange();
   const list = getApprovalsInActivePeriod();
-  const s = computeSmartAnalytics(list);
   const pLabel = PERIOD_LABELS[activePeriodType] || "تقرير دوري";
   document.getElementById("uploadReportType").value = pLabel;
-  document.getElementById("uploadReportTitle").value = `${pLabel} — ${range.label}`;
-  const cumText = Object.entries(s.cumulative)
-    .map(([crop, info]) => `${crop}: ${info.total}`)
-    .join(" | ") || "لا توجد كميات";
-  document.getElementById("uploadReportNotes").value =
-    `نوع التقرير: ${pLabel} | الفترة: ${range.label} | إجمالي الموافقات: ${s.totalApprovals} | حمولات مختلطة: ${s.multiCropVehicles} | شمام+حبحب: ${s.shamamAndHabhabTogether} | المحاصيل: ${cumText}`;
-  showToast("تم إدراج ملخص الفترة الحالية في نموذج الرفع");
+  document.getElementById("uploadReportTitle").value =
+    "تقرير موافقات سوق حلقة باجل — " + (range.startDate === range.endDate ? range.startDate : range.label);
+  document.getElementById("uploadReportDate").value = range.endDate || getTodayDate();
+  document.getElementById("uploadReportNotes").value = buildReadableApprovalReport(list, range);
+  showToast("تم إدراج الملخص النصي المنظم للموافقات والكميات");
 }
 
 function handleUploadReport(event) {
