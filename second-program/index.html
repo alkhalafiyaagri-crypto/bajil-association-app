@@ -1985,9 +1985,12 @@ function printAssociationSection(){
  root.appendChild(content);
  // Only this root is printable; never change the live app's inline styles or visibility.
  document.body.appendChild(root);
- let printIsolationCleaned=false;
- let printIsolationTimer=0;
- const cleanup=()=>{if(printIsolationCleaned)return;printIsolationCleaned=true;if(printIsolationTimer)clearTimeout(printIsolationTimer);window.removeEventListener('afterprint',cleanup);root.remove();style.remove()};
+ const hiddenBodyChildren=Array.from(document.body.children).filter(el=>el!==root).map(el=>({el,style:el.getAttribute('style')}));
+ let printIsolationActive=false,printIsolationCleaned=false,printIsolationTimer=0;
+ const restorePrintIsolation=()=>{if(!printIsolationActive)return;printIsolationActive=false;hiddenBodyChildren.forEach(({el,style})=>{if(style===null)el.removeAttribute('style');else el.setAttribute('style',style)})};
+ const hideBodyForPrint=()=>{if(printIsolationActive)return;printIsolationActive=true;hiddenBodyChildren.forEach(({el})=>el.style.setProperty('display','none','important'))};
+ const cleanup=()=>{if(printIsolationCleaned)return;printIsolationCleaned=true;restorePrintIsolation();if(printIsolationTimer)clearTimeout(printIsolationTimer);window.removeEventListener('beforeprint',hideBodyForPrint);window.removeEventListener('afterprint',cleanup);root.remove();style.remove()};
+ window.addEventListener('beforeprint',hideBodyForPrint);
  window.addEventListener('afterprint',cleanup,{once:true});
  printIsolationTimer=setTimeout(cleanup,120000);
  const image=root.querySelector('.bajil-print-brand img');
@@ -2034,18 +2037,23 @@ function printHtml(html,title,options={}){
   document.title=title+' - جمعية باجل';
   // The dedicated print root is isolated by @media print CSS. Do not mutate the live app.
   document.body.appendChild(root);
-  let printCleaned=false;
-  let printCleanupTimer=0;
+  const hiddenBodyChildren=Array.from(document.body.children).filter(el=>el!==root).map(el=>({el,style:el.getAttribute('style')}));
+  let printIsolationActive=false,printCleaned=false,printCleanupTimer=0;
+  const restorePrintIsolation=()=>{if(!printIsolationActive)return;printIsolationActive=false;hiddenBodyChildren.forEach(({el,style})=>{if(style===null)el.removeAttribute('style');else el.setAttribute('style',style)})};
+  const hideBodyForPrint=()=>{if(printIsolationActive)return;printIsolationActive=true;hiddenBodyChildren.forEach(({el})=>el.style.setProperty('display','none','important'))};
   const cleanup=()=>{
    if(printCleaned)return;
    printCleaned=true;
+   restorePrintIsolation();
    if(printCleanupTimer)clearTimeout(printCleanupTimer);
+   window.removeEventListener('beforeprint',hideBodyForPrint);
    window.removeEventListener('afterprint',cleanup);
    root.remove();
    style.remove();
    if(document.title===title+' - جمعية باجل')document.title=previousDocumentTitle;
    if(window.__closeBajilPrint===cleanup)delete window.__closeBajilPrint;
   };
+  window.addEventListener('beforeprint',hideBodyForPrint);
   printCleanupTimer=setTimeout(cleanup,120000);
   window.addEventListener('afterprint',cleanup,{once:true});
   window.__closeBajilPrint=cleanup;
