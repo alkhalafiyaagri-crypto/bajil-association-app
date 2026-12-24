@@ -125,7 +125,7 @@ const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
   await page.pdf({path:pdfDir+'/ag-consultations-landscape.pdf',format:'A4',landscape:true,printBackground:true});
   await page.emulateMedia({media:'screen'});
   await page.evaluate(()=>window.__closeBajilPrint?.());
-  const pdfBox=path=>{const bytes=fs.readFileSync(path,'latin1');const match=bytes.match(/\\/MediaBox\\s*\\[\\s*0\\s+0\\s+([\\d.]+)\\s+([\\d.]+)/);return match?{width:Number(match[1]),height:Number(match[2])}:null;};
+  const pdfBox=path=>{const bytes=fs.readFileSync(path,'latin1');const match=bytes.match(/\/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)/);return match?{width:Number(match[1]),height:Number(match[2])}:null;};
   const pdfFiles=['ag-services-landscape','ag-services-portrait','ag-consultations-landscape','ag-consultations-portrait'];
   const pdfSizes=Object.fromEntries(pdfFiles.map(name=>[name,fs.statSync(pdfDir+'/'+name+'.pdf').size]));
   const pdfDimensions=Object.fromEntries(pdfFiles.map(name=>[name,pdfBox(pdfDir+'/'+name+'.pdf')]));
