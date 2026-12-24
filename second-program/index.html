@@ -2740,6 +2740,7 @@ function renderIncentives(){
 // 6) مركز الخدمات الزراعية والاستشارات
 $('agServiceForm').elements.date.value=today();
 $('agServiceManagerName').value=String(db.agServiceManagerName||'');
+$('agServiceManagerName').addEventListener('change',e=>{db.agServiceManagerName=String(e.target.value||'').trim();save();});
 $('agConsultForm').elements.date.value=today();
 $('agServiceForm').onsubmit=e=>{
  e.preventDefault();if(currentUser?.role==='viewer')return;
