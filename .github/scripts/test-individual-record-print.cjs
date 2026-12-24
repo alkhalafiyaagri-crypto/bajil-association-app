@@ -1,5 +1,6 @@
 'use strict';
 const {chromium}=require('playwright');
+const fs=require('fs');
 const DBKEY='bajil_khalfiyah_v11';
 const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
 (async()=>{
@@ -37,7 +38,7 @@ const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
    const root=document.getElementById('bajil-invoice-print-root');
    const content=root?.querySelector('.bajil-print-content');
    const tables=content?[...content.querySelectorAll('table')]:[];
-   return {root:!!root,recordOnly:root?.classList.contains('bajil-record-only'),heading:content?.querySelector('h2')?.textContent.trim(),rootChildren:root?[...root.children].map(x=>x.className):[],children:content?[...content.children].map(x=>x.tagName):[],tables:tables.length,rows:tables[0]?.querySelectorAll('tbody tr').length,hasBrand:!!root?.querySelector('.bajil-print-brand'),hasActionButtons:!!root?.querySelector('button'),hasSaveNote:!!root?.querySelector('.bajil-print-save-note'),columns:tables[0]?.querySelectorAll('thead th').length,active:document.querySelector('#farmers').classList.contains('active'),pageRule:document.getElementById('bajil-invoice-print-style')?.textContent.includes('@page{size:auto!important')};
+   return {root:!!root,recordOnly:root?.classList.contains('bajil-record-only'),heading:content?.querySelector('h2')?.textContent.trim(),rootChildren:root?[...root.children].map(x=>x.className):[],children:content?[...content.children].map(x=>x.tagName):[],tables:tables.length,rows:tables[0]?.querySelectorAll('tbody tr').length,hasBrand:!!root?.querySelector('.bajil-print-brand'),hasActionButtons:!!root?.querySelector('button'),hasSaveNote:!!root?.querySelector('.bajil-print-save-note'),columns:tables[0]?.querySelectorAll('thead th').length,active:document.querySelector('#farmers').classList.contains('active'),pageRule:document.getElementById('bajil-invoice-print-style')?.textContent.includes('@page{size:A4!important;margin:4mm!important}')&&!document.getElementById('bajil-invoice-print-style')?.textContent.includes('size:A4 landscape')};
   });
   if(!printed.root||!printed.recordOnly||printed.rootChildren.length!==1||printed.children.length!==2||printed.children[1]!=='TABLE'||printed.tables!==1||printed.rows!==1||printed.hasBrand||printed.hasActionButtons||printed.hasSaveNote||!printed.pageRule||!printed.active)throw new Error('Dedicated print must contain only the selected record title and table without other sections or controls: '+JSON.stringify(printed));
   const after=await page.evaluate(()=>JSON.stringify(db.farmers));
@@ -58,6 +59,44 @@ const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
   if(titles.total!==39||titles.named.length!==39||unnamed.length||titles.farmers!=='سجل المزارعين'||titles.crops!=='سجل المحاصيل الزراعية'||titles.users!=='سجل المستخدمين والصلاحيات'||titles.agServices!=='سجل عمليات صرف المستلزمات الزراعية والري الحديث'||titles.agConsult!=='سجل الاستشارات الزراعية والإرشاد الفني ومواعيد المتابعة')
    throw new Error('Every one of the 39 record titles must be explicit and match its own record fields: '+JSON.stringify({total:titles.total,unnamed,agServices:titles.agServices,farmers:titles.farmers,crops:titles.crops,users:titles.users}));
   await page.evaluate(()=>window.__closeBajilPrint?.());
+  await page.evaluate(()=>{
+    db.farmers=[{id:'CI-LEDGER-FARMER',name:'مزارع اختبار السجلات'}];
+    db.agServices=[{key:'CI-LEDGER-SERVICE',noticeNo:'CI-PRINT-SUPPLY-ONLY',date:'2026-12-24',farmerId:'CI-LEDGER-FARMER',serviceCategory:'أسمدة',itemName:'CI-PRINT-SUPPLY-ITEM',qty:2,unitPrice:50,totalAmount:100,paymentMode:'نقداً',dueDate:''}];
+    db.agConsultations=[{key:'CI-LEDGER-CONSULT',date:'2026-12-24',farmerId:'CI-LEDGER-FARMER',advisor:'مهندس اختبار',topic:'إرشاد عام',advice:'CI-PRINT-CONSULT-ONLY',followUpDate:'2026-12-30',status:'مجدولة'}];
+    renderAgServices();
+    renderAgConsultations();
+    window.print=()=>{};
+  });
+  await page.waitForFunction(()=>['agServiceRows','agConsultRows'].every(id=>{const w=document.getElementById(id)?.closest('.tablewrap');return w?.dataset.recordPrintReady==='true'&&w.previousElementSibling?.matches('[data-record-toolbar]')}));
+  for(const item of [
+    {body:'agServiceRows',title:'سجل عمليات صرف المستلزمات الزراعية والري الحديث',keep:'CI-PRINT-SUPPLY-ONLY',reject:'CI-PRINT-CONSULT-ONLY'},
+    {body:'agConsultRows',title:'سجل الاستشارات الزراعية والإرشاد الفني ومواعيد المتابعة',keep:'CI-PRINT-CONSULT-ONLY',reject:'CI-PRINT-SUPPLY-ONLY'}
+  ]){
+    const result=await page.evaluate(item=>{
+      const wrap=document.getElementById(item.body)?.closest('.tablewrap');
+      wrap?.previousElementSibling?.querySelector('.bajil-record-print-button')?.click();
+      const root=document.getElementById('bajil-invoice-print-root');
+      const content=root?.querySelector('.bajil-print-content');
+      return {root:!!root,recordOnly:root?.classList.contains('bajil-record-only'),title:content?.querySelector('h2')?.textContent.trim(),tableCount:content?.querySelectorAll('table').length,kept:content?.innerText.includes(item.keep),rejected:content?.innerText.includes(item.reject),controls:content?.querySelectorAll('button,.noprint,[data-record-toolbar]').length||0,headingCount:content?.querySelectorAll('h1,h2,h3').length};
+    },item);
+    if(!result.root||!result.recordOnly||result.title!==item.title||result.tableCount!==1||!result.kept||result.rejected||result.controls!==0||result.headingCount!==1)throw new Error('Independent ledger print isolation failed for '+item.body+': '+JSON.stringify(result));
+    await page.evaluate(()=>window.__closeBajilPrint?.());
+  }
+  console.log('PASS: agricultural supplies and consultation print buttons each produce only their own title and data, without the other ledger or controls');
+  await page.evaluate(()=>{window.print=()=>{};const w=document.getElementById('agServiceRows')?.closest('.tablewrap');w?.previousElementSibling?.querySelector('.bajil-record-print-button')?.click()});
+  await page.emulateMedia({media:'print'});
+  const pdfDir='/tmp/bajil-print-regression';
+  fs.mkdirSync(pdfDir,{recursive:true});
+  await page.pdf({path:pdfDir+'/ag-services-landscape.pdf',format:'A4',landscape:true,printBackground:true});
+  await page.emulateMedia({media:'screen'});
+  await page.evaluate(()=>window.__closeBajilPrint?.());
+  await page.evaluate(()=>{window.print=()=>{};const w=document.getElementById('agConsultRows')?.closest('.tablewrap');w?.previousElementSibling?.querySelector('.bajil-record-print-button')?.click()});
+  await page.emulateMedia({media:'print'});
+  await page.pdf({path:pdfDir+'/ag-consultations-portrait.pdf',format:'A4',landscape:false,printBackground:true});
+  await page.emulateMedia({media:'screen'});
+  const pdfSizes={landscape:fs.statSync(pdfDir+'/ag-services-landscape.pdf').size,portrait:fs.statSync(pdfDir+'/ag-consultations-portrait.pdf').size};
+  if(pdfSizes.landscape<1000||pdfSizes.portrait<1000)throw new Error('A4 landscape/portrait print PDFs were not generated correctly: '+JSON.stringify(pdfSizes));
+  console.log('PASS: Chromium generated non-empty A4 landscape and portrait PDFs for the two independent ledgers: '+JSON.stringify(pdfSizes));
   if(errors.length)throw new Error('Uncaught browser errors: '+errors.join(' | '));
   console.log('PASS: every records table has a centered title and its own print button');
   console.log('PASS: individual print contains only its title and selected table, without logo, dashboard, other sections or action controls');
