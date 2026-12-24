@@ -1106,6 +1106,7 @@ html,body,button,input,select,textarea,table{font-family:Tahoma,Arial,"Noto Sans
 </section>
 <section id="agServices" class="panel">
 <h2>مركز الخدمات الزراعية (المستلزمات – القروض البيضاء – الإرشاد والاستشارات)</h2>
+<details class="noprint" data-print-exclude style="margin:8px 0;padding:8px;border:1px solid #b8d4ae;border-radius:8px;background:#f5fbf3"><summary style="cursor:pointer;font-weight:bold;color:#174b2b">إعداد اسم مدير مركز الخدمات الزراعية للفواتير</summary><div class="field" style="margin-top:8px"><label for="serviceCenterManagerName">اسم مدير مركز الخدمات الزراعية</label><input id="serviceCenterManagerName" maxlength="100" placeholder="أدخل الاسم المعتمد لطباعته في الفواتير"></div><button type="button" class="small" onclick="saveServiceCenterManagerName()">حفظ اسم المدير</button></details>
 <div class="notice">صرف المبيدات والأسمدة والبذور المحسنة ومستلزمات الري الحديث بنظام (قرض أبيض بدون فوائد / نقداً / آجل)، مع خصم المخزون تلقائياً، وترحيل القرض الأبيض إلى قسم القروض وحساب المزارع، وإصدار إشعار/فاتورة رسمية قابلة للطباعة.</div>
 
 <div class="formbox"><form id="agServiceForm"><input type="hidden" name="key"><b>صرف مستلزمات زراعية وري حديث</b><div class="grid" style="margin-top:8px">
@@ -1709,7 +1710,7 @@ html,body,button,input,select,textarea,table{font-family:Tahoma,Arial,"Noto Sans
 </main>
 <div id="modal"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">تفاصيل</h2><button class="danger" onclick="closeModal()">إغلاق</button></div><div id="modalBody"></div></div></div>
 <script>
-const DBKEY='bajil_khalfiyah_v11';const OLDKEY='bajil_khalfiyah_v10';const OLDERKEY='bajil_khalfiyah_v9';let db={fileLibrary:[],farmers:[],crops:[],inventory:[],finance:[],movements:[],users:[],counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,poultry:0,bee:0,seed:0,diesel:0,mech:0},journal:[],cashOps:[],contracts:[],loans:[],livestock:[],followup:[],adminMembers:[],incentives:[],auditLog:[],agServices:[],agConsultations:[],milkDeliveries:[],milkSales:[],vetRecords:[],poultryPurchases:[],poultrySales:[],beeHives:[],beeOperations:[],seedBankMoves:[],dieselMoves:[],mechOps:[],marketingOps:[],communityInitiatives:[],finDirectorOrders:[],finAccountantEntries:[],departmentUnits:{},departmentCredentials:{}};let currentUser=null,pendingImport=null,lastStatement='';
+const DBKEY='bajil_khalfiyah_v11';const OLDKEY='bajil_khalfiyah_v10';const OLDERKEY='bajil_khalfiyah_v9';let db={fileLibrary:[],farmers:[],crops:[],inventory:[],finance:[],movements:[],users:[],counters:{receipt:0,payment:0,followup:0,incentive:0,agSvc:0,milk:0,vet:0,poultry:0,bee:0,seed:0,diesel:0,mech:0},journal:[],cashOps:[],contracts:[],loans:[],livestock:[],followup:[],adminMembers:[],incentives:[],auditLog:[],agServices:[],agConsultations:[],milkDeliveries:[],milkSales:[],vetRecords:[],poultryPurchases:[],poultrySales:[],beeHives:[],beeOperations:[],seedBankMoves:[],dieselMoves:[],mechOps:[],marketingOps:[],communityInitiatives:[],finDirectorOrders:[],finAccountantEntries:[],departmentUnits:{},departmentCredentials:{},serviceCenterManagerName:''};let currentUser=null,pendingImport=null,lastStatement='';
 const $=x=>document.getElementById(x),today=()=>new Date().toISOString().slice(0,10),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function load(){
@@ -2784,16 +2785,29 @@ $('agServiceForm').onsubmit=e=>{
  e.target.reset();$('agServiceForm').elements.date.value=today();save();
 };
 
+function saveServiceCenterManagerName(){
+ if(currentUser?.role==='viewer')return alert('لا تملك صلاحية تعديل إعداد اسم مدير المركز.');
+ const input=$('serviceCenterManagerName');
+ const name=String(input?.value||'').trim();
+ if(!name)return alert('أدخل اسم مدير مركز الخدمات الزراعية أولاً.');
+ db.serviceCenterManagerName=name.slice(0,100);
+ save();
+ alert('تم حفظ اسم مدير مركز الخدمات الزراعية للفواتير.');
+}
 function printAgServiceNotice(k){
  const x=db.agServices.find(z=>z.key===k);if(!x)return;
+ const managerName=String(db.serviceCenterManagerName||'').trim();
+ const managerLabel=managerName?esc(managerName):'................................';
  const html=`<h2>جمعية مديرية باجل التعاونية الزراعية</h2>
  <h3>إشعار / فاتورة صرف مركز الخدمات الزراعية رقم ${esc(x.noticeNo)}</h3>
- <p><b>التاريخ:</b> ${esc(x.date)} | <b>المزارع:</b> ${esc(nameOf(x.farmerId))} (${esc(x.farmerId)})</p>
+ <p><b>التاريخ:</b> ${esc(x.date)} | <b>المزارع:</b> ${esc(nameOf(x.farmerId))}</p>
+ <p><b>رقم المستند:</b> ${esc(x.noticeNo||'—')} | <b>رقم المزارع:</b> ${esc(x.farmerId||'—')}</p>
  <p><b>التصنيف:</b> ${esc(x.serviceCategory)} | <b>الصنف:</b> ${esc(x.itemName)} | <b>الكمية:</b> ${fmt(x.qty)}</p>
  <p><b>سعر الوحدة:</b> ${fmt(x.unitPrice)} | <b>الإجمالي:</b> <b>${fmt(x.totalAmount)}</b></p>
  <p><b>نظام الصرف:</b> ${esc(x.paymentMode)} ${x.dueDate?'| <b>تاريخ الاستحقاق:</b> '+esc(x.dueDate):''}</p>
- <p>${esc(x.notes||'')}</p><br>
- <p>توقيع المستلم: .......................... &nbsp;&nbsp; مسؤول المركز: ..........................</p>`;
+ <p><b>مدير مركز الخدمات الزراعية:</b> ${managerLabel}</p>
+ <p>${esc(x.notes||'')}</p>
+ <p>توقيع المزارع: .......................... &nbsp;&nbsp; توقيع مدير مركز الخدمات: ..........................</p>`;
  printHtml(html,'إشعار صرف خدمات زراعية',{onePage:true,invoiceOnly:true});
 }
 function deleteAgService(k){
@@ -2822,6 +2836,7 @@ function printAgServicesReport(){
  printHtml(pageCss+pages.join(''),'سجل عمليات صرف المستلزمات الزراعية والري الحديث',{repeatBrand:true});
 }
 function renderAgServices(q=''){
+ const managerInput=$('serviceCenterManagerName');if(managerInput&&managerInput.value!==String(db.serviceCenterManagerName||''))managerInput.value=String(db.serviceCenterManagerName||'');
  const s=(q||'').trim().toLowerCase();
  const list=db.agServices.filter(x=>!s||((x.noticeNo||'')+' '+nameOf(x.farmerId)+' '+(x.serviceCategory||'')+' '+(x.itemName||'')+' '+(x.paymentMode||'')).toLowerCase().includes(s));
  $('agServiceRows').innerHTML=list.slice().reverse().map(x=>`<tr><td>${esc(x.noticeNo||'')}</td><td>${esc(x.date)}</td><td>${esc(nameOf(x.farmerId))}</td><td>${esc(x.serviceCategory)}</td><td>${esc(x.itemName)}</td><td>${fmt(x.qty)}</td><td>${fmt(x.totalAmount)}</td><td><span class="badge">${esc(x.paymentMode)}</span></td><td><button class="small light" onclick="printAgServiceNotice('${x.key}')">طباعة إشعار</button> <button class="small danger" onclick="deleteAgService('${x.key}')">حذف</button></td></tr>`).join('');
