@@ -259,6 +259,10 @@ jobs:
             }
             @JavascriptInterface public void printPage(){runOnUiThread(()->{try{PrintManager pm=(PrintManager)getSystemService(Context.PRINT_SERVICE);pm.print("جمعية_باجل",web.createPrintDocumentAdapter("جمعية باجل"),new PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).setColorMode(PrintAttributes.COLOR_MODE_COLOR).setResolution(new PrintAttributes.Resolution("bajil","Default",300,300)).setMinMargins(PrintAttributes.Margins.NO_MARGINS).build());}catch(Exception e){new AlertDialog.Builder(MainActivity.this).setMessage("تعذرت تهيئة الطباعة: "+e.getMessage()).setPositiveButton("حسناً",null).show();}});}
            }
+           @Override protected void onResume(){
+            super.onResume();
+            if(web!=null)web.postDelayed(()->web.evaluateJavascript("(function(){if(window.__closeBajilSectionPrint)window.__closeBajilSectionPrint();if(window.__closeBajilPrint)window.__closeBajilPrint();})()",null),250);
+           }
            @Override protected void onActivityResult(int requestCode,int resultCode,Intent data){
             super.onActivityResult(requestCode,resultCode,data);
             if(requestCode==PICK_FILE){if(fileCallback==null)return;Uri[] result=null;if(resultCode==RESULT_OK&&data!=null){if(data.getClipData()!=null){int n=data.getClipData().getItemCount();result=new Uri[n];for(int i=0;i<n;i++)result[i]=data.getClipData().getItemAt(i).getUri();}else if(data.getData()!=null)result=new Uri[]{data.getData()};}fileCallback.onReceiveValue(result);fileCallback=null;}
@@ -286,6 +290,7 @@ jobs:
           grep -Fq 'MediaStore.Downloads.IS_PENDING' "$MAIN"
           grep -Fq 'saveDirectlyToDownloads' "$MAIN"
           grep -Fq 'setMinMargins(PrintAttributes.Margins.NO_MARGINS)' "$MAIN"
+          grep -Fq 'protected void onResume()' "$MAIN"
           grep -Fq 'android.content.ContentValues' "$MAIN"
           python3 - <<'PY'
           from pathlib import Path
@@ -298,6 +303,8 @@ jobs:
               raise SystemExit("Android 10+ direct Downloads path or legacy fallback is missing")
           if "Environment.DIRECTORY_DOWNLOADS" not in method:
               raise SystemExit("Downloads directory is not targeted")
+          if "window.__closeBajilSectionPrint" not in s or "window.__closeBajilPrint" not in s:
+              raise SystemExit("Native resume must restore the original app after print dialog dismissal")
           print("PASS: exports save directly to Downloads on Android 10+; legacy picker fallback remains.")
           PY
       - name: Hide Android top status bar without changing login or app data
