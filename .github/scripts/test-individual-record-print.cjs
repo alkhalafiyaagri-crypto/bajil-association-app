@@ -113,11 +113,29 @@ const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
   await page.emulateMedia({media:'print'});
   await page.pdf({path:pdfDir+'/ag-consultations-portrait.pdf',format:'A4',landscape:false,printBackground:true});
   await page.emulateMedia({media:'screen'});
-  const pdfBox=path=>{const bytes=fs.readFileSync(path,'latin1');const match=bytes.match(/\/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)/);return match?{width:Number(match[1]),height:Number(match[2])}:null;};
-  const pdfSizes={landscape:fs.statSync(pdfDir+'/ag-services-landscape.pdf').size,portrait:fs.statSync(pdfDir+'/ag-consultations-portrait.pdf').size};
-  const pdfDimensions={landscape:pdfBox(pdfDir+'/ag-services-landscape.pdf'),portrait:pdfBox(pdfDir+'/ag-consultations-portrait.pdf')};
-  if(pdfSizes.landscape<1000||pdfSizes.portrait<1000||!pdfDimensions.landscape||!pdfDimensions.portrait||pdfDimensions.landscape.width<=pdfDimensions.landscape.height||pdfDimensions.portrait.width>=pdfDimensions.portrait.height)throw new Error('A4 landscape/portrait PDFs must have distinct real page orientations: '+JSON.stringify({pdfSizes,pdfDimensions}));
-  console.log('PASS: Chromium generated non-empty A4 landscape and portrait PDFs for the two independent ledgers: '+JSON.stringify(pdfSizes));
+  await page.evaluate(()=>window.__closeBajilPrint?.());
+  // Exercise the opposite paper orientation for each ledger, not merely one orientation per ledger.
+  await page.evaluate(()=>{window.print=()=>{};const w=document.getElementById('agServiceRows')?.closest('.tablewrap');w?.previousElementSibling?.querySelector('.bajil-record-print-button')?.click()});
+  await page.emulateMedia({media:'print'});
+  await page.pdf({path:pdfDir+'/ag-services-portrait.pdf',format:'A4',landscape:false,printBackground:true});
+  await page.emulateMedia({media:'screen'});
+  await page.evaluate(()=>window.__closeBajilPrint?.());
+  await page.evaluate(()=>{window.print=()=>{};const w=document.getElementById('agConsultRows')?.closest('.tablewrap');w?.previousElementSibling?.querySelector('.bajil-record-print-button')?.click()});
+  await page.emulateMedia({media:'print'});
+  await page.pdf({path:pdfDir+'/ag-consultations-landscape.pdf',format:'A4',landscape:true,printBackground:true});
+  await page.emulateMedia({media:'screen'});
+  await page.evaluate(()=>window.__closeBajilPrint?.());
+  const pdfBox=path=>{const bytes=fs.readFileSync(path,'latin1');const match=bytes.match(/\\/MediaBox\\s*\\[\\s*0\\s+0\\s+([\\d.]+)\\s+([\\d.]+)/);return match?{width:Number(match[1]),height:Number(match[2])}:null;};
+  const pdfFiles=['ag-services-landscape','ag-services-portrait','ag-consultations-landscape','ag-consultations-portrait'];
+  const pdfSizes=Object.fromEntries(pdfFiles.map(name=>[name,fs.statSync(pdfDir+'/'+name+'.pdf').size]));
+  const pdfDimensions=Object.fromEntries(pdfFiles.map(name=>[name,pdfBox(pdfDir+'/'+name+'.pdf')]));
+  if(pdfFiles.some(name=>pdfSizes[name]<1000||!pdfDimensions[name])||
+     pdfDimensions['ag-services-landscape'].width<=pdfDimensions['ag-services-landscape'].height||
+     pdfDimensions['ag-services-portrait'].width>=pdfDimensions['ag-services-portrait'].height||
+     pdfDimensions['ag-consultations-landscape'].width<=pdfDimensions['ag-consultations-landscape'].height||
+     pdfDimensions['ag-consultations-portrait'].width>=pdfDimensions['ag-consultations-portrait'].height)
+   throw new Error('Both independent ledgers must each generate non-empty A4 portrait and landscape PDFs: '+JSON.stringify({pdfSizes,pdfDimensions}));
+  console.log('PASS: both independent ledgers generated actual non-empty A4 portrait and landscape PDFs: '+JSON.stringify({pdfSizes,pdfDimensions}));
   if(errors.length)throw new Error('Uncaught browser errors: '+errors.join(' | '));
   console.log('PASS: every records table has a centered title and its own print button');
   console.log('PASS: individual print contains only its title and selected table, without logo, dashboard, other sections or action controls');
