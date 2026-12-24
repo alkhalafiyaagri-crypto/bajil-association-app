@@ -1983,19 +1983,15 @@ function printAssociationSection(){
   content.appendChild(empty);
  }
  root.appendChild(content);
- // The print-only tree must be attached to the live document before window.print()/Android PrintManager can render it.
+ // Only this root is printable; never change the live app's inline styles or visibility.
  document.body.appendChild(root);
- // Apply inline isolation only while the browser is actually printing; mocked print calls must not hide the live app.
- const hiddenBodyChildren=Array.from(document.body.children).filter(el=>el!==root).map(el=>({el,style:el.getAttribute('style')}));
- let printIsolationActive=false;
- const hideBodyForPrint=()=>{if(printIsolationActive)return;printIsolationActive=true;hiddenBodyChildren.forEach(({el})=>el.style.setProperty('display','none','important'))};
- const restoreBodyAfterPrint=()=>{if(!printIsolationActive)return;printIsolationActive=false;hiddenBodyChildren.forEach(({el,style})=>{if(style===null)el.removeAttribute('style');else el.setAttribute('style',style)})};
- const cleanup=()=>{restoreBodyAfterPrint();window.removeEventListener('beforeprint',hideBodyForPrint);window.removeEventListener('afterprint',cleanup);root.remove();style.remove()};
- window.addEventListener('beforeprint',hideBodyForPrint);
+ let printIsolationCleaned=false;
+ let printIsolationTimer=0;
+ const cleanup=()=>{if(printIsolationCleaned)return;printIsolationCleaned=true;if(printIsolationTimer)clearTimeout(printIsolationTimer);window.removeEventListener('afterprint',cleanup);root.remove();style.remove()};
  window.addEventListener('afterprint',cleanup,{once:true});
- setTimeout(cleanup,120000);
+ printIsolationTimer=setTimeout(cleanup,120000);
  const image=root.querySelector('.bajil-print-brand img');
- const printNow=()=>{if(window.BajilAndroid&&typeof window.BajilAndroid.printPage==='function')window.BajilAndroid.printPage();else window.print()};
+ const printNow=()=>{if(window.BajilAndroid&&typeof window.BajilAndroid.printPage==='function')requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>window.BajilAndroid.printPage(),80)));else window.print()};
  if(image&&!(image.complete&&image.naturalWidth>0)){
   let started=false;const once=()=>{if(started)return;started=true;printNow()};
   image.addEventListener('load',once,{once:true});image.addEventListener('error',once,{once:true});
@@ -2035,18 +2031,26 @@ function printHtml(html,title,options={}){
   const invoiceHeader=options.invoiceOnly?'<div class="bajil-invoice-logo"><img src="'+logo+'" alt="شعار الجمعية"></div><div class="bajil-invoice-heading">'+invoiceHeading+'</div><div class="bajil-invoice-green-strip">منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</div>':'';
   root.innerHTML=options.recordOnly?'<main class="bajil-print-content">'+cleanHtml+'</main>':(options.invoiceOnly?invoiceHeader:(options.repeatBrand?'':'<div role="banner" class="bajil-print-brand"><img src="'+logo+'" alt="شعار الجمعية"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div></div>'))+'<button type="button" class="bajil-print-close" onclick="window.__closeBajilPrint()">إغلاق المعاينة</button>'+(options.invoiceOnly?'':'<p class="bajil-print-save-note">للحفظ في الهاتف: اختر «حفظ كملف PDF» من شاشة الطباعة ثم اختر مجلد التنزيلات.</p>')+'<main class="bajil-print-content">'+cleanHtml+'</main>';
   document.body.appendChild(root);
-  // Apply inline isolation only during the real print lifecycle, never during preview/setup.
-  const hiddenBodyChildren=Array.from(document.body.children).filter(el=>el!==root).map(el=>({el,style:el.getAttribute('style')}));
-  let printIsolationActive=false;
-  const hideBodyForPrint=()=>{if(printIsolationActive)return;printIsolationActive=true;hiddenBodyChildren.forEach(({el})=>el.style.setProperty('display','none','important'))};
-  const restoreBodyAfterPrint=()=>{if(!printIsolationActive)return;printIsolationActive=false;hiddenBodyChildren.forEach(({el,style})=>{if(style===null)el.removeAttribute('style');else el.setAttribute('style',style)})};
-  window.addEventListener('beforeprint',hideBodyForPrint);
-  document.title=title+' - جمعية باجل';
-  // Do not pre-scale documents to a landscape-only height. Let A4 orientation be selected in the native print dialog; preserve readable size and allow natural pagination.
-  window.__closeBajilPrint=function(){restoreBodyAfterPrint();window.removeEventListener('beforeprint',hideBodyForPrint);window.removeEventListener('afterprint',window.__closeBajilPrint);document.getElementById('bajil-invoice-print-root')?.remove();document.getElementById('bajil-invoice-print-style')?.remove();delete window.__closeBajilPrint;};
-  window.addEventListener('afterprint',window.__closeBajilPrint,{once:true});
-  const printNow=()=>{if(window.BajilAndroid&&typeof window.BajilAndroid.printPage==='function'){window.BajilAndroid.printPage();}else{window.print();}};
-  const logoImage=root.querySelector('.bajil-print-brand img');
+  // The dedicated print root is isolated by @media print CSS. Do not mutate the live app:
+ // WebView/Android print adapters do not guarantee matching beforeprint/afterprint events.
+ document.body.appendChild(root);
+ let printCleaned=false;
+ let printCleanupTimer=0;
+ const previousDocumentTitle=document.title;
+ const cleanup=()=>{
+  if(printCleaned)return;
+  printCleaned=true;
+  if(printCleanupTimer)clearTimeout(printCleanupTimer);
+  window.removeEventListener('afterprint',cleanup);
+  root.remove();
+  style.remove();
+  if(document.title===title+' - جمعية باجل')document.title=previousDocumentTitle;
+  if(window.__closeBajilPrint===cleanup)delete window.__closeBajilPrint;
+ };
+ printCleanupTimer=setTimeout(cleanup,120000);
+ window.addEventListener('afterprint',cleanup,{once:true});
+ window.__closeBajilPrint=cleanup;
+ const logoImage=root.querySelector('.bajil-print-brand img');
   if(logoImage&&!(logoImage.complete&&logoImage.naturalWidth>0)){
    let started=false;const startOnce=()=>{if(started)return;started=true;printNow()};
    logoImage.addEventListener('load',startOnce,{once:true});logoImage.addEventListener('error',startOnce,{once:true});
