@@ -1,3 +1,4 @@
+# Re-run after aligning the invoice-title regression with the isolated invoice heading container.
 # Verify saved service-center manager name and signature fields in the actual service invoice print path.
 # Verify true PDF MediaBox orientation after changing @page to size:auto for portrait/landscape print selection.
 # Re-run Chromium regressions after removing the legacy landscape-only expectation from wide-table print tests.
