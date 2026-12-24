@@ -70,11 +70,11 @@ async function seedAdmin(page){
   });
   const printVisual=await page.evaluate(()=>{
    const root=document.getElementById('bajil-section-print-root'),table=root?[...root.querySelectorAll('table')].find(t=>t.querySelector('td')):null,cell=table?.querySelector('td'),css=document.getElementById('bajil-section-print-style')?.textContent||'';
-   return {root:!!root,landscape:/size:A4 landscape/.test(css),tableLayout:table?.style.getPropertyValue('table-layout'),fontSize:table?.style.getPropertyValue('font-size'),wrap:cell?.style.getPropertyValue('overflow-wrap'),repeatHeader:/table-header-group/.test(css)};
+   return {root:!!root,a4WithoutForcedOrientation:/size:A4(?:!important)?;margin:0/.test(css)&&!/size:A4 landscape/.test(css),tableLayout:table?.style.getPropertyValue('table-layout'),fontSize:table?.style.getPropertyValue('font-size'),wrap:cell?.style.getPropertyValue('overflow-wrap'),repeatHeader:/table-header-group/.test(css)};
   });
-  if(!printVisual.root||!printVisual.landscape||printVisual.tableLayout!=='fixed'||!printVisual.fontSize||printVisual.wrap!=='anywhere')throw new Error('Landscape print layout/wrapping check failed: '+JSON.stringify(printVisual));
+  if(!printVisual.root||!printVisual.a4WithoutForcedOrientation||printVisual.tableLayout!=='fixed'||!printVisual.fontSize||printVisual.wrap!=='anywhere')throw new Error('A4 orientation-neutral print layout/wrapping check failed: '+JSON.stringify(printVisual));
   await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
-  console.log('PASS: section print is A4 landscape and 14-column tables fit by wrapping and adaptive font sizing');
+  console.log('PASS: section print uses selectable A4 orientation and 14-column tables fit by wrapping and adaptive font sizing');
   const ui=await page.evaluate(()=>({
    count:document.querySelectorAll('.tab[data-tab]').length,
    toolbars:document.querySelectorAll('[data-unit-tools]').length,
