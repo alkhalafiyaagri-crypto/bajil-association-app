@@ -77,7 +77,7 @@ check('V40 all direct print routes have a global card exclusion stylesheet',sour
 check('section printing resolves each table title from its own record toolbar or tbody id',source.includes('const recordToolbar=wrap.previousElementSibling?.matches(\'.bajil-record-toolbar\')?wrap.previousElementSibling:null')&&source.includes('const knownRecordTitles={agServiceRows:')&&source.includes('const title=String(explicitRecordTitle||knownRecordTitles[bodyId]||fallbackTitle)'));
 check('each printed section record is isolated with its own title and page break',source.includes('bajil-print-record-page')&&source.includes('bajil-print-record-title')&&source.includes("index===recordTables.length-1?'auto':'page'"));
 check('section print excludes unrelated forms and controls from each record',source.includes("tableCopy.querySelectorAll('button,.noprint,[data-print-exclude],input,select,textarea,.bajil-record-toolbar')"));
-check('individual record print is A4 landscape',source.includes('@page{size:A4 landscape!important;margin:4mm!important}'));
+check('individual record print uses A4 without forcing orientation',source.includes('@page{size:A4!important;margin:4mm!important}')&&!source.includes('size:A4 landscape'));
 check('individual record print hides buttons and print-only controls',source.includes('.bajil-record-only .bajil-print-content button')&&source.includes('.bajil-record-only .bajil-print-close{display:none!important;visibility:hidden!important}'));
 
 for(const marker of ['bajil-section-custom-fields-v1','customFieldDefinitions','data-new-label','data-new-type','data-new-options','data-add-custom','data-custom-fields-grid','bajil-custom-field','window.addEventListener(\'bajil:units-ready\',start)','Object.fromEntries(new FormData(e.target))']){
