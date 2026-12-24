@@ -130,15 +130,18 @@ const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
    window.BajilAndroid={printPage(){window.__nativePrintSnapshot={root:!!document.getElementById('bajil-section-print-root'),rootDisplay:getComputedStyle(document.getElementById('bajil-section-print-root')).display,appInline:document.getElementById('app').style.getPropertyValue('display'),appPriority:document.getElementById('app').style.getPropertyPriority('display'),bodyIsolated:[...document.body.children].filter(el=>el.id!=='bajil-section-print-root').every(el=>getComputedStyle(el).display==='none')};}};
    printAssociationSection();
   });
+  await page.waitForFunction(()=>!!window.__nativePrintSnapshot,null,{timeout:5000});
   const nativeSection=await page.evaluate(()=>window.__nativePrintSnapshot);
   if(!nativeSection?.root||nativeSection.rootDisplay==='none'||nativeSection.appInline!=='none'||nativeSection.appPriority!=='important'||!nativeSection.bodyIsolated)
    throw new Error('Android native section printing must hide the live app before PrintManager snapshots the WebView: '+JSON.stringify(nativeSection));
   await page.evaluate(()=>window.__closeBajilPrint?.());
   await page.emulateMedia({media:'screen'});
+  await page.evaluate(()=>{window.__nativePrintSnapshot=null;});
   await page.evaluate(()=>{
    window.BajilAndroid={printPage(){window.__nativePrintSnapshot={root:!!document.getElementById('bajil-invoice-print-root'),rootDisplay:getComputedStyle(document.getElementById('bajil-invoice-print-root')).display,appInline:document.getElementById('app').style.getPropertyValue('display'),appPriority:document.getElementById('app').style.getPropertyPriority('display'),bodyIsolated:[...document.body.children].filter(el=>el.id!=='bajil-invoice-print-root').every(el=>getComputedStyle(el).display==='none'),farmer:document.querySelector('#bajil-invoice-print-root .bajil-print-content')?.textContent.includes('مزارع اختبار الطباعة'),manager:document.querySelector('#bajil-invoice-print-root .bajil-print-content')?.textContent.includes('مدير اختبار المركز')};}};
    printAgServiceNotice('PRINT-SERVICE-001');
   });
+  await page.waitForFunction(()=>!!window.__nativePrintSnapshot,null,{timeout:5000});
   const nativeInvoice=await page.evaluate(()=>window.__nativePrintSnapshot);
   if(!nativeInvoice?.root||nativeInvoice.rootDisplay==='none'||nativeInvoice.appInline!=='none'||nativeInvoice.appPriority!=='important'||!nativeInvoice.bodyIsolated||!nativeInvoice.farmer||!nativeInvoice.manager)
    throw new Error('Android native invoice printing must isolate and retain the selected invoice, farmer and manager: '+JSON.stringify(nativeInvoice));
