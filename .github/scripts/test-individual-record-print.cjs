@@ -68,6 +68,24 @@ const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
   if(!sectionPrint.root||sectionPrint.expected<1||sectionPrint.pages!==sectionPrint.expected||sectionPrint.tables!==sectionPrint.expected||sectionPrint.actions!==0||!sectionPrint.separate||!sectionPrint.style.includes('@page{margin:8mm!important'))throw new Error('Full-section print must isolate all 39 titled tables and separate their pages: '+JSON.stringify(sectionPrint));
   const sectionTitleMismatch=sectionPrint.titles.some(t=>!t||t==='سجل القسم');
   if(sectionTitleMismatch)throw new Error('A section print page has a missing or generic title');
+  await page.evaluate(()=>{
+   db.agServices=[{key:'PRINT-SERVICE-SECTION',noticeNo:'PRINT-SVC-001',date:'2026-12-23',farmerId:'PRINT-001',serviceCategory:'مستلزمات زراعية',itemName:'سماد اختبار',qty:2,unitPrice:100,totalAmount:200,paymentMode:'نقداً'}];
+   db.agConsultations=[{key:'PRINT-CONSULT-SECTION',date:'2026-12-23',farmerId:'PRINT-001',advisor:'مرشد الاختبار',topic:'إرشاد عام',advice:'توصية اختبار',followUpDate:'2026-12-30',status:'مجدولة'}];
+   document.querySelectorAll('#app .panel').forEach(p=>p.classList.remove('active'));
+   document.querySelector('#agServices').classList.add('active');
+   renderAgServices();renderAgConsultations();
+   printAssociationSection();
+  });
+  const serviceAndConsult=await page.evaluate(()=>{
+   const root=document.getElementById('bajil-section-print-root');
+   const pages=[...(root?.querySelectorAll('.bajil-print-record-page')||[])];
+   return pages.map(p=>({title:p.querySelector('.bajil-print-record-title')?.textContent.trim(),bodyId:p.querySelector('tbody')?.id,breakBefore:p.style.breakBefore,rows:p.querySelectorAll('tbody tr').length}));
+  });
+  if(serviceAndConsult.length!==2||
+     serviceAndConsult[0].bodyId!=='agServiceRows'||serviceAndConsult[0].title!=='سجل عمليات صرف المستلزمات الزراعية والري الحديث'||
+     serviceAndConsult[1].bodyId!=='agConsultRows'||serviceAndConsult[1].title!=='سجل الاستشارات الزراعية والإرشاد الفني ومواعيد المتابعة'||
+     serviceAndConsult[1].breakBefore!=='page'||serviceAndConsult.some(x=>x.rows!==1))
+    throw new Error('Agricultural supplies and consultation records must print on separate pages with their exact own titles and data: '+JSON.stringify(serviceAndConsult));
   await page.emulateMedia({media:'print'});
   const sectionVisibility=await page.evaluate(()=>({root:getComputedStyle(document.getElementById('bajil-section-print-root')).display,app:getComputedStyle(document.getElementById('app')).display,table:getComputedStyle(document.querySelector('#bajil-section-print-root table')).display}));
   if(sectionVisibility.root==='none'||sectionVisibility.app!=='none'||sectionVisibility.table==='none')throw new Error('Print CSS must show only the section print document: '+JSON.stringify(sectionVisibility));
@@ -81,6 +99,7 @@ const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
    if(box){const width=Number(box[3])-Number(box[1]),height=Number(box[4])-Number(box[2]);if(landscape?width<=height:height<=width)throw new Error(label+' PDF has the wrong A4 orientation: '+width+'x'+height);}
   }
   await page.evaluate(()=>{
+   db.agServiceManagerName='مدير اختبار المركز';
    db.agServices.push({key:'PRINT-SERVICE-001',noticeNo:'PRINT-INV-001',date:'2026-12-23',farmerId:'PRINT-001',serviceCategory:'مستلزمات زراعية',itemName:'قمح',qty:5,unitPrice:500,totalAmount:2500,paymentMode:'نقداً',notes:'اختبار مسار فاتورة المزارع'});
    if(typeof printAgServiceNotice!=='function')throw new Error('Actual farmer/service invoice print handler is unavailable');
    printAgServiceNotice('PRINT-SERVICE-001');
@@ -88,9 +107,9 @@ const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
   });
   const invoice=await page.evaluate(()=>{
    const root=document.getElementById('bajil-invoice-print-root'),content=root?.querySelector('.bajil-print-content');
-   return {root:!!root,invoiceOnly:root?.classList.contains('bajil-invoice-only'),heading:root?.querySelector('.bajil-invoice-heading')?.textContent.includes('PRINT-INV-001'),farmer:content?.textContent.includes('مزارع اختبار الطباعة'),amount:content?.textContent.includes('2500')||content?.textContent.includes('2,500'),close:!!root?.querySelector('.bajil-print-close'),pageRule:document.getElementById('bajil-invoice-print-style')?.textContent.includes('@page{margin:8mm!important'),landscapeForced:/@page\s*\{\s*size\s*:\s*A4\s+landscape/i.test(document.getElementById('bajil-invoice-print-style')?.textContent||'')};
+   return {root:!!root,invoiceOnly:root?.classList.contains('bajil-invoice-only'),heading:root?.querySelector('.bajil-invoice-heading')?.textContent.includes('PRINT-INV-001'),farmer:content?.textContent.includes('مزارع اختبار الطباعة'),manager:content?.textContent.includes('مدير اختبار المركز'),amount:content?.textContent.includes('2500')||content?.textContent.includes('2,500'),close:!!root?.querySelector('.bajil-print-close'),pageRule:document.getElementById('bajil-invoice-print-style')?.textContent.includes('@page{margin:8mm!important'),landscapeForced:/@page\s*\{\s*size\s*:\s*A4\s+landscape/i.test(document.getElementById('bajil-invoice-print-style')?.textContent||'')};
   });
-  if(!invoice.root||!invoice.invoiceOnly||!invoice.heading||!invoice.farmer||!invoice.amount||!invoice.pageRule||invoice.landscapeForced)throw new Error('Invoice print must preserve invoice content and exclude controls without forcing landscape: '+JSON.stringify(invoice));
+  if(!invoice.root||!invoice.invoiceOnly||!invoice.heading||!invoice.farmer||!invoice.manager||!invoice.amount||!invoice.pageRule||invoice.landscapeForced)throw new Error('Invoice print must preserve invoice content and exclude controls without forcing landscape: '+JSON.stringify(invoice));
   await page.emulateMedia({media:'print'});
   const invoiceVisibility=await page.evaluate(()=>({root:getComputedStyle(document.getElementById('bajil-invoice-print-root')).display,content:getComputedStyle(document.querySelector('#bajil-invoice-print-root .bajil-print-content')).display,table:document.querySelector('#bajil-invoice-print-root table')?getComputedStyle(document.querySelector('#bajil-invoice-print-root table')).display:'not-used',app:getComputedStyle(document.getElementById('app')).display,button:getComputedStyle(document.querySelector('#bajil-invoice-print-root .bajil-print-content button')).display,close:getComputedStyle(document.querySelector('#bajil-invoice-print-root .bajil-print-close')).display}));
   if(invoiceVisibility.root==='none'||invoiceVisibility.content==='none'||invoiceVisibility.app!=='none'||invoiceVisibility.button!=='none'||invoiceVisibility.close!=='none')throw new Error('Invoice must remain visible in print media while the app and controls are hidden: '+JSON.stringify(invoiceVisibility));
