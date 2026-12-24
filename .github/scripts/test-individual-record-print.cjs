@@ -127,6 +127,7 @@ const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
   await page.emulateMedia({media:'print'});
   await page.evaluate(()=>{
    window.__closeBajilPrint?.();
+   window.__appStyleBeforeNativePrint=document.getElementById('app').getAttribute('style');
    window.BajilAndroid={printPage(){window.__nativePrintSnapshot={root:!!document.getElementById('bajil-section-print-root'),rootDisplay:getComputedStyle(document.getElementById('bajil-section-print-root')).display,appInline:document.getElementById('app').style.getPropertyValue('display'),appPriority:document.getElementById('app').style.getPropertyPriority('display'),bodyIsolated:[...document.body.children].filter(el=>el.id!=='bajil-section-print-root').every(el=>getComputedStyle(el).display==='none')};}};
    printAssociationSection();
   });
@@ -136,8 +137,8 @@ const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
    throw new Error('Android native section printing must hide the live app before PrintManager snapshots the WebView: '+JSON.stringify(nativeSection));
   await page.evaluate(()=>window.__closeBajilSectionPrint?.());
   await page.emulateMedia({media:'screen'});
-  const sectionRestored=await page.evaluate(()=>getComputedStyle(document.getElementById('app')).display!=='none'&&!document.getElementById('app').style.getPropertyValue('display'));
-  if(!sectionRestored)throw new Error('Closing native section print must restore the original app before a second document is prepared');
+  const sectionRestored=await page.evaluate(()=>({style:document.getElementById('app').getAttribute('style'),before:window.__appStyleBeforeNativePrint,visible:getComputedStyle(document.getElementById('app')).display!=='none'}));
+  if(!sectionRestored.visible||sectionRestored.style!==sectionRestored.before)throw new Error('Closing native section print must restore the exact original app display state: '+JSON.stringify(sectionRestored));
   await page.evaluate(()=>{window.__nativePrintSnapshot=null;});
   await page.evaluate(()=>{
    window.BajilAndroid={printPage(){window.__nativePrintSnapshot={root:!!document.getElementById('bajil-invoice-print-root'),rootDisplay:getComputedStyle(document.getElementById('bajil-invoice-print-root')).display,appInline:document.getElementById('app').style.getPropertyValue('display'),appPriority:document.getElementById('app').style.getPropertyPriority('display'),bodyIsolated:[...document.body.children].filter(el=>el.id!=='bajil-invoice-print-root').every(el=>getComputedStyle(el).display==='none'),farmer:document.querySelector('#bajil-invoice-print-root .bajil-print-content')?.textContent.includes('مزارع اختبار الطباعة'),manager:document.querySelector('#bajil-invoice-print-root .bajil-print-content')?.textContent.includes('مدير اختبار المركز')};}};
@@ -148,8 +149,8 @@ const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
   if(!nativeInvoice?.root||nativeInvoice.rootDisplay==='none'||nativeInvoice.appInline!=='none'||nativeInvoice.appPriority!=='important'||!nativeInvoice.bodyIsolated||!nativeInvoice.farmer||!nativeInvoice.manager)
    throw new Error('Android native invoice printing must isolate and retain the selected invoice, farmer and manager: '+JSON.stringify(nativeInvoice));
   await page.evaluate(()=>{window.__closeBajilPrint?.();delete window.BajilAndroid;});
-  const restored=await page.evaluate(()=>({appDisplay:document.getElementById('app').style.getPropertyValue('display'),bodyVisible:getComputedStyle(document.getElementById('app')).display!=='none'}));
-  if(restored.appDisplay||!restored.bodyVisible)throw new Error('Closing native print must restore the original app without changing its display state: '+JSON.stringify(restored));
+  const restored=await page.evaluate(()=>({style:document.getElementById('app').getAttribute('style'),before:window.__appStyleBeforeNativePrint,bodyVisible:getComputedStyle(document.getElementById('app')).display!=='none'}));
+  if(restored.style!==restored.before||!restored.bodyVisible)throw new Error('Closing native print must restore the original app without changing its display state: '+JSON.stringify(restored));
   if(errors.length)throw new Error('Uncaught browser errors: '+errors.join(' | '));
   console.log('PASS: every records table has a centered title and its own print button');
   console.log('PASS: individual print contains only its title and selected table, without logo, dashboard, other sections or action controls');
