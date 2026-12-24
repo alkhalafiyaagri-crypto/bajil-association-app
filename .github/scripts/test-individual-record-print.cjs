@@ -84,6 +84,23 @@ const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
     await page.evaluate(()=>window.__closeBajilPrint?.());
   }
   console.log('PASS: agricultural supplies and consultation print buttons each produce only their own title and data, without the other ledger or controls');
+  const mixedLedgerGuard=await page.evaluate(()=>{
+    const messages=[];window.alert=message=>messages.push(String(message));window.print=()=>{window.__unexpectedWholePanelPrint=true};
+    const result=printAssociationSection();
+    return {result,messages,sectionRoot:!!document.getElementById('bajil-section-print-root'),invoiceRoot:!!document.getElementById('bajil-invoice-print-root'),unexpectedPrint:!!window.__unexpectedWholePanelPrint};
+  });
+  if(mixedLedgerGuard.result!==false||!mixedLedgerGuard.messages.some(x=>x.includes('سجلين مستقلين'))||mixedLedgerGuard.sectionRoot||mixedLedgerGuard.invoiceRoot||mixedLedgerGuard.unexpectedPrint)
+    throw new Error('The global section print action must refuse to merge the supplies and consultation ledgers: '+JSON.stringify(mixedLedgerGuard));
+  console.log('PASS: global section printing refuses to combine the supplies and consultation ledgers');
+  const supplyReport=await page.evaluate(()=>{
+    window.print=()=>{};printAgServicesReport();
+    const root=document.getElementById('bajil-invoice-print-root'),content=root?.querySelector('.bajil-print-content');
+    return {root:!!root,record:content?.innerText.includes('CI-PRINT-SUPPLY-ONLY'),consultation:content?.innerText.includes('CI-PRINT-CONSULT-ONLY'),title:content?.innerText.includes('سجل عمليات صرف المستلزمات الزراعية والري الحديث'),tables:content?.querySelectorAll('table').length||0,controls:content?.querySelectorAll('button,.noprint,[data-print-exclude]').length||0};
+  });
+  if(!supplyReport.root||!supplyReport.record||supplyReport.consultation||!supplyReport.title||supplyReport.tables!==1||supplyReport.controls!==0)
+    throw new Error('The dedicated supplies report must print only the supplies ledger and no controls: '+JSON.stringify(supplyReport));
+  await page.evaluate(()=>window.__closeBajilPrint?.());
+  console.log('PASS: dedicated supplies report contains only the supplies ledger and hides all controls');
   const invoiceContent=await page.evaluate(()=>{printAgServiceNotice('CI-LEDGER-SERVICE');const root=document.getElementById('bajil-invoice-print-root');const content=root?.querySelector('.bajil-print-content');return{title:root?.innerText.includes('إشعار / فاتورة صرف مركز الخدمات الزراعية'),farmer:content?.innerText.includes('مزارع اختبار السجلات'),number:content?.innerText.includes('CI-PRINT-SUPPLY-ONLY'),date:content?.innerText.includes('2026-12-24'),item:content?.innerText.includes('CI-PRINT-SUPPLY-ITEM'),manager:content?.innerText.includes('مدير مركز الاختبار'),farmerSignature:content?.innerText.includes('توقيع المزارع'),managerSignature:content?.innerText.includes('توقيع مدير مركز الخدمات'),controls:content?.querySelectorAll('button,.noprint,[data-print-exclude]').length||0,otherLedger:content?.innerText.includes('CI-PRINT-CONSULT-ONLY')};});
   if(!invoiceContent.title||!invoiceContent.farmer||!invoiceContent.number||!invoiceContent.date||!invoiceContent.item||!invoiceContent.manager||!invoiceContent.farmerSignature||!invoiceContent.managerSignature||invoiceContent.controls!==0||invoiceContent.otherLedger)throw new Error('Agricultural service invoice must include farmer, document/date, line items, saved service-center manager and signature fields only: '+JSON.stringify(invoiceContent));
   console.log('PASS: service invoice includes farmer identity, document/date, quantities/prices, saved manager name and both signature lines; no controls or unrelated consultation data');
