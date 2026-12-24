@@ -1117,6 +1117,7 @@ html,body,button,input,select,textarea,table{font-family:Tahoma,Arial,"Noto Sans
 <div class="field"><label>سعر الوحدة *</label><input name="unitPrice" type="number" min="0" step=".01" value="0" required></div>
 <div class="field"><label>نظام الدفع / التمويل *</label><select name="paymentMode" required><option value="قرض أبيض (بدون فوائد)">قرض أبيض (بدون فوائد)</option><option value="نقداً">نقداً</option><option value="آجل">آجل</option></select></div>
 <div class="field"><label>تاريخ الاستحقاق</label><input name="dueDate" type="date"></div>
+<div class="field"><label>اسم مدير مركز الخدمات الزراعية</label><input name="centerManagerName" id="agServiceManagerName" type="text" autocomplete="name" placeholder="أدخل اسم مدير المركز"></div>
 <div class="field"><label>تاريخ الصرف *</label><input name="date" type="date" required></div>
 <div class="field"><label>ملاحظات / ضمانات</label><input name="notes"></div>
 </div><div class="buttons">
@@ -1905,7 +1906,7 @@ function printAssociationSection(){
  #bajil-section-print-root .bajil-print-heading p{margin:1px 0 0!important;padding:0!important;color:#45634d!important;font-size:9px!important;line-height:1.1!important}
  #bajil-section-print-root .bajil-print-brand{display:block!important;position:static!important;width:100%!important;height:5mm!important;min-height:5mm!important;margin:0!important;padding:0!important;box-sizing:border-box!important;background:#14532d!important;color:#fff!important;border-bottom:2px solid #d6a12a!important;font-size:0!important;line-height:0!important;break-after:avoid-page!important;page-break-after:avoid!important;break-inside:avoid!important}
  #bajil-section-print-root .bajil-section-print-content{display:block!important;width:100%!important;max-width:none!important;min-height:0!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important;overflow:visible!important}
- #bajil-section-print-root .bajil-print-record-page{display:block!important;width:100%!important;break-after:page!important;page-break-after:always!important;break-inside:avoid-page!important;page-break-inside:avoid!important}
+ #bajil-section-print-root .bajil-print-record-page{display:block!important;width:100%!important;break-inside:auto!important;page-break-inside:auto!important}
  #bajil-section-print-root .bajil-print-record-page:last-child{break-after:auto!important;page-break-after:auto!important}
  #bajil-section-print-root .bajil-section-print-content{margin:0!important;padding:0!important}
  #bajil-section-print-root .bajil-section-print-content{display:block!important;position:static!important;top:auto!important;transform:none!important;flex:none!important;justify-content:flex-start!important;align-content:flex-start!important;align-items:stretch!important;gap:0!important;min-height:0!important;height:auto!important}
@@ -1944,11 +1945,13 @@ function printAssociationSection(){
   const explicitRecordTitle=String(recordToolbar?.querySelector('.bajil-record-title')?.textContent||'').trim();
   const bodyId=wrap.querySelector('table tbody')?.id||'';
   const knownRecordTitles={agServiceRows:'سجل عمليات صرف المستلزمات الزراعية والري الحديث',agConsultRows:'سجل الاستشارات الزراعية والإرشاد الفني ومواعيد المتابعة'};
-  const title=String(explicitRecordTitle||knownRecordTitles[bodyId]||fallbackTitle).replace(/\\s+/g,' ').trim();
+  const title=String(knownRecordTitles[bodyId]||explicitRecordTitle||fallbackTitle).replace(/\s+/g,' ').trim();
   const page=document.createElement('section');
   page.className='bajil-print-record-page';
-  page.style.setProperty('break-after',index===recordTables.length-1?'auto':'page','important');
-  page.style.setProperty('page-break-after',index===recordTables.length-1?'auto':'always','important');
+  page.style.setProperty('break-before',index===0?'auto':'page','important');
+  page.style.setProperty('page-break-before',index===0?'auto':'always','important');
+  page.style.setProperty('break-after','auto','important');
+  page.style.setProperty('page-break-after','auto','important');
   const titleNode=document.createElement('h2');
   titleNode.className='bajil-print-record-title';
   titleNode.textContent=title;
@@ -2736,10 +2739,15 @@ function renderIncentives(){
 
 // 6) مركز الخدمات الزراعية والاستشارات
 $('agServiceForm').elements.date.value=today();
+$('agServiceManagerName').value=String(db.agServiceManagerName||'');
+$('agServiceManagerName').addEventListener('change',e=>{db.agServiceManagerName=String(e.target.value||'').trim();save();});
 $('agConsultForm').elements.date.value=today();
 $('agServiceForm').onsubmit=e=>{
  e.preventDefault();if(currentUser?.role==='viewer')return;
  const x=Object.fromEntries(new FormData(e.target));
+ const managerName=String(x.centerManagerName||'').trim();
+ if(managerName)db.agServiceManagerName=managerName;
+ delete x.centerManagerName;
  x.qty=+x.qty||0;x.unitPrice=+x.unitPrice||0;
  const totalAmt=+(x.qty*x.unitPrice).toFixed(2);
  if(x.qty<=0)return alert('أدخل كمية صحيحة');
@@ -2788,7 +2796,7 @@ $('agServiceForm').onsubmit=e=>{
 
  db.agServices.push(x);
  logAudit('صرف خدمات زراعية',x.noticeNo+' – '+x.itemName+' ('+x.paymentMode+') بمبلغ '+fmt(totalAmt));
- e.target.reset();$('agServiceForm').elements.date.value=today();save();
+ e.target.reset();$('agServiceForm').elements.date.value=today();$('agServiceManagerName').value=String(db.agServiceManagerName||'');save();
 };
 
 function printAgServiceNotice(k){
@@ -2800,7 +2808,8 @@ function printAgServiceNotice(k){
  <p><b>سعر الوحدة:</b> ${fmt(x.unitPrice)} | <b>الإجمالي:</b> <b>${fmt(x.totalAmount)}</b></p>
  <p><b>نظام الصرف:</b> ${esc(x.paymentMode)} ${x.dueDate?'| <b>تاريخ الاستحقاق:</b> '+esc(x.dueDate):''}</p>
  <p>${esc(x.notes||'')}</p><br>
- <p>توقيع المستلم: .......................... &nbsp;&nbsp; مسؤول المركز: ..........................</p>`;
+ <p><b>مدير مركز الخدمات الزراعية:</b> ${esc(db.agServiceManagerName||'................................')}</p>
+ <p>توقيع المزارع: .......................... &nbsp;&nbsp; توقيع مدير مركز الخدمات: ..........................</p>`;
  printHtml(html,'إشعار صرف خدمات زراعية',{onePage:true,invoiceOnly:true});
 }
 function deleteAgService(k){
