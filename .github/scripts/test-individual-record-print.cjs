@@ -66,6 +66,7 @@ const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
     db.serviceCenterManagerName='مدير مركز الاختبار';
     renderAgServices();
     renderAgConsultations();
+    document.querySelectorAll('#app .panel').forEach(panel=>panel.classList.toggle('active',panel.id==='agServices'));
     window.print=()=>{};
   });
   await page.waitForFunction(()=>['agServiceRows','agConsultRows'].every(id=>{const w=document.getElementById(id)?.closest('.tablewrap');return w?.dataset.recordPrintReady==='true'&&w.previousElementSibling?.matches('[data-record-toolbar]')}));
