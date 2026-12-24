@@ -79,9 +79,9 @@ const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
       wrap?.previousElementSibling?.querySelector('.bajil-record-print-button')?.click();
       const root=document.getElementById('bajil-invoice-print-root');
       const content=root?.querySelector('.bajil-print-content');
-      return {root:!!root,recordOnly:root?.classList.contains('bajil-record-only'),title:content?.querySelector('h2')?.textContent.trim(),tableCount:content?.querySelectorAll('table').length,kept:content?.innerText.includes(item.keep),rejected:content?.innerText.includes(item.reject),controls:content?.querySelectorAll('button,.noprint,[data-record-toolbar]').length||0,headingCount:content?.querySelectorAll('h1,h2,h3').length};
+      return {root:!!root,recordOnly:root?.classList.contains('bajil-record-only'),title:content?.querySelector('h2')?.textContent.trim(),tableCount:content?.querySelectorAll('table').length,kept:content?.innerText.includes(item.keep),rejected:content?.innerText.includes(item.reject),controls:content?.querySelectorAll('button,.noprint,[data-record-toolbar]').length||0,actionHeaders:content?[...content.querySelectorAll('thead th')].filter(th=>/^(?:ال)?(?:إجراء|إجراءات|اجراء|اجراءات|عمليات|actions?)$/i.test(th.textContent.trim())).length:0,headingCount:content?.querySelectorAll('h1,h2,h3').length};
     },item);
-    if(!result.root||!result.recordOnly||result.title!==item.title||result.tableCount!==1||!result.kept||result.rejected||result.controls!==0||result.headingCount!==1)throw new Error('Independent ledger print isolation failed for '+item.body+': '+JSON.stringify(result));
+    if(!result.root||!result.recordOnly||result.title!==item.title||result.tableCount!==1||!result.kept||result.rejected||result.controls!==0||result.actionHeaders!==0||result.headingCount!==1)throw new Error('Independent ledger print isolation failed for '+item.body+': '+JSON.stringify(result));
     await page.evaluate(()=>window.__closeBajilPrint?.());
   }
   console.log('PASS: agricultural supplies and consultation print buttons each produce only their own title and data, without the other ledger or controls');
