@@ -98,7 +98,7 @@ const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
   await page.pdf({path:serviceInvoicePdfDir+'/service-invoice-portrait.pdf',format:'A4',landscape:false,printBackground:true});
   await page.emulateMedia({media:'screen'});
   await page.evaluate(()=>window.__closeBajilPrint?.());
-  const serviceInvoiceBox=path=>{const bytes=fs.readFileSync(path,'latin1');const match=bytes.match(/\\/MediaBox\\s*\\[\\s*0\\s+0\\s+([\\d.]+)\\s+([\\d.]+)/);return match?{width:Number(match[1]),height:Number(match[2])}:null;};
+  const serviceInvoiceBox=path=>{const bytes=fs.readFileSync(path,'latin1');const match=bytes.match(/\/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)/);return match?{width:Number(match[1]),height:Number(match[2])}:null;};
   const serviceInvoiceDimensions={landscape:serviceInvoiceBox(serviceInvoicePdfDir+'/service-invoice-landscape.pdf'),portrait:serviceInvoiceBox(serviceInvoicePdfDir+'/service-invoice-portrait.pdf')};
   if(!serviceInvoiceDimensions.landscape||!serviceInvoiceDimensions.portrait||serviceInvoiceDimensions.landscape.width<=serviceInvoiceDimensions.landscape.height||serviceInvoiceDimensions.portrait.width>=serviceInvoiceDimensions.portrait.height)throw new Error('Actual service invoice must produce landscape and portrait A4 PDFs: '+JSON.stringify(serviceInvoiceDimensions));
   console.log('PASS: actual service invoice with saved manager name generated true A4 landscape and portrait PDFs: '+JSON.stringify(serviceInvoiceDimensions));
