@@ -2030,27 +2030,27 @@ function printHtml(html,title,options={}){
   if(options.recordOnly)root.classList.add('bajil-record-only');
   const invoiceHeader=options.invoiceOnly?'<div class="bajil-invoice-logo"><img src="'+logo+'" alt="شعار الجمعية"></div><div class="bajil-invoice-heading">'+invoiceHeading+'</div><div class="bajil-invoice-green-strip">منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</div>':'';
   root.innerHTML=options.recordOnly?'<main class="bajil-print-content">'+cleanHtml+'</main>':(options.invoiceOnly?invoiceHeader:(options.repeatBrand?'':'<div role="banner" class="bajil-print-brand"><img src="'+logo+'" alt="شعار الجمعية"><div><h1>جمعية مديرية باجل التعاونية الزراعية متعددة الأغراض</h1><p>منظومة إدارة المزارعين والمحاصيل والمخزون والسندات والحسابات والتقارير</p></div></div>'))+'<button type="button" class="bajil-print-close" onclick="window.__closeBajilPrint()">إغلاق المعاينة</button>'+(options.invoiceOnly?'':'<p class="bajil-print-save-note">للحفظ في الهاتف: اختر «حفظ كملف PDF» من شاشة الطباعة ثم اختر مجلد التنزيلات.</p>')+'<main class="bajil-print-content">'+cleanHtml+'</main>';
+  const previousDocumentTitle=document.title;
+  document.title=title+' - جمعية باجل';
+  // The dedicated print root is isolated by @media print CSS. Do not mutate the live app.
   document.body.appendChild(root);
-  // The dedicated print root is isolated by @media print CSS. Do not mutate the live app:
- // WebView/Android print adapters do not guarantee matching beforeprint/afterprint events.
- document.body.appendChild(root);
- let printCleaned=false;
- let printCleanupTimer=0;
- const previousDocumentTitle=document.title;
- const cleanup=()=>{
-  if(printCleaned)return;
-  printCleaned=true;
-  if(printCleanupTimer)clearTimeout(printCleanupTimer);
-  window.removeEventListener('afterprint',cleanup);
-  root.remove();
-  style.remove();
-  if(document.title===title+' - جمعية باجل')document.title=previousDocumentTitle;
-  if(window.__closeBajilPrint===cleanup)delete window.__closeBajilPrint;
- };
- printCleanupTimer=setTimeout(cleanup,120000);
- window.addEventListener('afterprint',cleanup,{once:true});
- window.__closeBajilPrint=cleanup;
- const logoImage=root.querySelector('.bajil-print-brand img');
+  let printCleaned=false;
+  let printCleanupTimer=0;
+  const cleanup=()=>{
+   if(printCleaned)return;
+   printCleaned=true;
+   if(printCleanupTimer)clearTimeout(printCleanupTimer);
+   window.removeEventListener('afterprint',cleanup);
+   root.remove();
+   style.remove();
+   if(document.title===title+' - جمعية باجل')document.title=previousDocumentTitle;
+   if(window.__closeBajilPrint===cleanup)delete window.__closeBajilPrint;
+  };
+  printCleanupTimer=setTimeout(cleanup,120000);
+  window.addEventListener('afterprint',cleanup,{once:true});
+  window.__closeBajilPrint=cleanup;
+  const printNow=()=>{if(window.BajilAndroid&&typeof window.BajilAndroid.printPage==='function'){requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>window.BajilAndroid.printPage(),80)));}else{window.print();}};
+  const logoImage=root.querySelector('.bajil-print-brand img');
   if(logoImage&&!(logoImage.complete&&logoImage.naturalWidth>0)){
    let started=false;const startOnce=()=>{if(started)return;started=true;printNow()};
    logoImage.addEventListener('load',startOnce,{once:true});logoImage.addEventListener('error',startOnce,{once:true});
