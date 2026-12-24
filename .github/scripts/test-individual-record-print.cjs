@@ -134,7 +134,9 @@ const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
   const nativeSection=await page.evaluate(()=>window.__nativePrintSnapshot);
   if(!nativeSection?.root||nativeSection.rootDisplay==='none'||nativeSection.appInline!=='none'||nativeSection.appPriority!=='important'||!nativeSection.bodyIsolated)
    throw new Error('Android native section printing must hide the live app before PrintManager snapshots the WebView: '+JSON.stringify(nativeSection));
-  await page.evaluate(()=>window.__closeBajilPrint?.());
+  await page.evaluate(()=>window.__closeBajilSectionPrint?.());
+  const sectionRestored=await page.evaluate(()=>getComputedStyle(document.getElementById('app')).display!=='none'&&!document.getElementById('app').style.getPropertyValue('display'));
+  if(!sectionRestored)throw new Error('Closing native section print must restore the original app before a second document is prepared');
   await page.emulateMedia({media:'screen'});
   await page.evaluate(()=>{window.__nativePrintSnapshot=null;});
   await page.evaluate(()=>{
