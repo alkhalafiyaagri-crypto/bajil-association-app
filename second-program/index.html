@@ -1996,7 +1996,7 @@ function printAssociationSection(){
  window.addEventListener('afterprint',cleanup,{once:true});
  setTimeout(cleanup,120000);
  const image=root.querySelector('.bajil-print-brand img,.bajil-print-logo img,.bajil-invoice-logo img');
- const printNow=()=>{if(window.BajilAndroid&&typeof window.BajilAndroid.printPage==='function')window.BajilAndroid.printPage();else window.print()};
+ const printNow=()=>{if(window.BajilAndroid&&typeof window.BajilAndroid.printPage==='function'){hideBodyForPrint();window.BajilAndroid.printPage();}else window.print()};
  if(image&&!(image.complete&&image.naturalWidth>0)){
   let started=false;const once=()=>{if(started)return;started=true;printNow()};
   image.addEventListener('load',once,{once:true});image.addEventListener('error',once,{once:true});
@@ -2054,7 +2054,9 @@ function printHtml(html,title,options={}){
   }
   window.__closeBajilPrint=function(){restoreBodyAfterPrint();window.removeEventListener('beforeprint',hideBodyForPrint);window.removeEventListener('afterprint',window.__closeBajilPrint);document.getElementById('bajil-invoice-print-root')?.remove();document.getElementById('bajil-invoice-print-style')?.remove();delete window.__closeBajilPrint;};
   window.addEventListener('afterprint',window.__closeBajilPrint,{once:true});
-  const printNow=()=>{if(window.BajilAndroid&&typeof window.BajilAndroid.printPage==='function'){window.BajilAndroid.printPage();}else{window.print();}};
+  // Android WebView's native PrintManager may not dispatch beforeprint; restore the live app if the dialog is dismissed without afterprint.
+  setTimeout(()=>{if(window.__closeBajilPrint)window.__closeBajilPrint();},120000);
+  const printNow=()=>{if(window.BajilAndroid&&typeof window.BajilAndroid.printPage==='function'){hideBodyForPrint();window.BajilAndroid.printPage();}else{window.print();}};
   const logoImage=root.querySelector('.bajil-print-brand img,.bajil-print-logo img,.bajil-invoice-logo img');
   if(logoImage&&!(logoImage.complete&&logoImage.naturalWidth>0)){
    let started=false;const startOnce=()=>{if(started)return;started=true;printNow()};
