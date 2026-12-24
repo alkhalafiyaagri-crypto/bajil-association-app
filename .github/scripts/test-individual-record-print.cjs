@@ -121,7 +121,30 @@ const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
    const box=pdf.toString('latin1').match(/\/MediaBox\s*\[\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\]/);
    if(box){const width=Number(box[3])-Number(box[1]),height=Number(box[4])-Number(box[2]);if(landscape?width<=height:height<=width)throw new Error(label+' PDF has the wrong A4 orientation: '+width+'x'+height);}
   }
+  // Android WebView PrintManager may bypass Chromium's beforeprint event. Verify
+  // that both section and invoice handlers synchronously isolate the print-only tree
+  // before invoking the native bridge, then restore the live app on cleanup.
+  await page.emulateMedia({media:'print'});
+  await page.evaluate(()=>{
+   window.__closeBajilPrint?.();
+   window.BajilAndroid={printPage(){window.__nativePrintSnapshot={root:!!document.getElementById('bajil-section-print-root'),rootDisplay:getComputedStyle(document.getElementById('bajil-section-print-root')).display,appInline:document.getElementById('app').style.getPropertyValue('display'),appPriority:document.getElementById('app').style.getPropertyPriority('display'),bodyIsolated:[...document.body.children].filter(el=>el.id!=='bajil-section-print-root').every(el=>getComputedStyle(el).display==='none')};}};
+   printAssociationSection();
+  });
+  const nativeSection=await page.evaluate(()=>window.__nativePrintSnapshot);
+  if(!nativeSection?.root||nativeSection.rootDisplay==='none'||nativeSection.appInline!=='none'||nativeSection.appPriority!=='important'||!nativeSection.bodyIsolated)
+   throw new Error('Android native section printing must hide the live app before PrintManager snapshots the WebView: '+JSON.stringify(nativeSection));
   await page.evaluate(()=>window.__closeBajilPrint?.());
+  await page.emulateMedia({media:'screen'});
+  await page.evaluate(()=>{
+   window.BajilAndroid={printPage(){window.__nativePrintSnapshot={root:!!document.getElementById('bajil-invoice-print-root'),rootDisplay:getComputedStyle(document.getElementById('bajil-invoice-print-root')).display,appInline:document.getElementById('app').style.getPropertyValue('display'),appPriority:document.getElementById('app').style.getPropertyPriority('display'),bodyIsolated:[...document.body.children].filter(el=>el.id!=='bajil-invoice-print-root').every(el=>getComputedStyle(el).display==='none'),farmer:document.querySelector('#bajil-invoice-print-root .bajil-print-content')?.textContent.includes('مزارع اختبار الطباعة'),manager:document.querySelector('#bajil-invoice-print-root .bajil-print-content')?.textContent.includes('مدير اختبار المركز')};}};
+   printAgServiceNotice('PRINT-SERVICE-001');
+  });
+  const nativeInvoice=await page.evaluate(()=>window.__nativePrintSnapshot);
+  if(!nativeInvoice?.root||nativeInvoice.rootDisplay==='none'||nativeInvoice.appInline!=='none'||nativeInvoice.appPriority!=='important'||!nativeInvoice.bodyIsolated||!nativeInvoice.farmer||!nativeInvoice.manager)
+   throw new Error('Android native invoice printing must isolate and retain the selected invoice, farmer and manager: '+JSON.stringify(nativeInvoice));
+  await page.evaluate(()=>{window.__closeBajilPrint?.();delete window.BajilAndroid;});
+  const restored=await page.evaluate(()=>({appDisplay:document.getElementById('app').style.getPropertyValue('display'),bodyVisible:getComputedStyle(document.getElementById('app')).display!=='none'}));
+  if(restored.appDisplay||!restored.bodyVisible)throw new Error('Closing native print must restore the original app without changing its display state: '+JSON.stringify(restored));
   if(errors.length)throw new Error('Uncaught browser errors: '+errors.join(' | '));
   console.log('PASS: every records table has a centered title and its own print button');
   console.log('PASS: individual print contains only its title and selected table, without logo, dashboard, other sections or action controls');
