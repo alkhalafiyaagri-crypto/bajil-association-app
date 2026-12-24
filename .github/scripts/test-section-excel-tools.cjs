@@ -70,7 +70,7 @@ async function seedAdmin(page){
   });
   const printVisual=await page.evaluate(()=>{
    const root=document.getElementById('bajil-section-print-root'),table=root?[...root.querySelectorAll('table')].find(t=>t.querySelector('td')):null,cell=table?.querySelector('td'),css=document.getElementById('bajil-section-print-style')?.textContent||'';
-   return {root:!!root,a4WithoutForcedOrientation:/size:A4(?:!important)?;margin:0/.test(css)&&!/size:A4 landscape/.test(css),tableLayout:table?.style.getPropertyValue('table-layout'),fontSize:table?.style.getPropertyValue('font-size'),wrap:cell?.style.getPropertyValue('overflow-wrap'),repeatHeader:/table-header-group/.test(css)};
+   return {root:!!root,a4WithoutForcedOrientation:/size:auto(?:!important)?;margin:0/.test(css)&&!/size:A4/.test(css),tableLayout:table?.style.getPropertyValue('table-layout'),fontSize:table?.style.getPropertyValue('font-size'),wrap:cell?.style.getPropertyValue('overflow-wrap'),repeatHeader:/table-header-group/.test(css)};
   });
   if(!printVisual.root||!printVisual.a4WithoutForcedOrientation||printVisual.tableLayout!=='fixed'||!printVisual.fontSize||printVisual.wrap!=='anywhere')throw new Error('A4 orientation-neutral print layout/wrapping check failed: '+JSON.stringify(printVisual));
   await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
