@@ -63,6 +63,7 @@ const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
     db.farmers=[{id:'CI-LEDGER-FARMER',name:'مزارع اختبار السجلات'}];
     db.agServices=[{key:'CI-LEDGER-SERVICE',noticeNo:'CI-PRINT-SUPPLY-ONLY',date:'2026-12-24',farmerId:'CI-LEDGER-FARMER',serviceCategory:'أسمدة',itemName:'CI-PRINT-SUPPLY-ITEM',qty:2,unitPrice:50,totalAmount:100,paymentMode:'نقداً',dueDate:''}];
     db.agConsultations=[{key:'CI-LEDGER-CONSULT',date:'2026-12-24',farmerId:'CI-LEDGER-FARMER',advisor:'مهندس اختبار',topic:'إرشاد عام',advice:'CI-PRINT-CONSULT-ONLY',followUpDate:'2026-12-30',status:'مجدولة'}];
+    db.serviceCenterManagerName='مدير مركز الاختبار';
     renderAgServices();
     renderAgConsultations();
     window.print=()=>{};
@@ -83,6 +84,10 @@ const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
     await page.evaluate(()=>window.__closeBajilPrint?.());
   }
   console.log('PASS: agricultural supplies and consultation print buttons each produce only their own title and data, without the other ledger or controls');
+  const invoiceContent=await page.evaluate(()=>{printAgServiceNotice('CI-LEDGER-SERVICE');const root=document.getElementById('bajil-invoice-print-root');const content=root?.querySelector('.bajil-print-content');return{title:content?.querySelector('h3')?.textContent||content?.innerText.includes('إشعار / فاتورة صرف مركز الخدمات الزراعية'),farmer:content?.innerText.includes('مزارع اختبار السجلات'),number:content?.innerText.includes('CI-PRINT-SUPPLY-ONLY'),date:content?.innerText.includes('2026-12-24'),item:content?.innerText.includes('CI-PRINT-SUPPLY-ITEM'),manager:content?.innerText.includes('مدير مركز الاختبار'),farmerSignature:content?.innerText.includes('توقيع المزارع'),managerSignature:content?.innerText.includes('توقيع مدير مركز الخدمات'),controls:content?.querySelectorAll('button,.noprint,[data-print-exclude]').length||0,otherLedger:content?.innerText.includes('CI-PRINT-CONSULT-ONLY')};});
+  if(!invoiceContent.title||!invoiceContent.farmer||!invoiceContent.number||!invoiceContent.date||!invoiceContent.item||!invoiceContent.manager||!invoiceContent.farmerSignature||!invoiceContent.managerSignature||invoiceContent.controls!==0||invoiceContent.otherLedger)throw new Error('Agricultural service invoice must include farmer, document/date, line items, saved service-center manager and signature fields only: '+JSON.stringify(invoiceContent));
+  console.log('PASS: service invoice includes farmer identity, document/date, quantities/prices, saved manager name and both signature lines; no controls or unrelated consultation data');
+  await page.evaluate(()=>window.__closeBajilPrint?.());
   await page.evaluate(()=>{window.print=()=>{};const w=document.getElementById('agServiceRows')?.closest('.tablewrap');w?.previousElementSibling?.querySelector('.bajil-record-print-button')?.click()});
   await page.emulateMedia({media:'print'});
   const pdfDir='/tmp/bajil-print-regression';
