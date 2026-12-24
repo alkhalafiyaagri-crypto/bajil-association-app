@@ -1,3 +1,4 @@
+# Verify saved service-center manager name and signature fields in the actual service invoice print path.
 # Verify true PDF MediaBox orientation after changing @page to size:auto for portrait/landscape print selection.
 # Re-run Chromium regressions after removing the legacy landscape-only expectation from wide-table print tests.
 # Rebuild after isolating agricultural ledgers, allowing A4 portrait/landscape selection, and generating invoice/ledger PDF regression evidence.
