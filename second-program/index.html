@@ -1991,7 +1991,7 @@ function printAssociationSection(){
  let printIsolationActive=false;
  const hideBodyForPrint=()=>{if(printIsolationActive)return;printIsolationActive=true;hiddenBodyChildren.forEach(({el})=>el.style.setProperty('display','none','important'))};
  const restoreBodyAfterPrint=()=>{if(!printIsolationActive)return;printIsolationActive=false;hiddenBodyChildren.forEach(({el,style})=>{if(style===null)el.removeAttribute('style');else el.setAttribute('style',style)})};
- const cleanup=()=>{restoreBodyAfterPrint();window.removeEventListener('beforeprint',hideBodyForPrint);window.removeEventListener('afterprint',cleanup);root.remove();style.remove()};
+ const cleanup=()=>{restoreBodyAfterPrint();window.removeEventListener('beforeprint',hideBodyForPrint);window.removeEventListener('afterprint',cleanup);root.remove();style.remove();if(window.__closeBajilSectionPrint===cleanup)delete window.__closeBajilSectionPrint;};window.__closeBajilSectionPrint=cleanup;
  window.addEventListener('beforeprint',hideBodyForPrint);
  window.addEventListener('afterprint',cleanup,{once:true});
  setTimeout(cleanup,120000);
