@@ -1,5 +1,6 @@
 'use strict';
 const {chromium}=require('playwright');
+const fs=require('fs');
 const DBKEY='bajil_khalfiyah_v11';
 const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
 (async()=>{
