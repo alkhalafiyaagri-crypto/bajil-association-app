@@ -94,7 +94,7 @@ const ADMIN_PASSWORD='Bajil-CI-Admin-2026';
   await page.emulateMedia({media:'print'});
   await page.pdf({path:pdfDir+'/ag-consultations-portrait.pdf',format:'A4',landscape:false,printBackground:true});
   await page.emulateMedia({media:'screen'});
-  const pdfBox=path=>{const bytes=fs.readFileSync(path,'latin1');const match=bytes.match(/\\/MediaBox\\s*\\[\\s*0\\s+0\\s+([\\d.]+)\\s+([\\d.]+)/);return match?{width:Number(match[1]),height:Number(match[2])}:null;};
+  const pdfBox=path=>{const bytes=fs.readFileSync(path,'latin1');const match=bytes.match(/\/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)/);return match?{width:Number(match[1]),height:Number(match[2])}:null;};
   const pdfSizes={landscape:fs.statSync(pdfDir+'/ag-services-landscape.pdf').size,portrait:fs.statSync(pdfDir+'/ag-consultations-portrait.pdf').size};
   const pdfDimensions={landscape:pdfBox(pdfDir+'/ag-services-landscape.pdf'),portrait:pdfBox(pdfDir+'/ag-consultations-portrait.pdf')};
   if(pdfSizes.landscape<1000||pdfSizes.portrait<1000||!pdfDimensions.landscape||!pdfDimensions.portrait||pdfDimensions.landscape.width<=pdfDimensions.landscape.height||pdfDimensions.portrait.width>=pdfDimensions.portrait.height)throw new Error('A4 landscape/portrait PDFs must have distinct real page orientations: '+JSON.stringify({pdfSizes,pdfDimensions}));
