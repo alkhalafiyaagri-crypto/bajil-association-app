@@ -1956,6 +1956,10 @@ function printAssociationSection(){
   titleNode.textContent=title;
   const tableCopy=wrap.cloneNode(true);
   tableCopy.querySelectorAll('button,.noprint,[data-print-exclude],input,select,textarea,.bajil-record-toolbar').forEach(el=>el.remove());
+  tableCopy.querySelectorAll('table').forEach(table=>{
+   const actionIndexes=Array.from(table.querySelectorAll('thead tr:first-child th')).map((th,index)=>/^(?:ال)?(?:إجراء|إجراءات|اجراء|اجراءات|عمليات|actions?)$/i.test(String(th.textContent||'').replace(/\s+/g,' ').trim())?index:-1).filter(index=>index>=0);
+   if(actionIndexes.length)table.querySelectorAll('tr').forEach(row=>actionIndexes.slice().reverse().forEach(index=>row.children[index]?.remove()));
+  });
   page.append(titleNode,tableCopy);
   page.querySelectorAll('table').forEach(table=>{
    const rows=Array.from(table.querySelectorAll('tr'));
@@ -5363,7 +5367,7 @@ body{
    const copy=table.cloneNode(true);
    copy.querySelectorAll('button,.noprint,[data-print-exclude],input,select,textarea').forEach(el=>el.remove());
    const headerCells=Array.from(copy.querySelectorAll('thead tr:first-child th'));
-   const actionIndex=headerCells.findIndex(th=>/^(الإجراءات?|الاجراءات?|عمليات|actions?)$/i.test(cleanText(th.textContent)));
+   const actionIndex=headerCells.findIndex(th=>/^(?:ال)?(?:إجراء|إجراءات|اجراء|اجراءات|عمليات|actions?)$/i.test(cleanText(th.textContent)));
    if(actionIndex>=0)copy.querySelectorAll('tr').forEach(row=>row.children[actionIndex]?.remove());
    const output='<h2 class="bajil-single-record-print-title">'+escapeHtml(title)+'</h2>'+copy.outerHTML;
    if(typeof window.printHtml!=='function'&&typeof printHtml!=='function'){
